@@ -62,7 +62,9 @@ apps/web/public/narration/<injury>/
 {
   "voices": {
     "ngoc-huyen": {
-      "label": "Ngọc Huyền (nữ, giọng Bắc)",
+      "label": "Ngọc Huyền",
+      "gender": "nu",
+      "region": "bac",
       "lines": {
         "s1-l1": {
           "textSha256": "<sha256 hex of the line text, UTF-8, exactly as in tour.json>",
@@ -85,6 +87,10 @@ apps/web/public/narration/<injury>/
 
 The file of a line is `<voice id>/<line id>.ogg`, next to the manifest.
 
+`gender` is `nu` or `nam`, and `region` (the accent) is `bac`, `trung` or `nam`, as the SDK
+labels its presets. The voice menu groups by them and shows Vietnamese names for them. They
+are not generator settings: changing them rewrites the manifest without making any audio stale.
+
 ## Pinned versions
 
 `generate.py` pins the `vieneu` SDK version and the Hugging Face revisions of the model and the
@@ -98,7 +104,7 @@ codec, and uses the fp32 ONNX graphs.
 To move to a new version, change the constant on purpose, run with `--all`, and hear every file
 again.
 
-Voices and their labels are in `VOICES` in `generate.py` (picked in #28).
+Voices, with their labels, gender and region, are in `VOICES` in `generate.py` (picked in #28). To add one, add an entry using a preset from the SDK's `list_preset_voices()`, run the tool (only the new voice is generated), and hear all of its lines.
 
 ## Tests
 

@@ -14,7 +14,7 @@ TOUR = {
         {"id": "step-2", "lines": [{"id": "s2-l1", "text": "Dải chậu chày."}]},
     ]
 }
-VOICES = {"ngoc-huyen": g.Voice(preset="Ngọc Huyền", label="Ngọc Huyền")}
+VOICES = {"ngoc-huyen": g.Voice(preset="Ngọc Huyền", label="Ngọc Huyền", gender="nu", region="bac")}
 
 
 def fresh_manifest(lines):
@@ -93,7 +93,10 @@ class Manifest(unittest.TestCase):
     def test_record_stores_hash_and_settings_per_line(self):
         manifest = fresh_manifest([("s1-l1", "Chào bạn.")])
         voice = manifest["voices"]["ngoc-huyen"]
-        self.assertEqual(voice["label"], "Ngọc Huyền")
+        self.assertEqual(
+            {k: voice[k] for k in ("label", "gender", "region")},
+            {"label": "Ngọc Huyền", "gender": "nu", "region": "bac"},
+        )
         entry = voice["lines"]["s1-l1"]
         self.assertEqual(entry["textSha256"], g.text_sha256("Chào bạn."))
         self.assertEqual(entry["settings"], g.settings(VOICES["ngoc-huyen"]))
@@ -105,6 +108,20 @@ class Manifest(unittest.TestCase):
         self.assertEqual(s["codec"], g.CODEC_REPO + "@" + g.CODEC_REVISION)
         self.assertEqual(s["preset"], "Ngọc Huyền")
         self.assertEqual(s["precision"], "fp32")
+
+    def test_describe_updates_voice_details_without_touching_lines(self):
+        manifest = fresh_manifest([("s1-l1", "Chào bạn.")])
+        manifest["voices"]["ngoc-huyen"]["label"] = "old"
+        before = dict(manifest["voices"]["ngoc-huyen"]["lines"])
+        g.describe(manifest, VOICES)
+        voice = manifest["voices"]["ngoc-huyen"]
+        self.assertEqual((voice["label"], voice["gender"], voice["region"]), ("Ngọc Huyền", "nu", "bac"))
+        self.assertEqual(voice["lines"], before)
+
+    def test_voices_use_known_genders_and_regions(self):
+        for voice in g.VOICES.values():
+            self.assertIn(voice.gender, ("nu", "nam"))
+            self.assertIn(voice.region, ("bac", "trung", "nam"))
 
     def test_forget_drops_the_line(self):
         manifest = fresh_manifest([("s1-l1", "Chào bạn.")])

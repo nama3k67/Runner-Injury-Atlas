@@ -37,14 +37,17 @@ CEILING_DBFS = -1.0
 @dataclass(frozen=True)
 class Voice:
     preset: str  # the SDK's preset voice name
-    label: str  # Vietnamese label shown in the tour's voice menu (#55)
+    label: str  # Vietnamese name shown in the tour's voice menu (#55)
+    gender: str  # "nu" | "nam", so the menu can group voices
+    region: str  # "bac" | "trung" | "nam" (accent), as the SDK labels its presets
 
 
 # Picked by the maintainer on 2026-11-26 (#28). Slug ids follow ADR 0014, decision 4.
+# Gender and region come from the SDK's own preset list (list_preset_voices()).
 VOICES: dict[str, Voice] = {
-    "ngoc-huyen": Voice(preset="Ngọc Huyền", label="Ngọc Huyền (nữ, giọng Bắc)"),
-    "truc-ly": Voice(preset="Trúc Ly", label="Trúc Ly (nữ, giọng Bắc)"),
-    "hai-dang": Voice(preset="Hải Đăng", label="Hải Đăng (nam, giọng Bắc)"),
+    "ngoc-huyen": Voice(preset="Ngọc Huyền", label="Ngọc Huyền", gender="nu", region="bac"),
+    "truc-ly": Voice(preset="Trúc Ly", label="Trúc Ly", gender="nu", region="bac"),
+    "hai-dang": Voice(preset="Hải Đăng", label="Hải Đăng", gender="nam", region="bac"),
 }
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -89,10 +92,20 @@ def empty_manifest() -> dict:
     return {"voices": {}}
 
 
+def describe(manifest: dict, voices: dict[str, Voice]) -> None:
+    """Write each voice's label, gender and region. They are not settings: changing them
+    does not make any audio stale."""
+    for voice_id, voice in voices.items():
+        entry = manifest["voices"].setdefault(voice_id, {"lines": {}})
+        entry.update(label=voice.label, gender=voice.gender, region=voice.region)
+
+
 def record(manifest: dict, voice_id: str, voice: Voice, line_id: str, text: str) -> None:
-    entry = manifest["voices"].setdefault(voice_id, {"lines": {}})
-    entry["label"] = voice.label
-    entry["lines"][line_id] = {"textSha256": text_sha256(text), "settings": settings(voice)}
+    describe(manifest, {voice_id: voice})
+    manifest["voices"][voice_id]["lines"][line_id] = {
+        "textSha256": text_sha256(text),
+        "settings": settings(voice),
+    }
 
 
 def forget(manifest: dict, voice_id: str, line_id: str) -> None:
@@ -223,14 +236,17 @@ def main(argv: list[str] | None = None) -> None:
         print(f"remove   {voice_id}/{line_id}.ogg (line is gone from tour.json)")
     for voice_id, line_id in todo:
         print(f"generate {voice_id}/{line_id}.ogg")
-    if args.dry_run or not (todo or orphans):
-        print("nothing to do" if not (todo or orphans) else "dry run: nothing written")
+    if not (todo or orphans):
+        print("no audio to generate or remove")
+    if args.dry_run:
+        print("dry run: nothing written")
         return
 
     def save() -> None:
         out.mkdir(parents=True, exist_ok=True)
         manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", "utf-8")
 
+    describe(manifest, VOICES)  # voice details may change without any line being stale
     for voice_id, line_id in orphans:
         (out / voice_id / f"{line_id}.ogg").unlink(missing_ok=True)
         forget(manifest, voice_id, line_id)
@@ -244,8 +260,7 @@ def main(argv: list[str] | None = None) -> None:
             record(manifest, voice_id, voice, line_id, texts[line_id])
             save()  # after every line, so an interrupted run keeps what it made
             print(f"[{n}/{len(todo)}] {voice_id}/{line_id}.ogg")
-
-    print(f"\n{len(todo)} file(s) written. Listen to every one before committing (ADR 0014).")
+        print(f"\n{len(todo)} file(s) written. Listen to every one before committing (ADR 0014).")
 
 
 if __name__ == "__main__":
