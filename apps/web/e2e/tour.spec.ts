@@ -90,6 +90,8 @@ test.describe('guided tour', () => {
   // Each action takes about 2 s on CI's mobile software GL, fills about 5 s (lessons.md L2). Keep
   // every test well under 40 actions: one test doing all of this ran out of the 90 s budget.
   test.slow();
+  // These tests read with the browser's voice: no recorded narration, even if a checkout has some.
+  test.beforeEach(({ page }) => page.route('**/narration/**', (r) => r.fulfill({ status: 404 })));
 
   test('reads with a Vietnamese voice and steps with the keyboard', async ({ page }) => {
     await stubVietnameseVoice(page);
@@ -154,6 +156,94 @@ test.describe('guided tour', () => {
     await startButton(page).click();
     await expect(page.getByTestId('tour-caption')).toHaveText(step(0).lines[0]?.text ?? '');
     await expect(page.getByText('chưa có giọng đọc tiếng Việt')).toBeVisible();
+    await page
+      .getByRole('region', { name: 'Thuyết minh' })
+      .getByRole('button', { name: 'Đoạn sau' })
+      .click();
+    await expectStep(page, 1);
+  });
+});
+
+// Two recorded voices for the first two lines of step 1. The files themselves are routed per test.
+const recorded = (id: string, label: string) => [
+  id,
+  {
+    label,
+    gender: 'nu',
+    region: 'bac',
+    lines: Object.fromEntries(
+      ['s1-l1', 's1-l2'].map((l) => [l, { textSha256: 'a'.repeat(64), settings: {} }]),
+    ),
+  },
+];
+const routeManifest = (page: Page) =>
+  page.route('**/narration/itbs/manifest.json', (r) =>
+    r.fulfill({
+      json: {
+        voices: Object.fromEntries([
+          recorded('ngoc-huyen', 'Ngọc Huyền'),
+          recorded('truc-ly', 'Trúc Ly'),
+        ]),
+      },
+    }),
+  );
+
+test.describe('recorded narration (ADR 0014)', () => {
+  test.slow();
+
+  test('the reader picks a voice, only its files load, and the choice is remembered', async ({
+    page,
+  }) => {
+    await stubVietnameseVoice(page);
+    // A player that starts and never ends, so the line stays on its recording.
+    await page.addInitScript(() => {
+      const played: string[] = [];
+      Object.assign(window, { __played: played });
+      HTMLMediaElement.prototype.play = function () {
+        played.push(new URL(this.src).pathname);
+        return Promise.resolve();
+      };
+    });
+    await routeManifest(page);
+    const audio: string[] = [];
+    await page.route('**/narration/itbs/*/*.ogg', (r) => {
+      audio.push(new URL(r.request().url()).pathname);
+      return r.fulfill({ status: 200, contentType: 'audio/ogg', body: '' });
+    });
+    await openStage(page);
+
+    const menu = page.getByLabel('Giọng đọc');
+    await expect(menu).toHaveValue('ngoc-huyen');
+    await expect(menu.locator('option').last()).toHaveText('Giọng của trình duyệt');
+    await expect(page.getByText('được tạo bằng AI với')).toBeVisible();
+    await menu.selectOption('truc-ly');
+
+    await startButton(page).click();
+    await expect
+      .poll(() => page.evaluate(() => (window as unknown as { __played: string[] }).__played))
+      .toContain('/narration/itbs/truc-ly/s1-l1.ogg');
+    expect(audio.length).toBeGreaterThan(0);
+    expect(audio.every((u) => u.startsWith('/narration/itbs/truc-ly/'))).toBe(true);
+
+    await page.reload();
+    await expect(page.getByLabel('Giọng đọc')).toHaveValue('truc-ly');
+    expect(await page.evaluate(() => localStorage.getItem('atlas.narrationVoice'))).toBe('truc-ly');
+  });
+
+  test("a file that fails to load is read by the browser's voice, and the tour goes on", async ({
+    page,
+  }) => {
+    await stubVietnameseVoice(page);
+    await routeManifest(page);
+    await page.route('**/narration/itbs/*/*.ogg', (r) => r.fulfill({ status: 404 }));
+    await openStage(page);
+    await expect(page.getByLabel('Giọng đọc')).toHaveValue('ngoc-huyen');
+
+    await startButton(page).click();
+    await expect
+      .poll(() => page.evaluate(() => (window as unknown as { __spoken: unknown[] }).__spoken))
+      .toContainEqual({ text: step(0).lines[0]?.text, lang: 'vi-VN' });
+    await expectStep(page, 0);
     await page
       .getByRole('region', { name: 'Thuyết minh' })
       .getByRole('button', { name: 'Đoạn sau' })

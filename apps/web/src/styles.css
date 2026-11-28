@@ -291,6 +291,16 @@ h2 {
   font-family: var(--mono);
   color: var(--accent);
 }
+.ctl select {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel2);
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+}
 .ctl input[type="range"] {
   width: 100%;
   height: 22px;

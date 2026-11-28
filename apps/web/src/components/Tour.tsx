@@ -1,5 +1,13 @@
 import type { Tour } from '@atlas/content-schema';
 import { useEffect, useState } from 'react';
+import {
+  audioPlayer,
+  audioUrl,
+  BROWSER_VOICE,
+  loadNarration,
+  useNarration,
+  voiceGroups,
+} from '../narration';
 import { useSimStore } from '../simStore';
 import { afterLine, pickVietnameseVoice, previousStep, readingMs } from '../tour';
 
@@ -24,8 +32,10 @@ export const goToStep = (tour: Tour, i: number) => {
   if (enter) useSimStore.getState().enterTourStep(step, enter, performance.now());
 };
 
-export function TourPlayer({ tour }: { tour: Tour }) {
+export function TourPlayer({ tour, slug }: { tour: Tour; slug: string }) {
   const state = useSimStore((s) => s.tour);
+  const voiceId = useNarration((s) => s.voice);
+  const manifest = useNarration((s) => s.manifest);
   const on = state !== null;
   const step = state?.step;
   const line = state?.line;
@@ -33,7 +43,8 @@ export function TourPlayer({ tour }: { tour: Tour }) {
   const [noVoiceNote, setNoVoiceNote] = useState(false);
 
   useEffect(() => {
-    if (!on || vietnameseVoice()) return;
+    const { voice, manifest } = useNarration.getState();
+    if (!on || vietnameseVoice() || (manifest && voice !== BROWSER_VOICE)) return;
     setNoVoiceNote(true);
     const t = setTimeout(() => setNoVoiceNote(false), 9000);
     return () => clearTimeout(t);
@@ -49,7 +60,7 @@ export function TourPlayer({ tour }: { tour: Tour }) {
     return () => document.removeEventListener('visibilitychange', hide);
   }, [on]);
 
-  // Read the current line, then move on. Pausing, stopping or moving re-runs this, and the
+  // Read the current line (its recording, else the browser's voice), then move on. Pausing, stopping or moving re-runs this, and the
   // cleanup silences the old line.
   useEffect(() => {
     if (step === undefined || line === undefined || status !== 'playing') return;
@@ -79,25 +90,51 @@ export function TourPlayer({ tour }: { tour: Tour }) {
       timer = setTimeout(move, gap);
     };
 
-    const voice = vietnameseVoice();
-    if (voice) {
-      const u = new SpeechSynthesisUtterance(text.text);
-      u.lang = voice.lang;
-      u.voice = voice;
-      u.onend = done;
-      u.onerror = done;
-      speechSynthesis.speak(u);
-      // Some engines never fire `end` (v0.3 safety timer).
+    let speaking = false;
+    let fellBack = false;
+    const readWithBrowser = () => {
+      if (finished || fellBack) return;
+      fellBack = true;
+      clearTimeout(timer);
+      const voice = vietnameseVoice();
+      if (voice) {
+        speaking = true;
+        const u = new SpeechSynthesisUtterance(text.text);
+        u.lang = voice.lang;
+        u.voice = voice;
+        u.onend = done;
+        u.onerror = done;
+        speechSynthesis.speak(u);
+        // Some engines never fire `end` (v0.3 safety timer).
+        timer = setTimeout(done, readingMs(text.text) * 2.4 + 4000);
+      } else {
+        timer = setTimeout(done, readingMs(text.text));
+      }
+    };
+
+    const url = audioUrl(slug, manifest, voiceId, text.id);
+    const audio = url ? audioPlayer() : null;
+    if (audio && url) {
+      // A missing or broken file reads the line with the browser's voice; the tour goes on.
+      audio.onended = done;
+      audio.onerror = readWithBrowser;
+      audio.src = url;
+      audio.play().catch(readWithBrowser);
       timer = setTimeout(done, readingMs(text.text) * 2.4 + 4000);
     } else {
-      timer = setTimeout(done, readingMs(text.text));
+      readWithBrowser();
     }
     return () => {
       finished = true;
       clearTimeout(timer);
-      if (voice) speechSynthesis.cancel();
+      if (audio) {
+        audio.onended = null;
+        audio.onerror = null;
+        audio.pause();
+      }
+      if (speaking) speechSynthesis.cancel();
     };
-  }, [tour, step, line, status]);
+  }, [tour, slug, step, line, status, voiceId, manifest]);
 
   if (!state) return null;
   const current = tour.steps[state.step];
@@ -178,5 +215,40 @@ export function TourPlayer({ tour }: { tour: Tour }) {
         </button>
       </div>
     </section>
+  );
+}
+
+/** Voice menu (ADR 0014, decision 6). Shown only when this injury has recorded voices. */
+export function VoiceMenu({ slug }: { slug: string }) {
+  const voice = useNarration((s) => s.voice);
+  const manifest = useNarration((s) => s.manifest);
+  useEffect(() => {
+    void loadNarration(slug);
+  }, [slug]);
+
+  const groups = voiceGroups(manifest);
+  if (!groups.length) return null;
+  return (
+    <div className="ctl">
+      <label>
+        <span className="ctl-head">Giọng đọc</span>
+        <select value={voice} onChange={(e) => useNarration.getState().setVoice(e.target.value)}>
+          {groups.map((g) => (
+            <optgroup key={g.label} label={g.label}>
+              {g.voices.map((v) => (
+                <option key={v.id} value={v.id}>
+                  {v.label}
+                </option>
+              ))}
+            </optgroup>
+          ))}
+          <option value={BROWSER_VOICE}>Giọng của trình duyệt</option>
+        </select>
+      </label>
+      <p className="ctl-sub">
+        Các giọng có tên được tạo bằng AI với{' '}
+        <a href="https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo">VieNeu-TTS</a>.
+      </p>
+    </div>
   );
 }
