@@ -217,7 +217,9 @@ describe('narration (ADR 0014)', () => {
     const manifest: NarrationManifest = {
       voices: {
         'ngoc-huyen': {
-          label: 'Ngọc Huyền (nữ, giọng Bắc)',
+          label: 'Ngọc Huyền',
+          gender: 'nu',
+          region: 'bac',
           lines: Object.fromEntries(
             lines.map((l) => [l.id, { textSha256: textSha256(l.text), settings: { preset: 'x' } }]),
           ),
@@ -296,6 +298,17 @@ describe('narration (ADR 0014)', () => {
       narrationManifestSchema.safeParse({ voices: { x: { label: 'X', lines: { a: {} } } } })
         .success,
     ).toBe(false);
+  });
+
+  it('requires each voice to state a known gender and region', () => {
+    const { manifest } = upToDate();
+    expect(narrationManifestSchema.safeParse(manifest).success).toBe(true);
+    const voice = manifest.voices['ngoc-huyen'];
+    if (!voice) throw new Error('no voice');
+    const without = { voices: { 'ngoc-huyen': { label: voice.label, lines: voice.lines } } };
+    expect(narrationManifestSchema.safeParse(without).success).toBe(false);
+    const unknown = { voices: { 'ngoc-huyen': { ...voice, region: 'tay' } } };
+    expect(narrationManifestSchema.safeParse(unknown).success).toBe(false);
   });
 
   it('reads a manifest and its files from disk, and nothing when there is no manifest', () => {

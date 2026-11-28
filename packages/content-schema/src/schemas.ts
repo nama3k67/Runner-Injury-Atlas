@@ -311,6 +311,10 @@ export const narrationManifestSchema = z
       z
         .object({
           label: z.string().min(2),
+          /** For grouping in the voice menu (#55); values follow the TTS presets' labels. */
+          gender: z.enum(['nu', 'nam']),
+          /** Accent region. */
+          region: z.enum(['bac', 'trung', 'nam']),
           lines: z.record(
             id,
             z
