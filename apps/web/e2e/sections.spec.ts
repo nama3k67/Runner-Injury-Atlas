@@ -91,6 +91,36 @@ test.describe('collapsed sections', () => {
   });
 });
 
+test.describe('at a glance (#75)', () => {
+  test.slow();
+
+  for (const viewport of [
+    { width: 1280, height: 800 },
+    { width: 375, height: 812 },
+  ]) {
+    test(`sits under the lead, before the 3D scene, at ${viewport.width} px`, async ({ page }) => {
+      await page.setViewportSize(viewport);
+      await open(page);
+      const glance = page.getByRole('region', { name: 'Tóm tắt nhanh' });
+      await expect(glance.getByRole('listitem')).toHaveCount(4);
+      const top = async (selector: string) =>
+        (await page.locator(selector).first().boundingBox())?.y ?? Number.NaN;
+      expect(await top('.glance')).toBeGreaterThan(await top('.lead'));
+      expect(await top('.glance')).toBeLessThan(await top('[data-testid="sim-stage"]'));
+    });
+  }
+
+  test('its red-flag link opens the symptoms and scrolls to the red flags', async ({ page }) => {
+    await open(page);
+    await page
+      .getByRole('region', { name: 'Tóm tắt nhanh' })
+      .getByRole('link', { name: /dấu hiệu cần đi khám/ })
+      .click();
+    await expect(fold(page, 'trieu-chung')).toHaveAttribute('open');
+    await expect(page.locator('#red-flags')).toBeInViewport();
+  });
+});
+
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
 
@@ -98,5 +128,12 @@ test.describe('without JavaScript', () => {
     await page.goto('/itbs');
     await page.getByRole('heading', { level: 2, name: 'Phục hồi theo giai đoạn' }).click();
     await expect(page.locator('.phases > li').first()).toBeVisible();
+  });
+
+  test('the summary is in the prerendered HTML', async ({ page }) => {
+    await page.goto('/itbs');
+    await expect(
+      page.getByRole('region', { name: 'Tóm tắt nhanh' }).getByRole('listitem'),
+    ).toHaveCount(4);
   });
 });
