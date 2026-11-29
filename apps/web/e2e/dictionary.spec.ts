@@ -29,6 +29,8 @@ test('"Xem trên 3D" on a dictionary card opens the term in the scene', async ({
     timeout: 20_000,
   });
 
+  // The dictionary starts collapsed (#76).
+  await page.getByRole('heading', { level: 2, name: 'Từ điển', exact: true }).click();
   await page
     .getByRole('region', { name: 'Từ điển' })
     .getByRole('listitem')
