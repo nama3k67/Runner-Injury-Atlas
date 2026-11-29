@@ -204,6 +204,20 @@ const claim = z.string().min(10);
 /** The long-form sections of an injury page: mechanism, causes, symptoms, clinical tests. */
 export const sectionsSchema = z
   .object({
+    /**
+     * The short answer above the 3D scene (#75). Each item rewords claims already made below,
+     * with their sources. `see` links to the part of the page it summarises.
+     */
+    glance: z
+      .object({
+        title: heading,
+        items: z
+          .array(z.object({ text: claim, see: z.enum(['red-flags', 'rehab']).optional() }).strict())
+          .min(3)
+          .max(5),
+      })
+      .strict()
+      .optional(),
     mechanism: z
       .object({
         title: heading,
@@ -266,6 +280,7 @@ export type Sections = z.infer<typeof sectionsSchema>;
 
 /** Every claim in the sections with where it sits, for the citation rules. */
 export const sectionClaims = (s: Sections): [where: string, text: string][] => [
+  ...(s.glance?.items ?? []).map((g, i): [string, string] => [`glance.items.${i}.text`, g.text]),
   ...(s.mechanism.intro ? [['mechanism.intro', s.mechanism.intro] as [string, string]] : []),
   ...(s.mechanism.oldHypothesis
     ? [['mechanism.oldHypothesis.text', s.mechanism.oldHypothesis.text] as [string, string]]

@@ -107,6 +107,21 @@ describe('medical content gate', () => {
     expect(messages).toContain('symptoms.differential.0.difference: must cite a source');
   });
 
+  it('requires every at-a-glance item to cite a source, and keeps the list to 3–5 items', () => {
+    const files = clone(readContentFiles(ROOT)) as Record<string, unknown>;
+    const sections = files['injuries/itbs/sections.json'] as {
+      glance: { items: { text: string }[] };
+    };
+    const first = sections.glance.items[0];
+    if (!first) throw new Error('fixture missing');
+    first.text = 'Một ý tóm tắt dài nhưng không có nguồn nào cả.';
+    const { errors } = validateContent(parseContent(files));
+    expect(errors.map((e) => e.message)).toContain('glance.items.0.text: must cite a source');
+
+    sections.glance.items = sections.glance.items.slice(0, 2);
+    expect(() => parseContent(files)).toThrow(ContentParseError);
+  });
+
   it('checks that a clinical test points at a known term', () => {
     const files = clone(readContentFiles(ROOT)) as Record<string, unknown>;
     const sections = files['injuries/itbs/sections.json'] as {

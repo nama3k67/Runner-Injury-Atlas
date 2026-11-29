@@ -83,7 +83,7 @@ export function LongForm({
             </ul>
           </div>
           <div className="card">
-            <h3>Khi nào không nên tự xử lý</h3>
+            <h3 id="red-flags">Khi nào không nên tự xử lý</h3>
             {symptoms.redFlags.length > 0 && (
               <ul>
                 {symptoms.redFlags.map((t) => (
@@ -151,5 +151,32 @@ export function LongForm({
         </ul>
       </Fold>
     </>
+  );
+}
+
+const SEE = {
+  'red-flags': 'Xem đủ các dấu hiệu cần đi khám',
+  rehab: 'Xem các giai đoạn phục hồi',
+} as const;
+
+/** The short answer above the 3D scene (#75). */
+export function Glance({ glance }: { glance: NonNullable<Sections['glance']> }) {
+  return (
+    <section className="glance card" aria-labelledby="glance">
+      <h2 id="glance">{glance.title}</h2>
+      <ul>
+        {glance.items.map((g) => (
+          <li key={g.text}>
+            <Inline text={g.text} />
+            {g.see && (
+              <>
+                {' '}
+                <a href={`#${g.see}`}>{SEE[g.see]} →</a>
+              </>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

@@ -1,4 +1,23 @@
 {
+  "glance": {
+    "title": "Tóm tắt nhanh",
+    "items": [
+      {
+        "text": "ITBS gây đau ở **mặt ngoài gối**, ngay chỗ mỏm lồi cầu ngoài[^r8]. Cơn đau thường xuất hiện sau **một quãng chạy nhất định**[^r10] và nặng hơn khi chạy xuống dốc[^r15]."
+      },
+      {
+        "text": "Một số dấu hiệu cần được bác sĩ tư vấn ngay: gối **sưng to hoặc biến dạng**, bị **kẹt khớp** hoặc **khuỵu xuống**, không cử động được hoặc không dồn được chút sức nặng nào lên chân đó, hoặc **sốt cao** kèm gối đỏ hoặc nóng[^r16].",
+        "see": "red-flags"
+      },
+      {
+        "text": "Việc đầu tiên là **tạm giảm số lần và cường độ ép** lên vùng đau (quản lý tải). Ấn mạnh thêm vào chính vùng đau, ví dụ lăn foam roller thật mạnh ở gối ngoài, không nằm trong hướng giảm ép này[^r2][^r9]."
+      },
+      {
+        "text": "Phục hồi diễn ra **theo từng giai đoạn**. Ví dụ: khi đi xuống cầu thang không còn đau thì chuyển sang giai đoạn 2[^r12].",
+        "see": "rehab"
+      }
+    ]
+  },
   "mechanism": {
     "title": "Cơ chế: ép hay cọ xát?",
     "evidence": {
@@ -55,7 +74,7 @@
   "symptoms": {
     "title": "Triệu chứng & phân biệt",
     "typical": [
-      "Đau ở **mặt ngoài gối**, ngay chỗ mỏm lồi cầu ngoài[^r8].",
+      "ITBS gây đau ở **mặt ngoài gối**, ngay chỗ mỏm lồi cầu ngoài[^r8].",
       "Thường xuất hiện sau **một quãng chạy nhất định** rồi tăng dần nếu chạy tiếp. Lúc đầu nghỉ thì hết, chạy lại thì quay lại[^r10].",
       "Nặng hơn khi chạy xuống dốc[^r15]. Đi xuống cầu thang cũng có thể đau[^r8][^r9].",
       "ITBS là chấn thương do quá tải[^r10], thường xuất hiện sau khi tăng khối lượng tập đột ngột[^r15]."
