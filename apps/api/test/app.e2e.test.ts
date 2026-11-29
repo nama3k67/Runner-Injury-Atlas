@@ -14,12 +14,12 @@ const HASH_B = 'b'.repeat(64);
 
 let app: INestApplication;
 
-// Real Postgres semantics without Docker: pglite://memory runs Postgres
-// in-process and applies the real migrations, so schema drift fails here first.
+// PGlite by default; CI also sets TEST_DATABASE_URL to a real Postgres (#25).
+// That database must be empty and migrated: the tests count rows.
 beforeAll(async () => {
   const config: AppConfig = {
     PORT: 0,
-    DATABASE_URL: 'pglite://memory',
+    DATABASE_URL: process.env.TEST_DATABASE_URL ?? 'pglite://memory',
     ADMIN_API_KEY: ADMIN,
     CORS_ORIGIN: 'http://localhost:3000',
     TRUST_PROXY_HOPS: 1,

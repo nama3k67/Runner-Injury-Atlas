@@ -82,6 +82,5 @@ Open work is in GitHub issues, one milestone per phase: `gh issue list --milesto
 `docs/backlog.md` is the roadmap. The gaps that change how you work:
 
 - Nothing has been reviewed by a clinician (#32).
-- The API has only run on PGlite, never on a real Postgres server (#25).
 
 Edit this list only when a gap appears or disappears, not on every PR.
