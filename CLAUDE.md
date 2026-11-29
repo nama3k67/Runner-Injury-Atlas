@@ -29,6 +29,7 @@ tools/anatomy-pipeline/  BodyParts3D STL -> GLB + landmark metadata (Python, run
 apps/web/public/legacy/v0.3/  Frozen single-file prototype. The app does not link to it; deleting it is a separate decision.
 docs/adr/              Why things are the way they are. Read the relevant ADR before changing a decision.
 docs/lessons.md        Incidents and the rules they taught. Read before debugging a flaky or CI-only failure.
+docs/deploy.md         How main reaches Pages and Render, secrets, rollback (ADR 0015).
 ```
 
 ## Rules that are enforced (hooks/CI will stop you)

@@ -17,6 +17,10 @@ export class HealthController {
     } catch {
       db = 'down';
     }
-    return { status: 'ok', db, version: process.env.npm_package_version ?? 'dev' };
+    return {
+      status: 'ok',
+      db,
+      version: process.env.RENDER_GIT_COMMIT ?? process.env.npm_package_version ?? 'dev',
+    };
   }
 }
