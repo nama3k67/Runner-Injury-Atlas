@@ -1,6 +1,6 @@
 # 15. Hosting: Cloudflare Pages for the web, Render and Neon in Singapore for the API
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-11-29
 - Issue: #33
 
