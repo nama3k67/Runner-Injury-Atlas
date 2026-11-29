@@ -1,10 +1,12 @@
 import 'reflect-metadata';
 import type { INestApplication } from '@nestjs/common';
+import type { NestExpressApplication } from '@nestjs/platform-express';
 import { Test } from '@nestjs/testing';
 import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { AppModule } from '../src/app.module';
 import { type AppConfig, CONFIG } from '../src/config';
+import { setupApp } from '../src/setup';
 
 const ADMIN = 'test-admin-key-test-admin-key';
 const HASH_A = 'a'.repeat(64);
@@ -20,14 +22,14 @@ beforeAll(async () => {
     DATABASE_URL: 'pglite://memory',
     ADMIN_API_KEY: ADMIN,
     CORS_ORIGIN: 'http://localhost:3000',
+    TRUST_PROXY_HOPS: 1,
   };
   const moduleRef = await Test.createTestingModule({ imports: [AppModule] })
     .overrideProvider(CONFIG)
     .useValue(config)
     .compile();
-  app = moduleRef.createNestApplication();
-  app.setGlobalPrefix('api');
-  app.enableShutdownHooks();
+  app = moduleRef.createNestApplication<NestExpressApplication>();
+  setupApp(app as NestExpressApplication, config);
   await app.init();
 });
 
@@ -182,5 +184,17 @@ describe('medical review workflow', () => {
       .set('x-admin-key', ADMIN)
       .send(decision)
       .expect(400);
+  });
+});
+
+// Last on purpose: it spends a rate-limit window for two client addresses.
+describe('rate limit behind a proxy', () => {
+  it('counts each reader separately, not the proxy in front of the API', async () => {
+    const LIMIT = 5; // @Throttle on POST /api/feedback
+    const body = { injurySlug: 'itbs', kind: 'unclear', message: 'Đoạn này đọc hơi khó hiểu.' };
+    const from = (ip: string) => http().post('/api/feedback').set('x-forwarded-for', ip).send(body);
+    for (let i = 0; i < LIMIT; i++) await from('203.0.113.1').expect(201);
+    await from('203.0.113.1').expect(429);
+    await from('203.0.113.2').expect(201);
   });
 });
