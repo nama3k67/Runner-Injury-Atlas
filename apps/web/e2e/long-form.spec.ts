@@ -27,9 +27,14 @@ test('the long-form sections render with numbered source links', async ({ page }
   for (const title of titles) {
     await expect(page.getByRole('heading', { level: 2, name: title, exact: true })).toBeVisible();
   }
+  // Sections start collapsed (#76); following a source link opens the sources.
+  await page
+    .getByRole('heading', { level: 2, name: sections.mechanism.title, exact: true })
+    .click();
   const ref = page.locator('section[aria-labelledby="co-che"] sup a').first();
   const target = await ref.getAttribute('href');
   expect(target).toMatch(/^#r\d+$/);
+  await ref.click();
   await expect(page.locator(`ol.sources li${target}`)).toBeVisible();
 });
 
@@ -49,6 +54,7 @@ test('a clinical test opens its term in the 3D scene at its knee angle', async (
   await expect(page.getByTestId('sim-stage')).toHaveAttribute('data-state', 'ready', {
     timeout: 20_000,
   });
+  await page.getByRole('heading', { level: 2, name: sections.tests.title, exact: true }).click();
   await page
     .getByRole('button', { name: `Xem góc ${test3d.scene.kneeAngle}° trên 3D` })
     .first()

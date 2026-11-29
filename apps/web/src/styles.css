@@ -798,3 +798,65 @@ table.diff thead th {
     grid-template-columns: 1fr;
   }
 }
+/* Section menu (#76): stays at the top while reading; links land below it. */
+html {
+  scroll-padding-top: 56px;
+}
+.toc {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  gap: 4px;
+  margin: 18px 0 0;
+  padding: 8px 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.toc::-webkit-scrollbar {
+  display: none;
+}
+.toc a {
+  padding: 6px 10px;
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.toc a:hover,
+.toc a:focus-visible {
+  color: var(--text);
+  background: var(--panel);
+}
+/* Collapsed long-form sections: the heading is the toggle. */
+.fold > summary {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 28px 0 12px;
+  cursor: pointer;
+  list-style: none;
+}
+.fold > summary::-webkit-details-marker {
+  display: none;
+}
+.fold > summary::before {
+  content: "▸";
+  color: var(--accent);
+  font-size: 22px;
+  transition: rotate 0.15s;
+}
+.fold[open] > summary::before {
+  rotate: 90deg;
+}
+.fold > summary h2 {
+  margin: 0;
+}
+.fold > summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 6px;
+}

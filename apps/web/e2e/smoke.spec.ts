@@ -13,9 +13,12 @@ test('ITBS page renders content with numbered source links', async ({ page }) =>
   await page.goto('/itbs');
   await expect(page.locator('.phases > li')).toHaveCount(5);
   await expect(page.locator('#term-fatpad')).toContainText('Lớp mỡ');
+  // The dictionary and the sources start collapsed (#76); following a source link opens them.
+  await page.getByRole('heading', { level: 2, name: 'Từ điển', exact: true }).click();
   const firstRef = page.locator('#term-fatpad sup a').first();
   const target = await firstRef.getAttribute('href');
   expect(target).toMatch(/^#r\d+$/);
+  await firstRef.click();
   await expect(page.locator(`ol.sources li${target}`)).toBeVisible();
 });
 

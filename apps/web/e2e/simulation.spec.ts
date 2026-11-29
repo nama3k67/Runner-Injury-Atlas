@@ -164,7 +164,10 @@ test.describe('picking a structure in the 3D scene', () => {
   });
 
   const centre = async (page: import('@playwright/test').Page) => {
-    const box = await page.getByTestId('sim-stage').locator('canvas').boundingBox();
+    // The section menu above the scene (#76) can push its centre below a 720 px viewport.
+    const canvas = page.getByTestId('sim-stage').locator('canvas');
+    await canvas.scrollIntoViewIfNeeded();
+    const box = await canvas.boundingBox();
     if (!box) throw new Error('canvas has no box');
     return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
   };

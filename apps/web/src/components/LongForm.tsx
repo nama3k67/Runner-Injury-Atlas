@@ -1,5 +1,6 @@
 import type { Sections, Term } from '@atlas/content-schema';
 import { Inline } from './RichText';
+import { Fold } from './Sections';
 import { ShowIn3D } from './ShowIn3D';
 
 /** The injury's long-form sections, in v0.3 order: mechanism, causes, symptoms, clinical tests. */
@@ -17,8 +18,7 @@ export function LongForm({
 
   return (
     <>
-      <section aria-labelledby="co-che">
-        <h2 id="co-che">{mechanism.title}</h2>
+      <Fold id="co-che" title={mechanism.title}>
         {mechanism.intro && (
           <p className="intro">
             <Inline text={mechanism.intro} />
@@ -52,10 +52,9 @@ export function LongForm({
             <Inline text={mechanism.whyItMatters.text} />
           </p>
         </div>
-      </section>
+      </Fold>
 
-      <section aria-labelledby="nguyen-nhan">
-        <h2 id="nguyen-nhan">{causes.title}</h2>
+      <Fold id="nguyen-nhan" title={causes.title}>
         <p className="intro">
           <Inline text={causes.intro} />
         </p>
@@ -69,10 +68,9 @@ export function LongForm({
             </li>
           ))}
         </ul>
-      </section>
+      </Fold>
 
-      <section aria-labelledby="trieu-chung">
-        <h2 id="trieu-chung">{symptoms.title}</h2>
+      <Fold id="trieu-chung" title={symptoms.title}>
         <div className="cards">
           <div className="card">
             <h3>Dấu hiệu điển hình</h3>
@@ -124,10 +122,9 @@ export function LongForm({
             </table>
           </>
         )}
-      </section>
+      </Fold>
 
-      <section aria-labelledby="test">
-        <h2 id="test">{tests.title}</h2>
+      <Fold id="test" title={tests.title}>
         <p className="intro">
           <Inline text={tests.intro} />
         </p>
@@ -152,7 +149,7 @@ export function LongForm({
             </li>
           ))}
         </ul>
-      </section>
+      </Fold>
     </>
   );
 }

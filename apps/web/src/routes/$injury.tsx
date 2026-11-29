@@ -3,6 +3,7 @@ import { FeedbackForm } from '../components/FeedbackForm';
 import { LongForm } from '../components/LongForm';
 import { ReviewBadge } from '../components/ReviewBadge';
 import { Inline, RichText } from '../components/RichText';
+import { Fold, SectionMenu } from '../components/Sections';
 import { ShowIn3D } from '../components/ShowIn3D';
 import { Simulation } from '../components/Simulation';
 import { content, findInjury, termsFor } from '../content';
@@ -34,6 +35,7 @@ function InjuryPage() {
       <h1>{injury.title.vi}</h1>
       <p className="lead">{injury.summary}</p>
       <ReviewBadge injurySlug={slug} contentHash={contentHash} />
+      <SectionMenu />
 
       <section aria-labelledby="sim">
         <h2 id="sim">Mô phỏng 3D</h2>
@@ -47,8 +49,7 @@ function InjuryPage() {
 
       <LongForm sections={sections} terms={terms} slug={slug} />
 
-      <section aria-labelledby="rehab">
-        <h2 id="rehab">Phục hồi theo giai đoạn</h2>
+      <Fold id="rehab" title="Phục hồi theo giai đoạn">
         <ol className="phases">
           {rehab.phases.map((phase) => (
             <li key={phase.id} className="card">
@@ -78,10 +79,9 @@ function InjuryPage() {
             </li>
           ))}
         </ol>
-      </section>
+      </Fold>
 
-      <section aria-labelledby="myths">
-        <h2 id="myths">Hiểu lầm phổ biến</h2>
+      <Fold id="myths" title="Hiểu lầm phổ biến">
         <dl className="myths">
           {myths.map((m) => (
             <div key={m.id} className="card">
@@ -92,10 +92,9 @@ function InjuryPage() {
             </div>
           ))}
         </dl>
-      </section>
+      </Fold>
 
-      <section aria-labelledby="terms">
-        <h2 id="terms">Từ điển</h2>
+      <Fold id="terms" title="Từ điển">
         <ul className="cards">
           {terms.map((term) => (
             <li key={term.id} id={`term-${term.id}`} className="card">
@@ -110,15 +109,14 @@ function InjuryPage() {
             </li>
           ))}
         </ul>
-      </section>
+      </Fold>
 
       <section aria-labelledby="feedback">
         <h2 id="feedback">Góp ý nội dung</h2>
         <FeedbackForm injurySlug={slug} />
       </section>
 
-      <section aria-labelledby="sources">
-        <h2 id="sources">Nguồn tham khảo</h2>
+      <Fold id="sources" title="Nguồn tham khảo">
         <ol className="sources">
           {content.sources.map((s) => (
             <li key={s.id} id={s.id}>
@@ -126,7 +124,7 @@ function InjuryPage() {
             </li>
           ))}
         </ol>
-      </section>
+      </Fold>
     </main>
   );
 }
