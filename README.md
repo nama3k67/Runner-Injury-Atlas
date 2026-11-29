@@ -34,7 +34,9 @@ pnpm e2e              # Playwright against the real stack
 ```
 
 With a real Postgres instead: `docker compose up -d`, copy `apps/api/.env.example` to
-`apps/api/.env`, then `pnpm --filter @atlas/api db:migrate && pnpm dev:api`.
+`apps/api/.env`, then `pnpm --filter @atlas/api db:migrate && pnpm dev:api`. To run the API
+tests on it, start from an empty, migrated database (`docker compose down -v` resets it) and
+set `TEST_DATABASE_URL` to the same URL before `pnpm --filter @atlas/api test`.
 
 ## Architecture
 
