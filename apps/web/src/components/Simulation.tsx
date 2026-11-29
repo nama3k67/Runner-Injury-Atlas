@@ -15,7 +15,7 @@ import {
 import { type CameraView, LAYERS, type Layer, useSimStore } from '../simStore';
 import { GaitChart, RUN_MODES } from './GaitChart';
 import { TermPanel } from './TermPanel';
-import { goToStep, TourPlayer } from './Tour';
+import { goToStep, TourPlayer, VoiceMenu } from './Tour';
 
 const AnatomyScene = lazy(() => import('./AnatomyScene'));
 
@@ -87,7 +87,13 @@ export function Simulation({ sim, tour, terms, injury }: Props) {
             </div>
           }
         >
-          <Stage sim={sim} tour={tour} structures={structures} terms={termById} />
+          <Stage
+            sim={sim}
+            tour={tour}
+            slug={injury.slug}
+            structures={structures}
+            terms={termById}
+          />
           <Ticker gait={sim.gait} />
         </ClientOnly>
         <Side sim={sim} tour={tour} terms={termById} injury={injury} />
@@ -153,7 +159,7 @@ function Side({
         <button {...tabProps('entry')}>Mục từ</button>
       </div>
       <div {...paneProps('controls')}>
-        <Controls sim={sim} tour={tour} />
+        <Controls sim={sim} tour={tour} slug={injury.slug} />
       </div>
       <div {...paneProps('entry')}>
         <TermPanel terms={terms} injury={injury} />
@@ -163,7 +169,7 @@ function Side({
 }
 
 // Only this subtree subscribes to the pose, so dragging a slider never re-renders the stage.
-function Controls({ sim, tour }: { sim: SimulationContent; tour: Tour }) {
+function Controls({ sim, tour, slug }: { sim: SimulationContent; tour: Tour; slug: string }) {
   const touring = useSimStore((s) => s.tour !== null);
   const knee = useSimStore((s) => Math.round(s.knee));
   const hip = useSimStore((s) => s.hip);
@@ -200,6 +206,7 @@ function Controls({ sim, tour }: { sim: SimulationContent; tour: Tour }) {
       >
         {touring ? '■ Dừng thuyết minh' : '▶ Nghe thuyết minh · 3 phút'}
       </button>
+      <VoiceMenu slug={slug} />
       <div className="ctl">
         <label>
           <span className="ctl-head">
@@ -344,11 +351,13 @@ function Readout({ sim }: { sim: SimulationContent }) {
 function Stage({
   sim,
   tour,
+  slug,
   structures,
   terms,
 }: {
   sim: SimulationContent;
   tour: Tour;
+  slug: string;
   structures: Readonly<Record<string, string>>;
   terms: ReadonlyMap<string, Term>;
 }) {
@@ -402,7 +411,7 @@ function Stage({
         trúc để xem mục từ
       </p>
       <div className="tip" ref={tip} role="tooltip" data-testid="sim-tip" hidden />
-      <TourPlayer tour={tour} />
+      <TourPlayer tour={tour} slug={slug} />
       {state === 'loading' && <p className="stage-msg">Đang tải mô hình giải phẫu…</p>}
       {state === 'error' && (
         <p className="stage-msg" role="alert">
