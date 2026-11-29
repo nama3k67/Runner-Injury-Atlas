@@ -1,6 +1,6 @@
 import type { Tour } from '@atlas/content-schema';
 import { describe, expect, it } from 'vitest';
-import { afterLine, pickVietnameseVoice, previousStep, readingMs, tweenAt } from './tour';
+import { afterLine, enterAt, pickVietnameseVoice, previousStep, readingMs, tweenAt } from './tour';
 
 const line = (id: string) => ({ id, text: 'Một câu đọc.' });
 const tour: Tour = {
@@ -57,5 +57,40 @@ describe('tweenAt', () => {
     expect(tweenAt(tw, 1500).done).toBe(false);
     expect(tweenAt(tw, 2000)).toEqual({ value: 30, done: true });
     expect(tweenAt(tw, 9000)).toEqual({ value: 30, done: true });
+  });
+});
+
+describe('enterAt', () => {
+  const t: Tour = {
+    locale: 'vi',
+    steps: [
+      {
+        id: 'a',
+        title: 'A',
+        enter: { camera: 'lateral', mode: 'manual', kneeAngle: 0, highlight: null },
+        lines: [line('a1')],
+      },
+      {
+        id: 'b',
+        title: 'B',
+        enter: { camera: 'knee', highlight: 'itb', showTension: true },
+        lines: [line('b1')],
+      },
+      { id: 'c', title: 'C', enter: { mode: 'flat' }, lines: [line('c1')] },
+    ],
+  };
+  it('is the scene that stepping through reaches: each step overrides only what it sets', () => {
+    expect(enterAt(t, 0)).toEqual(t.steps[0]?.enter);
+    expect(enterAt(t, 2)).toEqual({
+      camera: 'knee',
+      mode: 'flat',
+      kneeAngle: 0,
+      highlight: 'itb',
+      showTension: true,
+    });
+  });
+  it('clamps to the tour', () => {
+    expect(enterAt(t, 9)).toEqual(enterAt(t, 2));
+    expect(enterAt(t, -1)).toEqual(enterAt(t, 0));
   });
 });

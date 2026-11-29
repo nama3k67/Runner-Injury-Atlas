@@ -123,6 +123,44 @@ test.describe('guided tour', () => {
     await expectStep(page, 2);
   });
 
+  test('a step dot jumps to that step by mouse or keyboard, and the dots fit a 375 px screen', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await stubVietnameseVoice(page);
+    await openStage(page);
+    await startButton(page).click();
+    const tour = page.getByRole('region', { name: 'Thuyết minh' });
+    const dot = (n: number) =>
+      tour.getByRole('button', { name: `Bước ${n + 1}: ${step(n).title}`, exact: true });
+    const last = steps.length - 1;
+
+    await dot(last).click();
+    await expectStep(page, last);
+    await expect(dot(last)).toHaveAttribute('aria-current', 'step');
+    await expect
+      .poll(() => page.evaluate(() => (window as unknown as { __spoken: unknown[] }).__spoken))
+      .toContainEqual({ text: step(last).lines[0]?.text, lang: 'vi-VN' });
+
+    await dot(3).focus();
+    await page.keyboard.press('Enter');
+    await expectStep(page, 3);
+
+    // WCAG 2.2 target size (minimum), and no sideways overflow on a small phone.
+    const sizes = await tour
+      .getByRole('button', { name: /^Bước \d+:/ })
+      .evaluateAll((els) =>
+        els.map((el) => el.getBoundingClientRect()).map((r) => [r.width, r.height]),
+      );
+    expect(sizes).toHaveLength(steps.length);
+    expect(sizes.every(([w = 0, h = 0]) => w >= 24 && h >= 24)).toBe(true);
+    expect(
+      await tour.evaluate(
+        (el) => el.scrollWidth <= el.clientWidth && el.getBoundingClientRect().right <= 375,
+      ),
+    ).toBe(true);
+  });
+
   test('a slider the reader moves pauses the tour, and stopping leaves the scene usable', async ({
     page,
   }) => {

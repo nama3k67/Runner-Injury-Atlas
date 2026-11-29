@@ -9,10 +9,10 @@ import {
   voiceGroups,
 } from '../narration';
 import { useSimStore } from '../simStore';
-import { afterLine, pickVietnameseVoice, previousStep, readingMs } from '../tour';
+import { afterLine, enterAt, pickVietnameseVoice, previousStep, readingMs } from '../tour';
 
 // Captions always show: devices without a Vietnamese voice advance them on a timer (#17).
-// ponytail: v0.3's reading-rate button and clickable step dots are left out; add if readers ask.
+// ponytail: v0.3's reading-rate button is left out; add if readers ask.
 
 const END_TEXT = 'Hết phần thuyết minh. Bấm ⏮ để nghe lại, hoặc ✕ để tự khám phá.';
 const USER_PAUSE_TEXT = 'Đã tạm dừng vì bạn đang tự điều khiển. Bấm ▶ để nghe tiếp.';
@@ -25,10 +25,16 @@ const STEP_GAP_MS = 700;
 const vietnameseVoice = (): SpeechSynthesisVoice | null =>
   typeof speechSynthesis === 'undefined' ? null : pickVietnameseVoice(speechSynthesis.getVoices());
 
-/** Play step `i` (clamped) from its first line. */
+/**
+ * Play step `i` (clamped) from its first line. Moving on to the next step keeps the pose the last
+ * line left; any other move (a dot, back, a restart) rebuilds the scene up to that step, so a step
+ * never inherits the camera, run mode or tension view of one it skipped.
+ */
 export const goToStep = (tour: Tour, i: number) => {
   const step = Math.max(0, Math.min(tour.steps.length - 1, i));
-  const enter = tour.steps[step]?.enter;
+  const from = useSimStore.getState().tour?.step;
+  const enter =
+    from !== undefined && step === from + 1 ? tour.steps[step]?.enter : enterAt(tour, step);
   if (enter) useSimStore.getState().enterTourStep(step, enter, performance.now());
 };
 
@@ -193,12 +199,17 @@ export function TourPlayer({ tour, slug }: { tour: Tour; slug: string }) {
         >
           ⏭
         </button>
-        <ol className="tour-dots" aria-hidden>
+        <ol className="tour-dots" aria-label="Các bước">
           {tour.steps.map((s, i) => (
-            <li
-              key={s.id}
-              className={i < state.step ? 'done' : i === state.step ? 'cur' : undefined}
-            />
+            <li key={s.id}>
+              <button
+                type="button"
+                className={i < state.step ? 'done' : i === state.step ? 'cur' : undefined}
+                aria-label={`Bước ${i + 1}: ${s.title}`}
+                aria-current={i === state.step ? 'step' : undefined}
+                onClick={() => goToStep(tour, i)}
+              />
+            </li>
           ))}
         </ol>
         <span className="tour-title" data-testid="tour-title">

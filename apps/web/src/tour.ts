@@ -15,6 +15,16 @@ export const afterLine = (tour: Tour, c: TourCursor): TourCursor | 'end' => {
   return 'end';
 };
 
+type StepEnter = Tour['steps'][number]['enter'];
+
+/** The scene at step `i` (clamped) when stepping through from the start: each step overrides what it sets. */
+export const enterAt = (tour: Tour, i: number): StepEnter => {
+  const scene: StepEnter = {};
+  for (const s of tour.steps.slice(0, Math.max(0, Math.min(tour.steps.length - 1, i)) + 1))
+    Object.assign(scene, s.enter);
+  return scene;
+};
+
 /** "Previous" restarts the current step once it has moved past its first line (v0.3). */
 export const previousStep = (c: TourCursor): number =>
   c.line > 0 ? c.step : Math.max(0, c.step - 1);

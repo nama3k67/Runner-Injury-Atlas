@@ -616,22 +616,33 @@ h2 {
   flex: 1;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 4px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .tour-dots li {
-  width: 18px;
-  height: 5px;
+  display: flex;
+}
+/* An 18 × 5 px bar inside a 24 px target (WCAG 2.2 target size). */
+.tour-dots button {
+  width: 24px;
+  height: 24px;
+  padding: 9.5px 3px;
+  border: 0;
   border-radius: 3px;
   background: #2a3b58;
+  background-clip: content-box;
+  cursor: pointer;
+}
+.tour-dots button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
 }
 .tour-dots .done {
-  background: #4f7aa8;
+  background-color: #4f7aa8;
 }
 .tour-dots .cur {
-  background: var(--warn);
+  background-color: var(--warn);
 }
 .tour-title {
   font-size: 12px;
