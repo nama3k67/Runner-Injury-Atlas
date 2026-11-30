@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { expect, test } from '@playwright/test';
+import { expect, type Page, test } from '@playwright/test';
 
 interface TermFile {
   vi: string;
@@ -19,6 +19,15 @@ const VIEW_LABEL: Record<string, string> = {
   front: 'Phía trước',
   knee: 'Cận gối',
   hip: 'Hông',
+};
+
+/** A layer toggle. The toggles sit behind the "Lớp" button on the stage (#93); open it if closed. */
+const layerToggle = async (page: Page, name: string) => {
+  const menu = page.getByTestId('sim-stage').getByRole('button', { name: 'Lớp', exact: true });
+  if ((await menu.getAttribute('aria-expanded')) !== 'true') await menu.click();
+  return page
+    .getByRole('group', { name: 'Lớp hiển thị' })
+    .getByRole('button', { name, exact: true });
 };
 
 test('prerendered HTML ships a placeholder, not the 3D scene', async ({ request }) => {
@@ -182,15 +191,11 @@ test('the gait chart labels the stride on its X axis', async ({ page }) => {
 test('layer buttons toggle and report their state', async ({ page }) => {
   await page.goto('/itbs');
   await expect(page.getByTestId('sim-stage')).toBeVisible();
-  const layers = page.getByRole('group', { name: 'Lớp hiển thị' });
   for (const name of ['Xương', 'Cơ', 'Dải chậu chày', 'Lớp mỡ']) {
-    await expect(layers.getByRole('button', { name, exact: true })).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    );
+    await expect(await layerToggle(page, name)).toHaveAttribute('aria-pressed', 'true');
   }
 
-  const muscle = layers.getByRole('button', { name: 'Cơ', exact: true });
+  const muscle = await layerToggle(page, 'Cơ');
   await muscle.click();
   await expect(muscle).toHaveAttribute('aria-pressed', 'false');
   await muscle.click();
@@ -200,9 +205,7 @@ test('layer buttons toggle and report their state', async ({ page }) => {
 test('the fibre tension view starts off and toggles', async ({ page }) => {
   await page.goto('/itbs');
   await expect(page.getByTestId('sim-stage')).toBeVisible();
-  const toggle = page
-    .getByRole('group', { name: 'Lớp hiển thị' })
-    .getByRole('button', { name: 'Sợi căng', exact: true });
+  const toggle = await layerToggle(page, 'Sợi căng');
   await expect(toggle).toHaveAttribute('aria-pressed', 'false');
   await toggle.click();
   await expect(toggle).toHaveAttribute('aria-pressed', 'true');
@@ -312,9 +315,8 @@ test.describe('picking a structure in the 3D scene', () => {
   });
 
   test('structures in hidden layers cannot be picked', async ({ page }) => {
-    const layers = page.getByRole('group', { name: 'Lớp hiển thị' });
     for (const name of ['Xương', 'Cơ', 'Dải chậu chày', 'Lớp mỡ']) {
-      await layers.getByRole('button', { name, exact: true }).click();
+      await (await layerToggle(page, name)).click();
     }
     const { x, y } = await centre(page);
     await page.mouse.click(x, y);
@@ -335,8 +337,7 @@ test.describe('picking a structure in the 3D scene', () => {
   test('labels name the structures, follow the zoom, the layers and the Nhãn toggle', async ({
     page,
   }, info) => {
-    const layers = page.getByRole('group', { name: 'Lớp hiển thị' });
-    const toggle = layers.getByRole('button', { name: 'Nhãn', exact: true });
+    const toggle = await layerToggle(page, 'Nhãn');
     const label = (text: string) => page.locator('.lbl', { hasText: text });
 
     // Phones start without labels (v0.3); desktop starts with them.
@@ -358,11 +359,11 @@ test.describe('picking a structure in the 3D scene', () => {
       .click();
     await expect(label('Lớp mỡ')).toBeVisible();
 
-    await layers.getByRole('button', { name: 'Lớp mỡ', exact: true }).click();
+    await (await layerToggle(page, 'Lớp mỡ')).click();
     await expect(label('Lớp mỡ')).toBeHidden();
     await expect(label('Dải chậu chày')).toBeVisible();
 
-    await toggle.click();
+    await (await layerToggle(page, 'Nhãn')).click();
     await expect(label('Dải chậu chày')).toBeHidden();
   });
 });

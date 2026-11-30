@@ -1,6 +1,7 @@
 import { expect, type Locator, type Page, test } from '@playwright/test';
 
-// The simulation panel and the header follow the v0.3 layout (#86).
+// The header follows v0.3 (#86). The simulation panel answers one question, what happens at this
+// knee angle, and everything else lives elsewhere (#93).
 
 const open = async (page: Page) => {
   await page.goto('/itbs');
@@ -10,30 +11,120 @@ const open = async (page: Page) => {
   });
 };
 const top = async (l: Locator) => (await l.boundingBox())?.y ?? Number.NaN;
+const height = async (l: Locator) => (await l.boundingBox())?.height ?? Number.NaN;
 
 test.describe('simulation panel at a desktop width', () => {
   test.slow();
   // Both projects run these at 1280 px; only the width decides the layout.
   test.use({ viewport: { width: 1280, height: 800 } });
 
-  test('every control fits the pane without an inner scrollbar', async ({ page }) => {
+  test('every control fits a fixed 620 px pane, even with the longest text', async ({ page }) => {
     await open(page);
     const pane = page.locator('#sim-pane-controls');
-    await expect(page.getByRole('combobox', { name: /Giọng đọc/ })).toBeVisible();
-    const { scrollHeight, clientHeight } = await pane.evaluate((el) => ({
-      scrollHeight: el.scrollHeight,
-      clientHeight: el.clientHeight,
-    }));
-    expect(scrollHeight).toBeLessThanOrEqual(clientHeight);
+    const fits = async () => {
+      const { scrollHeight, clientHeight } = await pane.evaluate((el) => ({
+        scrollHeight: el.scrollHeight,
+        clientHeight: el.clientHeight,
+      }));
+      expect(scrollHeight).toBeLessThanOrEqual(clientHeight);
+    };
+    // Impingement band plus the hip-drop addendum: the longest manual insight.
+    await page.getByLabel('Góc gập gối').fill('25');
+    const hip = page.getByLabel('Độ sụp hông bên đối diện');
+    await hip.fill(await hip.evaluate((el) => (el as HTMLInputElement).max));
+    await expect(page.getByTestId('sim-insight-hip')).toBeVisible();
+    await fits();
+    // A run mode shows its own guidance instead.
+    await page
+      .getByRole('group', { name: 'Chế độ chạy' })
+      .getByRole('button', { name: 'Xuống dốc', exact: true })
+      .click();
+    await expect(page.getByTestId('sim-insight')).toContainText('Đang mô phỏng');
+    await fits();
+
+    expect(await height(page.locator('.side'))).toBe(620);
+    expect(await height(page.getByTestId('sim-stage'))).toBe(620);
   });
 
-  test('the voice menu sits below the run modes and layers', async ({ page }) => {
+  test('the pane holds only the tour, knee, run modes, insight and hip, in that order', async ({
+    page,
+  }) => {
     await open(page);
-    const voice = page.getByRole('combobox', { name: /Giọng đọc/ });
-    const layers = page.getByRole('group', { name: 'Lớp hiển thị' });
-    const knee = page.getByRole('slider', { name: /Góc gập gối/ });
-    expect(await top(voice)).toBeGreaterThan(await top(layers));
-    expect(await top(knee)).toBeLessThan(await top(layers));
+    const pane = page.locator('#sim-pane-controls');
+    const order = [
+      pane.getByRole('button', { name: /Nghe thuyết minh/ }),
+      pane.getByRole('slider', { name: /Góc gập gối/ }),
+      pane.getByRole('group', { name: 'Chế độ chạy' }),
+      pane.getByTestId('sim-insight-card'),
+      pane.getByRole('slider', { name: /Độ sụp hông/ }),
+    ];
+    const tops = [];
+    for (const l of order) tops.push(await top(l));
+    expect(tops).toEqual([...tops].sort((a, b) => a - b));
+    // The compression meter is in the insight card's header.
+    await expect(pane.getByTestId('sim-insight-card').getByTestId('sim-compression')).toBeVisible();
+
+    // Moved out of the pane, or gone as duplicates.
+    await expect(pane.getByRole('group', { name: 'Lớp hiển thị' })).toHaveCount(0);
+    await expect(pane.getByRole('combobox', { name: /Giọng đọc/ })).toHaveCount(0);
+    await expect(pane.getByText('Vùng đỏ:')).toHaveCount(0);
+    await expect(pane.getByText('Đường cong định tính')).toHaveCount(0);
+    await expect(pane.getByTestId('sim-illustration-note')).toHaveCount(0);
+  });
+
+  test('the knee slider tells screen readers where the zone is', async ({ page }) => {
+    await open(page);
+    await expect(page.getByRole('slider', { name: /Góc gập gối/ })).toHaveAccessibleDescription(
+      /vùng ép 20–30°/i,
+    );
+  });
+
+  test('one illustration note sits under the stage', async ({ page }) => {
+    await open(page);
+    const note = page.getByTestId('sim-illustration-note');
+    await expect(note).toHaveCount(1);
+    await expect(note).toContainText('Sợi căng');
+    await expect(note).toContainText(/mức ép/i);
+    const stage = await page.getByTestId('sim-stage').boundingBox();
+    expect(await top(note)).toBeGreaterThan((stage?.y ?? 0) + (stage?.height ?? 0));
+  });
+
+  test('the layer toggles open from the stage and close with Escape', async ({ page }) => {
+    await open(page);
+    const button = page.getByTestId('sim-stage').getByRole('button', { name: 'Lớp', exact: true });
+    const group = page.getByRole('group', { name: 'Lớp hiển thị' });
+    await expect(button).toHaveAttribute('aria-expanded', 'false');
+    await expect(group).toBeHidden();
+
+    await button.click();
+    await expect(button).toHaveAttribute('aria-expanded', 'true');
+    await expect(group.getByRole('button')).toHaveText([
+      'Xương',
+      'Cơ',
+      'Dải chậu chày',
+      'Lớp mỡ',
+      'Nhãn',
+      'Sợi căng',
+    ]);
+    const bone = group.getByRole('button', { name: 'Xương', exact: true });
+    await bone.click();
+    await expect(bone).toHaveAttribute('aria-pressed', 'false');
+
+    await page.keyboard.press('Escape');
+    await expect(group).toBeHidden();
+    await expect(button).toBeFocused();
+  });
+
+  test('the voice menu opens from a settings button by the tour button', async ({ page }) => {
+    await open(page);
+    const button = page.getByRole('button', { name: 'Cài đặt thuyết minh' });
+    await expect(button).toHaveAttribute('aria-expanded', 'false');
+    await button.click();
+    await expect(page.getByRole('combobox', { name: /Giọng đọc/ })).toBeVisible();
+    await expect(page.getByText('được tạo bằng AI với')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('combobox', { name: /Giọng đọc/ })).toBeHidden();
+    await expect(button).toBeFocused();
   });
 
   test('the four run modes share one row, in v0.3 order', async ({ page }) => {
@@ -51,6 +142,20 @@ test.describe('simulation panel at a desktop width', () => {
     await cta.focus();
     expect(await cta.evaluate((el) => getComputedStyle(el).outlineStyle)).toBe('solid');
   });
+});
+
+test('on a 375 px screen the layer menu opens inside the stage', async ({ page }) => {
+  test.slow();
+  await page.setViewportSize({ width: 375, height: 812 });
+  await open(page);
+  const stage = page.getByTestId('sim-stage');
+  await stage.getByRole('button', { name: 'Lớp', exact: true }).click();
+  const [s, panel] = await Promise.all([
+    stage.boundingBox(),
+    page.getByRole('group', { name: 'Lớp hiển thị' }).boundingBox(),
+  ]);
+  expect(panel?.x ?? -1).toBeGreaterThanOrEqual(s?.x ?? 0);
+  expect((panel?.x ?? 0) + (panel?.width ?? 0)).toBeLessThanOrEqual((s?.x ?? 0) + (s?.width ?? 0));
 });
 
 for (const viewport of [
