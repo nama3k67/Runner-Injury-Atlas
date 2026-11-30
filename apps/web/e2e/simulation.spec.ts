@@ -104,6 +104,61 @@ test.describe('run modes', () => {
     await expect(knee).toHaveText('25°');
   });
 
+  test('the chart legend picks the run mode, in sync with the panel', async ({ page }) => {
+    const panel = page.getByRole('group', { name: 'Chế độ chạy' });
+    const legend = page.getByTestId('gait-chart').getByRole('group');
+    const down = legend.getByRole('button', { name: 'Xuống dốc', exact: true });
+    await expect(down).toHaveAttribute('aria-pressed', 'false');
+
+    await down.click();
+    await expect(down).toHaveAttribute('aria-pressed', 'true');
+    await expect(panel.getByRole('button', { name: 'Xuống dốc', exact: true })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    await expect(page.getByTestId('gait-now')).toBeVisible();
+
+    await panel.getByRole('button', { name: 'Chạy nhanh', exact: true }).click();
+    await expect(legend.getByRole('button', { name: 'Chạy nhanh', exact: true })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    await expect(down).toHaveAttribute('aria-pressed', 'false');
+  });
+
+  test('in Tay mode the chart highlights the flat curve and stays still', async ({ page }) => {
+    const chart = page.getByTestId('gait-chart');
+    await expect(chart).toHaveAttribute('data-mode', 'manual');
+    await expect(chart.locator('path[data-active]')).toHaveAttribute('data-mode', 'flat');
+    await expect(page.getByTestId('gait-touchdown')).toBeVisible();
+    await expect(page.getByTestId('gait-verdict')).toContainText('trong vùng ép');
+    // Highlighting is not playing: no moving point, and the knee readout does not change.
+    await expect(page.getByTestId('gait-now')).toHaveCount(0);
+    const knee = page.getByTestId('sim-knee');
+    const still = await knee.textContent();
+    await page.waitForTimeout(500);
+    await expect(knee).toHaveText(still ?? '');
+  });
+
+  test('the red zone covers only the stance of the highlighted mode', async ({ page }) => {
+    const chart = page.getByTestId('gait-chart');
+    const zone = page.getByTestId('gait-zone');
+    const stance = page.getByTestId('gait-stance');
+    const sameSpan = async () => {
+      const [z, s] = await Promise.all([zone.boundingBox(), stance.boundingBox()]);
+      expect(z).not.toBeNull();
+      expect(s).not.toBeNull();
+      expect(z?.x).toBeCloseTo(s?.x ?? Number.NaN, 0);
+      expect(z?.width).toBeCloseTo(s?.width ?? Number.NaN, 0);
+      return s?.width ?? 0;
+    };
+    const flatWidth = await sameSpan();
+    // Fast running has the shortest stance in the content, so the band must shrink with it.
+    await chart.getByRole('group').getByRole('button', { name: 'Chạy nhanh', exact: true }).click();
+    await expect(chart).toHaveAttribute('data-mode', 'fast');
+    expect(await sameSpan()).toBeLessThan(flatWidth);
+  });
+
   test('moving the knee slider during a run mode returns to Tay', async ({ page }) => {
     const modes = page.getByRole('group', { name: 'Chế độ chạy' });
     await modes.getByRole('button', { name: 'Chạy nhanh', exact: true }).click();
@@ -114,6 +169,14 @@ test.describe('run modes', () => {
     );
     await expect(page.getByTestId('sim-knee')).toHaveText('10°');
   });
+});
+
+test('the gait chart labels the stride on its X axis', async ({ page }) => {
+  await page.goto('/itbs');
+  const axis = page.getByTestId('gait-axis');
+  for (const name of ['Tiếp đất', 'Nhấc chân', 'Tiếp đất kế']) {
+    await expect(axis.getByText(name, { exact: true })).toBeVisible();
+  }
 });
 
 test('layer buttons toggle and report their state', async ({ page }) => {

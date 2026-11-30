@@ -110,6 +110,16 @@ export function stanceShareInZone(
   return hits / (samples + 1);
 }
 
+/** Where the knee sits against the zone at foot strike (phase 0), for the gait chart's verdict. */
+export function touchdownVerdict(
+  keyframes: readonly GaitKeyframe[],
+  zone: Zone,
+): { deg: number; where: 'below' | 'in' | 'above' } {
+  const deg = gaitAngle(keyframes, 0);
+  const where = inZone(deg, zone) ? 'in' : deg < zone.minDeg ? 'below' : 'above';
+  return { deg: Math.round(deg), where };
+}
+
 export interface SkinWeights {
   pelvis: number;
   femur: number;
