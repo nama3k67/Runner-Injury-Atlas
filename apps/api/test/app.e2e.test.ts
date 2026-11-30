@@ -21,7 +21,8 @@ beforeAll(async () => {
     PORT: 0,
     DATABASE_URL: process.env.TEST_DATABASE_URL ?? 'pglite://memory',
     ADMIN_API_KEY: ADMIN,
-    CORS_ORIGIN: 'http://localhost:3000',
+    CORS_ORIGIN:
+      'http://localhost:3000, https://runner-atlas.pages.dev, https://*.runner-atlas.pages.dev',
     TRUST_PROXY_HOPS: 1,
   };
   const moduleRef = await Test.createTestingModule({ imports: [AppModule] })
@@ -43,6 +44,42 @@ describe('GET /api/health', () => {
   it('reports the database as up', async () => {
     const res = await http().get('/api/health').expect(200);
     expect(res.body).toMatchObject({ status: 'ok', db: 'up' });
+  });
+
+  it('reports the commit Render runs, so the deploy check can wait for it (#33)', async () => {
+    process.env.RENDER_GIT_COMMIT = 'abc1234def';
+    try {
+      const res = await http().get('/api/health').expect(200);
+      expect(res.body.version).toBe('abc1234def');
+    } finally {
+      delete process.env.RENDER_GIT_COMMIT;
+    }
+  });
+});
+
+describe('CORS (ADR 0015)', () => {
+  const allowed = async (origin: string) =>
+    (await http().get('/api/health').set('Origin', origin)).headers[
+      'access-control-allow-origin'
+    ] === origin;
+
+  it('allows the listed origins and any preview deploy of the Pages project', async () => {
+    expect(await allowed('http://localhost:3000')).toBe(true);
+    expect(await allowed('https://runner-atlas.pages.dev')).toBe(true);
+    expect(await allowed('https://30c338e2.runner-atlas.pages.dev')).toBe(true);
+    expect(await allowed('https://feat-glance-summary.runner-atlas.pages.dev')).toBe(true);
+  });
+
+  it('refuses look-alike hosts', async () => {
+    for (const origin of [
+      'https://evil-runner-atlas.pages.dev',
+      'https://runner-atlas.pages.dev.evil.com',
+      'https://x.runner-atlas.pages.dev.evil.com',
+      'https://a.b.runner-atlas.pages.dev',
+      'http://x.runner-atlas.pages.dev',
+      'https://xrunner-atlas.pages.dev',
+    ])
+      expect(await allowed(origin), origin).toBe(false);
   });
 });
 

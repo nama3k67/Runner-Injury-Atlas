@@ -1,0 +1,99 @@
+name: Deploy
+
+# ADR 0015: deploy main only after CI is green on it. The web and the API deploy in separate
+# jobs, so the web goes out even when the API deploy fails (decision 6). Rollback: run this
+# workflow by hand with an earlier commit (docs/deploy.md).
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: Commit on main to deploy (for a rollback). Empty deploys the current main.
+        required: false
+
+# One deploy at a time, in order. A rollback queues behind a running deploy instead of racing it.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  SHA: ${{ inputs.sha || github.event.workflow_run.head_sha || github.sha }}
+
+jobs:
+  web:
+    name: Web to Cloudflare Pages
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SHA }}
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Build the prerendered site
+        env:
+          VITE_API_URL: ${{ vars.VITE_API_URL }}
+        run: |
+          # Without it the site posts feedback to localhost (apps/web/src/api.ts).
+          test -n "$VITE_API_URL" || { echo "::error::Set the repository variable VITE_API_URL"; exit 1; }
+          pnpm --filter @atlas/web build
+      - name: Deploy
+        id: deploy
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy apps/web/dist/client --project-name=runner-atlas --branch=main --commit-hash=${{ env.SHA }}
+      - name: Smoke check the new deploy
+        env:
+          URL: ${{ steps.deploy.outputs.deployment-url }}
+        run: |
+          curl --fail --silent --show-error --location --retry 5 --retry-all-errors "$URL/itbs/" \
+            | grep -q 'Hội chứng dải chậu chày' || { echo "::error::$URL/itbs/ is not the ITBS page"; exit 1; }
+
+  api:
+    name: API to Render
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SHA }}
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # Before the new API starts (ADR 0015, decision 3). Migrations stay backwards compatible,
+      # so the API still running keeps working (decision 8).
+      - name: Migrate the database
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: pnpm --filter @atlas/api db:migrate
+      - name: Deploy this commit on Render
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: curl --fail --silent --show-error --output /dev/null -X POST "$HOOK&ref=$SHA"
+      - name: Wait for Render to run this commit
+        env:
+          API: ${{ vars.VITE_API_URL }}
+        run: |
+          # /api/health reports RENDER_GIT_COMMIT; Render does not say whether it is short or full.
+          for i in $(seq 1 40); do
+            version=$(curl --silent --max-time 20 "$API/health" | jq -r '.version // empty' || true)
+            if [ ${#version} -ge 7 ] && [[ "$SHA" == "$version"* ]]; then echo "Render runs $version"; exit 0; fi
+            echo "Waiting for $SHA (health reports '${version:-nothing}')"; sleep 15
+          done
+          echo "::error::Render did not start $SHA within 10 minutes"; exit 1
