@@ -44,6 +44,21 @@ export interface Zone {
 export const inZone = (kneeDeg: number, zone: Zone): boolean =>
   kneeDeg >= zone.minDeg && kneeDeg <= zone.maxDeg;
 
+/** A knee-angle band, whole degrees, both ends included (as v0.3: 20–30° holds 30°). */
+export interface Band {
+  minDeg: number;
+  maxDeg: number;
+}
+
+/**
+ * Index of the band that holds `kneeDeg`, after rounding to a whole degree as the readout does.
+ * Bands are sorted and contiguous (the content schema checks it); -1 if none holds the angle.
+ */
+export const bandIndex = (bands: readonly Band[], kneeDeg: number): number => {
+  const deg = Math.round(kneeDeg);
+  return bands.findIndex((b) => deg >= b.minDeg && deg <= b.maxDeg);
+};
+
 export interface GaitKeyframe {
   /** Position in the stride, 0..1. First keyframe must be 0, last must be 1. */
   phase: number;

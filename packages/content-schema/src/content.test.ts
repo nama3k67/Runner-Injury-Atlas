@@ -148,6 +148,60 @@ describe('medical content gate', () => {
   });
 });
 
+describe('simulation insight bands', () => {
+  type Insight = {
+    bands: { minDeg: number; maxDeg: number; text: string }[];
+    hipDrop: { minDeg: number; text: string };
+  };
+  const errorsAfter = (edit: (insight: Insight) => void) => {
+    const files = clone(readContentFiles(ROOT)) as Record<string, unknown>;
+    const sim = files['injuries/itbs/simulation.json'] as { insight?: Insight };
+    if (!sim.insight?.bands[1]) throw new Error('fixture missing');
+    edit(sim.insight);
+    return validateContent(parseContent(files)).errors.map((e) => e.message);
+  };
+  const band = (insight: Insight, i: number) => {
+    const b = insight.bands[i];
+    if (!b) throw new Error('fixture missing');
+    return b;
+  };
+
+  it('accepts the bands in the repository', () => {
+    expect(errorsAfter(() => {})).toEqual([]);
+  });
+  it('rejects a gap between bands', () => {
+    expect(errorsAfter((s) => (band(s, 1).minDeg += 1))).toContainEqual(
+      expect.stringMatching(/^insight\.bands: gap/),
+    );
+  });
+  it('rejects a gap at either end of 0–90°', () => {
+    expect(errorsAfter((s) => (band(s, 0).minDeg = 1))).toContain('insight.bands: gap 0–0°');
+    expect(errorsAfter((s) => (band(s, s.bands.length - 1).maxDeg = 89))).toContain(
+      'insight.bands: gap 90–90°',
+    );
+  });
+  it('rejects overlapping bands', () => {
+    expect(errorsAfter((s) => (band(s, 1).minDeg -= 1))).toContain(
+      'insight.bands.1: overlaps the band before',
+    );
+  });
+  it('rejects a band text citing an unknown source', () => {
+    expect(errorsAfter((s) => (band(s, 0).text += '[^r999]'))).toContainEqual(
+      expect.stringContaining('[^r999]'),
+    );
+  });
+  it('requires the hip-drop addendum to cite a source', () => {
+    expect(
+      errorsAfter((s) => (s.hipDrop.text = 'Một nhận định dài không có nguồn nào cả.')),
+    ).toContain('insight.hipDrop.text: must cite a source');
+  });
+  it('rejects a hip-drop threshold the slider cannot reach', () => {
+    expect(errorsAfter((s) => (s.hipDrop.minDeg = 99))).toContain(
+      'insight.hipDrop.minDeg: above the hip slider maximum',
+    );
+  });
+});
+
 describe('evidence notes', () => {
   const note = (source: string) => ({
     source,
