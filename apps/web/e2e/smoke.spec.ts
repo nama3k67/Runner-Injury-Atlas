@@ -9,6 +9,34 @@ test('home lists injuries and links to the ITBS page', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Hội chứng dải chậu chày');
 });
 
+test('fonts are served by the app, with Vietnamese glyphs, never by Google (#23)', async ({
+  page,
+}) => {
+  const google: string[] = [];
+  page.on('request', (r) => {
+    if (/fonts\.(googleapis|gstatic)\.com/.test(r.url())) google.push(r.url());
+  });
+  await page.goto('/itbs');
+  const loaded = await page.evaluate(async () => {
+    // Vietnamese text in each family, so the vietnamese unicode-range subset has to load.
+    await Promise.all([
+      document.fonts.load('600 16px "Be Vietnam Pro"', 'Hội chứng'),
+      document.fonts.load('400 16px "JetBrains Mono"', 'Góc gối'),
+    ]);
+    return [...document.fonts]
+      .filter((f) => f.status === 'loaded')
+      .map((f) => `${f.family.replaceAll('"', '')} ${f.display} ${f.unicodeRange.toLowerCase()}`);
+  });
+  // `swap`: text shows in the fallback font while the file loads.
+  expect(loaded.length).toBeGreaterThan(0);
+  for (const f of loaded) expect(f).toContain(' swap ');
+  const vietnamese = (family: string) =>
+    loaded.some((f) => f.startsWith(family) && f.includes('u+1ea0-1ef9'));
+  expect(vietnamese('Be Vietnam Pro')).toBe(true);
+  expect(vietnamese('JetBrains Mono')).toBe(true);
+  expect(google).toEqual([]);
+});
+
 test('ITBS page renders content with numbered source links', async ({ page }) => {
   await page.goto('/itbs');
   await expect(page.locator('.phases > li')).toHaveCount(5);
