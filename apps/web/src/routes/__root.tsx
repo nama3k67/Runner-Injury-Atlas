@@ -1,6 +1,14 @@
 /// <reference types="vite/client" />
-import { createRootRoute, HeadContent, Link, Outlet, Scripts } from '@tanstack/react-router';
+import {
+  createRootRoute,
+  HeadContent,
+  Link,
+  Outlet,
+  Scripts,
+  useMatch,
+} from '@tanstack/react-router';
 import type { ReactNode } from 'react';
+import { SectionMenu } from '../components/Sections';
 import appCss from '../styles.css?url';
 
 export const Route = createRootRoute({
@@ -27,6 +35,8 @@ export const Route = createRootRoute({
 });
 
 function RootDocument({ children }: { children: ReactNode }) {
+  // An injury page puts its section menu in the sticky header, next to the brand (#86).
+  const injury = useMatch({ from: '/$injury', shouldThrow: false });
   return (
     <html lang="vi">
       <head>
@@ -38,6 +48,7 @@ function RootDocument({ children }: { children: ReactNode }) {
             <Link to="/" className="brand">
               Atlas Chấn thương Runner
             </Link>
+            {injury && <SectionMenu />}
           </div>
         </header>
         {children}

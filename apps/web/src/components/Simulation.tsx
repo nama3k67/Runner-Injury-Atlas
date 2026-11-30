@@ -206,7 +206,6 @@ function Controls({ sim, tour, slug }: { sim: SimulationContent; tour: Tour; slu
       >
         {touring ? '■ Dừng thuyết minh' : '▶ Nghe thuyết minh · 3 phút'}
       </button>
-      <VoiceMenu slug={slug} />
       <div className="ctl">
         <label>
           <span className="ctl-head">
@@ -255,7 +254,7 @@ function Controls({ sim, tour, slug }: { sim: SimulationContent; tour: Tour; slu
           />
         </label>
       </div>
-      <fieldset className="ctl layers">
+      <fieldset className="ctl layers modes">
         <legend>Chế độ chạy</legend>
         {RUN_MODES.map((m) => (
           <button
@@ -295,6 +294,7 @@ function Controls({ sim, tour, slug }: { sim: SimulationContent; tour: Tour; slu
           Sợi căng
         </button>
       </fieldset>
+      <VoiceMenu slug={slug} />
       <div className="meter">
         <span id="sim-meter-label">Mức ép lớp mỡ (minh họa)</span>
         <meter aria-labelledby="sim-meter-label" min={0} max={100} value={pressure} />

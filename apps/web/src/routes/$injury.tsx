@@ -3,7 +3,7 @@ import { FeedbackForm } from '../components/FeedbackForm';
 import { Glance, LongForm } from '../components/LongForm';
 import { ReviewBadge } from '../components/ReviewBadge';
 import { Inline, RichText } from '../components/RichText';
-import { Fold, SectionMenu } from '../components/Sections';
+import { Fold } from '../components/Sections';
 import { ShowIn3D } from '../components/ShowIn3D';
 import { Simulation } from '../components/Simulation';
 import { content, findInjury, termsFor } from '../content';
@@ -36,7 +36,6 @@ function InjuryPage() {
       <p className="lead">{injury.summary}</p>
       <ReviewBadge injurySlug={slug} contentHash={contentHash} />
       {sections.glance && <Glance glance={sections.glance} />}
-      <SectionMenu />
 
       <section aria-labelledby="sim">
         <h2 id="sim">Mô phỏng 3D</h2>
