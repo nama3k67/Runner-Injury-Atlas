@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   advancePhase,
+  bandIndex,
   type CompressionParams,
   compression,
   type GaitKeyframe,
@@ -127,5 +128,39 @@ describe('softTissueWeights', () => {
     expect(softTissueWeights(-20, hipY, kneeY).tibia).toBe(1);
     expect(softTissueWeights(20, hipY, kneeY).femur).toBe(1);
     expect(softTissueWeights(55, hipY, kneeY).pelvis).toBe(1);
+  });
+});
+
+describe('bandIndex', () => {
+  // v0.3's insight bands: <14, 14–19, 20–30, 31–39, >=40.
+  const bands = [
+    { minDeg: 0, maxDeg: 13 },
+    { minDeg: 14, maxDeg: 19 },
+    { minDeg: 20, maxDeg: 30 },
+    { minDeg: 31, maxDeg: 39 },
+    { minDeg: 40, maxDeg: 90 },
+  ];
+  it.each([
+    [0, 0],
+    [13, 0],
+    [14, 1],
+    [19, 1],
+    [20, 2],
+    [30, 2],
+    [31, 3],
+    [39, 3],
+    [40, 4],
+    [90, 4],
+  ])('puts %i° in band %i', (deg, band) => {
+    expect(bandIndex(bands, deg)).toBe(band);
+  });
+  it('rounds to a whole degree first, like the readout', () => {
+    expect(bandIndex(bands, 13.4)).toBe(0);
+    expect(bandIndex(bands, 13.5)).toBe(1);
+    expect(bandIndex(bands, 30.4)).toBe(2);
+  });
+  it('returns -1 outside every band', () => {
+    expect(bandIndex(bands, 95)).toBe(-1);
+    expect(bandIndex([], 10)).toBe(-1);
   });
 });

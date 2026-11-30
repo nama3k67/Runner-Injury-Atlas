@@ -180,6 +180,31 @@ export function validateContent(content: Content): ValidationReport {
           });
       }
     }
+    if (simulation.insight) {
+      const simFile = `${dir}/simulation.json`;
+      const { bands, hipDrop } = simulation.insight;
+      // Every whole degree of the slider (0–90) falls in exactly one band.
+      let next = 0;
+      bands.forEach((band, i) => {
+        checkRefs(simFile, `insight.bands.${i}.text`, band.text);
+        if (band.minDeg > next)
+          errors.push({ file: simFile, message: `insight.bands: gap ${next}–${band.minDeg - 1}°` });
+        if (band.minDeg < next)
+          errors.push({ file: simFile, message: `insight.bands.${i}: overlaps the band before` });
+        if (band.maxDeg < band.minDeg)
+          errors.push({ file: simFile, message: `insight.bands.${i}: maxDeg < minDeg` });
+        next = Math.max(next, band.maxDeg + 1);
+      });
+      if (next <= 90) errors.push({ file: simFile, message: `insight.bands: gap ${next}–90°` });
+      checkRefs(simFile, 'insight.hipDrop.text', hipDrop.text);
+      if (sourceRefs(hipDrop.text).length === 0)
+        errors.push({ file: simFile, message: 'insight.hipDrop.text: must cite a source' });
+      if (hipDrop.minDeg > simulation.compression.hipDropMaxDeg)
+        errors.push({
+          file: simFile,
+          message: 'insight.hipDrop.minDeg: above the hip slider maximum',
+        });
+    }
   }
 
   for (const s of content.sources) {

@@ -193,6 +193,28 @@ export const simulationSchema = z
         })
         .strict(),
     ),
+    /**
+     * The live insight box (#89): what happens at each knee-angle band, from v0.3. Bands are
+     * whole degrees, both ends included, and must tile 0–90° (validate.ts).
+     */
+    insight: z
+      .object({
+        bands: z
+          .array(
+            z
+              .object({
+                minDeg: z.number().int().min(0).max(90),
+                maxDeg: z.number().int().min(0).max(90),
+                text: z.string().min(10),
+              })
+              .strict(),
+          )
+          .min(1),
+        /** Added under the band text once the hip drop reaches `minDeg`. */
+        hipDrop: z.object({ minDeg: z.number().positive(), text: z.string().min(10) }).strict(),
+      })
+      .strict()
+      .optional(),
   })
   .strict();
 export type Simulation = z.infer<typeof simulationSchema>;

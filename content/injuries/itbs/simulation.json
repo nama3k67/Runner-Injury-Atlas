@@ -115,5 +115,38 @@
       ],
       "explanation": "**Chạy nhanh:** lúc tiếp đất gối đã gập quá vùng ép (khoảng 30°). Vì vậy chạy nhanh và sprint thường ít gây đau hơn.[^r3]"
     }
+  },
+  "insight": {
+    "bands": [
+      {
+        "minDeg": 0,
+        "maxDeg": 13,
+        "text": "**Gối gần như duỗi.** Trên mô phỏng, dải chậu chày dịch ra ngoài, lớp mỡ không bị ép. Bật \"Sợi căng\" để xem minh họa sợi *phía trước* đang căng."
+      },
+      {
+        "minDeg": 14,
+        "maxDeg": 19,
+        "text": "**Đang tiến vào vùng ép.** Trên mô phỏng, xương chày bắt đầu xoay trong, kéo đầu dưới của dải."
+      },
+      {
+        "minDeg": 20,
+        "maxDeg": 30,
+        "text": "**Vùng ép.** Khi gối gập khoảng 30°, xương chày xoay trong làm dải chậu chày ép vào mỏm lồi cầu ngoài, nơi có **lớp mỡ giàu thần kinh** nằm dưới dải[^r1]. Ở người chạy bị ITBS, gối lúc tiếp đất gập khoảng 21°, nằm trong vùng này[^r3]."
+      },
+      {
+        "minDeg": 31,
+        "maxDeg": 39,
+        "text": "**Ra khỏi vùng ép.** Trên mô phỏng, lực ép giảm dần."
+      },
+      {
+        "minDeg": 40,
+        "maxDeg": 90,
+        "text": "**Gập sâu.** Trên mô phỏng, sợi *phía sau* của dải căng hơn và lớp mỡ không còn bị ép. Nhóm tác giả cho rằng sự đổi qua lại độ căng giữa sợi trước và sợi sau tạo ra ảo giác dải \"trượt\" qua xương[^r1]."
+      }
+    ],
+    "hipDrop": {
+      "minDeg": 3,
+      "text": "Runner bị ITBS có cơ dạng hông bên đau yếu hơn[^r5]. Mô phỏng giả định đùi khép vào trong làm cả dải căng hơn, nên ở cùng một góc gối, lực ép được minh họa mạnh hơn."
+    }
   }
 }

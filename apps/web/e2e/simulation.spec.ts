@@ -303,3 +303,53 @@ test.describe('picking a structure in the 3D scene', () => {
     await expect(label('Dải chậu chày')).toBeHidden();
   });
 });
+
+test.describe('insight box (#89)', () => {
+  // Expected text comes from the content, so the test follows content edits.
+  const sim = JSON.parse(
+    readFileSync(join(process.cwd(), '../../content/injuries/itbs/simulation.json'), 'utf8'),
+  ) as {
+    insight: { bands: { minDeg: number; text: string }[]; hipDrop: { minDeg: number } };
+  };
+  /** The bold lead of the band that starts at `minDeg`, e.g. "Vùng ép." */
+  const lead = (minDeg: number) => {
+    const text = sim.insight.bands.find((b) => b.minDeg === minDeg)?.text ?? '';
+    return /\*\*(.+?)\*\*/.exec(text)?.[1] ?? `no band at ${minDeg}°`;
+  };
+
+  // A handful of slider and mode actions next to the scene (lessons.md L1, L2).
+  test.slow();
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/itbs');
+    await expect(page.getByTestId('sim-stage')).toHaveAttribute('data-state', 'ready', {
+      timeout: 20_000,
+    });
+  });
+
+  test('explains the knee angle band, and the hip drop past its threshold', async ({ page }) => {
+    const box = page.getByTestId('sim-insight');
+    await expect(box).toHaveAttribute('aria-live', 'polite');
+    const knee = page.getByLabel('Góc gập gối');
+
+    await knee.fill('5');
+    await expect(box).toContainText(lead(0));
+    await knee.fill('25');
+    await expect(box).toContainText(lead(20));
+    await expect(box).not.toContainText(lead(0));
+    await expect(page.getByTestId('sim-insight-hip')).toHaveCount(0);
+
+    await page.getByLabel('Độ sụp hông bên đối diện').fill(String(sim.insight.hipDrop.minDeg));
+    await expect(page.getByTestId('sim-insight-hip')).toBeVisible();
+    await expect(box).toContainText(lead(20));
+  });
+
+  test('a run mode shows how to read it instead of the angle text', async ({ page }) => {
+    const box = page.getByTestId('sim-insight');
+    const modes = page.getByRole('group', { name: 'Chế độ chạy' });
+    await modes.getByRole('button', { name: 'Đường phẳng', exact: true }).click();
+    await expect(box).toContainText('Đang mô phỏng: đường phẳng, pace dễ.');
+
+    await modes.getByRole('button', { name: 'Tay', exact: true }).click();
+    await expect(box).not.toContainText('Đang mô phỏng');
+  });
+});

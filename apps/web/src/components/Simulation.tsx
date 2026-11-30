@@ -1,9 +1,10 @@
 import type { Simulation as SimulationContent, Term, Tour } from '@atlas/content-schema';
-import { compression, inZone } from '@atlas/sim';
+import { bandIndex, compression, inZone } from '@atlas/sim';
 import { ClientOnly } from '@tanstack/react-router';
 import {
   Component,
   lazy,
+  memo,
   type ReactNode,
   Suspense,
   useCallback,
@@ -12,8 +13,9 @@ import {
   useRef,
   useState,
 } from 'react';
-import { type CameraView, LAYERS, type Layer, useSimStore } from '../simStore';
+import { type CameraView, LAYERS, type Layer, type RunMode, useSimStore } from '../simStore';
 import { GaitChart, RUN_MODES } from './GaitChart';
+import { Inline } from './RichText';
 import { TermPanel } from './TermPanel';
 import { goToStep, TourPlayer, VoiceMenu } from './Tour';
 
@@ -294,6 +296,7 @@ function Controls({ sim, tour, slug }: { sim: SimulationContent; tour: Tour; slu
           Sợi căng
         </button>
       </fieldset>
+      <Insight sim={sim} />
       <VoiceMenu slug={slug} />
       <div className="meter">
         <span id="sim-meter-label">Mức ép lớp mỡ (minh họa)</span>
@@ -310,6 +313,68 @@ function Controls({ sim, tour, slug }: { sim: SimulationContent; tour: Tour; slu
 }
 
 /** Camera presets over the scene. Choosing one again brings the camera back after orbiting. */
+// Run-mode names in the guidance, from v0.3.
+const RUN_NAME: Readonly<Record<Exclude<RunMode, 'manual'>, string>> = {
+  flat: 'đường phẳng, pace dễ',
+  down: 'xuống dốc',
+  fast: 'chạy nhanh',
+};
+
+/**
+ * v0.3's insight box (#89): what happens at the current knee angle, or how to read a run mode
+ * while one plays. The selector returns the band, not the angle, so the text (and the screen
+ * reader's announcement) changes only when the band does.
+ */
+const Insight = memo(function Insight({ sim }: { sim: SimulationContent }) {
+  const insight = sim.insight;
+  const view = useSimStore((s) => {
+    if (s.mode !== 'manual') return s.mode;
+    if (!insight) return null;
+    return `${bandIndex(insight.bands, s.knee)}:${s.hip >= insight.hipDrop.minDeg}`;
+  });
+  if (!insight || view === null) return null;
+  const { minDeg, maxDeg } = sim.impingementZone;
+  let body: ReactNode;
+  if (view === 'flat' || view === 'down' || view === 'fast') {
+    body = (
+      <>
+        <p>
+          <strong>Đang mô phỏng: {RUN_NAME[view]}.</strong> Theo dõi biểu đồ bên dưới: chấm trắng là
+          góc gối hiện tại, dải đỏ là vùng ép {minDeg}–{maxDeg}°. Hãy để ý{' '}
+          <strong>lúc tiếp đất</strong> (đầu chu kỳ) gối đang ở đâu so với vùng ép.
+        </p>
+        <p>
+          Lớp mỡ ở gối sẽ đỏ lên mỗi khi gối đi qua vùng ép. Chọn <strong>"Tay"</strong> để quay lại
+          kéo góc gối bằng tay.
+        </p>
+      </>
+    );
+  } else {
+    const [band, hipDropped] = view.split(':');
+    const text = insight.bands[Number(band)]?.text;
+    body = (
+      <>
+        {text && (
+          <p>
+            <Inline text={text} />
+          </p>
+        )}
+        {hipDropped === 'true' && (
+          <p data-testid="sim-insight-hip">
+            <strong className="tense">+ Hông rơi từ {insight.hipDrop.minDeg}° trở lên:</strong>{' '}
+            <Inline text={insight.hipDrop.text} />
+          </p>
+        )}
+      </>
+    );
+  }
+  return (
+    <div className="insight" aria-live="polite" data-testid="sim-insight">
+      {body}
+    </div>
+  );
+});
+
 function ViewButtons() {
   const view = useSimStore((s) => s.view.name);
   const { setView, userPause } = useSimStore.getState();

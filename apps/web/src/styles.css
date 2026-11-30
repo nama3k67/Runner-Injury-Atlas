@@ -328,6 +328,25 @@ h2 {
   margin: 0;
   accent-color: var(--accent);
 }
+/* v0.3's live insight box (#89). No fixed height: the pane grows with it (#86). */
+.insight {
+  margin: 0 0 18px;
+  padding: 12px 13px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--warn);
+  border-radius: 10px;
+  background: var(--bg2);
+  font-size: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.insight p {
+  margin: 0;
+}
+.insight .tense {
+  color: var(--warn);
+}
 .ctl-sub {
   margin: 4px 0 0;
   font-size: 12px;
