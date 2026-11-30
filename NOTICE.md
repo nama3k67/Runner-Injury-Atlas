@@ -19,3 +19,15 @@ The anatomical meshes in `apps/web/public/anatomy/leg-right.glb` and the model e
 
 The fat pad, Kaplan fibres and compression arrows shown in the simulation are **not** part
 of BodyParts3D. They are illustrative shapes added by this project.
+
+## Fonts
+
+The web app serves these fonts itself, from the `@fontsource/be-vietnam-pro` and
+`@fontsource/jetbrains-mono` packages. Both are licensed under the
+[SIL Open Font License 1.1](https://openfontlicense.org/open-font-license-official-text/);
+the full licence text ships in each package's `LICENSE` file.
+
+- **Be Vietnam Pro**: Copyright 2021 The Be Vietnam Pro Project Authors
+  (<https://github.com/bettergui/BeVietnamPro>).
+- **JetBrains Mono**: Copyright 2020 The JetBrains Mono Project Authors
+  (<https://github.com/JetBrains/JetBrainsMono>).
