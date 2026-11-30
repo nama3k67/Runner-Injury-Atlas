@@ -41,12 +41,24 @@ a {
   margin: 0 auto;
   padding: 0 20px;
 }
+/* One sticky header: the brand, and on an injury page its section menu (#86, #76). */
 .top {
+  position: sticky;
+  top: 0;
+  z-index: 10;
   border-bottom: 1px solid var(--line);
-  padding: 14px 0;
+  background: rgba(10, 15, 26, 0.88);
+  backdrop-filter: blur(10px);
+}
+.top .wrap {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 56px;
 }
 .brand {
   font-weight: 800;
+  white-space: nowrap;
   text-decoration: none;
   color: var(--text);
 }
@@ -129,7 +141,7 @@ h2 {
 }
 .stage {
   position: relative;
-  height: 620px;
+  min-height: 620px;
   border: 1px solid var(--line);
   border-radius: 14px;
   overflow: hidden;
@@ -234,7 +246,8 @@ h2 {
 .side {
   display: flex;
   flex-direction: column;
-  height: 620px;
+  /* Grows with the controls (#86); the stage stretches with it. */
+  min-height: 620px;
   border: 1px solid var(--line);
   border-radius: 14px;
   background: var(--panel);
@@ -357,6 +370,15 @@ h2 {
   background: var(--accent);
   color: #06121f;
   font-weight: 600;
+}
+.modes {
+  grid-template-columns: repeat(4, 1fr);
+}
+.modes .btn {
+  justify-content: center;
+  padding: 7px 4px;
+  font-size: 12px;
+  text-align: center;
 }
 .layers .swatch {
   width: 10px;
@@ -566,10 +588,19 @@ h2 {
   width: 100%;
   margin: 0 0 18px;
   padding: 10px 14px;
-  border-color: var(--accent);
-  color: var(--accent);
+  border: 0;
+  background: linear-gradient(135deg, var(--warn), #ff7a45);
+  color: #1a0f00;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
+}
+.cta:hover {
+  background: linear-gradient(135deg, var(--warn), #ff7a45);
+  filter: brightness(1.08);
+}
+.cta:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
 }
 .stage[data-touring] .stage-hint {
   display: none;
@@ -667,7 +698,7 @@ h2 {
 }
 @media (max-width: 680px) {
   .stage {
-    height: 460px;
+    min-height: 460px;
   }
   .readout {
     top: auto;
@@ -806,22 +837,33 @@ table.diff thead th {
     grid-template-columns: 1fr;
   }
 }
-/* Section menu (#76): stays at the top while reading; links land below it. */
+/* Section menu (#76), in the sticky header; links land below the header. */
 html {
-  scroll-padding-top: 56px;
+  scroll-padding-top: 64px;
 }
 .toc {
-  position: sticky;
-  top: 0;
-  z-index: 10;
   display: flex;
   gap: 4px;
-  margin: 18px 0 0;
-  padding: 8px 0;
+  min-width: 0;
+  margin-left: auto;
   overflow-x: auto;
   scrollbar-width: none;
-  background: var(--bg);
-  border-bottom: 1px solid var(--line);
+}
+/* Phones: the menu takes its own row under the brand and scrolls sideways. */
+@media (max-width: 680px) {
+  html {
+    scroll-padding-top: 88px;
+  }
+  .top .wrap {
+    flex-wrap: wrap;
+    gap: 0;
+    padding-top: 10px;
+  }
+  .toc {
+    flex-basis: 100%;
+    margin: 4px -20px 0;
+    padding: 0 14px 6px;
+  }
 }
 .toc::-webkit-scrollbar {
   display: none;
