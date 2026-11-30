@@ -11,10 +11,10 @@ const open = async (page: Page) => {
 };
 const top = async (l: Locator) => (await l.boundingBox())?.y ?? Number.NaN;
 
-test.describe('simulation panel on desktop', () => {
+test.describe('simulation panel at a desktop width', () => {
   test.slow();
+  // Both projects run these at 1280 px; only the width decides the layout.
   test.use({ viewport: { width: 1280, height: 800 } });
-  test.skip(({ isMobile }) => isMobile, 'desktop layout');
 
   test('every control fits the pane without an inner scrollbar', async ({ page }) => {
     await open(page);
