@@ -7,7 +7,9 @@ An interactive, source-cited dictionary of running injuries. Each injury gets on
 page built around a real-anatomy 3D simulation that explains _why_ it hurts, not just where.
 First injury: iliotibial band syndrome (ITBS).
 
-**Status: v0.4, private draft.** No content has been reviewed by a clinician yet. This is
+**Live site: <https://runner-atlas.pages.dev/>**
+
+**Status: v0.4, public preview.** No content has been reviewed by a clinician yet. This is
 educational material, not medical advice.
 
 ## Why this repository might interest you
@@ -70,7 +72,7 @@ ITBS 3D rig in React Three Fiber (knee and hip-drop sliders, compression shown o
 fat pad, layers, picking, labels, camera presets, run modes and the gait chart) and the guided
 tour read by the browser's voice, and the long-form ITBS sections as data.
 
-Not yet: recorded narration audio, clinician review, deployment, real authentication for reviewers.
+Not yet: recorded narration audio, clinician review, real authentication for reviewers.
 Open work is tracked in [issues](https://github.com/nama3k67/runner-injury-atlas/issues), one
 milestone per phase of the [roadmap](docs/backlog.md).
 
