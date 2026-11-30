@@ -3,6 +3,7 @@ import { bandIndex, compression, inZone } from '@atlas/sim';
 import { ClientOnly } from '@tanstack/react-router';
 import {
   Component,
+  type CSSProperties,
   lazy,
   memo,
   type ReactNode,
@@ -15,6 +16,7 @@ import {
 } from 'react';
 import { type CameraView, LAYERS, type Layer, type RunMode, useSimStore } from '../simStore';
 import { GaitChart, RUN_MODES } from './GaitChart';
+import { Popover } from './Popover';
 import { Inline } from './RichText';
 import { TermPanel } from './TermPanel';
 import { goToStep, TourPlayer, VoiceMenu } from './Tour';
@@ -100,6 +102,10 @@ export function Simulation({ sim, tour, terms, injury }: Props) {
         </ClientOnly>
         <Side sim={sim} tour={tour} terms={termById} injury={injury} />
       </div>
+      <p className="note sim-note" data-testid="sim-illustration-note">
+        Lớp mỡ, sợi Kaplan và mũi tên là phần minh họa thêm, không có trong dữ liệu gốc. Mức ép (%)
+        và màu "Sợi căng" là minh họa định tính, không phải số đo.
+      </p>
       <GaitChart sim={sim} />
     </>
   );
@@ -171,43 +177,42 @@ function Side({
 }
 
 // Only this subtree subscribes to the pose, so dragging a slider never re-renders the stage.
+// It answers one question, what happens at this knee angle; everything else lives elsewhere (#93).
 function Controls({ sim, tour, slug }: { sim: SimulationContent; tour: Tour; slug: string }) {
   const touring = useSimStore((s) => s.tour !== null);
   const knee = useSimStore((s) => Math.round(s.knee));
   const hip = useSimStore((s) => s.hip);
   const mode = useSimStore((s) => s.mode);
-  const labels = useSimStore((s) => s.labels);
-  const tension = useSimStore((s) => s.tension);
-  const layers = useSimStore((s) => s.layers);
-  const {
-    setKnee,
-    setHip,
-    setMode,
-    toggleLayer,
-    toggleLabels,
-    toggleTension,
-    userPause,
-    stopTour,
-  } = useSimStore.getState();
+  const { setKnee, setHip, setMode, userPause, stopTour } = useSimStore.getState();
 
   const pressure = Math.round(compression(knee, hip, sim.compression) * 100);
   const { minDeg, maxDeg } = sim.impingementZone;
+  // The zone is tinted on the knee slider's track (styles.css reads these).
+  const zone = {
+    '--zone-from': `${(minDeg / KNEE_MAX_DEG) * 100}%`,
+    '--zone-to': `${(maxDeg / KNEE_MAX_DEG) * 100}%`,
+  } as CSSProperties;
 
   return (
     <>
-      <button
-        type="button"
-        className="btn cta"
-        onClick={() => {
-          if (touring) return stopTour();
-          goToStep(tour, 0);
-          document
-            .querySelector('.stage')
-            ?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }}
-      >
-        {touring ? '■ Dừng thuyết minh' : '▶ Nghe thuyết minh · 3 phút'}
-      </button>
+      <div className="tour-row">
+        <button
+          type="button"
+          className="btn cta"
+          onClick={() => {
+            if (touring) return stopTour();
+            goToStep(tour, 0);
+            document
+              .querySelector('.stage')
+              ?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }}
+        >
+          {touring ? '■ Dừng thuyết minh' : '▶ Nghe thuyết minh · 3 phút'}
+        </button>
+        <Popover className="voice" label={<span aria-hidden>⚙</span>} title="Cài đặt thuyết minh">
+          <VoiceMenu slug={slug} />
+        </Popover>
+      </div>
       <div className="ctl">
         <label>
           <span className="ctl-head">
@@ -219,6 +224,8 @@ function Controls({ sim, tour, slug }: { sim: SimulationContent; tour: Tour; slu
             max={KNEE_MAX_DEG}
             step={1}
             value={knee}
+            style={zone}
+            aria-describedby="sim-knee-zone"
             onChange={(e) => {
               userPause('knee');
               if (mode !== 'manual') setMode('manual');
@@ -226,17 +233,34 @@ function Controls({ sim, tour, slug }: { sim: SimulationContent; tour: Tour; slu
             }}
           />
         </label>
-        <div className="zonebar" aria-hidden>
-          <i
-            style={{
-              left: `${(minDeg / KNEE_MAX_DEG) * 100}%`,
-              width: `${((maxDeg - minDeg) / KNEE_MAX_DEG) * 100}%`,
+        <span id="sim-knee-zone" className="sr-only">
+          Vùng ép {minDeg}–{maxDeg}°, tô đỏ trên thanh trượt.
+        </span>
+      </div>
+      <fieldset className="ctl layers modes">
+        <legend>Chế độ chạy</legend>
+        {RUN_MODES.map((m) => (
+          <button
+            key={m.mode}
+            type="button"
+            className="btn"
+            aria-pressed={mode === m.mode}
+            onClick={() => {
+              userPause('knee');
+              setMode(m.mode);
             }}
-          />
+          >
+            {m.label}
+          </button>
+        ))}
+      </fieldset>
+      <div className="insight-card" data-testid="sim-insight-card">
+        <div className="meter">
+          <span id="sim-meter-label">Mức ép lớp mỡ (minh họa)</span>
+          <meter aria-labelledby="sim-meter-label" min={0} max={100} value={pressure} />
+          <strong data-testid="sim-compression">{pressure}%</strong>
         </div>
-        <p className="ctl-sub">
-          Vùng đỏ: vùng ép {minDeg}–{maxDeg}°
-        </p>
+        <Insight sim={sim} />
       </div>
       <div className="ctl">
         <label>
@@ -256,24 +280,19 @@ function Controls({ sim, tour, slug }: { sim: SimulationContent; tour: Tour; slu
           />
         </label>
       </div>
-      <fieldset className="ctl layers modes">
-        <legend>Chế độ chạy</legend>
-        {RUN_MODES.map((m) => (
-          <button
-            key={m.mode}
-            type="button"
-            className="btn"
-            aria-pressed={mode === m.mode}
-            onClick={() => {
-              userPause('knee');
-              setMode(m.mode);
-            }}
-          >
-            {m.label}
-          </button>
-        ))}
-      </fieldset>
-      <fieldset className="ctl layers">
+    </>
+  );
+}
+
+/** The layer toggles, behind a "Lớp" button on the stage next to the view buttons (#93). */
+function LayerMenu() {
+  const labels = useSimStore((s) => s.labels);
+  const tension = useSimStore((s) => s.tension);
+  const layers = useSimStore((s) => s.layers);
+  const { toggleLayer, toggleLabels, toggleTension } = useSimStore.getState();
+  return (
+    <Popover label="Lớp" className="layer-menu">
+      <fieldset className="layers">
         <legend>Lớp hiển thị</legend>
         {LAYERS.map((layer) => (
           <button
@@ -296,23 +315,10 @@ function Controls({ sim, tour, slug }: { sim: SimulationContent; tour: Tour; slu
           Sợi căng
         </button>
       </fieldset>
-      <Insight sim={sim} />
-      <VoiceMenu slug={slug} />
-      <div className="meter">
-        <span id="sim-meter-label">Mức ép lớp mỡ (minh họa)</span>
-        <meter aria-labelledby="sim-meter-label" min={0} max={100} value={pressure} />
-        <strong data-testid="sim-compression">{pressure}%</strong>
-      </div>
-      <p className="note">{sim.note}</p>
-      <p className="note" data-testid="sim-illustration-note">
-        Lớp mỡ, sợi Kaplan và mũi tên là phần minh họa thêm, không có trong dữ liệu gốc. Màu "Sợi
-        căng" là minh họa định tính, không phải số đo.
-      </p>
-    </>
+    </Popover>
   );
 }
 
-/** Camera presets over the scene. Choosing one again brings the camera back after orbiting. */
 // Run-mode names in the guidance, from v0.3.
 const RUN_NAME: Readonly<Record<Exclude<RunMode, 'manual'>, string>> = {
   flat: 'đường phẳng, pace dễ',
@@ -375,11 +381,12 @@ const Insight = memo(function Insight({ sim }: { sim: SimulationContent }) {
   );
 });
 
+/** Camera presets over the scene. Choosing one again brings the camera back after orbiting. */
 function ViewButtons() {
   const view = useSimStore((s) => s.view.name);
   const { setView, userPause } = useSimStore.getState();
   return (
-    <fieldset className="hud" aria-label="Góc nhìn">
+    <fieldset className="views" aria-label="Góc nhìn">
       {VIEWS.map((v) => (
         <button
           key={v.name}
@@ -469,7 +476,10 @@ function Stage({
           </Suspense>
         </SceneBoundary>
       )}
-      <ViewButtons />
+      <div className="hud">
+        <ViewButtons />
+        <LayerMenu />
+      </div>
       <Readout sim={sim} />
       <p className="stage-hint">
         Kéo để xoay · Shift, chuột phải hoặc hai ngón để dời · Cuộn/chụm để phóng to · Bấm vào cấu

@@ -57,6 +57,10 @@ const openStage = async (page: Page) => {
   });
 };
 
+/** The voice menu sits behind the settings button next to the tour button (#93). */
+const openVoiceMenu = (page: Page) =>
+  page.getByRole('button', { name: 'Cài đặt thuyết minh' }).click();
+
 const startButton = (page: Page) =>
   page.getByRole('button', { name: /^(▶ Nghe|■ Dừng) thuyết minh/ });
 
@@ -249,6 +253,7 @@ test.describe('recorded narration (ADR 0014)', () => {
       return r.fulfill({ status: 200, contentType: 'audio/ogg', body: '' });
     });
     await openStage(page);
+    await openVoiceMenu(page);
 
     const menu = page.getByLabel('Giọng đọc');
     await expect(menu).toHaveValue('ngoc-huyen');
