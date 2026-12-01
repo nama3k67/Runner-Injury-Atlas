@@ -31,6 +31,10 @@ jobs:
     name: Web to Cloudflare Pages
     if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
     runs-on: ubuntu-latest
+    # The secrets and VITE_API_URL live in this environment. The url shows under Deployments.
+    environment:
+      name: production
+      url: https://runner-atlas.pages.dev
     steps:
       - uses: actions/checkout@v4
         with:
@@ -66,6 +70,7 @@ jobs:
     name: API to Render
     if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
     runs-on: ubuntu-latest
+    environment: production
     steps:
       - uses: actions/checkout@v4
         with:

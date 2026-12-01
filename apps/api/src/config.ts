@@ -18,11 +18,20 @@ const envSchema = z.object({
 
 export type AppConfig = z.infer<typeof envSchema>;
 
-export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
-  const parsed = envSchema.safeParse(env);
+function parseEnv<T extends z.ZodType>(schema: T, env: NodeJS.ProcessEnv): z.infer<T> {
+  const parsed = schema.safeParse(env);
   if (!parsed.success) {
     const lines = parsed.error.issues.map((i) => `  ${i.path.join('.')}: ${i.message}`);
     throw new Error(`Invalid environment:\n${lines.join('\n')}\nSee apps/api/.env.example`);
   }
   return parsed.data;
+}
+
+export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
+  return parseEnv(envSchema, env);
+}
+
+/** Migrations need the database only; the deploy job does not get the admin key (docs/deploy.md). */
+export function loadMigrateConfig(env: NodeJS.ProcessEnv = process.env) {
+  return parseEnv(envSchema.pick({ DATABASE_URL: true }), env);
 }
