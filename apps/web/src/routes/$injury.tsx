@@ -1,6 +1,6 @@
 import { createFileRoute, notFound } from '@tanstack/react-router';
 import { FeedbackForm } from '../components/FeedbackForm';
-import { Glance, LongForm } from '../components/LongForm';
+import { LongForm, RedFlags } from '../components/LongForm';
 import { ReviewBadge } from '../components/ReviewBadge';
 import { Inline, RichText } from '../components/RichText';
 import { Fold } from '../components/Sections';
@@ -35,7 +35,7 @@ function InjuryPage() {
       <h1>{injury.title.vi}</h1>
       <p className="lead">{injury.summary}</p>
       <ReviewBadge injurySlug={slug} contentHash={contentHash} />
-      {sections.glance && <Glance glance={sections.glance} />}
+      <RedFlags symptoms={sections.symptoms} />
 
       <section aria-labelledby="sim">
         <h2 id="sim">Mô phỏng 3D</h2>

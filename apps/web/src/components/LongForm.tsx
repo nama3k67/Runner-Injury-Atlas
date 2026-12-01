@@ -71,33 +71,15 @@ export function LongForm({
       </Fold>
 
       <Fold id="trieu-chung" title={symptoms.title}>
-        <div className="cards">
-          <div className="card">
-            <h3>Dấu hiệu điển hình</h3>
-            <ul>
-              {symptoms.typical.map((t) => (
-                <li key={t}>
-                  <Inline text={t} />
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="card">
-            <h3 id="red-flags">Khi nào không nên tự xử lý</h3>
-            {symptoms.redFlags.length > 0 && (
-              <ul>
-                {symptoms.redFlags.map((t) => (
-                  <li key={t}>
-                    <Inline text={t} />
-                  </li>
-                ))}
-              </ul>
-            )}
-            <p className="flag">
-              <strong>Gặp chuyên gia: </strong>
-              <Inline text={symptoms.seeExpert} />
-            </p>
-          </div>
+        <div className="card">
+          <h3>Dấu hiệu điển hình</h3>
+          <ul>
+            {symptoms.typical.map((t) => (
+              <li key={t}>
+                <Inline text={t} />
+              </li>
+            ))}
+          </ul>
         </div>
         {symptoms.differential.length > 0 && (
           <>
@@ -154,29 +136,24 @@ export function LongForm({
   );
 }
 
-const SEE = {
-  'red-flags': 'Xem đủ các dấu hiệu cần đi khám',
-  rehab: 'Xem các giai đoạn phục hồi',
-} as const;
-
-/** The short answer above the 3D scene (#75). */
-export function Glance({ glance }: { glance: NonNullable<Sections['glance']> }) {
+/** When to see a doctor, always open above the 3D scene (#106). */
+export function RedFlags({ symptoms }: { symptoms: Sections['symptoms'] }) {
   return (
-    <section className="glance card" aria-labelledby="glance">
-      <h2 id="glance">{glance.title}</h2>
-      <ul>
-        {glance.items.map((g) => (
-          <li key={g.text}>
-            <Inline text={g.text} />
-            {g.see && (
-              <>
-                {' '}
-                <a href={`#${g.see}`}>{SEE[g.see]} →</a>
-              </>
-            )}
-          </li>
-        ))}
-      </ul>
+    <section className="red-flags card" aria-labelledby="red-flags">
+      <h2 id="red-flags">Khi nào cần đi khám</h2>
+      {symptoms.redFlags.length > 0 && (
+        <ul>
+          {symptoms.redFlags.map((t) => (
+            <li key={t}>
+              <Inline text={t} />
+            </li>
+          ))}
+        </ul>
+      )}
+      <p className="flag">
+        <strong>Gặp chuyên gia: </strong>
+        <Inline text={symptoms.seeExpert} />
+      </p>
     </section>
   );
 }

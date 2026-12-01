@@ -8,12 +8,14 @@ import { expect, type Page, test } from '@playwright/test';
 interface SectionsFile {
   mechanism: { title: string };
   causes: { title: string };
-  symptoms: { title: string };
+  symptoms: { title: string; redFlags: string[] };
   tests: { title: string };
 }
 const sections = JSON.parse(
   readFileSync(join(process.cwd(), '../../content/injuries/itbs/sections.json'), 'utf8'),
 ) as SectionsFile;
+
+const RED_FLAGS = 'Khi nào cần đi khám';
 
 /** Every collapsible section, by the id of its heading. */
 const FOLDED = [
@@ -91,32 +93,44 @@ test.describe('collapsed sections', () => {
   });
 });
 
-test.describe('at a glance (#75)', () => {
+test.describe('when to see a doctor (#106)', () => {
   test.slow();
 
   for (const viewport of [
     { width: 1280, height: 800 },
     { width: 375, height: 812 },
   ]) {
-    test(`sits under the lead, before the 3D scene, at ${viewport.width} px`, async ({ page }) => {
+    test(`is open under the lead, before the 3D scene, at ${viewport.width} px`, async ({
+      page,
+    }) => {
       await page.setViewportSize(viewport);
       await open(page);
-      const glance = page.getByRole('region', { name: 'Tóm tắt nhanh' });
-      await expect(glance.getByRole('listitem')).toHaveCount(4);
+      const region = page.getByRole('region', { name: RED_FLAGS });
+      await expect(region.getByRole('listitem')).toHaveCount(sections.symptoms.redFlags.length);
+      await expect(region.getByRole('listitem').first()).toBeVisible();
+      await expect(region.locator('details')).toHaveCount(0);
       const top = async (selector: string) =>
         (await page.locator(selector).first().boundingBox())?.y ?? Number.NaN;
-      expect(await top('.glance')).toBeGreaterThan(await top('.lead'));
-      expect(await top('.glance')).toBeLessThan(await top('[data-testid="sim-stage"]'));
+      expect(await top('#red-flags')).toBeGreaterThan(await top('.lead'));
+      expect(await top('#red-flags')).toBeLessThan(await top('[data-testid="sim-stage"]'));
     });
   }
 
-  test('its red-flag link opens the symptoms and scrolls to the red flags', async ({ page }) => {
+  test('replaces the at-a-glance list and is not repeated in the symptoms', async ({ page }) => {
     await open(page);
+    await expect(page.getByRole('region', { name: 'Tóm tắt nhanh' })).toHaveCount(0);
+    await expect(page.locator('#red-flags')).toHaveCount(1);
+    await expect(fold(page, 'trieu-chung').locator('#red-flags, .flag')).toHaveCount(0);
+  });
+
+  test('the section menu and the #red-flags hash land on it', async ({ page }) => {
+    await open(page, '#red-flags');
+    await expect(page.locator('#red-flags')).toBeInViewport();
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     await page
-      .getByRole('region', { name: 'Tóm tắt nhanh' })
-      .getByRole('link', { name: /dấu hiệu cần đi khám/ })
+      .getByRole('navigation', { name: 'Mục lục' })
+      .getByRole('link', { name: 'Đi khám' })
       .click();
-    await expect(fold(page, 'trieu-chung')).toHaveAttribute('open');
     await expect(page.locator('#red-flags')).toBeInViewport();
   });
 });
@@ -130,10 +144,10 @@ test.describe('without JavaScript', () => {
     await expect(page.locator('.phases > li').first()).toBeVisible();
   });
 
-  test('the summary is in the prerendered HTML', async ({ page }) => {
+  test('the red flags are in the prerendered HTML and readable', async ({ page }) => {
     await page.goto('/itbs');
-    await expect(
-      page.getByRole('region', { name: 'Tóm tắt nhanh' }).getByRole('listitem'),
-    ).toHaveCount(4);
+    const items = page.getByRole('region', { name: RED_FLAGS }).getByRole('listitem');
+    await expect(items).toHaveCount(sections.symptoms.redFlags.length);
+    await expect(items.first()).toBeVisible();
   });
 });
