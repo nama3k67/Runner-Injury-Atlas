@@ -3,12 +3,12 @@
   "vi": "Cơ rộng ngoài",
   "en": "Vastus lateralis",
   "category": "muscle",
-  "short": "Phần ngoài của cơ tứ đầu đùi, nằm ngay dưới dải chậu chày.",
-  "body": "Dải chậu chày phủ lên cơ này và dính với nó qua vách gian cơ ngoài. Vì vậy, khi \"lăn dải chậu chày\", phần lớn lực thật ra đè lên cơ rộng ngoài.",
-  "related": ["itb", "eccentric"],
+  "short": "Một trong bốn cơ của nhóm tứ đầu đùi[^r18], nối với đoạn trên của dải chậu chày[^r8].",
+  "body": "Cơ rộng ngoài nối với đoạn trên của dải chậu chày[^r8], còn dải được neo vào thân xương đùi qua vách gian cơ ngoài[^r1].\n\nTrên ảnh MRI của một người khỏe mạnh, khi gối gập, phần dưới của cơ rộng ngoài lan xuống thấp hơn và chiếm bớt chỗ của lớp mỡ nằm dưới dải. Nhóm tác giả cho rằng điều này có thể góp phần làm lớp mỡ bị ép[^r1].",
+  "related": ["itb"],
   "injuries": {
     "itbs": {
-      "role": "Chịu tải hãm lớn khi xuống dốc (co lệch tâm), là mục tiêu chính của bài tập sức mạnh đùi.",
+      "role": "Có thể góp phần ép lớp mỡ dưới dải khi gối gập (giả thuyết từ ảnh MRI)[^r1].",
       "scene": {
         "structure": "vl",
         "camera": "lateral"

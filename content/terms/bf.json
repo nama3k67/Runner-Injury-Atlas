@@ -3,12 +3,12 @@
   "vi": "Cơ nhị đầu đùi",
   "en": "Biceps femoris (long & short head)",
   "category": "muscle",
-  "short": "Cơ phía sau-ngoài đùi, bám vào đầu xương mác (hiển thị mờ).",
-  "body": "Bệnh lý gân cơ này gây đau **phía sau-ngoài** gối, gần đầu xương mác, nên đôi khi bị nhầm với ITBS.",
+  "short": "Cơ nằm ngoài cùng ở mặt sau đùi, bám vào đầu xương mác[^r19] (hiển thị mờ).",
+  "body": "Thuộc nhóm cơ khoang sau đùi (cơ gân kheo) và là cơ nằm ngoài cùng của nhóm này[^r19]. Gân của nó bám vào **đầu xương mác**; có thể sờ thấy gân ở phía ngoài hố khoeo[^r19].\n\nKhi đau ở **phía sau-ngoài** gối, cần tính đến bệnh lý gân cơ nhị đầu đùi đoạn xa[^r15].",
   "related": ["fibula"],
   "injuries": {
     "itbs": {
-      "role": "Một chẩn đoán phân biệt quan trọng.",
+      "role": "Một chẩn đoán phân biệt: đau phía sau-ngoài gối cần tính đến bệnh lý gân cơ nhị đầu đùi đoạn xa[^r15].",
       "scene": {
         "structure": "bf",
         "camera": "lateral"
