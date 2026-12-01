@@ -1,0 +1,19 @@
+{
+  "source": "r19",
+  "studyType": "Anatomy teaching website (TeachMeAnatomy), not a study or guideline",
+  "supports": [
+    "The biceps femoris inserts into the head of the fibula.",
+    "The biceps femoris is the most lateral of the muscles in the posterior thigh.",
+    "The common tendon of the two heads can be palpated laterally within the popliteal fossa."
+  ],
+  "doesNotSupport": [
+    "That biceps femoris tendinopathy causes pain at the back-outside of the knee near the fibular head.",
+    "That biceps femoris problems are mistaken for, or are a differential diagnosis of, iliotibial band syndrome."
+  ],
+  "limits": [
+    "Educational summary of standard anatomy for students, single named author; any references it lists were not checked.",
+    "Its clinical section covers ischial tuberosity avulsion, not tendinopathy.",
+    "Read through an automated fetch of the page text on 2026-12-01; figures were not checked."
+  ],
+  "checked": false
+}

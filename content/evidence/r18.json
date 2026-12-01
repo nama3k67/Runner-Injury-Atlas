@@ -1,0 +1,19 @@
+{
+  "source": "r18",
+  "studyType": "Anatomy teaching website (TeachMeAnatomy), not a study or guideline",
+  "supports": [
+    "The rectus femoris is the only muscle of the quadriceps group that crosses both the hip and the knee.",
+    "The vastus lateralis originates from the greater trochanter and the lateral lip of the linea aspera of the femur."
+  ],
+  "doesNotSupport": [
+    "That the vastus lateralis lies under the iliotibial band or attaches to the lateral intermuscular septum.",
+    "That the quadriceps works eccentrically when running downhill.",
+    "Where the rectus femoris lies, or that the vastus lateralis is the lateral part of the quadriceps.",
+    "Anything about iliotibial band syndrome or its rehabilitation."
+  ],
+  "limits": [
+    "Educational summary of standard anatomy for students, single named author; any references it lists were not checked.",
+    "Read through an automated fetch of the page text on 2026-12-01; figures were not checked."
+  ],
+  "checked": false
+}

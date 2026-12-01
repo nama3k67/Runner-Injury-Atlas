@@ -4,11 +4,11 @@
   "en": "Fibula",
   "category": "bone",
   "short": "Xương nhỏ ở mặt ngoài cẳng chân.",
-  "body": "Đau gần **đầu xương mác**, phía sau-ngoài, gợi ý bệnh lý gân cơ nhị đầu đùi hơn là ITBS.",
+  "body": "**Đầu xương mác** là nơi bám của gân cơ nhị đầu đùi[^r19].",
   "related": ["gerdy"],
   "injuries": {
     "itbs": {
-      "role": "Mốc phân biệt chẩn đoán.",
+      "role": "Mốc giải phẫu, giúp định hướng.",
       "scene": {
         "structure": "fibula",
         "camera": "knee"
