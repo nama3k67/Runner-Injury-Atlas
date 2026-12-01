@@ -9,6 +9,11 @@ First injury: iliotibial band syndrome (ITBS).
 
 **Live site: <https://runner-atlas.pages.dev/>**
 
+[![The ITBS 3D simulation at 30° of knee flexion: the iliotibial band presses the fat pad that lies between it and the lateral femoral epicondyle, with labelled structures and the explanation beside it](docs/images/itbs-3d.jpg)](https://runner-atlas.pages.dev/itbs/)
+
+_The ITBS page with the knee at 30°, inside the compression zone. The compression level is an
+illustration, not a measurement._
+
 **Status: v0.4, public preview.** No content has been reviewed by a clinician yet. This is
 educational material, not medical advice.
 
