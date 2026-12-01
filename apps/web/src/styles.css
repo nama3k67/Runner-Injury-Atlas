@@ -1117,3 +1117,29 @@ html {
   padding: 0 12px;
   font-size: 17px;
 }
+/* Stacked layout on a tall enough screen: the stage stays pinned under the header while the
+   reader works the controls below it, and lets go where the viewer ends (#99).
+   ponytail: the header heights (57/80 px) are measured, not shared with .top; move them to a
+   variable on :root if the header changes. */
+@media (max-width: 1080px) and (min-height: 600px) {
+  .viewer {
+    --pin-top: 57px;
+    --pin-h: min(620px, 45svh);
+  }
+  .stage {
+    position: sticky;
+    top: var(--pin-top);
+    z-index: 3;
+    height: var(--pin-h);
+  }
+  /* Keyboard focus and in-page links land below the pinned stage, not under it. */
+  .side * {
+    scroll-margin-top: calc(var(--pin-top) + var(--pin-h) + 8px);
+  }
+}
+@media (max-width: 680px) and (min-height: 600px) {
+  .viewer {
+    --pin-top: 80px;
+    --pin-h: min(460px, 45svh);
+  }
+}
