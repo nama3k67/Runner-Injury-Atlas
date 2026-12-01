@@ -50,7 +50,7 @@ jobs:
           VITE_API_URL: ${{ vars.VITE_API_URL }}
         run: |
           # Without it the site posts feedback to localhost (apps/web/src/api.ts).
-          test -n "$VITE_API_URL" || { echo "::error::Set the variable VITE_API_URL in the production environment"; exit 1; }
+          test -n "$VITE_API_URL" || { echo "::error::Set the repository variable VITE_API_URL"; exit 1; }
           pnpm --filter @atlas/web build
       - name: Deploy
         id: deploy
