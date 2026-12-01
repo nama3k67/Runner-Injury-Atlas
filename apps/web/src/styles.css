@@ -1036,24 +1036,21 @@ html {
   color: var(--text);
   background: var(--panel);
 }
-/* The short answer above the 3D scene (#75). */
-.glance {
+/* When to see a doctor, always open above the 3D scene (#106). */
+.red-flags {
   max-width: 820px;
   margin-top: 18px;
-  border-left: 3px solid var(--accent);
+  border-left: 3px solid var(--press);
 }
-.glance h2 {
+.red-flags h2 {
   font-size: 18px;
 }
-.glance ul {
+.red-flags ul {
   margin: 8px 0 0;
   padding-left: 20px;
 }
-.glance li + li {
+.red-flags li + li {
   margin-top: 6px;
-}
-.glance a[href^="#"]:not(sup a) {
-  white-space: nowrap;
 }
 /* Collapsed long-form sections: the heading is the toggle. */
 .fold > summary {
