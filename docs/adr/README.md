@@ -18,5 +18,6 @@
 | [14](0014-tour-narration-with-vieneu-tts.md)           | Tour narration pre-generated with VieNeu-TTS, several voices      | Accepted |
 | [15](0015-hosting-cloudflare-pages-render-neon.md)     | Hosting: Cloudflare Pages, Render and Neon in Singapore           | Accepted |
 | [16](0016-agents-label-intended-weakening.md)          | Agents label an intended weakening themselves                     | Accepted |
+| [17](0017-content-model-for-more-than-one-injury.md)   | A content model for more than one injury                          | Accepted |
 
 New ADR: copy the shape of an existing one, next number, status "Proposed" until the maintainer accepts it.
