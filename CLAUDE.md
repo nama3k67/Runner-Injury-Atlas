@@ -75,7 +75,8 @@ These apply everywhere:
 5. Summarise in the PR template: what changed, how it was verified, what was NOT verified.
    Link the issue with `Closes #N`, or `Refs #N` when the PR covers only part of it.
 
-Slash commands: `/feature`, `/verify`, `/add-injury`, `/adr`. Subagent: `content-auditor`.
+Slash commands: `/feature`, `/verify`, `/adr`. Skill: `/add-injury` (with reference files).
+Subagents: `evidence-scout` (drafts evidence notes), `content-auditor` (audits content).
 
 ## Known gaps (do not paper over them)
 
