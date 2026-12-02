@@ -247,6 +247,35 @@ describe('schema errors', () => {
       expect(new Set(files)).toEqual(new Set(['terms/itb.json']));
     }
   });
+
+  const parseError = (file: string, key: string, value: unknown): string => {
+    const files = clone(readContentFiles(ROOT)) as Record<string, Record<string, unknown>>;
+    const target = files[file];
+    if (!target) throw new Error('fixture missing');
+    target[key] = value;
+    try {
+      parseContent(files);
+    } catch (err) {
+      return (err as Error).message;
+    }
+    return 'no error';
+  };
+
+  it('names the valid simulation models when the model is unknown (ADR 0017)', () => {
+    expect(parseError('injuries/itbs/simulation.json', 'model', 'pf-nope')).toMatch(
+      /simulation\.json: model: model must be one of: itb-compression/,
+    );
+  });
+
+  it('accepts only regions from the fixed list, and at least one', () => {
+    expect(parseError('injuries/itbs/injury.json', 'regions', ['knee-front'])).toMatch(
+      /expected one of "knee-anterior".*"foot"/,
+    );
+    expect(parseError('injuries/itbs/injury.json', 'regions', [])).not.toBe('no error');
+    expect(parseError('injuries/itbs/injury.json', 'regions', ['knee-lateral', 'hip'])).toBe(
+      'no error',
+    );
+  });
 });
 
 describe('helpers', () => {
