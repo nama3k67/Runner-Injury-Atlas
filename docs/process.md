@@ -71,6 +71,8 @@ draft ──► PR (agent or human) ──► pnpm check ──► clinician rev
 ```
 
 - Every claim cites `[^rN]`; the validator rejects citations of sources that do not exist.
+- A published injury cites only sources whose evidence note the maintainer has checked. The
+  validator warns about the rest while the injury is a draft (ADR 0017).
 - Each injury has a **content hash** (sha256 of everything a reviewer signs off).
   `pnpm validate:content` prints it.
 - A clinician's decision is recorded through the API (`POST /api/reviews`, then

@@ -5,7 +5,13 @@ import { describe, expect, it } from 'vitest';
 import { loadContent, readContentFiles, readNarration } from './load';
 import { ContentParseError, parseContent, stableStringify } from './parse';
 import { type NarrationManifest, narrationManifestSchema } from './schemas';
-import { sourceRefs, textSha256, validateContent, validateNarration } from './validate';
+import {
+  injuryCitations,
+  sourceRefs,
+  textSha256,
+  validateContent,
+  validateNarration,
+} from './validate';
 
 const ROOT = resolve(__dirname, '../../../content');
 const clone = <T>(v: T): T => JSON.parse(JSON.stringify(v));
@@ -80,6 +86,16 @@ describe('medical content gate', () => {
       reviewedAt: '2026-12-01',
       contentHash: hash,
     };
+    // Every source it cites needs a checked evidence note (ADR 0017, decision 7).
+    for (const s of parseContent(files).sources)
+      files[`evidence/${s.id}.json`] = {
+        source: s.id,
+        studyType: 'Tổng quan hệ thống',
+        supports: ['Nhận định được trích trong trang.'],
+        doesNotSupport: [],
+        limits: ['Không có.'],
+        checked: true,
+      };
     expect(validateContent(parseContent(files)).errors).toEqual([]);
   });
 
@@ -221,6 +237,65 @@ describe('evidence notes', () => {
     const files = clone(readContentFiles(ROOT)) as Record<string, unknown>;
     files['evidence/r2.json'] = note('r1');
     expect(() => parseContent(files)).toThrow(/must match the file name/);
+  });
+
+  describe('a published claim cites only checked sources (ADR 0017)', () => {
+    const findings = (issues: { file: string; message: string }[], ref: string) =>
+      issues.filter((i) => i.file === 'injuries/itbs' && i.message.startsWith(`cites ${ref} `));
+    const publish = (files: Record<string, unknown>) => {
+      const injury = files['injuries/itbs/injury.json'] as Record<string, unknown>;
+      injury.status = 'published';
+      injury.review = {
+        reviewerName: 'Nguyễn Văn A',
+        reviewerTitle: 'Chuyên viên vật lý trị liệu',
+        reviewedAt: '2026-12-01',
+        contentHash: parseContent(files).injuries[0]?.contentHash,
+      };
+    };
+
+    it('warns on a draft that cites a source with no note, naming where', () => {
+      const { errors, warnings } = validateContent(loadContent(ROOT));
+      expect(errors).toEqual([]);
+      const r1 = findings(warnings, 'r1');
+      expect(r1).toHaveLength(1);
+      expect(r1[0]?.message).toMatch(/first at injury\.json summarySources\.0/);
+    });
+
+    it('still warns when the note exists but is not checked', () => {
+      const files = clone(readContentFiles(ROOT)) as Record<string, unknown>;
+      files['evidence/r1.json'] = note('r1');
+      expect(findings(validateContent(parseContent(files)).warnings, 'r1')).toHaveLength(1);
+    });
+
+    it('says nothing about a source whose note is checked', () => {
+      const files = clone(readContentFiles(ROOT)) as Record<string, unknown>;
+      files['evidence/r1.json'] = { ...note('r1'), checked: true };
+      const { errors, warnings } = validateContent(parseContent(files));
+      expect(findings([...errors, ...warnings], 'r1')).toEqual([]);
+    });
+
+    it('fails a published injury that cites an unchecked source', () => {
+      const files = clone(readContentFiles(ROOT)) as Record<string, unknown>;
+      publish(files);
+      const { errors } = validateContent(parseContent(files));
+      expect(findings(errors, 'r1')).toHaveLength(1);
+      expect(errors.every((e) => !e.message.includes('review stamp'))).toBe(true);
+    });
+
+    it('finds citations in every file of the bundle, including source fields', () => {
+      const bundle = loadContent(ROOT).injuries[0];
+      if (!bundle) throw new Error('fixture missing');
+      const files = new Set(injuryCitations(bundle).map(([where]) => where.split(' ')[0]));
+      expect([...files].sort()).toEqual(
+        expect.arrayContaining([
+          'injury.json',
+          'rehab.json',
+          'myths.json',
+          'sections.json',
+          'simulation.json',
+        ]),
+      );
+    });
   });
 
   it('keeps notes out of the content hash', () => {
