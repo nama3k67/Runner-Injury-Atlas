@@ -55,10 +55,12 @@ Options considered:
    `knee-lateral`, `knee-posterior`, `hip`, `lower-leg`, `ankle`, `foot`. An injury lists every
    region where it is commonly felt. Finding an injury by where it hurts is a separate product
    decision, with its own ADR on wording and safety; this one only records the data.
-5. **New structures come through the anatomy pipeline.** PFPS needs vastus medialis, the
-   patellar tendon and the quadriceps tendon, and a patella that tracks the femoral groove as
-   the knee bends. These are added to `tools/anatomy-pipeline/` and the rig, never drawn by
-   hand.
+5. **New structures come through the anatomy pipeline, or follow ADR 0003.** PFPS needs vastus
+   medialis, the patellar tendon and the quadriceps tendon, and a patella that tracks the femoral
+   groove as the knee bends. Vastus medialis and intermedius come from BodyParts3D through
+   `tools/anatomy-pipeline/`. BodyParts3D has no patellar tendon and no quadriceps tendon
+   (checked 2026-12-02, #120), so these are synthetic shapes placed from landmarks and labelled
+   as illustrations, as ADR 0003 does for the fat pad.
 6. **Content work has three roles:**
    - **Evidence scout**, a new subagent with web search, web fetch and write access to
      `content/evidence/` only. It reads a source and drafts its evidence note, always with
@@ -81,6 +83,9 @@ Options considered:
 - The ITBS content hash changes when `model` and `regions` are added. Nothing has been
   reviewed yet (#32), so no review is lost.
 - The registry is designed from two examples. A third model may still change the interface.
+- An injury whose main structure is missing from BodyParts3D (patellar tendinopathy, plantar
+  fasciitis) would rest on a synthetic shape. Each such injury decides in its own issue whether
+  that is good enough.
 - The scout's notes only become useful once the maintainer checks them. 15 of 19 sources have
   no note yet, so the warnings in decision 7 start noisy.
 - The skill's reference files are new docs for `pnpm lint:docs` to keep honest. The scout is
