@@ -1,6 +1,15 @@
 import type { Tour } from '@atlas/content-schema';
-import { describe, expect, it } from 'vitest';
-import { afterLine, enterAt, pickVietnameseVoice, previousStep, readingMs, tweenAt } from './tour';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import {
+  afterLine,
+  enterAt,
+  type LineAudio,
+  pickVietnameseVoice,
+  previousStep,
+  readingMs,
+  readLine,
+  tweenAt,
+} from './tour';
 
 const line = (id: string) => ({ id, text: 'Một câu đọc.' });
 const tour: Tour = {
@@ -92,5 +101,96 @@ describe('enterAt', () => {
   it('clamps to the tour', () => {
     expect(enterAt(t, 9)).toEqual(enterAt(t, 2));
     expect(enterAt(t, -1)).toEqual(enterAt(t, 0));
+  });
+});
+
+describe('readLine (#98)', () => {
+  const TEXT = 'Dải chậu chày trượt qua lồi cầu ngoài khi gối gập.';
+  const SAFETY_MS = readingMs(TEXT) * 2.4 + 4000;
+
+  const setup = ({ voice = true, play = () => Promise.resolve() } = {}) => {
+    const audio = { src: '', onended: null, onerror: null, play: vi.fn(play), pause: vi.fn() };
+    const speaker = {
+      // The stand-in keeps the engine's `end` callback so a test can fire it, or never fire it.
+      onEnd: undefined as (() => void) | undefined,
+      speak: vi.fn((_text: string, onEnd: () => void) => {
+        speaker.onEnd = onEnd;
+        return voice;
+      }),
+      cancel: vi.fn(),
+    };
+    const onDone = vi.fn();
+    const fire = (handler: unknown) => (handler as (() => void) | null)?.();
+    return { audio: audio as LineAudio, speaker, onDone, fire };
+  };
+
+  beforeEach(() => vi.useFakeTimers());
+  afterEach(() => vi.useRealTimers());
+
+  it('calls onDone once when the recorded file ends', async () => {
+    const { audio, speaker, onDone, fire } = setup();
+    readLine(TEXT, 'a.mp3', audio, speaker, onDone);
+    expect(audio.src).toBe('a.mp3');
+    await vi.advanceTimersByTimeAsync(10);
+    fire(audio.onended);
+    await vi.advanceTimersByTimeAsync(SAFETY_MS * 2);
+    expect(onDone).toHaveBeenCalledOnce();
+    expect(speaker.speak).not.toHaveBeenCalled();
+  });
+
+  it("reads the line with the browser's voice when the file errors", async () => {
+    const { audio, speaker, onDone, fire } = setup();
+    readLine(TEXT, 'a.mp3', audio, speaker, onDone);
+    fire(audio.onerror);
+    expect(speaker.speak).toHaveBeenCalledWith(TEXT, expect.any(Function));
+    speaker.onEnd?.();
+    expect(onDone).toHaveBeenCalledOnce();
+  });
+
+  it("reads the line with the browser's voice when play() rejects", async () => {
+    const { audio, speaker, onDone } = setup({ play: () => Promise.reject(new Error('blocked')) });
+    readLine(TEXT, 'a.mp3', audio, speaker, onDone);
+    await vi.advanceTimersByTimeAsync(0);
+    expect(speaker.speak).toHaveBeenCalledOnce();
+    expect(onDone).not.toHaveBeenCalled();
+  });
+
+  it('without a recording or a Vietnamese voice, calls onDone after readingMs', async () => {
+    const { audio, speaker, onDone } = setup({ voice: false });
+    readLine(TEXT, null, audio, speaker, onDone);
+    expect(audio.play).not.toHaveBeenCalled();
+    await vi.advanceTimersByTimeAsync(readingMs(TEXT) - 1);
+    expect(onDone).not.toHaveBeenCalled();
+    await vi.advanceTimersByTimeAsync(1);
+    expect(onDone).toHaveBeenCalledOnce();
+  });
+
+  it('when the engine never fires end, the safety timer calls onDone', async () => {
+    const { audio, speaker, onDone } = setup();
+    readLine(TEXT, null, audio, speaker, onDone);
+    await vi.advanceTimersByTimeAsync(SAFETY_MS - 1);
+    expect(onDone).not.toHaveBeenCalled();
+    await vi.advanceTimersByTimeAsync(1);
+    expect(onDone).toHaveBeenCalledOnce();
+  });
+
+  it('cancel stops a recording: onDone never runs and the audio is paused', async () => {
+    const { audio, speaker, onDone, fire } = setup();
+    const cancel = readLine(TEXT, 'a.mp3', audio, speaker, onDone);
+    cancel();
+    fire(audio.onended);
+    await vi.advanceTimersByTimeAsync(SAFETY_MS * 2);
+    expect(onDone).not.toHaveBeenCalled();
+    expect(audio.pause).toHaveBeenCalled();
+  });
+
+  it('cancel stops the browser voice: onDone never runs and speech is cancelled', async () => {
+    const { audio, speaker, onDone } = setup();
+    const cancel = readLine(TEXT, null, audio, speaker, onDone);
+    cancel();
+    speaker.onEnd?.();
+    await vi.advanceTimersByTimeAsync(SAFETY_MS * 2);
+    expect(onDone).not.toHaveBeenCalled();
+    expect(speaker.cancel).toHaveBeenCalledOnce();
   });
 });

@@ -9,7 +9,14 @@ import {
   voiceGroups,
 } from '../narration';
 import { useSimStore } from '../simStore';
-import { afterLine, enterAt, pickVietnameseVoice, previousStep, readingMs } from '../tour';
+import {
+  afterLine,
+  enterAt,
+  pickVietnameseVoice,
+  previousStep,
+  readLine,
+  type Speaker,
+} from '../tour';
 
 // Captions always show: devices without a Vietnamese voice advance them on a timer (#17).
 // ponytail: v0.3's reading-rate button is left out; add if readers ask.
@@ -24,6 +31,21 @@ const STEP_GAP_MS = 700;
 
 const vietnameseVoice = (): SpeechSynthesisVoice | null =>
   typeof speechSynthesis === 'undefined' ? null : pickVietnameseVoice(speechSynthesis.getVoices());
+
+const browserSpeaker: Speaker = {
+  speak(text, onEnd) {
+    const voice = vietnameseVoice();
+    if (!voice) return false;
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = voice.lang;
+    u.voice = voice;
+    u.onend = onEnd;
+    u.onerror = onEnd;
+    speechSynthesis.speak(u);
+    return true;
+  },
+  cancel: () => speechSynthesis.cancel(),
+};
 
 /**
  * Play step `i` (clamped) from its first line. Moving on to the next step keeps the pose the last
@@ -66,7 +88,7 @@ export function TourPlayer({ tour, slug }: { tour: Tour; slug: string }) {
     return () => document.removeEventListener('visibilitychange', hide);
   }, [on]);
 
-  // Read the current line (its recording, else the browser's voice), then move on. Pausing, stopping or moving re-runs this, and the
+  // Read the current line, then move on. Pausing, stopping or moving re-runs this, and the
   // cleanup silences the old line.
   useEffect(() => {
     if (step === undefined || line === undefined || status !== 'playing') return;
@@ -80,65 +102,21 @@ export function TourPlayer({ tour, slug }: { tour: Tour; slug: string }) {
     }
 
     const next = afterLine(tour, { step, line });
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    let finished = false;
     const move = () => {
       const s = useSimStore.getState();
       if (next === 'end') s.setTourStatus('ended');
       else if (next.step === step) s.setTourLine(next.line);
       else goToStep(tour, next.step);
     };
-    const done = () => {
-      if (finished) return;
-      finished = true;
-      clearTimeout(timer);
-      const gap = next !== 'end' && next.step !== step ? LINE_GAP_MS + STEP_GAP_MS : LINE_GAP_MS;
-      timer = setTimeout(move, gap);
-    };
-
-    let speaking = false;
-    let fellBack = false;
-    const readWithBrowser = () => {
-      if (finished || fellBack) return;
-      fellBack = true;
-      clearTimeout(timer);
-      const voice = vietnameseVoice();
-      if (voice) {
-        speaking = true;
-        const u = new SpeechSynthesisUtterance(text.text);
-        u.lang = voice.lang;
-        u.voice = voice;
-        u.onend = done;
-        u.onerror = done;
-        speechSynthesis.speak(u);
-        // Some engines never fire `end` (v0.3 safety timer).
-        timer = setTimeout(done, readingMs(text.text) * 2.4 + 4000);
-      } else {
-        timer = setTimeout(done, readingMs(text.text));
-      }
-    };
-
+    const gap = next !== 'end' && next.step !== step ? LINE_GAP_MS + STEP_GAP_MS : LINE_GAP_MS;
+    let timer: ReturnType<typeof setTimeout> | undefined;
     const url = audioUrl(slug, manifest, voiceId, text.id);
-    const audio = url ? audioPlayer() : null;
-    if (audio && url) {
-      // A missing or broken file reads the line with the browser's voice; the tour goes on.
-      audio.onended = done;
-      audio.onerror = readWithBrowser;
-      audio.src = url;
-      audio.play().catch(readWithBrowser);
-      timer = setTimeout(done, readingMs(text.text) * 2.4 + 4000);
-    } else {
-      readWithBrowser();
-    }
+    const cancel = readLine(text.text, url, audioPlayer(), browserSpeaker, () => {
+      timer = setTimeout(move, gap);
+    });
     return () => {
-      finished = true;
+      cancel();
       clearTimeout(timer);
-      if (audio) {
-        audio.onended = null;
-        audio.onerror = null;
-        audio.pause();
-      }
-      if (speaking) speechSynthesis.cancel();
     };
   }, [tour, slug, step, line, status, voiceId, manifest]);
 

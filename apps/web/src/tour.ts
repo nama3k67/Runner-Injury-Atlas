@@ -43,6 +43,71 @@ export const pickVietnameseVoice = <V extends Voice>(voices: readonly V[]): V | 
 /** How long a caption stays up when no voice reads it. */
 export const readingMs = (text: string): number => Math.max(2200, text.length * 68);
 
+/** The parts of the audio element a line uses; the app passes its one shared player. */
+export type LineAudio = Pick<HTMLAudioElement, 'src' | 'onended' | 'onerror' | 'play' | 'pause'>;
+
+/** The browser's speech engine, reduced to what a line needs. */
+export interface Speaker {
+  /** Read `text` in a Vietnamese voice; `onEnd` runs when it ends or fails. False: no such voice. */
+  speak(text: string, onEnd: () => void): boolean;
+  cancel(): void;
+}
+
+/** Some engines never fire `end`: move on after this long anyway (v0.3 safety timer). */
+const safetyMs = (text: string) => readingMs(text) * 2.4 + 4000;
+
+/**
+ * Read one tour line: its recorded file when there is one; the browser's voice when there is
+ * none or it fails; a timed caption when there is no Vietnamese voice either. Calls `onDone`
+ * once. The returned cancel silences the line, and `onDone` is then never called.
+ */
+export const readLine = (
+  text: string,
+  url: string | null,
+  audio: LineAudio,
+  speaker: Speaker,
+  onDone: () => void,
+): (() => void) => {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  let finished = false;
+  let speaking = false;
+  let fellBack = false;
+  const done = () => {
+    if (finished) return;
+    finished = true;
+    clearTimeout(timer);
+    onDone();
+  };
+  const readWithBrowser = () => {
+    if (finished || fellBack) return;
+    fellBack = true;
+    clearTimeout(timer);
+    speaking = speaker.speak(text, done);
+    timer = setTimeout(done, speaking ? safetyMs(text) : readingMs(text));
+  };
+
+  if (url) {
+    // A missing or broken file reads the line with the browser's voice; the tour goes on.
+    audio.onended = done;
+    audio.onerror = readWithBrowser;
+    audio.src = url;
+    audio.play().catch(readWithBrowser);
+    timer = setTimeout(done, safetyMs(text));
+  } else {
+    readWithBrowser();
+  }
+  return () => {
+    finished = true;
+    clearTimeout(timer);
+    if (url) {
+      audio.onended = null;
+      audio.onerror = null;
+      audio.pause();
+    }
+    if (speaking) speaker.cancel();
+  };
+};
+
 export interface Tween {
   from: number;
   to: number;
