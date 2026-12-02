@@ -1,9 +1,13 @@
-import type { Sections, Term } from '@atlas/content-schema';
-import { Inline } from './RichText';
-import { Fold } from './Sections';
+import type { Myths, Rehab, Sections, Source, Term } from '@atlas/content-schema';
+import { SECTION } from '../sections';
+import { Fold } from './Fold';
+import { Inline, RichText } from './RichText';
 import { ShowIn3D } from './ShowIn3D';
 
-/** The injury's long-form sections, in v0.3 order: mechanism, causes, symptoms, clinical tests. */
+/**
+ * The injury's long-form sections, all collapsed (#76). `LongForm` renders the four from
+ * sections.json in v0.3 order: mechanism, causes, symptoms, clinical tests. The rest follow.
+ */
 export function LongForm({
   sections,
   terms,
@@ -18,7 +22,7 @@ export function LongForm({
 
   return (
     <>
-      <Fold id="co-che" title={mechanism.title}>
+      <Fold id={SECTION.mechanism.id} title={mechanism.title}>
         {mechanism.intro && (
           <p className="intro">
             <Inline text={mechanism.intro} />
@@ -54,7 +58,7 @@ export function LongForm({
         </div>
       </Fold>
 
-      <Fold id="nguyen-nhan" title={causes.title}>
+      <Fold id={SECTION.causes.id} title={causes.title}>
         <p className="intro">
           <Inline text={causes.intro} />
         </p>
@@ -70,7 +74,7 @@ export function LongForm({
         </ul>
       </Fold>
 
-      <Fold id="trieu-chung" title={symptoms.title}>
+      <Fold id={SECTION.symptoms.id} title={symptoms.title}>
         <div className="card">
           <h3>Dấu hiệu điển hình</h3>
           <ul>
@@ -106,7 +110,7 @@ export function LongForm({
         )}
       </Fold>
 
-      <Fold id="test" title={tests.title}>
+      <Fold id={SECTION.tests.id} title={tests.title}>
         <p className="intro">
           <Inline text={tests.intro} />
         </p>
@@ -136,24 +140,92 @@ export function LongForm({
   );
 }
 
-/** When to see a doctor: always open, right under the 3D scene (#106, #114). */
-export function RedFlags({ symptoms }: { symptoms: Sections['symptoms'] }) {
+/** Rehab phases, each with what to do, what to avoid and the gate to the next phase. */
+export function RehabPhases({ rehab }: { rehab: Rehab }) {
   return (
-    <section className="red-flags card" aria-labelledby="red-flags">
-      <h2 id="red-flags">Khi nào cần đi khám</h2>
-      {symptoms.redFlags.length > 0 && (
-        <ul>
-          {symptoms.redFlags.map((t) => (
-            <li key={t}>
-              <Inline text={t} />
-            </li>
-          ))}
-        </ul>
-      )}
-      <p className="flag">
-        <strong>Gặp chuyên gia: </strong>
-        <Inline text={symptoms.seeExpert} />
-      </p>
-    </section>
+    <Fold id={SECTION.rehab.id} title="Phục hồi theo giai đoạn">
+      <ol className="phases">
+        {rehab.phases.map((phase) => (
+          <li key={phase.id} className="card">
+            <h3>
+              {phase.label} · {phase.title}
+            </h3>
+            <p>{phase.goal}</p>
+            <h4>Nên làm</h4>
+            <ul>
+              {phase.do.map((item) => (
+                <li key={item}>
+                  <Inline text={item} />
+                </li>
+              ))}
+            </ul>
+            <h4>Tránh</h4>
+            <ul>
+              {phase.avoid.map((item) => (
+                <li key={item}>
+                  <Inline text={item} />
+                </li>
+              ))}
+            </ul>
+            <p className="gate">
+              Tiêu chí chuyển giai đoạn: <Inline text={phase.gate} />
+            </p>
+          </li>
+        ))}
+      </ol>
+    </Fold>
+  );
+}
+
+export function MythList({ myths }: { myths: Myths }) {
+  return (
+    <Fold id={SECTION.myths.id} title="Hiểu lầm phổ biến">
+      <dl className="myths">
+        {myths.map((m) => (
+          <div key={m.id} className="card">
+            <dt>“{m.myth}”</dt>
+            <dd>
+              <Inline text={m.fact} />
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </Fold>
+  );
+}
+
+/** The dictionary: each term this injury uses, its role here, and a button to show it in 3D. */
+export function TermList({ terms, slug }: { terms: readonly Term[]; slug: string }) {
+  return (
+    <Fold id={SECTION.terms.id} title="Từ điển">
+      <ul className="cards">
+        {terms.map((term) => (
+          <li key={term.id} id={`term-${term.id}`} className="card">
+            <h3>{term.vi}</h3>
+            <p className="en">{term.en}</p>
+            <RichText text={term.body} />
+            <p className="role">
+              <strong>Vai trò: </strong>
+              <Inline text={term.injuries[slug]?.role ?? ''} />
+            </p>
+            <ShowIn3D term={term.id} hint={term.injuries[slug]?.scene} />
+          </li>
+        ))}
+      </ul>
+    </Fold>
+  );
+}
+
+export function SourceList({ sources }: { sources: readonly Source[] }) {
+  return (
+    <Fold id={SECTION.sources.id} title="Nguồn tham khảo">
+      <ol className="sources">
+        {sources.map((s) => (
+          <li key={s.id} id={s.id}>
+            {s.citation} <a href={s.url}>Liên kết</a>
+          </li>
+        ))}
+      </ol>
+    </Fold>
   );
 }

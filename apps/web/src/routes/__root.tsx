@@ -8,7 +8,7 @@ import {
   useMatch,
 } from '@tanstack/react-router';
 import type { ReactNode } from 'react';
-import { SectionMenu } from '../components/Sections';
+import { SectionMenu } from '../components/SectionMenu';
 import appCss from '../styles.css?url';
 
 export const Route = createRootRoute({
