@@ -1,6 +1,6 @@
 # 17. A content model for more than one injury
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-02
 
 ## Context
