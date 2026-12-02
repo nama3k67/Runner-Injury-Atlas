@@ -225,7 +225,72 @@ export function validateContent(content: Content): ValidationReport {
     if (!noted.has(s.id))
       warnings.push({ file: 'sources.json', message: `${s.id} has no evidence note` });
   }
+
+  // A published claim cites only sources whose evidence note the maintainer has
+  // checked (ADR 0017, decision 7). Drafts get a warning; published injuries fail.
+  const checked = new Set(content.evidence.filter((n) => n.checked).map((n) => n.source));
+  for (const bundle of content.injuries) {
+    const { slug, status } = bundle.injury;
+    const termRoles = content.terms.flatMap((t) => {
+      const link = t.injuries[slug];
+      return link ? [[`terms/${t.id}.json injuries.${slug}.role`, link.role] as const] : [];
+    });
+    const found = [
+      ...injuryCitations(bundle),
+      ...termRoles.flatMap(([w, text]) => sourceRefs(text).map((r) => [w, r] as const)),
+    ];
+    const firstAt = new Map<string, { where: string; count: number }>();
+    for (const [where, ref] of found) {
+      const seen = firstAt.get(ref);
+      if (seen) seen.count++;
+      else firstAt.set(ref, { where, count: 1 });
+    }
+    for (const [ref, { where, count }] of firstAt) {
+      if (checked.has(ref)) continue;
+      const times = count === 1 ? 'once' : `${count} times`;
+      const issue = {
+        file: `injuries/${slug}`,
+        message: `cites ${ref} (${times}, first at ${where}), which has no checked evidence note`,
+      };
+      if (status === 'published') errors.push(issue);
+      else warnings.push(issue);
+    }
+  }
   return { errors, warnings };
+}
+
+const SOURCE_FIELD = /^(source|sources|summarySources)$/;
+
+/**
+ * Every source an injury's own files cite, as [where, source id]: [^rN] in any
+ * string, and the ids in source fields. Walks the whole bundle, so a field added
+ * later is covered without changing this function.
+ */
+export function injuryCitations(bundle: Content['injuries'][number]): [string, string][] {
+  const out: [string, string][] = [];
+  const files = {
+    'injury.json': bundle.injury,
+    'rehab.json': bundle.rehab,
+    'myths.json': bundle.myths,
+    'tour.json': bundle.tour,
+    'simulation.json': bundle.simulation,
+    'sections.json': bundle.sections,
+  };
+  const walk = (file: string, path: string, value: unknown, key: string): void => {
+    if (typeof value === 'string') {
+      const where = `${file} ${path}`;
+      if (SOURCE_FIELD.test(key) && /^r\d+$/.test(value)) out.push([where, value]);
+      for (const ref of sourceRefs(value)) out.push([where, ref]);
+    } else if (Array.isArray(value)) {
+      value.forEach((v, i) => {
+        walk(file, path ? `${path}.${i}` : String(i), v, key);
+      });
+    } else if (value && typeof value === 'object') {
+      for (const [k, v] of Object.entries(value)) walk(file, path ? `${path}.${k}` : k, v, k);
+    }
+  };
+  for (const [file, value] of Object.entries(files)) walk(file, '', value, '');
+  return out;
 }
 
 /** sha256 of a tour line's text, UTF-8 with no normalisation, as tools/narration computes it. */

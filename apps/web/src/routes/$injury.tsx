@@ -1,12 +1,11 @@
 import { createFileRoute, notFound } from '@tanstack/react-router';
 import { FeedbackForm } from '../components/FeedbackForm';
-import { LongForm, RedFlags } from '../components/LongForm';
+import { LongForm, MythList, RehabPhases, SourceList, TermList } from '../components/LongForm';
+import { RedFlags } from '../components/RedFlags';
 import { ReviewBadge } from '../components/ReviewBadge';
-import { Inline, RichText } from '../components/RichText';
-import { Fold } from '../components/Sections';
-import { ShowIn3D } from '../components/ShowIn3D';
 import { Simulation } from '../components/Simulation';
 import { content, findInjury, termsFor } from '../content';
+import { SECTION } from '../sections';
 
 export const Route = createFileRoute('/$injury')({
   loader: ({ params }) => {
@@ -36,8 +35,8 @@ function InjuryPage() {
       <p className="lead">{injury.summary}</p>
       <ReviewBadge injurySlug={slug} contentHash={contentHash} />
 
-      <section aria-labelledby="sim">
-        <h2 id="sim">Mô phỏng 3D</h2>
+      <section aria-labelledby={SECTION.sim.id}>
+        <h2 id={SECTION.sim.id}>Mô phỏng 3D</h2>
         <Simulation
           sim={simulation}
           tour={tour}
@@ -49,83 +48,16 @@ function InjuryPage() {
       <RedFlags symptoms={sections.symptoms} />
 
       <LongForm sections={sections} terms={terms} slug={slug} />
+      <RehabPhases rehab={rehab} />
+      <MythList myths={myths} />
+      <TermList terms={terms} slug={slug} />
 
-      <Fold id="rehab" title="Phục hồi theo giai đoạn">
-        <ol className="phases">
-          {rehab.phases.map((phase) => (
-            <li key={phase.id} className="card">
-              <h3>
-                {phase.label} · {phase.title}
-              </h3>
-              <p>{phase.goal}</p>
-              <h4>Nên làm</h4>
-              <ul>
-                {phase.do.map((item) => (
-                  <li key={item}>
-                    <Inline text={item} />
-                  </li>
-                ))}
-              </ul>
-              <h4>Tránh</h4>
-              <ul>
-                {phase.avoid.map((item) => (
-                  <li key={item}>
-                    <Inline text={item} />
-                  </li>
-                ))}
-              </ul>
-              <p className="gate">
-                Tiêu chí chuyển giai đoạn: <Inline text={phase.gate} />
-              </p>
-            </li>
-          ))}
-        </ol>
-      </Fold>
-
-      <Fold id="myths" title="Hiểu lầm phổ biến">
-        <dl className="myths">
-          {myths.map((m) => (
-            <div key={m.id} className="card">
-              <dt>“{m.myth}”</dt>
-              <dd>
-                <Inline text={m.fact} />
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </Fold>
-
-      <Fold id="terms" title="Từ điển">
-        <ul className="cards">
-          {terms.map((term) => (
-            <li key={term.id} id={`term-${term.id}`} className="card">
-              <h3>{term.vi}</h3>
-              <p className="en">{term.en}</p>
-              <RichText text={term.body} />
-              <p className="role">
-                <strong>Vai trò: </strong>
-                <Inline text={term.injuries[slug]?.role ?? ''} />
-              </p>
-              <ShowIn3D term={term.id} hint={term.injuries[slug]?.scene} />
-            </li>
-          ))}
-        </ul>
-      </Fold>
-
-      <section aria-labelledby="feedback">
-        <h2 id="feedback">Góp ý nội dung</h2>
+      <section aria-labelledby={SECTION.feedback.id}>
+        <h2 id={SECTION.feedback.id}>Góp ý nội dung</h2>
         <FeedbackForm injurySlug={slug} />
       </section>
 
-      <Fold id="sources" title="Nguồn tham khảo">
-        <ol className="sources">
-          {content.sources.map((s) => (
-            <li key={s.id} id={s.id}>
-              {s.citation} <a href={s.url}>Liên kết</a>
-            </li>
-          ))}
-        </ol>
-      </Fold>
+      <SourceList sources={content.sources} />
     </main>
   );
 }

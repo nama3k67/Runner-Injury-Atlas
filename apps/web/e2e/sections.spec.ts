@@ -91,6 +91,25 @@ test.describe('collapsed sections', () => {
     await menu.getByRole('link', { name: 'Nguồn' }).click();
     await expect(fold(page, 'sources')).toHaveAttribute('open');
   });
+
+  test('every menu link has a target on the page, and following it shows the target (#95)', async ({
+    page,
+  }) => {
+    await open(page);
+    const menu = page.getByRole('navigation', { name: 'Mục lục' });
+    const hrefs = await menu
+      .getByRole('link')
+      .evaluateAll((as) => as.map((a) => a.getAttribute('href') ?? ''));
+    expect(hrefs.length).toBeGreaterThan(0);
+    for (const href of hrefs) {
+      expect(href).toMatch(/^#[\w-]+$/);
+      const target = page.locator(href);
+      await expect(target, href).toHaveCount(1);
+      await menu.locator(`a[href="${href}"]`).click();
+      await expect(target, href).toBeVisible();
+      await expect(target, href).toBeInViewport();
+    }
+  });
 });
 
 test.describe('when to see a doctor (#106, #114)', () => {

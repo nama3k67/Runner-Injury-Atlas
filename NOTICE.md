@@ -11,14 +11,15 @@ The anatomical meshes in `apps/web/public/anatomy/leg-right.glb` and the model e
   <https://github.com/Kevin-Mattheus-Moerman/BodyParts3D>
 - Reference: Mitsuhashi N, et al. _BodyParts3D: 3D structure database for anatomical
   concepts._ Nucleic Acids Res. 2009;37:D782–5.
-- Changes made: 27 structures of the right lower limb and pelvis selected; meshes decimated;
+- Changes made: 29 structures of the right lower limb and pelvis selected; meshes decimated;
   coordinates converted to centimetres, Y up, origin at the knee flexion axis; landmark
-  metadata computed (hip centre, knee axis, lateral epicondyle, Gerdy's tubercle). See
-  `tools/anatomy-pipeline/`.
+  metadata computed (hip centre, knee axis, lateral epicondyle, Gerdy's tubercle, patella
+  poles, tibial tuberosity, trochlear groove). See `tools/anatomy-pipeline/`.
 - The derived meshes and metadata are shared under the same licence (CC BY-SA 2.1 Japan).
 
-The fat pad, Kaplan fibres and compression arrows shown in the simulation are **not** part
-of BodyParts3D. They are illustrative shapes added by this project.
+The fat pad, Kaplan fibres, compression arrows, and the patellar and quadriceps tendons shown
+in the simulation are **not** part of BodyParts3D. They are illustrative shapes added by this
+project.
 
 ## Fonts
 

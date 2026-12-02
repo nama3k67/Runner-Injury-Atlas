@@ -10,9 +10,13 @@ const node = (
 ): Pickable => ({ userData, parent, visible });
 
 describe('PART_TERM', () => {
-  it('maps every anatomy part to a term that exists in content', () => {
+  it('maps every part an injury shows to a term that exists in content', () => {
     const termIds = new Set(content.terms.map((t) => t.id));
-    for (const part of Object.keys(meta.parts)) {
+    // The GLB also holds parts for injuries not written yet (vm, vi for #124); a part needs
+    // its term once an injury lists it in `structures`.
+    const shown = new Set(content.injuries.flatMap((b) => b.injury.structures));
+    for (const part of shown) {
+      expect(meta.parts, part).toHaveProperty(part);
       const term = PART_TERM[part];
       expect(term, part).toBeDefined();
       expect(termIds.has(term ?? ''), `${part} -> ${term}`).toBe(true);

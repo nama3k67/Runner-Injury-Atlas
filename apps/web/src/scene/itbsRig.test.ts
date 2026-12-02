@@ -2,7 +2,7 @@ import { fitDistance } from '@atlas/sim';
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import meta from '../../public/anatomy/leg-right.meta.json';
-import { buildItbsRig, CAMERA_PRESETS, cameraPose } from './itbsRig';
+import { buildItbsRig, CAMERA_PRESETS, cameraPose, ITBS_PARTS } from './itbsRig';
 import { LABELS } from './labels';
 
 const params = { peakDeg: 25, widthDeg: 7.5, baseline: 0.55, hipDropGain: 0.45, hipDropMaxDeg: 10 };
@@ -35,6 +35,23 @@ function shown(o: THREE.Object3D | undefined): boolean {
 }
 
 const ALL_ON = { bone: true, muscle: true, itb: true, fat: true };
+
+describe('buildItbsRig parts', () => {
+  it('skins exactly the ITBS parts, leaving parts for other injuries out', () => {
+    const gltf = fakeGltf();
+    const vm = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1));
+    vm.name = 'vm';
+    gltf.add(vm);
+    const rig = buildItbsRig(gltf, params);
+    expect(rig.root.getObjectByName('vm')).toBeUndefined();
+    expect(rig.root.getObjectByName('vl')).toBeDefined();
+    rig.dispose();
+  });
+
+  it('lists only parts that the anatomy GLB has', () => {
+    for (const part of ITBS_PARTS) expect(meta.parts, part).toHaveProperty(part);
+  });
+});
 
 describe('buildItbsRig layers', () => {
   it('hides exactly the meshes of the layers that are off', () => {

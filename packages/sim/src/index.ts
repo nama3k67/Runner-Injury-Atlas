@@ -419,3 +419,33 @@ export function bestVertex(pos: ArrayLike<number>, score: (v: Vec3) => number): 
   }
   return best;
 }
+
+/** A straight band between two points, drawn as a capsule. */
+export interface Band3 {
+  from: Vec3;
+  to: Vec3;
+  /** Half the band's thickness in cm. Illustrative. */
+  radius: number;
+}
+
+export interface PatellofemoralLandmarks {
+  patellaBase: Vec3;
+  patellaApex: Vec3;
+  tibialTuberosity: Vec3;
+  quadTendonTop: Vec3;
+}
+
+/**
+ * Where to draw the patellar and quadriceps tendons. BodyParts3D has neither as a
+ * structure of its own, so they are illustrations placed from pipeline landmarks
+ * (ADR 0003, ADR 0017). The radius is a drawing choice, not anatomy.
+ */
+export function tendonBands(
+  l: PatellofemoralLandmarks,
+  radius = 0.5,
+): { patellar: Band3; quadriceps: Band3 } {
+  return {
+    patellar: { from: l.patellaApex, to: l.tibialTuberosity, radius },
+    quadriceps: { from: l.quadTendonTop, to: l.patellaBase, radius: radius * 1.2 },
+  };
+}

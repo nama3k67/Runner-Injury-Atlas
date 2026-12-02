@@ -1,25 +1,13 @@
 import type { Simulation } from '@atlas/content-schema';
 import { type GaitKeyframe, gaitAngle, touchdownVerdict } from '@atlas/sim';
-import { type RunMode, useSimStore } from '../simStore';
+import { RUN_MODE_UI } from '../runModes';
+import { useSimStore } from '../simStore';
 import { Inline } from './RichText';
 
 type Gait = Simulation['gait'];
 type GaitMode = keyof Gait;
 
-// Labels and colours from legacy v0.3.
-export const RUN_MODES: readonly { mode: RunMode; label: string }[] = [
-  { mode: 'manual', label: 'Tay' },
-  { mode: 'flat', label: 'Đường phẳng' },
-  { mode: 'down', label: 'Xuống dốc' },
-  { mode: 'fast', label: 'Chạy nhanh' },
-];
-const COLOUR: Readonly<Record<GaitMode, string>> = {
-  flat: '#7cc4f5',
-  down: '#f5a524',
-  fast: '#34d399',
-};
 const GAIT_MODES = ['flat', 'down', 'fast'] as const satisfies readonly GaitMode[];
-const label = (m: RunMode) => RUN_MODES.find((r) => r.mode === m)?.label ?? m;
 const WHERE: Readonly<Record<ReturnType<typeof touchdownVerdict>['where'], string>> = {
   below: 'duỗi hơn vùng ép',
   in: 'trong vùng ép',
@@ -59,7 +47,7 @@ export function GaitChart({ sim }: { sim: Simulation }) {
         <span className="note">{sim.note}</span>
       </figcaption>
       <p className={`gait-verdict ${verdict.where}`} data-testid="gait-verdict">
-        {label(shown)} — tiếp đất ~{verdict.deg}°: {WHERE[verdict.where]}
+        {RUN_MODE_UI[shown].label} — tiếp đất ~{verdict.deg}°: {WHERE[verdict.where]}
       </p>
       <div className="gait-legend">
         <fieldset aria-label="Đường cong trên biểu đồ">
@@ -75,8 +63,8 @@ export function GaitChart({ sim }: { sim: Simulation }) {
                 setMode(m);
               }}
             >
-              <i style={{ background: COLOUR[m] }} aria-hidden />
-              {label(m)}
+              <i style={{ background: RUN_MODE_UI[m].colour }} aria-hidden />
+              {RUN_MODE_UI[m].label}
             </button>
           ))}
         </fieldset>
@@ -90,7 +78,7 @@ export function GaitChart({ sim }: { sim: Simulation }) {
           viewBox="0 0 100 100"
           preserveAspectRatio="none"
           role="img"
-          aria-label={`Góc gối theo chu kỳ bước chạy của ba chế độ chạy. Đang tô đậm: ${label(shown)}. Vùng ép tô đỏ trong pha chạm đất.`}
+          aria-label={`Góc gối theo chu kỳ bước chạy của ba chế độ chạy. Đang tô đậm: ${RUN_MODE_UI[shown].label}. Vùng ép tô đỏ trong pha chạm đất.`}
         >
           <rect
             x={X(0)}
@@ -128,7 +116,7 @@ export function GaitChart({ sim }: { sim: Simulation }) {
               <g
                 key={m}
                 fill="none"
-                stroke={COLOUR[m]}
+                stroke={RUN_MODE_UI[m].colour}
                 strokeWidth={on ? 3 : 1.2}
                 opacity={on ? 1 : 0.3}
               >
@@ -164,7 +152,11 @@ export function GaitChart({ sim }: { sim: Simulation }) {
         <i
           className="gait-dot"
           data-testid="gait-touchdown"
-          style={{ left: pct(X(0)), top: pct(Y(verdict.deg)), background: COLOUR[shown] }}
+          style={{
+            left: pct(X(0)),
+            top: pct(Y(verdict.deg)),
+            background: RUN_MODE_UI[shown].colour,
+          }}
         />
         {mode !== 'manual' && <CurrentPoint />}
       </div>
