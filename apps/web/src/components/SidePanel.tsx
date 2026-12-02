@@ -1,8 +1,8 @@
 import type { Simulation as SimulationContent, Term, Tour } from '@atlas/content-schema';
 import { bandIndex, compression } from '@atlas/sim';
 import { type CSSProperties, memo, type ReactNode, useEffect, useState } from 'react';
-import { type RunMode, useSimStore } from '../simStore';
-import { RUN_MODES } from './GaitChart';
+import { RUN_MODE_UI, RUN_MODES } from '../runModes';
+import { useSimStore } from '../simStore';
 import { Popover } from './Popover';
 import { Inline } from './RichText';
 import type { Props } from './Simulation';
@@ -122,16 +122,16 @@ function Controls({ sim, tour, slug }: { sim: SimulationContent; tour: Tour; slu
         <legend>Chế độ chạy</legend>
         {RUN_MODES.map((m) => (
           <button
-            key={m.mode}
+            key={m}
             type="button"
             className="btn"
-            aria-pressed={mode === m.mode}
+            aria-pressed={mode === m}
             onClick={() => {
               userPause('knee');
-              setMode(m.mode);
+              setMode(m);
             }}
           >
-            {m.label}
+            {RUN_MODE_UI[m].label}
           </button>
         ))}
       </fieldset>
@@ -165,13 +165,6 @@ function Controls({ sim, tour, slug }: { sim: SimulationContent; tour: Tour; slu
   );
 }
 
-// Run-mode names in the guidance, from v0.3.
-const RUN_NAME: Readonly<Record<Exclude<RunMode, 'manual'>, string>> = {
-  flat: 'đường phẳng, pace dễ',
-  down: 'xuống dốc',
-  fast: 'chạy nhanh',
-};
-
 /**
  * v0.3's insight box (#89): what happens at the current knee angle, or how to read a run mode
  * while one plays. The selector returns the band, not the angle, so the text (and the screen
@@ -191,8 +184,8 @@ const Insight = memo(function Insight({ sim }: { sim: SimulationContent }) {
     body = (
       <>
         <p>
-          <strong>Đang mô phỏng: {RUN_NAME[view]}.</strong> Theo dõi biểu đồ bên dưới: chấm trắng là
-          góc gối hiện tại, dải đỏ là vùng ép {minDeg}–{maxDeg}°. Hãy để ý{' '}
+          <strong>Đang mô phỏng: {RUN_MODE_UI[view].name}.</strong> Theo dõi biểu đồ bên dưới: chấm
+          trắng là góc gối hiện tại, dải đỏ là vùng ép {minDeg}–{maxDeg}°. Hãy để ý{' '}
           <strong>lúc tiếp đất</strong> (đầu chu kỳ) gối đang ở đâu so với vùng ép.
         </p>
         <p>
