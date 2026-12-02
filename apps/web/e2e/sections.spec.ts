@@ -19,6 +19,7 @@ const RED_FLAGS = 'Khi nào cần đi khám';
 
 /** Every collapsible section, by the id of its heading. */
 const FOLDED = [
+  'red-flags',
   'co-che',
   'nguyen-nhan',
   'trieu-chung',
@@ -112,22 +113,22 @@ test.describe('collapsed sections', () => {
   });
 });
 
-test.describe('when to see a doctor (#106, #114)', () => {
+test.describe('when to see a doctor (#106, #114, #131)', () => {
   test.slow();
 
   for (const viewport of [
     { width: 1280, height: 800 },
     { width: 375, height: 812 },
   ]) {
-    test(`is open under the 3D scene, before the long-form sections, at ${viewport.width} px`, async ({
+    test(`sits under the 3D scene, before the long-form sections, at ${viewport.width} px`, async ({
       page,
     }) => {
       await page.setViewportSize(viewport);
       await open(page);
       const region = page.getByRole('region', { name: RED_FLAGS });
-      await expect(region.getByRole('listitem')).toHaveCount(sections.symptoms.redFlags.length);
-      await expect(region.getByRole('listitem').first()).toBeVisible();
-      await expect(region.locator('details')).toHaveCount(0);
+      // Closed by default: its items are in the DOM but hidden from the accessibility tree.
+      await expect(region.locator('li')).toHaveCount(sections.symptoms.redFlags.length);
+      await expect(fold(page, 'red-flags')).not.toHaveAttribute('open');
       const top = async (selector: string) =>
         (await page.locator(selector).first().boundingBox())?.y ?? Number.NaN;
       expect(await top('#red-flags')).toBeGreaterThan(await top('[data-testid="sim-stage"]'));
@@ -146,12 +147,16 @@ test.describe('when to see a doctor (#106, #114)', () => {
     page,
   }) => {
     await open(page, '#red-flags');
+    await expect(fold(page, 'red-flags')).toHaveAttribute('open');
     await expect(page.locator('#red-flags')).toBeInViewport();
+    await page.getByRole('heading', { level: 2, name: RED_FLAGS }).click();
+    await expect(fold(page, 'red-flags')).not.toHaveAttribute('open');
     const menu = page.getByRole('navigation', { name: 'Mục lục' });
     await expect(menu.getByRole('link').nth(0)).toHaveText('Mô phỏng 3D');
     await expect(menu.getByRole('link').nth(1)).toHaveText('Đi khám');
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     await menu.getByRole('link', { name: 'Đi khám' }).click();
+    await expect(fold(page, 'red-flags')).toHaveAttribute('open');
     await expect(page.locator('#red-flags')).toBeInViewport();
   });
 });
@@ -165,10 +170,11 @@ test.describe('without JavaScript', () => {
     await expect(page.locator('.phases > li').first()).toBeVisible();
   });
 
-  test('the red flags are in the prerendered HTML and readable', async ({ page }) => {
+  test('the red flags are in the prerendered HTML and open by click', async ({ page }) => {
     await page.goto('/itbs');
-    const items = page.getByRole('region', { name: RED_FLAGS }).getByRole('listitem');
+    const items = page.getByRole('region', { name: RED_FLAGS }).locator('li');
     await expect(items).toHaveCount(sections.symptoms.redFlags.length);
+    await page.getByRole('heading', { level: 2, name: RED_FLAGS }).click();
     await expect(items.first()).toBeVisible();
   });
 });

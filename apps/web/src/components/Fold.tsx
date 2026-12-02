@@ -7,14 +7,16 @@ import type { ReactNode } from 'react';
 export function Fold({
   id,
   title,
+  className,
   children,
 }: {
   id: string;
   title: ReactNode;
+  className?: string;
   children: ReactNode;
 }) {
   return (
-    <section aria-labelledby={id}>
+    <section aria-labelledby={id} className={className}>
       <details className="fold">
         <summary>
           <h2 id={id}>{title}</h2>
