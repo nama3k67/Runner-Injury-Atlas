@@ -1,43 +1,5 @@
-import { type ReactNode, useEffect } from 'react';
-
-/**
- * A long-form section that starts closed (#76). Native <details>: it opens without JavaScript,
- * is announced as expanded or collapsed, and the content stays in the prerendered HTML.
- */
-export function Fold({
-  id,
-  title,
-  children,
-}: {
-  id: string;
-  title: ReactNode;
-  children: ReactNode;
-}) {
-  return (
-    <section aria-labelledby={id}>
-      <details className="fold">
-        <summary>
-          <h2 id={id}>{title}</h2>
-        </summary>
-        {children}
-      </details>
-    </section>
-  );
-}
-
-const MENU = [
-  ['sim', 'Mô phỏng 3D'],
-  ['red-flags', 'Đi khám'],
-  ['co-che', 'Cơ chế'],
-  ['nguyen-nhan', 'Nguyên nhân'],
-  ['trieu-chung', 'Triệu chứng'],
-  ['test', 'Bài test'],
-  ['rehab', 'Phục hồi'],
-  ['myths', 'Hiểu lầm'],
-  ['terms', 'Từ điển'],
-  ['feedback', 'Góp ý'],
-  ['sources', 'Nguồn'],
-] as const;
+import { useEffect } from 'react';
+import { SECTION } from '../sections';
 
 /** Open every <details> around the element with this id, so a link can land inside a closed section. */
 const reveal = (id: string): HTMLElement | null => {
@@ -72,7 +34,7 @@ export function SectionMenu() {
 
   return (
     <nav className="toc" aria-label="Mục lục">
-      {MENU.map(([id, label]) => (
+      {Object.values(SECTION).map(({ id, label }) => (
         <a key={id} href={`#${id}`}>
           {label}
         </a>
