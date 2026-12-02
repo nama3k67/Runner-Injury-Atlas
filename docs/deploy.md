@@ -68,5 +68,7 @@ After a dashboard rollback, `main` and production differ until the next deploy. 
   `production` environment.
 - **Migrate:** check `DATABASE_URL`. It is the direct Neon connection, not the pooler. The API
   keeps running the previous version.
+- **Deploy this commit on Render:** the step needs the secret `RENDER_DEPLOY_HOOK_URL` in the
+  `production` environment (Render → API service → Settings → Deploy Hook).
 - **Wait for Render:** the run fails after 10 minutes. Read the deploy log in Render. The
   previous version keeps serving until a new one is healthy.
