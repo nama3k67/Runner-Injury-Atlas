@@ -22,6 +22,8 @@ paths:
   limits. Read it before citing the source. Draft a note only from the source itself, always
   with `"checked": false`; checking is the maintainer's, and the guard hook blocks it. Never commit
   the paper itself (copyright); `.gitignore` keeps everything but JSON out of that folder.
+- A published injury may cite only sources whose evidence note is `"checked": true`;
+  `pnpm validate:content` warns for drafts and fails for published injuries (ADR 0017).
 - After a content change, run the `content-auditor` subagent on the changed files.
 - Content is Vietnamese. Use the term ids in `content/terms/` instead of new wording for the
   same structure.
