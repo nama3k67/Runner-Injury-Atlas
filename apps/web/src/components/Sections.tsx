@@ -26,8 +26,8 @@ export function Fold({
 }
 
 const MENU = [
-  ['red-flags', 'Đi khám'],
   ['sim', 'Mô phỏng 3D'],
+  ['red-flags', 'Đi khám'],
   ['co-che', 'Cơ chế'],
   ['nguyen-nhan', 'Nguyên nhân'],
   ['trieu-chung', 'Triệu chứng'],
