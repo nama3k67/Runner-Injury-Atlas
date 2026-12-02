@@ -244,6 +244,42 @@ export interface ItbsRig {
   dispose(): void;
 }
 
+/**
+ * The parts this rig skins and colours. The GLB also carries parts for other injuries
+ * (vastus medialis and intermedius for patellofemoral pain), which stay out of the ITBS
+ * scene. The simulation model registry (ADR 0017, #119) replaces this list with the
+ * injury's own `structures`.
+ */
+export const ITBS_PARTS: ReadonlySet<string> = new Set([
+  'pelvisR',
+  'pelvisL',
+  'sacrum',
+  'femur',
+  'patella',
+  'tibia',
+  'fibula',
+  'talus',
+  'calcaneus',
+  'navicular',
+  'cuboid',
+  'cun1',
+  'cun2',
+  'cun3',
+  'mt1',
+  'mt2',
+  'mt3',
+  'mt4',
+  'mt5',
+  'gmax',
+  'gmed',
+  'tfl',
+  'vl',
+  'rf',
+  'bfl',
+  'bfs',
+  'itb',
+]);
+
 /** Builds the skinned leg from the anatomy GLB. Geometry is cloned, so the loader cache stays intact. */
 export function buildItbsRig(gltfScene: THREE.Object3D, params: CompressionParams): ItbsRig {
   const source: Record<string, THREE.BufferGeometry> = {};
@@ -277,6 +313,7 @@ export function buildItbsRig(gltfScene: THREE.Object3D, params: CompressionParam
   let itbPaint: ItbPaint | null = null;
 
   for (const [part, group] of Object.entries(meta.parts)) {
+    if (!ITBS_PARTS.has(part)) continue;
     const original = source[part];
     if (!original) continue;
     const geo = original.clone();
