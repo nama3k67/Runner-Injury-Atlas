@@ -1036,14 +1036,12 @@ html {
   color: var(--text);
   background: var(--panel);
 }
-/* When to see a doctor: always open, right under the 3D scene (#106, #114). */
+/* When to see a doctor: a collapsible section with a red marker (#114, #131). The marker sits
+   in the page gutter, so the heading lines up with the other sections'. */
 .red-flags {
-  max-width: 820px;
-  margin-top: 18px;
   border-left: 3px solid var(--press);
-}
-.red-flags h2 {
-  font-size: 18px;
+  padding-left: 12px;
+  margin-left: -15px;
 }
 .red-flags ul {
   margin: 8px 0 0;
