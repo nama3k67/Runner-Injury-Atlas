@@ -1,6 +1,6 @@
 # 16. Agents label an intended weakening themselves
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-01
 - Amends: ADR 0012 (decision 4)
 

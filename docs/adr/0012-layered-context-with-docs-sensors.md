@@ -1,6 +1,6 @@
 # 12. Layered agent context, checked by sensors
 
-- Status: Accepted
+- Status: Accepted, amended by ADR 0016 (who adds `weakens-checks`)
 - Date: 2026-11-24
 
 ## Context
