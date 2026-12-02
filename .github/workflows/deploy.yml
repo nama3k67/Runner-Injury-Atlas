@@ -87,6 +87,11 @@ jobs:
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
         run: pnpm --filter @atlas/api db:migrate
+      # Empty, the hook step below fails with only "curl: (3) URL rejected: Bad hostname".
+      - name: Check the Render deploy hook is set
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: test -n "$HOOK" || { echo "::error::Add the secret RENDER_DEPLOY_HOOK_URL to the production environment"; exit 1; }
       - name: Deploy this commit on Render
         env:
           HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
