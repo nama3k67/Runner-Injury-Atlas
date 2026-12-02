@@ -70,11 +70,28 @@ export const reviewStampSchema = z
   })
   .strict();
 
+/**
+ * Where an injury is commonly felt (ADR 0017). A fixed list, so injuries can be
+ * listed by region at build time.
+ */
+export const REGIONS = [
+  'knee-anterior',
+  'knee-medial',
+  'knee-lateral',
+  'knee-posterior',
+  'hip',
+  'lower-leg',
+  'ankle',
+  'foot',
+] as const;
+export const regionSchema = z.enum(REGIONS);
+export type Region = z.infer<typeof regionSchema>;
+
 export const injurySchema = z
   .object({
     slug: id,
     title: z.object({ vi: z.string().min(2), en: z.string().min(2) }).strict(),
-    region: z.string().min(2),
+    regions: z.array(regionSchema).min(1),
     /** draft: private work. published: publicly visible, requires `review`. */
     status: z.enum(['draft', 'published']),
     review: reviewStampSchema.nullable(),
@@ -168,8 +185,23 @@ export const tourSchema = z
 export type Tour = z.infer<typeof tourSchema>;
 
 const keyframe = z.object({ phase: z.number().min(0).max(1), deg: z.number() }).strict();
-export const simulationSchema = z
+/**
+ * Simulation models (ADR 0017). Every model shares `model`, `note`, `sources`,
+ * `gait` and the insight `bands`; the rest belongs to one model. A new model is
+ * one more member of the union below.
+ */
+const SIM_MODELS = ['itb-compression'] as const;
+const insightBand = z
   .object({
+    minDeg: z.number().int().min(0).max(90),
+    maxDeg: z.number().int().min(0).max(90),
+    text: z.string().min(10),
+  })
+  .strict();
+
+export const itbCompressionSchema = z
+  .object({
+    model: z.literal('itb-compression'),
     note: z.string(),
     sources: z.array(sourceId).min(1),
     impingementZone: z.object({ minDeg: z.number(), maxDeg: z.number() }).strict(),
@@ -199,17 +231,7 @@ export const simulationSchema = z
      */
     insight: z
       .object({
-        bands: z
-          .array(
-            z
-              .object({
-                minDeg: z.number().int().min(0).max(90),
-                maxDeg: z.number().int().min(0).max(90),
-                text: z.string().min(10),
-              })
-              .strict(),
-          )
-          .min(1),
+        bands: z.array(insightBand).min(1),
         /** Added under the band text once the hip drop reaches `minDeg`. */
         hipDrop: z.object({ minDeg: z.number().positive(), text: z.string().min(10) }).strict(),
       })
@@ -217,6 +239,11 @@ export const simulationSchema = z
       .optional(),
   })
   .strict();
+
+export const simulationSchema = z.discriminatedUnion('model', [itbCompressionSchema], {
+  error: (issue) =>
+    issue.code === 'invalid_union' ? `model must be one of: ${SIM_MODELS.join(', ')}` : undefined,
+});
 export type Simulation = z.infer<typeof simulationSchema>;
 
 const heading = z.string().min(2);
