@@ -28,6 +28,16 @@ describe('agent guard', () => {
     expect(blockReason(edit('content/sources.json', '"checked": true'))).toBeNull();
   });
 
+  it('blocks the evidence scout from writing a new note already checked (ADR 0017)', () => {
+    // The scout creates notes with Write, so the whole file arrives as `content`.
+    const note = (checked) =>
+      JSON.stringify({ source: 'r20', studyType: 'RCT', supports: [], checked }, null, 2);
+    const write = (content) =>
+      editFromToolCall('Write', { file_path: '/repo/content/evidence/r20.json', content }, '/repo');
+    expect(blockReason(write(note(false)))).toBeNull();
+    expect(blockReason(write(note(true)))).toMatch(/maintainer/);
+  });
+
   it('keeps a checked evidence note for the maintainer to edit', () => {
     const checked = '{ "source": "r8", "checked": true }';
     expect(blockCheckedNoteEdit('content/evidence/r8.json', checked)).toMatch(/maintainer/);

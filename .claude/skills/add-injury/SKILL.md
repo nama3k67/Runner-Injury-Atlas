@@ -1,0 +1,32 @@
+---
+
+name: add-injury
+description: Scaffold a new injury as data, following the six-step content process
+argument-hint: <slug> <Vietnamese name>
+---
+
+Add the injury: $ARGUMENTS
+
+Read the reference files when the step names them; they are not needed before.
+
+1. **Scope.** Propose the main simulation (what the reader should understand by moving one
+   control), its model name, and the structures it needs. Check them against the anatomy
+   (`tools/anatomy-pipeline/process.py` and BodyParts3D); a structure the dataset lacks is a
+   labelled synthetic shape (ADR 0003). Stop for confirmation.
+2. **Sources.** Choose sources by `references/evidence-order.md`. Add them to
+   `content/sources.json` with the next free ids. Then run the `evidence-scout` subagent on
+   them, so each source has a draft note. The maintainer checks the notes; a published page
+   may cite only checked sources (ADR 0017).
+3. **Draft.** Create `content/injuries/<slug>/` as `references/page-anatomy.md` describes,
+   with ITBS as the example. Write by `references/style-vi.md`. Red flags and rehab follow
+   `references/templates.md`. Every claim cites `[^rN]`, and only what that source's note
+   lists under `supports`. Status "draft", review null.
+4. **Simulate.** If the scene needs code beyond data (a new model, rig or structure), list it
+   as separate issues; do not mix it into the content PR.
+5. **Validate.** `pnpm check`, then run the `content-auditor` subagent and address findings.
+   `pnpm validate:content` lists the cited sources whose notes are not checked yet; put that
+   list in the PR for the maintainer.
+6. **Hand over.** Print the content hash from `pnpm validate:content` and stop.
+
+You never set status "published", never write a review stamp, and never mark an evidence note
+checked. A human does those, after a clinician approves this exact content hash.

@@ -34,8 +34,9 @@ What the agent works inside. Each layer exists because the previous one is not e
 | ------------------- | --------------------------------------------- | -------------------------------------------------------------------------------------------------- | ------------------- |
 | Context             | `CLAUDE.md`, `docs/adr/`                      | Tells the agent the map, the commands, the rules and why                                           | No — advice         |
 | Area rules          | `.claude/rules/*.md`                          | Rules for one area, loaded only when the agent touches a matching path (ADR 0012)                  | No — advice         |
-| Workflows           | `.claude/commands/`                           | `/feature`, `/verify`, `/add-injury`, `/adr` turn the lifecycle into repeatable prompts            | No — convenience    |
+| Workflows           | `.claude/commands/`, `.claude/skills/`        | `/feature`, `/verify`, `/adr` and the `/add-injury` skill turn the lifecycle into repeatable steps | No — convenience    |
 | Specialist          | `.claude/agents/content-auditor.md`           | Independent read of content claims against sources                                                 | No — second opinion |
+| Evidence scout      | `.claude/agents/evidence-scout.md`            | Reads each source and drafts its evidence note; only the maintainer checks it (ADR 0017)           | Partly — guard hook |
 | Permissions         | `.claude/settings.json`                       | Allow-list of routine commands; deny secrets, force-push, `rm -rf`                                 | Yes                 |
 | Guard hook          | `tools/harness/guard.mjs` (PreToolUse)        | Blocks edits to frozen files and blocks an agent from publishing content or writing a review stamp | Yes, unit-tested    |
 | Format hook         | `tools/harness/hook-format.mjs` (PostToolUse) | Formats every file the agent writes                                                                | Yes                 |
