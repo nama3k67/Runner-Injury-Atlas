@@ -136,7 +136,7 @@ export function LongForm({
   );
 }
 
-/** When to see a doctor, always open above the 3D scene (#106). */
+/** When to see a doctor: always open, right under the 3D scene (#106, #114). */
 export function RedFlags({ symptoms }: { symptoms: Sections['symptoms'] }) {
   return (
     <section className="red-flags card" aria-labelledby="red-flags">

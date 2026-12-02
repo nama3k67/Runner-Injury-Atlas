@@ -1036,7 +1036,7 @@ html {
   color: var(--text);
   background: var(--panel);
 }
-/* When to see a doctor, always open above the 3D scene (#106). */
+/* When to see a doctor: always open, right under the 3D scene (#106, #114). */
 .red-flags {
   max-width: 820px;
   margin-top: 18px;

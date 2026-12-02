@@ -93,14 +93,14 @@ test.describe('collapsed sections', () => {
   });
 });
 
-test.describe('when to see a doctor (#106)', () => {
+test.describe('when to see a doctor (#106, #114)', () => {
   test.slow();
 
   for (const viewport of [
     { width: 1280, height: 800 },
     { width: 375, height: 812 },
   ]) {
-    test(`is open under the lead, before the 3D scene, at ${viewport.width} px`, async ({
+    test(`is open under the 3D scene, before the long-form sections, at ${viewport.width} px`, async ({
       page,
     }) => {
       await page.setViewportSize(viewport);
@@ -111,8 +111,8 @@ test.describe('when to see a doctor (#106)', () => {
       await expect(region.locator('details')).toHaveCount(0);
       const top = async (selector: string) =>
         (await page.locator(selector).first().boundingBox())?.y ?? Number.NaN;
-      expect(await top('#red-flags')).toBeGreaterThan(await top('.lead'));
-      expect(await top('#red-flags')).toBeLessThan(await top('[data-testid="sim-stage"]'));
+      expect(await top('#red-flags')).toBeGreaterThan(await top('[data-testid="sim-stage"]'));
+      expect(await top('#red-flags')).toBeLessThan(await top('#co-che'));
     });
   }
 
@@ -123,14 +123,16 @@ test.describe('when to see a doctor (#106)', () => {
     await expect(fold(page, 'trieu-chung').locator('#red-flags, .flag')).toHaveCount(0);
   });
 
-  test('the section menu and the #red-flags hash land on it', async ({ page }) => {
+  test('the section menu lists it after the 3D scene, and it and #red-flags land on it', async ({
+    page,
+  }) => {
     await open(page, '#red-flags');
     await expect(page.locator('#red-flags')).toBeInViewport();
+    const menu = page.getByRole('navigation', { name: 'Mục lục' });
+    await expect(menu.getByRole('link').nth(0)).toHaveText('Mô phỏng 3D');
+    await expect(menu.getByRole('link').nth(1)).toHaveText('Đi khám');
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-    await page
-      .getByRole('navigation', { name: 'Mục lục' })
-      .getByRole('link', { name: 'Đi khám' })
-      .click();
+    await menu.getByRole('link', { name: 'Đi khám' }).click();
     await expect(page.locator('#red-flags')).toBeInViewport();
   });
 });

@@ -35,7 +35,6 @@ function InjuryPage() {
       <h1>{injury.title.vi}</h1>
       <p className="lead">{injury.summary}</p>
       <ReviewBadge injurySlug={slug} contentHash={contentHash} />
-      <RedFlags symptoms={sections.symptoms} />
 
       <section aria-labelledby="sim">
         <h2 id="sim">Mô phỏng 3D</h2>
@@ -46,6 +45,8 @@ function InjuryPage() {
           injury={{ slug, name: injury.title.vi }}
         />
       </section>
+
+      <RedFlags symptoms={sections.symptoms} />
 
       <LongForm sections={sections} terms={terms} slug={slug} />
 
