@@ -419,6 +419,11 @@ test.describe('insight box (#89)', () => {
     await expect(box).toContainText('Đang mô phỏng: đường phẳng, pace dễ.');
     await expect(box).toContainText('Bấm lại "Đường phẳng" hoặc kéo góc gối để dừng.');
     await expect(box).not.toContainText('Tay');
+    // ITBS names the moment to watch and keeps its meter through the stride (#157).
+    await expect(box).toContainText(
+      'Hãy để ý lúc tiếp đất (đầu chu kỳ) gối đang ở đâu so với vùng ép.',
+    );
+    await expect(page.getByTestId('sim-compression')).toBeVisible();
 
     await flat.click();
     await expect(box).not.toContainText('Đang mô phỏng');

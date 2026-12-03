@@ -42,6 +42,11 @@ describe('pf-compression model', () => {
     gait: itbs.gait,
   };
 
+  it('keeps its squat-vs-extension meter out of a running stride (#157)', () => {
+    expect(MODELS['pf-compression'].runMeter).toBe(false);
+    expect(MODELS['itb-compression'].runMeter).toBe(true);
+  });
+
   it('is registered and has no hip control', () => {
     const model = modelFor(pf);
     expect(model).toBe(MODELS['pf-compression']);

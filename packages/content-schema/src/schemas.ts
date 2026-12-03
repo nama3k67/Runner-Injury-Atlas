@@ -199,17 +199,20 @@ const insightBand = z
   })
   .strict();
 
-const gaitSchema = z.record(
-  z.enum(['flat', 'down', 'fast']),
-  z
-    .object({
-      stanceEnd: z.number().min(0).max(1),
-      keyframes: z.array(keyframe).min(2),
-      /** What the reader should notice in this mode. Cites its sources. */
-      explanation: z.string().min(20),
-    })
-    .strict(),
-);
+/** The run modes an injury has: any of flat, down, fast, at least one (#157). */
+const gaitSchema = z
+  .partialRecord(
+    runModeSchema.exclude(['manual']),
+    z
+      .object({
+        stanceEnd: z.number().min(0).max(1),
+        keyframes: z.array(keyframe).min(2),
+        /** What the reader should notice in this mode. Cites its sources. */
+        explanation: z.string().min(20),
+      })
+      .strict(),
+  )
+  .refine((gait) => Object.keys(gait).length > 0, 'needs at least one run mode');
 
 export const itbCompressionSchema = z
   .object({

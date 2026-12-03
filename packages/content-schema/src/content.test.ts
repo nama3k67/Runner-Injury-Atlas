@@ -156,6 +156,43 @@ describe('medical content gate', () => {
   });
 });
 
+describe('run modes per injury (#157)', () => {
+  type Files = Record<string, Record<string, unknown>>;
+  const withGait = (keep: string[]) => {
+    const files = clone(readContentFiles(ROOT)) as Files;
+    const sim = files['injuries/itbs/simulation.json'] as { gait: Record<string, unknown> };
+    sim.gait = Object.fromEntries(Object.entries(sim.gait).filter(([m]) => keep.includes(m)));
+    return files;
+  };
+  const errorsOf = (files: Files) =>
+    validateContent(parseContent(files)).errors.map((e) => `${e.file}: ${e.message}`);
+  const stripTourModes = (files: Files) => {
+    const tour = files['injuries/itbs/tour.json'] as { steps: { enter: { mode?: string } }[] };
+    for (const step of tour.steps) if (step.enter.mode !== 'manual') delete step.enter.mode;
+    return files;
+  };
+
+  it('accepts an injury with only some of the modes', () => {
+    expect(errorsOf(stripTourModes(withGait(['down'])))).toEqual([]);
+  });
+
+  it('rejects an injury with no mode', () => {
+    expect(() => parseContent(withGait([]))).toThrow(/simulation\.json: gait/);
+  });
+
+  it('rejects a tour step that plays a mode the injury does not have', () => {
+    const files = withGait(['flat', 'down']);
+    const tour = files['injuries/itbs/tour.json'] as {
+      steps: { id: string; enter: { mode?: string } }[];
+    };
+    const step = tour.steps.find((s) => s.enter.mode === 'fast');
+    if (!step) throw new Error('fixture missing');
+    expect(errorsOf(files)).toContain(
+      `injuries/itbs/tour.json: ${step.id}.enter.mode: "fast" is not a run mode of this injury`,
+    );
+  });
+});
+
 describe('simulation insight bands', () => {
   type Insight = {
     bands: { minDeg: number; maxDeg: number; text: string }[];

@@ -3,7 +3,7 @@ import { bandIndex } from '@atlas/sim';
 import { type CSSProperties, memo, type ReactNode, useEffect, useState } from 'react';
 import { modelFor } from '../models/registry';
 import { useNarration } from '../narration';
-import { GAIT_MODES, RUN_MODE_UI } from '../runModes';
+import { gaitModesOf, RUN_MODE_UI } from '../runModes';
 import { useSimStore } from '../simStore';
 import { tourMinutes } from '../tour';
 import { Popover } from './Popover';
@@ -126,7 +126,7 @@ function Controls({ sim, tour, slug }: { sim: SimulationContent; tour: Tour; slu
       </div>
       <fieldset className="ctl layers modes">
         <legend>Xem gối khi chạy</legend>
-        {GAIT_MODES.map((m) => (
+        {gaitModesOf(sim.gait).map((m) => (
           <button
             key={m}
             type="button"
@@ -143,11 +143,13 @@ function Controls({ sim, tour, slug }: { sim: SimulationContent; tour: Tour; slu
         ))}
       </fieldset>
       <div className="insight-card" data-testid="sim-insight-card">
-        <div className="meter">
-          <span id="sim-meter-label">{model.copy.meter}</span>
-          <meter aria-labelledby="sim-meter-label" min={0} max={100} value={pressure} />
-          <strong data-testid="sim-compression">{model.loadText(sim, knee, hip)}</strong>
-        </div>
+        {(mode === 'manual' || model.runMeter) && (
+          <div className="meter">
+            <span id="sim-meter-label">{model.copy.meter}</span>
+            <meter aria-labelledby="sim-meter-label" min={0} max={100} value={pressure} />
+            <strong data-testid="sim-compression">{model.loadText(sim, knee, hip)}</strong>
+          </div>
+        )}
         <Insight sim={sim} />
       </div>
       {hipMax !== null && (
@@ -195,12 +197,11 @@ const Insight = memo(function Insight({ sim }: { sim: SimulationContent }) {
       <>
         <p>
           <strong>Đang mô phỏng: {RUN_MODE_UI[view].name}.</strong> Theo dõi biểu đồ bên dưới: chấm
-          trắng là góc gối hiện tại, dải đỏ là {model.copy.zone} {minDeg}–{maxDeg}°. Hãy để ý{' '}
-          <strong>lúc tiếp đất</strong> (đầu chu kỳ) gối đang ở đâu so với {model.copy.zone}.
+          trắng là góc gối hiện tại, dải đỏ là {model.copy.zone} {minDeg}–{maxDeg}°.
         </p>
         <p>
-          {model.copy.runHint} Bấm lại <strong>"{RUN_MODE_UI[view].label}"</strong> hoặc kéo góc gối
-          để dừng.
+          <Inline text={model.copy.runHint} /> Bấm lại <strong>"{RUN_MODE_UI[view].label}"</strong>{' '}
+          hoặc kéo góc gối để dừng.
         </p>
       </>
     );

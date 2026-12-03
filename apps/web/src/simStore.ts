@@ -66,7 +66,7 @@ interface SimState {
   openTerm: (term: string, hint: SceneHint | undefined) => void;
   /** Choosing a run mode starts its stride from foot strike; `manual` stops it. */
   setMode: (mode: RunMode) => void;
-  /** Move the stride on by `dtSec` and put the knee on the curve. No-op in manual mode. */
+  /** Move the stride on by `dtSec` and put the knee on the curve. No-op in manual mode or a mode this injury lacks. */
   advanceGait: (dtSec: number, gait: Gait) => void;
   /** Start playing a step from its first line and apply its `enter` state. */
   enterTourStep: (step: number, enter: TourEnter, now: number) => void;
@@ -121,9 +121,10 @@ export const useSimStore = create<SimState>()((set, get) => ({
     }),
   advanceGait: (dtSec, gait) => {
     const { mode, phase } = get();
-    if (mode === 'manual') return;
+    const curve = mode === 'manual' ? undefined : gait[mode];
+    if (!curve) return;
     const next = advancePhase(phase, dtSec);
-    set({ phase: next, knee: gaitAngle(gait[mode].keyframes, next) });
+    set({ phase: next, knee: gaitAngle(curve.keyframes, next) });
   },
   enterTourStep: (step, enter, now) => {
     if (enter.mode) get().setMode(enter.mode);
