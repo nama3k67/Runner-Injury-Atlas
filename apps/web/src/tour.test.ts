@@ -8,6 +8,7 @@ import {
   previousStep,
   readingMs,
   readLine,
+  tourMinutes,
   tweenAt,
 } from './tour';
 
@@ -55,6 +56,34 @@ describe('readingMs', () => {
   it('grows with the text and never drops below 2.2 s', () => {
     expect(readingMs('ngắn')).toBe(2200);
     expect(readingMs('x'.repeat(100))).toBe(6800);
+  });
+});
+
+describe('tourMinutes', () => {
+  // 3 lines of 'Một câu đọc.' read for 2.2 s each, 2 line gaps (280 ms) and 1 step gap (700 ms).
+  const captionMs = 3 * 2200 + 2 * 280 + 700;
+  const long = (ms: number): Tour => ({
+    locale: 'vi',
+    steps: [{ id: 'a', title: 'A', enter: {}, lines: [{ id: 'a1', text: 'x'.repeat(ms / 68) }] }],
+  });
+
+  it('estimates from the lines, rounded to whole minutes', () => {
+    expect(captionMs).toBe(7860);
+    expect(tourMinutes(long(150_008), undefined)).toBe(3); // 2.5 min rounds up
+    expect(tourMinutes(long(89_964), undefined)).toBe(1);
+  });
+
+  it('never says 0 minutes', () => {
+    expect(tourMinutes(tour, undefined)).toBe(1);
+  });
+
+  it("uses each line's recorded length when the voice has it, the estimate for the rest", () => {
+    const rec = { durationMs: 60_000 };
+    expect(tourMinutes(tour, { a1: rec, a2: rec, b1: rec })).toBe(3);
+    // b1 has no recording, so it is read for 2.2 s: 2 min + 2.2 s + gaps.
+    expect(tourMinutes(tour, { a1: rec, a2: rec })).toBe(2);
+    // An entry from before durations were recorded falls back to the estimate too.
+    expect(tourMinutes(tour, { a1: {}, a2: {}, b1: {} })).toBe(1);
   });
 });
 

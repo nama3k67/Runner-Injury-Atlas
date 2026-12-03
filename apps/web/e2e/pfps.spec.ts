@@ -21,4 +21,11 @@ test('the patellofemoral page loads its own model and compares in words', async 
   // No hip control and no ITBS layers on this model.
   await expect(page.getByText('Độ sụp hông bên đối diện')).toHaveCount(0);
   await expect(page.getByTestId('sim-illustration-note')).toContainText('minh họa');
+
+  // Its own tour length and band name, not ITBS's (#151).
+  await expect(page.getByRole('button', { name: /Nghe thuyết minh/ })).toHaveText(/· 1 phút$/);
+  await expect(page.getByTestId('gait-chart').getByRole('img')).toHaveAttribute(
+    'aria-label',
+    /Dải đỏ trong pha chạm đất là vùng gập sâu\./,
+  );
 });

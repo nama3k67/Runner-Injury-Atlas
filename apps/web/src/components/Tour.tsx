@@ -12,10 +12,12 @@ import { useSimStore } from '../simStore';
 import {
   afterLine,
   enterAt,
+  LINE_GAP_MS,
   pickVietnameseVoice,
   previousStep,
   readLine,
   type Speaker,
+  STEP_GAP_MS,
 } from '../tour';
 
 // Captions always show: devices without a Vietnamese voice advance them on a timer (#17).
@@ -25,9 +27,6 @@ const END_TEXT = 'Hết phần thuyết minh. Bấm ⏮ để nghe lại, hoặc
 const USER_PAUSE_TEXT = 'Đã tạm dừng vì bạn đang tự điều khiển. Bấm ▶ để nghe tiếp.';
 const NO_VOICE_TEXT =
   'Thiết bị này chưa có giọng đọc tiếng Việt, nên trang đang chạy phụ đề tự động. Cài giọng "Tiếng Việt" trong phần cài đặt giọng nói của hệ điều hành để nghe được.';
-// Pauses from v0.3: after a line, and before the next step.
-const LINE_GAP_MS = 280;
-const STEP_GAP_MS = 700;
 
 const vietnameseVoice = (): SpeechSynthesisVoice | null =>
   typeof speechSynthesis === 'undefined' ? null : pickVietnameseVoice(speechSynthesis.getVoices());
