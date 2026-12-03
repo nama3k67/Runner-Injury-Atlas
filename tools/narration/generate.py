@@ -48,6 +48,11 @@ VOICES: dict[str, Voice] = {
     "ngoc-huyen": Voice(preset="Ngọc Huyền", label="Ngọc Huyền", gender="nu", region="bac"),
     "truc-ly": Voice(preset="Trúc Ly", label="Trúc Ly", gender="nu", region="bac"),
     "hai-dang": Voice(preset="Hải Đăng", label="Hải Đăng", gender="nam", region="bac"),
+    # Added on 2026-12-03 so every accent region has a woman's and a man's voice.
+    "ngoc-tran": Voice(preset="Ngọc Trân", label="Ngọc Trân", gender="nu", region="trung"),
+    "quang-son": Voice(preset="Quang Sơn", label="Quang Sơn", gender="nam", region="trung"),
+    "thuy-dung": Voice(preset="Thùy Dung", label="Thùy Dung", gender="nu", region="nam"),
+    "adam": Voice(preset="Adam", label="Adam", gender="nam", region="nam"),
 }
 
 ROOT = Path(__file__).resolve().parents[2]
