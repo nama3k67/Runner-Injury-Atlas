@@ -41,6 +41,9 @@ export const pfCompression: SimModel<Pf> = {
   layers: ['bone', 'muscle'],
   fibreView: false,
   copy: {
+    zone: 'vùng gập sâu',
+    zoneInside: 'GẬP SÂU: NGỒI XỔM ÉP HƠN',
+    zoneOutside: 'Ngoài vùng gập sâu',
     meter: 'Ngồi xổm ép khớp bánh chè–đùi so với đá đùi bằng máy, cùng góc gối (định tính)',
     runHint: 'Vùng sau bánh chè đỏ hơn khi ngồi xổm ép khớp nhiều hơn đá đùi ở cùng góc gối.',
     illustration:

@@ -20,6 +20,9 @@ export const itbCompression: SimModel<Itb> = {
   layers: ['bone', 'muscle', 'itb', 'fat'],
   fibreView: true,
   copy: {
+    zone: 'vùng ép',
+    zoneInside: 'TRONG VÙNG ÉP',
+    zoneOutside: 'Ngoài vùng ép',
     meter: 'Mức ép lớp mỡ (minh họa)',
     runHint: 'Lớp mỡ ở gối sẽ đỏ lên mỗi khi gối đi qua vùng ép.',
     illustration:

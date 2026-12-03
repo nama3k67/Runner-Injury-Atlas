@@ -191,8 +191,8 @@ const Insight = memo(function Insight({ sim }: { sim: SimulationContent }) {
       <>
         <p>
           <strong>Đang mô phỏng: {RUN_MODE_UI[view].name}.</strong> Theo dõi biểu đồ bên dưới: chấm
-          trắng là góc gối hiện tại, dải đỏ là vùng ép {minDeg}–{maxDeg}°. Hãy để ý{' '}
-          <strong>lúc tiếp đất</strong> (đầu chu kỳ) gối đang ở đâu so với vùng ép.
+          trắng là góc gối hiện tại, dải đỏ là {model.copy.zone} {minDeg}–{maxDeg}°. Hãy để ý{' '}
+          <strong>lúc tiếp đất</strong> (đầu chu kỳ) gối đang ở đâu so với {model.copy.zone}.
         </p>
         <p>
           {model.copy.runHint} Chọn <strong>"Tay"</strong> để quay lại kéo góc gối bằng tay.
