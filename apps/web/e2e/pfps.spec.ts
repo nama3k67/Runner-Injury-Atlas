@@ -1,0 +1,24 @@
+import { expect, test } from '@playwright/test';
+
+// The first page on the pf-compression model (ADR 0017, #121, #124).
+test('the patellofemoral page loads its own model and compares in words', async ({ page }) => {
+  await page.goto('/pfps');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Đau khớp chè đùi');
+  await expect(page.getByTestId('sim-stage')).toHaveAttribute('data-state', 'ready', {
+    timeout: 20_000,
+  });
+
+  const knee = page.getByLabel('Góc gập gối');
+  const meter = page.getByTestId('sim-compression');
+  await knee.fill('75');
+  await expect(meter).toHaveText('Nhiều hơn');
+  await knee.fill('45');
+  await expect(meter).toHaveText('Tương đương');
+  await knee.fill('10');
+  await expect(meter).toHaveText('Ít hơn');
+  await expect(meter).not.toContainText('%');
+
+  // No hip control and no ITBS layers on this model.
+  await expect(page.getByText('Độ sụp hông bên đối diện')).toHaveCount(0);
+  await expect(page.getByTestId('sim-illustration-note')).toContainText('minh họa');
+});

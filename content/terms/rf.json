@@ -13,6 +13,13 @@
         "structure": "rf",
         "camera": "front"
       }
+    },
+    "pfps": {
+      "role": "Cấu trúc nền, giúp định hướng.",
+      "scene": {
+        "structure": "rf",
+        "camera": "front"
+      }
     }
   }
 }

@@ -1,0 +1,35 @@
+{
+  "slug": "pfps",
+  "title": {
+    "vi": "Đau khớp chè đùi",
+    "en": "Patellofemoral pain (PFP)"
+  },
+  "regions": ["knee-anterior"],
+  "status": "draft",
+  "review": null,
+  "summary": "Đau quanh hoặc sau xương bánh chè, tăng lên khi gối gập và chịu sức nặng: ngồi xổm, lên xuống cầu thang, chạy. Điều trị chính là bài tập cho gối và hông, kèm hiểu đúng cách quản lý tải.",
+  "summarySources": ["r20", "r27", "r23"],
+  "anatomyModel": "leg-right",
+  "structures": [
+    "femur",
+    "patella",
+    "tibia",
+    "fibula",
+    "talus",
+    "calcaneus",
+    "navicular",
+    "cuboid",
+    "cun1",
+    "cun2",
+    "cun3",
+    "mt1",
+    "mt2",
+    "mt3",
+    "mt4",
+    "mt5",
+    "rf",
+    "vl"
+  ],
+  "featuredTerms": ["patella", "rf", "vl", "femur"],
+  "updatedAt": "2026-12-03"
+}

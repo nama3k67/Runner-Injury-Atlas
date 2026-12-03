@@ -1,0 +1,148 @@
+{
+  "model": "pf-compression",
+  "note": "So sánh định tính giữa ngồi xổm và đá đùi bằng máy ở cùng góc gối, từ một nghiên cứu ước tính áp lực khớp bằng mô hình ở 10 người khỏe, tại các góc 0°, 15°, …, 90° (r28). Ranh giới các dải giữa hai góc đã ước tính là ước lượng. Chuyển động của bánh chè, hai gân và vùng đỏ sau bánh chè là minh họa.",
+  "sources": ["r28", "r30", "r31", "r32", "r34"],
+  "comparison": [
+    {
+      "minDeg": 0,
+      "maxDeg": 37,
+      "squatVsExtension": "lower",
+      "source": "r28"
+    },
+    {
+      "minDeg": 38,
+      "maxDeg": 52,
+      "squatVsExtension": "similar",
+      "source": "r28"
+    },
+    {
+      "minDeg": 53,
+      "maxDeg": 90,
+      "squatVsExtension": "higher",
+      "source": "r28"
+    }
+  ],
+  "gait": {
+    "flat": {
+      "stanceEnd": 0.36,
+      "keyframes": [
+        {
+          "phase": 0,
+          "deg": 21
+        },
+        {
+          "phase": 0.13,
+          "deg": 50
+        },
+        {
+          "phase": 0.36,
+          "deg": 20
+        },
+        {
+          "phase": 0.52,
+          "deg": 62
+        },
+        {
+          "phase": 0.7,
+          "deg": 90
+        },
+        {
+          "phase": 0.9,
+          "deg": 16
+        },
+        {
+          "phase": 1,
+          "deg": 21
+        }
+      ],
+      "explanation": "**Đường phẳng:** gối tiếp đất ở khoảng 18–21° và gập nhiều nhất khoảng 46–50° khi chống chân[^r30][^r31]. Ở runner khỏe, tăng nhịp bước 10% làm lực khớp chè đùi lớn nhất giảm khoảng 14%[^r32]. Ngoài hai góc này, phần còn lại của vòng bước là minh họa."
+    },
+    "down": {
+      "stanceEnd": 0.38,
+      "keyframes": [
+        {
+          "phase": 0,
+          "deg": 15
+        },
+        {
+          "phase": 0.16,
+          "deg": 54
+        },
+        {
+          "phase": 0.38,
+          "deg": 22
+        },
+        {
+          "phase": 0.54,
+          "deg": 60
+        },
+        {
+          "phase": 0.71,
+          "deg": 88
+        },
+        {
+          "phase": 0.9,
+          "deg": 10
+        },
+        {
+          "phase": 1,
+          "deg": 15
+        }
+      ],
+      "explanation": "**Xuống dốc:** ở 6 runner nam được tập luyện tốt, trên dốc −10°, gối tiếp đất duỗi hơn (khoảng 15°) và gập nhiều hơn khi chống chân (khoảng 53,5°)[^r31]. Ở 20 runner phong trào, chạy xuống dốc 6° có áp lực khớp chè đùi lớn nhất cao hơn chạy đường bằng, liên quan đến việc thân ít gập về trước hơn[^r34]. Ngoài các góc này, phần còn lại của vòng bước là minh họa."
+    },
+    "fast": {
+      "stanceEnd": 0.28,
+      "keyframes": [
+        {
+          "phase": 0,
+          "deg": 22
+        },
+        {
+          "phase": 0.11,
+          "deg": 52
+        },
+        {
+          "phase": 0.28,
+          "deg": 28
+        },
+        {
+          "phase": 0.45,
+          "deg": 80
+        },
+        {
+          "phase": 0.62,
+          "deg": 90
+        },
+        {
+          "phase": 0.88,
+          "deg": 20
+        },
+        {
+          "phase": 1,
+          "deg": 22
+        }
+      ],
+      "explanation": "**Chạy nhanh:** ở 6 runner nam được tập luyện tốt, chạy nhanh hơn (khoảng 15,8 so với 12 km/h) không làm thay đổi đáng kể góc gối lúc tiếp đất hay góc gập lớn nhất khi chống chân[^r31]. Phần còn lại của vòng bước là minh họa."
+    }
+  },
+  "insight": {
+    "bands": [
+      {
+        "minDeg": 0,
+        "maxDeg": 37,
+        "text": "**0–37°:** ở người khỏe, ngồi xổm tạo áp lực khớp chè đùi **thấp hơn** đá đùi bằng máy ở các góc đo 0°, 15° và 30°[^r28]."
+      },
+      {
+        "minDeg": 38,
+        "maxDeg": 52,
+        "text": "**38–52°:** ở góc đo 45°, không thấy khác biệt giữa ngồi xổm và đá đùi. Nhóm tác giả lấy 45° làm ranh giới: ngồi xổm từ 45° về 0°, đá đùi từ 90° về 45°[^r28]."
+      },
+      {
+        "minDeg": 53,
+        "maxDeg": 90,
+        "text": "**53–90°:** ở người khỏe, ngồi xổm tạo áp lực khớp chè đùi **cao hơn** đá đùi bằng máy ở các góc đo 60°, 75° và 90°[^r28]."
+      }
+    ]
+  }
+}

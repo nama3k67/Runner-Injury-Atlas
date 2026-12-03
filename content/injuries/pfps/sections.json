@@ -1,0 +1,122 @@
+{
+  "mechanism": {
+    "title": "Cơ chế: tải lên khớp chè đùi",
+    "intro": "Theo mô hình mà nhóm chuyên gia quốc tế đồng thuận, đau khớp chè đùi **có liên quan đến** tải bất thường lên khớp giữa xương bánh chè và xương đùi, tức là áp lực khớp tăng lên[^r22].",
+    "oldHypothesis": {
+      "label": "Giả thuyết lệch bánh chè",
+      "title": "Bánh chè chạy lệch",
+      "text": "Lệch hoặc trượt sai đường của bánh chè có thể làm giảm diện tiếp xúc trong khớp, nhưng điều này **chỉ gặp ở một nhóm** người bị đau khớp chè đùi[^r22]."
+    },
+    "evidence": {
+      "label": "Điều đã biết và chưa biết",
+      "title": "Áp lực khớp tăng, nhưng chưa rõ mô nào đau",
+      "points": [
+        "Người bị đau khớp chè đùi có áp lực ở khớp, sụn và xương bánh chè cao hơn khi làm các động tác chức năng, nhưng kết quả giữa các nghiên cứu **chưa thống nhất**[^r22].",
+        "Chưa có nghiên cứu theo dõi nào chứng minh áp lực cơ học cao **dẫn đến** đau khớp chè đùi[^r22].",
+        "Chưa biết chính xác **mô nào** gây ra cơn đau[^r22].",
+        "Cơ tứ đầu đùi hoạt động kém là phát hiện hay gặp, nhưng vai trò của nó trong việc bánh chè lệch thì chưa rõ[^r22].",
+        "Về tải khớp khi chạy: chạy với thân **thẳng đứng hơn** đi kèm mô-men duỗi gối và áp lực khớp chè đùi cao hơn[^r22]. Ở 20 runner phong trào, chạy xuống dốc 6° có áp lực khớp chè đùi lớn nhất cao hơn chạy đường bằng[^r34]. Ở 30 runner khỏe, ước tính bằng mô hình, tăng nhịp bước 10% làm lực khớp chè đùi lớn nhất giảm khoảng 14%, giảm nhịp bước 10% làm nó tăng khoảng 15%[^r32]. Đây là số liệu về tải, không chứng minh các yếu tố này gây ra đau."
+      ]
+    },
+    "whyItMatters": {
+      "title": "Vì sao điều này quan trọng với bạn",
+      "text": "Bài tập kết hợp cho gối và hông là điều trị được khuyến nghị[^r23][^r24], cùng với giáo dục về cơn đau và quản lý tải[^r27]. Cùng một góc gối, các bài tập tải khớp khác nhau: ở 10 người khỏe, ước tính bằng mô hình, ngồi xổm tải khớp cao hơn đá đùi bằng máy ở 60–90°, và thấp hơn ở 0–30°[^r28]. Kéo thanh góc gối trên mô phỏng để xem."
+    }
+  },
+  "causes": {
+    "title": "Ai hay bị, và yếu tố nguy cơ",
+    "intro": "Hiện vẫn **chưa hiểu đủ** điều gì dẫn đến đau khớp chè đùi; tìm ra các yếu tố nguy cơ có thể thay đổi được là ưu tiên nghiên cứu[^r25].",
+    "items": [
+      {
+        "title": "Một nghiên cứu ở phụ nữ mới chạy",
+        "text": "Trong một nghiên cứu theo dõi 77 phụ nữ mới tập chạy theo chương trình 10 tuần, 16 người (20,8%) bị đau khớp chè đùi[^r26]. Ở học sinh trung học chạy bộ, tỷ lệ từng bị là 21% ở nữ và 16% ở nam[^r24]."
+      },
+      {
+        "title": "Cơ tứ đầu đùi yếu (ở tân binh)",
+        "text": "Ở tân binh quân đội, cơ tứ đầu đùi yếu (đo bằng máy) là một yếu tố nguy cơ, mức bằng chứng trung bình[^r25]."
+      },
+      {
+        "title": "Chưa tìm thấy yếu tố nguy cơ ở runner phong trào",
+        "text": "Gộp 5 nghiên cứu với 1265 runner phong trào, chưa xác định được yếu tố nào làm tăng nguy cơ[^r25]."
+      },
+      {
+        "title": "Hông: nguyên nhân hay hệ quả?",
+        "text": "Hông yếu chưa thấy là yếu tố nguy cơ khi xét chung[^r25]. Người bị đau có cử động hông khác thường, nhưng kết quả không thống nhất, và hông yếu có thể là **hệ quả** của cơn đau[^r22]."
+      },
+      {
+        "title": "Chưa thấy là yếu tố nguy cơ",
+        "text": "Tuổi, chiều cao, cân nặng, BMI, tỷ lệ mỡ và góc Q chưa thấy là yếu tố nguy cơ[^r25]."
+      }
+    ]
+  },
+  "symptoms": {
+    "title": "Triệu chứng & phân biệt",
+    "typical": [
+      "Đau **quanh hoặc sau** xương bánh chè, tăng lên khi gối gập và chịu sức nặng[^r20].",
+      "Các hoạt động hay làm đau: ngồi xổm, lên xuống cầu thang, chạy bộ, bật nhảy[^r20].",
+      "Đau thường đến **từ từ**, lan tỏa, khó chỉ đúng một điểm[^r27].",
+      "Có thể đau khi ngồi lâu, khi đứng dậy hoặc khi duỗi gối sau lúc ngồi; có thể có tiếng **lạo xạo**. Đây là các dấu hiệu bổ sung, không bắt buộc phải có[^r20].",
+      "Đau khớp chè đùi **dễ kéo dài**: hơn một nửa số người vẫn còn đau sau 5 năm kể từ khi được chẩn đoán, dù đã điều trị[^r27]."
+    ],
+    "redFlags": [
+      "Gối **rất đau**, **sưng to hoặc biến dạng**, bị **kẹt khớp** hoặc **khuỵu xuống**, không cử động được, hoặc không dồn được chút sức nặng nào lên chân đó: cần được bác sĩ tư vấn ngay[^r16].",
+      "Sau một **chấn thương cấp** như cú xoắn vặn, ngã hoặc va đập trực tiếp vào gối, gối **đau dữ dội và sưng ngay**, kèm theo mất vững hoặc không dồn được sức nặng lên chân đó: cần được bác sĩ khám ngay, vì có thể là gãy xương, trật khớp hoặc đứt gân, dây chằng[^r17].",
+      "**Sốt cao** kèm **gối đỏ hoặc nóng**: cần được bác sĩ tư vấn ngay, vì có thể là nhiễm trùng[^r16].",
+      "Gối **sưng nhiều**, **đỏ** hoặc **nóng** không phải biểu hiện của đau khớp chè đùi và cần nghĩ đến bệnh khác: nên đi khám[^r35].",
+      "Đau gối **không đỡ sau vài tuần**: nên đi khám bác sĩ[^r16]. Với bài tập, nếu sau ít nhất 6 tuần chưa cải thiện thì nên được đánh giá lại (xem phần phục hồi)[^r27]."
+    ],
+    "seeExpert": "chuyên viên vật lý trị liệu hoặc bác sĩ y học thể thao. Chẩn đoán dựa vào bệnh sử và khám lâm sàng, sau khi đã loại trừ các nguyên nhân đau trước gối khác[^r24]; thường không cần chụp phim[^r35]. Có thể chụp phim nếu sau 4–8 tuần điều trị bảo tồn vẫn không đỡ; MRI không được khuyến nghị để chẩn đoán[^r35].",
+    "differential": [
+      {
+        "condition": "Bệnh lý gân bánh chè",
+        "difference": "Ấn đau trên gân bánh chè; gân có thể dày lên nếu kéo dài[^r35]."
+      },
+      {
+        "condition": "Osgood–Schlatter (ở tuổi thiếu niên)",
+        "difference": "Đau và sưng ở chỗ gân bánh chè bám vào lồi củ trước xương chày, ở người đang tuổi lớn[^r35]."
+      },
+      {
+        "condition": "Sinding-Larsen–Johansson (ở tuổi thiếu niên)",
+        "difference": "Ấn đau ở cực dưới xương bánh chè, nơi gân bánh chè bám vào[^r35]."
+      },
+      {
+        "condition": "Bệnh lớp mỡ Hoffa",
+        "difference": "Đau và ấn đau khu trú ở lớp mỡ dưới xương bánh chè[^r35]."
+      },
+      {
+        "condition": "Mất vững hoặc bán trật bánh chè",
+        "difference": "Đau từng đợt kèm cảm giác bánh chè **lỏng hoặc trượt**; có thể sưng[^r35]."
+      },
+      {
+        "condition": "Hội chứng dải chậu chày (ITBS)",
+        "difference": "Đau và ấn đau ở **mặt ngoài** gối, ngay mỏm trên lồi cầu ngoài, không phải quanh bánh chè[^r35]."
+      },
+      {
+        "condition": "Đau lan từ hông hoặc cột sống thắt lưng",
+        "difference": "Triệu chứng tùy nơi xuất phát, còn khám gối thường bình thường[^r35]."
+      }
+    ]
+  },
+  "tests": {
+    "title": "Khám lâm sàng",
+    "intro": "Khám lâm sàng là nền tảng của chẩn đoán, nhưng **chưa có test nào** chẩn đoán chắc chắn đau khớp chè đùi[^r20].",
+    "items": [
+      {
+        "id": "squat-test",
+        "name": "Đau khi ngồi xổm",
+        "en": "Squat test",
+        "text": "Đau trước gối xuất hiện khi ngồi xổm là test tốt nhất hiện có: 80% người dương tính với test này có đau khớp chè đùi[^r20]. Hướng dẫn lâm sàng khuyên dùng kèm các động tác gập gối có tải như lên, xuống cầu thang[^r24]. Một tổng quan khác ghi nhận đau khi ngồi xổm là dấu hiệu nhạy nhất (độ nhạy 91%) nhưng độ đặc hiệu chỉ 50%[^r35].",
+        "scene": {
+          "term": "patella",
+          "kneeAngle": 60
+        }
+      },
+      {
+        "id": "clarke-test",
+        "name": "Test ép bánh chè (Clarke) và test e ngại",
+        "en": "Patellar grind (Clarke's) and apprehension tests",
+        "text": "Hai test này có **độ nhạy thấp** và độ chính xác chẩn đoán hạn chế đối với đau khớp chè đùi[^r20]."
+      }
+    ]
+  }
+}

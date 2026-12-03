@@ -1,0 +1,28 @@
+{
+  "source": "r29",
+  "studyType": "Prospective single-cohort intervention study (no control group), 151 adolescents aged 10-14 with patellofemoral pain, Denmark, followed to 12 months",
+  "supports": [
+    "The intervention combined activity modification with an activity ladder and pain monitoring (weeks 0-4), then home-based hip and knee exercises (weeks 4-12), with a gradual return to sport.",
+    "Adolescents progressed through the activity ladder guided by their own symptoms, with a maximum of 2 on a numeric rating scale for pain during, after, or the day after a given activity.",
+    "Adolescents were instructed to progress to the next level when they could perform an activity within the 'OK' zone without a pain flare-up.",
+    "Sports participation was temporarily removed in weeks 0-4; return to play started with the warm-up and added 15 minutes per week, using the pain monitoring model as guidance, and only after reaching level 6 of the activity ladder.",
+    "At 12 weeks, 86% (95% CI 78-91%) of the adolescents reported a successful outcome ('much improved' or 'improved' on a 7-point Global Rating of Change scale); 77% at 6 months and 81% at 12 months.",
+    "After 12 weeks, 68% of participants reported they were back playing sport (79% at 6 months, 81% at 12 months).",
+    "Worst knee pain in the previous week fell from a median of 7 out of 10 at baseline to 3 out of 10 at 12 weeks and 2 out of 10 at 12 months."
+  ],
+  "doesNotSupport": [
+    "That the pain threshold of 2 has been shown to be better than any other threshold; it was part of the intervention, not tested against an alternative.",
+    "That the intervention caused the improvement; the authors say the trial cannot disentangle natural recovery from the effects of the intervention.",
+    "Any pain threshold for adults or for adult runners.",
+    "Anything about running specifically; running appears only in the diagnostic criteria, and the text does not say whether running was a step on the activity ladder.",
+    "The content of the six activity-ladder levels; these are only in Figure 1, which was not read."
+  ],
+  "limits": [
+    "No comparator and no randomisation; underpowered for prognostic factors.",
+    "Population is young adolescents (median age 13, 76% female), not adult runners.",
+    "The text says 'NRS' without stating the scale range for the activity threshold; 'out of 10' is used only for the worst-pain outcome.",
+    "Read through an automated fetch of the accepted manuscript on the Aalborg University repository (vbn.aau.dk), not the publisher's typeset version; figures were not checked.",
+    "r27 (Neal et al. 2024) was checked for a pain threshold and does not state one; it only says exercise should be prescribed relative to symptom severity and irritability."
+  ],
+  "checked": false
+}

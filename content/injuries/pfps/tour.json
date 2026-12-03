@@ -1,0 +1,131 @@
+{
+  "locale": "vi",
+  "steps": [
+    {
+      "id": "step-1",
+      "title": "Mở đầu",
+      "enter": {
+        "camera": "front",
+        "mode": "manual",
+        "kneeAngle": 0,
+        "hipDrop": 0,
+        "highlight": null,
+        "showTension": false
+      },
+      "lines": [
+        {
+          "id": "s1-l1",
+          "text": "Chào bạn. Đây là mô hình chân phải, nhìn từ phía trước."
+        },
+        {
+          "id": "s1-l2",
+          "text": "Mình sẽ cùng xem những điều đã biết về tải lên khớp chè đùi khi bạn ngồi xổm, lên xuống cầu thang hay chạy."
+        }
+      ]
+    },
+    {
+      "id": "step-2",
+      "title": "Khớp chè đùi",
+      "enter": {
+        "camera": "front",
+        "highlight": "patella"
+      },
+      "lines": [
+        {
+          "id": "s2-l1",
+          "text": "Đây là xương bánh chè."
+        },
+        {
+          "id": "s2-l2",
+          "text": "Đau khớp chè đùi là đau quanh hoặc sau xương bánh chè, tăng lên khi gối gập và chịu sức nặng."
+        }
+      ]
+    },
+    {
+      "id": "step-3",
+      "title": "Cơ tứ đầu kéo qua bánh chè",
+      "enter": {
+        "camera": "front",
+        "highlight": "rf"
+      },
+      "lines": [
+        {
+          "id": "s3-l1",
+          "text": "Phía trên là nhóm cơ tứ đầu đùi.",
+          "actions": [
+            {
+              "type": "highlight",
+              "structure": "vl"
+            }
+          ]
+        },
+        {
+          "id": "s3-l3",
+          "text": "Hai dải gân trên mô hình là phần minh họa thêm, không có trong dữ liệu giải phẫu gốc."
+        }
+      ]
+    },
+    {
+      "id": "step-4",
+      "title": "Ngồi xổm và đá đùi",
+      "enter": {
+        "camera": "knee",
+        "kneeAngle": 0,
+        "highlight": null
+      },
+      "lines": [
+        {
+          "id": "s4-l1",
+          "text": "Thanh đo bên cạnh so sánh hai bài tập ở cùng một góc gối: ngồi xổm và đá đùi bằng máy."
+        },
+        {
+          "id": "s4-l2",
+          "text": "Ở góc gập nhỏ, ngồi xổm tạo áp lực khớp thấp hơn đá đùi.",
+          "actions": [
+            {
+              "type": "tween",
+              "param": "kneeAngle",
+              "to": 20,
+              "ms": 1500
+            }
+          ]
+        },
+        {
+          "id": "s4-l3",
+          "text": "Khi gối gập sâu, từ khoảng sáu mươi độ, ngồi xổm lại tạo áp lực khớp cao hơn đá đùi.",
+          "actions": [
+            {
+              "type": "tween",
+              "param": "kneeAngle",
+              "to": 75,
+              "ms": 2000
+            }
+          ]
+        },
+        {
+          "id": "s4-l4",
+          "text": "Đây là so sánh định tính, ước tính bằng mô hình ở mười người khỏe, không phải số đo trên người bị đau."
+        }
+      ]
+    },
+    {
+      "id": "step-5",
+      "title": "Điều trị",
+      "enter": {
+        "camera": "front",
+        "kneeAngle": 0,
+        "highlight": null
+      },
+      "lines": [
+        {
+          "id": "s5-l1",
+          "text": "Điều trị chính là bài tập cho gối và hông, kèm hiểu đúng cách quản lý tải."
+        },
+        {
+          "id": "s5-l2",
+          "text": "Bạn xem phần phục hồi bên dưới. Nếu có dấu hiệu cần đi khám trong phần triệu chứng, hoặc đau không đỡ sau vài tuần, hãy đi khám."
+        }
+      ]
+    }
+  ]
+}

@@ -13,6 +13,13 @@
         "structure": "femur",
         "camera": "lateral"
       }
+    },
+    "pfps": {
+      "role": "Cấu trúc nền, giúp định hướng.",
+      "scene": {
+        "structure": "femur",
+        "camera": "front"
+      }
     }
   }
 }

@@ -13,6 +13,13 @@
         "structure": "vl",
         "camera": "lateral"
       }
+    },
+    "pfps": {
+      "role": "Cấu trúc nền, giúp định hướng.",
+      "scene": {
+        "structure": "vl",
+        "camera": "front"
+      }
     }
   }
 }

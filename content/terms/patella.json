@@ -13,6 +13,13 @@
         "structure": "patella",
         "camera": "front"
       }
+    },
+    "pfps": {
+      "role": "Đau khớp chè đùi nằm quanh hoặc sau xương này[^r20].",
+      "scene": {
+        "structure": "patella",
+        "camera": "front"
+      }
     }
   }
 }
