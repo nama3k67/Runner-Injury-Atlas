@@ -29,7 +29,7 @@ import { PART_TERM, termAt } from './picking';
 
 type Triple = readonly number[];
 
-function vec(a: Triple | undefined): THREE.Vector3 {
+export function vec(a: Triple | undefined): THREE.Vector3 {
   const [x, y, z] = a ?? [];
   if (x === undefined || y === undefined || z === undefined) {
     throw new Error('leg-right.meta.json: expected an [x, y, z] vector');
@@ -41,9 +41,9 @@ const bounds: Readonly<Record<string, readonly Triple[]>> = meta.bounds;
 const minY = (part: string): number => vec(bounds[part]?.[0]).y;
 const v3 = (p: Vec3): THREE.Vector3 => new THREE.Vector3(p.x, p.y, p.z);
 
-const HIP = vec(meta.hip);
-const PIVOT = vec(meta.pivot);
-const AXIS = vec(meta.axis).normalize();
+export const HIP = vec(meta.hip);
+export const PIVOT = vec(meta.pivot);
+export const AXIS = vec(meta.axis).normalize();
 const LFE = vec(meta.lfe);
 const GERDY = vec(meta.gerdy);
 const anchors: Readonly<Record<string, Triple>> = meta.anchors;
@@ -54,7 +54,7 @@ const Z = new THREE.Vector3(0, 0, 1);
 const D = THREE.MathUtils.degToRad;
 
 /** The foot must travel posterior (+z) when the knee flexes, whatever the sign of the mesh axis. */
-const FLEX_SIGN = new THREE.Vector3(0, -30, 0).applyAxisAngle(AXIS, 0.3).z > 0 ? 1 : -1;
+export const FLEX_SIGN = new THREE.Vector3(0, -30, 0).applyAxisAngle(AXIS, 0.3).z > 0 ? 1 : -1;
 
 export const FOOT_Y = Math.min(minY('calcaneus'), minY('mt1'));
 const CREST = vec(meta.crestTop);
@@ -165,7 +165,7 @@ function materialFor(part: string, group: string): THREE.MeshStandardMaterial {
 }
 
 /** A cylinder from `a` to `b` (same space). Caller owns and disposes the geometry. */
-function cylinderBetween(
+export function cylinderBetween(
   a: THREE.Vector3,
   b: THREE.Vector3,
   radius: number,
@@ -180,7 +180,7 @@ function cylinderBetween(
   return mesh;
 }
 
-function applySkinWeights(geo: THREE.BufferGeometry, part: string): void {
+export function applySkinWeights(geo: THREE.BufferGeometry, part: string): void {
   const pos = geo.getAttribute('position');
   const index = new Uint16Array(pos.count * 4);
   const weight = new Float32Array(pos.count * 4);

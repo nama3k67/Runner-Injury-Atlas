@@ -35,6 +35,8 @@ export interface SimModel<S extends Simulation = Simulation> {
   zone(sim: S): Zone;
   /** The illustrated load at this pose, 0–1, for the meter. */
   load(sim: S, kneeDeg: number, hipDropDeg: number): number;
+  /** What the meter prints next to the bar. */
+  loadText(sim: S, kneeDeg: number, hipDropDeg: number): string;
   /** Upper end of the hip-drop slider, or null when the model has no hip control. */
   hipMaxDeg(sim: S): number | null;
   insight(sim: S): ModelInsight | undefined;

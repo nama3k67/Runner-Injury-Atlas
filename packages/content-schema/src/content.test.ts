@@ -343,6 +343,47 @@ describe('schema errors', () => {
     return 'no error';
   };
 
+  describe('pf-compression model (#121)', () => {
+    const withPf = (comparison: unknown) => {
+      const files = clone(readContentFiles(ROOT)) as Record<string, Record<string, unknown>>;
+      const itb = files['injuries/itbs/simulation.json'];
+      if (!itb) throw new Error('fixture missing');
+      files['injuries/itbs/simulation.json'] = {
+        model: 'pf-compression',
+        note: 'Minh họa định tính.',
+        sources: ['r28'],
+        comparison,
+        gait: itb.gait,
+      };
+      return files;
+    };
+    const tiles = [
+      { minDeg: 0, maxDeg: 37, squatVsExtension: 'lower', source: 'r28' },
+      { minDeg: 38, maxDeg: 52, squatVsExtension: 'similar', source: 'r28' },
+      { minDeg: 53, maxDeg: 90, squatVsExtension: 'higher', source: 'r28' },
+    ];
+    const errorsOf = (files: Record<string, unknown>) =>
+      validateContent(parseContent(files)).errors.map((e) => e.message);
+
+    it('accepts comparison bands that tile 0–90°, each with a known source', () => {
+      expect(errorsOf(withPf(tiles))).toEqual([]);
+    });
+
+    it('rejects a gap, an overlap and an unknown source', () => {
+      const gap = [tiles[0], tiles[2]];
+      expect(errorsOf(withPf(gap))).toContain('comparison: gap 38–52°');
+      const overlap = [tiles[0], { ...tiles[1], minDeg: 30 }, tiles[2]];
+      expect(errorsOf(withPf(overlap))).toContain('comparison.1: overlaps the band before');
+      const unknown = [tiles[0], tiles[1], { ...tiles[2], source: 'r999' }];
+      expect(errorsOf(withPf(unknown)).join('\n')).toMatch(/r999/);
+    });
+
+    it('rejects a comparison word it does not know', () => {
+      const files = withPf([{ ...tiles[0], maxDeg: 90, squatVsExtension: 'much-higher' }]);
+      expect(() => parseContent(files)).toThrow(/squatVsExtension/);
+    });
+  });
+
   it('names the valid simulation models when the model is unknown (ADR 0017)', () => {
     expect(parseError('injuries/itbs/simulation.json', 'model', 'pf-nope')).toMatch(
       /simulation\.json: model: model must be one of: itb-compression/,

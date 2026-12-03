@@ -1,0 +1,29 @@
+{
+  "source": "r28",
+  "studyType": "Laboratory biomechanics study: single-group, repeated-measures design, 10 healthy subjects; patellofemoral joint stress estimated with a previously described biomechanical model from kinematics, kinetics and knee-muscle EMG",
+  "supports": [
+    "Patellofemoral joint stress was estimated at 0°, 15°, 30°, 45°, 60°, 75° and 90° of knee flexion for three exercises: a weight-bearing squat, a non-weight-bearing knee extension with variable resistance, and a non-weight-bearing knee extension with constant resistance.",
+    "Compared with the 2 non-weight-bearing knee-extension exercises, the squat produced significantly higher patellofemoral joint stress at 90°, 75° and 60° of knee flexion.",
+    "The 2 non-weight-bearing knee-extension exercises produced significantly higher patellofemoral joint stress than the squat at 30°, 15° and 0° of knee flexion.",
+    "Knee extension with variable resistance produced significantly lower patellofemoral joint stress than knee extension with constant resistance at 90°, 75° and 60° of knee flexion.",
+    "The abstract reports no significant squat versus knee-extension difference at 45°, which is the boundary in the authors' recommendation: the squat from 45° to 0° and variable-resistance knee extension from 90° to 45° of knee flexion to minimise patellofemoral joint stress.",
+    "The authors frame the question as an exercise-prescription consideration for quadriceps strengthening in persons with patellofemoral pain."
+  ],
+  "doesNotSupport": [
+    "Any numeric stress value: the abstract gives no MPa values, so a simulation cannot take magnitudes, peak values or a curve shape from this note.",
+    "The direction or shape of change with angle within each exercise (for example that squat stress rises steadily with flexion); the abstract only reports which exercise was higher at each angle.",
+    "Anything about people with patellofemoral pain: all participants were healthy.",
+    "Pain: the study estimates joint stress, not pain, so it does not show that squats or stairs hurt because of this stress.",
+    "Stair ascent or descent, lunges, walking or running; none were studied.",
+    "Measured in-vivo stress: stress was estimated with a model, not measured.",
+    "Knee flexion beyond 90°."
+  ],
+  "limits": [
+    "Read from the abstract only (USUHS repository record and a library catalogue record, which agree); the JOSPT full text could not be opened, so loads, model inputs, participant sex and age, values, figures and the authors' limitations were not seen.",
+    "Very small sample (n = 10), healthy subjects only.",
+    "Stress comes from a biomechanical model; results depend on its assumed contact areas and estimated quadriceps force, which were not seen.",
+    "The comparison depends on the resistance chosen for each exercise, which the abstract does not state.",
+    "Published 2014."
+  ],
+  "checked": false
+}
