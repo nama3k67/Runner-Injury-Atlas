@@ -1,0 +1,26 @@
+{
+  "source": "r25",
+  "studyType": "Systematic review and meta-analysis of prospective cohort studies: 18 studies, 4818 participants, 483 developed patellofemoral pain (searched to February 2017)",
+  "supports": [
+    "Age, height, weight, BMI, body fat and Q-angle were not risk factors for future patellofemoral pain.",
+    "Quadriceps weakness measured with an isokinetic dynamometer was a risk factor for patellofemoral pain in military recruits (moderate evidence; for example SMD −0.66, 95% CI −0.99 to −0.32, at 60°/s).",
+    "Hip weakness was not a risk factor for patellofemoral pain overall.",
+    "In adolescents, greater hip abduction strength was associated with future patellofemoral pain (SMD 0.71, 95% CI 0.39 to 1.04), which the authors suggest may reflect activity level.",
+    "Sex was not significantly associated with future patellofemoral pain (risk ratio 1.33, 95% CI 0.76 to 2.34; moderate evidence).",
+    "In recreational runners (5 studies, 1265 participants, 75 developed patellofemoral pain), no variable was identified as a risk factor.",
+    "The authors conclude that understanding of what contributes to developing patellofemoral pain is inadequate and that identifying modifiable risk factors is an urgent priority."
+  ],
+  "doesNotSupport": [
+    "Any risk factor specific to runners, including running volume, training load, footwear, cadence or hip adduction.",
+    "That women or girls are at higher risk; the pooled risk ratio was not significant.",
+    "That hip strengthening prevents patellofemoral pain; prevention was not studied.",
+    "Foot posture or navicular drop as risk factors; these appear only as background from earlier reviews."
+  ],
+  "limits": [
+    "Full text read from the accepted manuscript (University of Essex repository); published numbers may differ slightly.",
+    "Three subgroups only: military recruits (7 studies), adolescents (6) and recreational runners (5); the quadriceps finding comes from military cohorts.",
+    "Eight studies had fewer than 10 patellofemoral pain cases per variable; single-variable analysis cannot capture interactions.",
+    "The manuscript labels the pooled quadriceps result both 'strong' and 'moderate' evidence; its conclusions use moderate."
+  ],
+  "checked": false
+}

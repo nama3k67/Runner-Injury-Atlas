@@ -1,0 +1,28 @@
+{
+  "source": "r23",
+  "studyType": "Consensus statement updating r21: panel vote (41 patellofemoral pain experts, 0–9 appropriateness scale) on 6 systematic reviews and 12 RCTs published June 2015 to July 2017, quality graded with AMSTAR and PEDro",
+  "supports": [
+    "Exercise therapy is recommended to reduce pain in the short, medium and long term, and to improve function in the medium and long term.",
+    "Combining hip-focused and knee-focused exercises is recommended to reduce pain and improve function, in preference to knee exercises alone.",
+    "Combined interventions (exercise with foot orthoses, patellar taping or manual therapy) are recommended to reduce pain in adults in the short and medium term.",
+    "Foot orthoses are recommended to reduce pain in the short term.",
+    "Patellofemoral, knee or lumbar mobilisations in isolation, and electrophysical agents, are not recommended.",
+    "There is uncertainty regarding patellar taping/bracing, acupuncture/dry needling, manual soft tissue techniques, blood flow restriction training and gait retraining.",
+    "Gait retraining was voted uncertain because two moderate-quality RCTs had conflicting results.",
+    "Short term is defined as under 6 months, medium term as 6–12 months and long term as over 12 months, unless a systematic review defined them otherwise.",
+    "The introduction states an annual prevalence of approximately 23% in adults and 29% in adolescents in the general population, citing Smith et al. (r26)."
+  ],
+  "doesNotSupport": [
+    "That gait or running retraining is recommended; it is listed as uncertain.",
+    "That custom-made foot orthoses are better; the authors note they lack supporting evidence for patellofemoral pain.",
+    "Any exercise dose or programme length.",
+    "Any guidance on return to running."
+  ],
+  "limits": [
+    "Full text read from the accepted manuscript (University repository); the published version may differ in wording.",
+    "Only literature from June 2015 to July 2017 was added; recommendations were otherwise carried over from 2016.",
+    "Not specific to runners; the authors call for more research in adolescents and adults over 40.",
+    "Prevalence figures in the introduction are cited from r26, not produced by this statement; cite r26 for them."
+  ],
+  "checked": false
+}

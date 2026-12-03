@@ -1,0 +1,29 @@
+{
+  "source": "r21",
+  "studyType": "Consensus statement: panel vote (35 of 50 retreat attendees, 0–9 appropriateness scale) on evidence from 22 systematic reviews and 7 RCTs published January 2010 to June 2015",
+  "supports": [
+    "Exercise is recommended to reduce pain in the short, medium and long term, and to improve function in the medium and long term.",
+    "Combining hip and knee exercises is recommended to reduce pain and improve function in the short, medium and long term, in preference to knee exercises alone.",
+    "Combined interventions are recommended to reduce pain in adults with patellofemoral pain in the short and medium term.",
+    "Foot orthoses are recommended to reduce pain in the short term.",
+    "Patellofemoral, knee and lumbar mobilisations are not recommended.",
+    "Electrophysical agents are not recommended.",
+    "No recommendation was made for patellar taping or bracing; the panel found it unclear whether taping should be a first-line treatment.",
+    "Gait retraining shows emerging evidence, but more rigorous research is needed before it can be recommended.",
+    "Short term is defined as under 6 months, medium term as 6–12 months and long term as over 12 months, unless a systematic review defined them otherwise."
+  ],
+  "doesNotSupport": [
+    "Any exercise dose (sets, repetitions, load, frequency or programme length); the authors say poor reporting of exercise interventions limits translation.",
+    "Any recommendation on gait or running retraining.",
+    "Any guidance on return to running or sport.",
+    "Recommendations for adolescents: evidence was one RCT and no systematic reviews, and combined interventions are recommended for adults only.",
+    "Numerical effect sizes in the text (they are only in the figures, which were not read)."
+  ],
+  "limits": [
+    "Panel was self-selected from retreat attendees; some had no patient-management experience; no patient input into voting.",
+    "Evidence base limited to January 2010 – June 2015; updated by the 2018 statement (r23).",
+    "Not specific to runners.",
+    "Figures 1–7 (vote medians and effect estimates) were not read."
+  ],
+  "checked": false
+}

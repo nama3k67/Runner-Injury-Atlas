@@ -93,5 +93,45 @@
     "id": "r19",
     "citation": "Jones O. Muscles in the Posterior Compartment of the Thigh. TeachMeAnatomy. Last updated 9 April 2026.",
     "url": "https://teachmeanatomy.info/lower-limb/muscles/thigh/hamstrings/"
+  },
+  {
+    "id": "r20",
+    "citation": "Crossley KM, Stefanik JJ, Selfe J, Collins NJ, Davis IS, Powers CM, McConnell J, Vicenzino B, Bazett-Jones DM, Esculier JF, Morrissey D, Callaghan MJ. 2016 Patellofemoral pain consensus statement from the 4th International Patellofemoral Pain Research Retreat, Manchester. Part 1: Terminology, definitions, clinical examination, natural history, patellofemoral osteoarthritis and patient-reported outcome measures. Br J Sports Med. 2016;50(14):839–843.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4975817/"
+  },
+  {
+    "id": "r21",
+    "citation": "Crossley KM, van Middelkoop M, Callaghan MJ, Collins NJ, Rathleff MS, Barton CJ. 2016 Patellofemoral pain consensus statement from the 4th International Patellofemoral Pain Research Retreat, Manchester. Part 2: recommended physical interventions (exercise, taping, bracing, foot orthoses and combined interventions). Br J Sports Med. 2016;50(14):844–852.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4975825/"
+  },
+  {
+    "id": "r22",
+    "citation": "Powers CM, Witvrouw E, Davis IS, Crossley KM. Evidence-based framework for a pathomechanical model of patellofemoral pain: 2017 patellofemoral pain consensus statement from the 4th International Patellofemoral Pain Research Retreat, Manchester, UK: part 3. Br J Sports Med. 2017;51(24):1713–1723.",
+    "url": "https://doi.org/10.1136/bjsports-2017-098717"
+  },
+  {
+    "id": "r23",
+    "citation": "Collins NJ, Barton CJ, van Middelkoop M, Callaghan MJ, Rathleff MS, Vicenzino BT, Davis IS, Powers CM, Macri EM, Hart HF, de Oliveira Silva D, Crossley KM. 2018 Consensus statement on exercise therapy and physical interventions (orthoses, taping and manual therapy) to treat patellofemoral pain: recommendations from the 5th International Patellofemoral Pain Research Retreat, Gold Coast, Australia, 2017. Br J Sports Med. 2018;52(18):1170–1178.",
+    "url": "https://doi.org/10.1136/bjsports-2018-099397"
+  },
+  {
+    "id": "r24",
+    "citation": "Willy RW, Hoglund LT, Barton CJ, Bolgla LA, Scalzitti DA, Logerstedt DS, Lynch AD, Snyder-Mackler L, McDonough CM. Patellofemoral Pain: Clinical Practice Guidelines Linked to the International Classification of Functioning, Disability and Health From the Academy of Orthopaedic Physical Therapy of the American Physical Therapy Association. J Orthop Sports Phys Ther. 2019;49(9):CPG1–CPG95.",
+    "url": "https://doi.org/10.2519/jospt.2019.0302"
+  },
+  {
+    "id": "r25",
+    "citation": "Neal BS, Lack SD, Lankhorst NE, Raye A, Morrissey D, van Middelkoop M. Risk factors for patellofemoral pain: a systematic review and meta-analysis. Br J Sports Med. 2019;53(5):270–281.",
+    "url": "https://doi.org/10.1136/bjsports-2017-098890"
+  },
+  {
+    "id": "r26",
+    "citation": "Smith BE, Selfe J, Thacker D, Hendrick P, Bateman M, Moffatt F, Rathleff MS, Smith TO, Logan P. Incidence and prevalence of patellofemoral pain: A systematic review and meta-analysis. PLoS One. 2018;13(1):e0190892.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5764329/"
+  },
+  {
+    "id": "r27",
+    "citation": "Neal BS, Lack SD, Bartholomew C, Morrissey D. Best practice guide for patellofemoral pain based on synthesis of a systematic review, the patient voice and expert clinical reasoning. Br J Sports Med. 2024;58(24):1486–1495.",
+    "url": "https://doi.org/10.1136/bjsports-2024-108110"
   }
 ]

@@ -1,0 +1,26 @@
+{
+  "source": "r26",
+  "studyType": "Systematic review and meta-analysis of incidence and prevalence studies: 23 studies included",
+  "supports": [
+    "The review reports high incidence and prevalence of patellofemoral pain.",
+    "Annual prevalence in the general adult population was 22.7% (single study).",
+    "Annual prevalence in adolescents was 28.9% (single study).",
+    "Pooled point prevalence in mixed-sex adolescents was 7.2% (95% CI 6.3% to 8.3%, 2 studies).",
+    "Pooled point prevalence in female adolescent athletes was 22.7% (95% CI 17.4% to 28.0%, 3 studies).",
+    "In one study of 77 female novice recreational runners on a 10-week programme, 16 (20.8%) developed patellofemoral pain.",
+    "In adolescent runners, incidence was 5.1% over one running season (single study).",
+    "Females appear about twice as likely to be affected as males, according to the authors' discussion."
+  ],
+  "doesNotSupport": [
+    "A pooled incidence or prevalence for runners; runner figures come from single studies.",
+    "A precise population-wide prevalence; the authors say uncertainty remains because evidence is scarce.",
+    "Claims about causes or risk factors."
+  ],
+  "limits": [
+    "Case definitions differed across studies, with no two the same.",
+    "Only 10 of 23 studies were rated high quality; 10 studies sampled one sex only.",
+    "One reviewer screened titles and abstracts; English-language papers only.",
+    "The adolescent pooled CI is 6.3–8.3% in the abstract and 6.2–8.3% in the results; the novice-runner incidence is a 10-week figure in women only."
+  ],
+  "checked": false
+}

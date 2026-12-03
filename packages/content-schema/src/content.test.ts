@@ -22,9 +22,16 @@ describe('repository content', () => {
     expect(report.errors).toEqual([]);
   });
 
-  it('cites every source somewhere in structured content', () => {
-    const report = validateContent(loadContent(ROOT));
-    expect(report.warnings.filter((w) => w.message.includes('never cited'))).toEqual([]);
+  it('cites every source somewhere, except sources whose notes come before their page', () => {
+    // ADR 0017: a new injury's sources and evidence notes land first, so the maintainer can
+    // check the notes before the page cites them. Such a source has a note; any other uncited
+    // source is a mistake.
+    const content = loadContent(ROOT);
+    const noted = new Set(content.evidence.map((n) => n.source));
+    const uncited = validateContent(content)
+      .warnings.filter((w) => w.message.endsWith('is never cited'))
+      .map((w) => w.message.split(' ')[0] ?? '');
+    expect(uncited.filter((id) => !noted.has(id))).toEqual([]);
   });
 
   it('has a stable content hash that ignores workflow fields', () => {
