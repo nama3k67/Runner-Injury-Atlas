@@ -20,7 +20,7 @@ import {
 import * as THREE from 'three';
 import meta from '../../public/anatomy/leg-right.meta.json';
 import type { Rig } from '../models/types';
-import { type CameraView, LAYERS, type Layer, type LayerVisibility } from '../simStore';
+import { type CameraView, LAYERS, type Layer } from '../simStore';
 import { LABELS } from './labels';
 import { PART_TERM, termAt } from './picking';
 
