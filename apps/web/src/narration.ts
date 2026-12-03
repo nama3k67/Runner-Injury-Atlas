@@ -7,7 +7,7 @@ import { create } from 'zustand';
 export const BROWSER_VOICE = 'browser';
 const STORAGE_KEY = 'atlas.narrationVoice';
 
-const REGIONS = { bac: 'miền Bắc', trung: 'miền Trung', nam: 'miền Nam' } as const;
+const REGIONS = { bac: 'Miền Bắc', trung: 'Miền Trung', nam: 'Miền Nam' } as const;
 const GENDERS = { nu: 'nữ', nam: 'nam' } as const;
 
 export interface VoiceGroup {
@@ -15,18 +15,20 @@ export interface VoiceGroup {
   voices: { id: string; label: string }[];
 }
 
-/** Menu groups by accent region, then gender, keeping the manifest's order inside a group. */
+/**
+ * Menu groups by accent region. Inside a region, women's voices come first, then men's, each in
+ * the manifest's order; the gender is shown in brackets after the name.
+ */
 export const voiceGroups = (manifest: NarrationManifest | null): VoiceGroup[] => {
   if (!manifest) return [];
   const groups: VoiceGroup[] = [];
   for (const region of Object.keys(REGIONS) as (keyof typeof REGIONS)[]) {
-    for (const gender of Object.keys(GENDERS) as (keyof typeof GENDERS)[]) {
-      const voices = Object.entries(manifest.voices)
+    const voices = (Object.keys(GENDERS) as (keyof typeof GENDERS)[]).flatMap((gender) =>
+      Object.entries(manifest.voices)
         .filter(([, v]) => v.region === region && v.gender === gender)
-        .map(([id, v]) => ({ id, label: v.label }));
-      if (voices.length)
-        groups.push({ label: `Giọng ${GENDERS[gender]} ${REGIONS[region]}`, voices });
-    }
+        .map(([id, v]) => ({ id, label: `${v.label} (${GENDERS[gender]})` })),
+    );
+    if (voices.length) groups.push({ label: REGIONS[region], voices });
   }
   return groups;
 };
