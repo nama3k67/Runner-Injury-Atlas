@@ -142,7 +142,7 @@ function Controls({ sim, tour, slug }: { sim: SimulationContent; tour: Tour; slu
         <div className="meter">
           <span id="sim-meter-label">{model.copy.meter}</span>
           <meter aria-labelledby="sim-meter-label" min={0} max={100} value={pressure} />
-          <strong data-testid="sim-compression">{pressure}%</strong>
+          <strong data-testid="sim-compression">{model.loadText(sim, knee, hip)}</strong>
         </div>
         <Insight sim={sim} />
       </div>

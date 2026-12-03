@@ -31,6 +31,24 @@ export function validateContent(content: Content): ValidationReport {
   const slugs = new Set(content.injuries.map((b) => b.injury.slug));
   const usedSources = new Set<string>();
 
+  /** Whole-degree bands, both ends included, that must tile the slider's 0–90° exactly once. */
+  const checkTiles = (
+    file: string,
+    path: string,
+    bands: readonly { minDeg: number; maxDeg: number }[],
+  ): void => {
+    let next = 0;
+    bands.forEach((band, i) => {
+      if (band.minDeg > next)
+        errors.push({ file, message: `${path}: gap ${next}–${band.minDeg - 1}°` });
+      if (band.minDeg < next)
+        errors.push({ file, message: `${path}.${i}: overlaps the band before` });
+      if (band.maxDeg < band.minDeg)
+        errors.push({ file, message: `${path}.${i}: maxDeg < minDeg` });
+      next = Math.max(next, band.maxDeg + 1);
+    });
+    if (next <= 90) errors.push({ file, message: `${path}: gap ${next}–90°` });
+  };
   const checkRefs = (file: string, where: string, text: string) => {
     for (const ref of sourceRefs(text)) {
       usedSources.add(ref);
@@ -141,17 +159,24 @@ export function validateContent(content: Content): ValidationReport {
     }
 
     for (const ref of simulation.sources) checkSourceId(`${dir}/simulation.json`, 'sources', ref);
-    const zone = simulation.impingementZone;
-    if (zone.minDeg >= zone.maxDeg)
-      errors.push({
-        file: `${dir}/simulation.json`,
-        message: 'impingementZone: min must be < max',
+    const simFile = `${dir}/simulation.json`;
+    if (simulation.model === 'itb-compression') {
+      const zone = simulation.impingementZone;
+      if (zone.minDeg >= zone.maxDeg)
+        errors.push({ file: simFile, message: 'impingementZone: min must be < max' });
+      if (simulation.compression.baseline + simulation.compression.hipDropGain > 1 + 1e-9)
+        errors.push({
+          file: simFile,
+          message: 'compression: baseline + hipDropGain must be <= 1',
+        });
+    }
+    if (simulation.model === 'pf-compression') {
+      // Each band compares the squat with knee extension at the same angle, and cites it.
+      simulation.comparison.forEach((band, i) => {
+        checkSourceId(simFile, `comparison.${i}.source`, band.source);
       });
-    if (simulation.compression.baseline + simulation.compression.hipDropGain > 1 + 1e-9)
-      errors.push({
-        file: `${dir}/simulation.json`,
-        message: 'compression: baseline + hipDropGain must be <= 1',
-      });
+      checkTiles(simFile, 'comparison', simulation.comparison);
+    }
     for (const [mode, curve] of Object.entries(simulation.gait)) {
       checkRefs(`${dir}/simulation.json`, `gait.${mode}.explanation`, curve.explanation);
       if (sourceRefs(curve.explanation).length === 0)
@@ -181,21 +206,14 @@ export function validateContent(content: Content): ValidationReport {
       }
     }
     if (simulation.insight) {
-      const simFile = `${dir}/simulation.json`;
-      const { bands, hipDrop } = simulation.insight;
-      // Every whole degree of the slider (0–90) falls in exactly one band.
-      let next = 0;
+      const { bands } = simulation.insight;
       bands.forEach((band, i) => {
         checkRefs(simFile, `insight.bands.${i}.text`, band.text);
-        if (band.minDeg > next)
-          errors.push({ file: simFile, message: `insight.bands: gap ${next}–${band.minDeg - 1}°` });
-        if (band.minDeg < next)
-          errors.push({ file: simFile, message: `insight.bands.${i}: overlaps the band before` });
-        if (band.maxDeg < band.minDeg)
-          errors.push({ file: simFile, message: `insight.bands.${i}: maxDeg < minDeg` });
-        next = Math.max(next, band.maxDeg + 1);
       });
-      if (next <= 90) errors.push({ file: simFile, message: `insight.bands: gap ${next}–90°` });
+      checkTiles(simFile, 'insight.bands', bands);
+    }
+    if (simulation.model === 'itb-compression' && simulation.insight) {
+      const { hipDrop } = simulation.insight;
       checkRefs(simFile, 'insight.hipDrop.text', hipDrop.text);
       if (sourceRefs(hipDrop.text).length === 0)
         errors.push({ file: simFile, message: 'insight.hipDrop.text: must cite a source' });

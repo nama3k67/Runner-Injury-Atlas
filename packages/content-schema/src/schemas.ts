@@ -190,7 +190,7 @@ const keyframe = z.object({ phase: z.number().min(0).max(1), deg: z.number() }).
  * `gait` and the insight `bands`; the rest belongs to one model. A new model is
  * one more member of the union below.
  */
-const SIM_MODELS = ['itb-compression'] as const;
+const SIM_MODELS = ['itb-compression', 'pf-compression'] as const;
 const insightBand = z
   .object({
     minDeg: z.number().int().min(0).max(90),
@@ -198,6 +198,18 @@ const insightBand = z
     text: z.string().min(10),
   })
   .strict();
+
+const gaitSchema = z.record(
+  z.enum(['flat', 'down', 'fast']),
+  z
+    .object({
+      stanceEnd: z.number().min(0).max(1),
+      keyframes: z.array(keyframe).min(2),
+      /** What the reader should notice in this mode. Cites its sources. */
+      explanation: z.string().min(20),
+    })
+    .strict(),
+);
 
 export const itbCompressionSchema = z
   .object({
@@ -214,17 +226,7 @@ export const itbCompressionSchema = z
         hipDropMaxDeg: z.number().positive(),
       })
       .strict(),
-    gait: z.record(
-      z.enum(['flat', 'down', 'fast']),
-      z
-        .object({
-          stanceEnd: z.number().min(0).max(1),
-          keyframes: z.array(keyframe).min(2),
-          /** What the reader should notice in this mode. Cites its sources. */
-          explanation: z.string().min(20),
-        })
-        .strict(),
-    ),
+    gait: gaitSchema,
     /**
      * The live insight box (#89): what happens at each knee-angle band, from v0.3. Bands are
      * whole degrees, both ends included, and must tile 0–90° (validate.ts).
@@ -240,10 +242,46 @@ export const itbCompressionSchema = z
   })
   .strict();
 
-export const simulationSchema = z.discriminatedUnion('model', [itbCompressionSchema], {
-  error: (issue) =>
-    issue.code === 'invalid_union' ? `model must be one of: ${SIM_MODELS.join(', ')}` : undefined,
-});
+/**
+ * Patellofemoral pain: how the squat compares with knee extension (the leg-extension
+ * machine) for patellofemoral joint stress at each knee angle. Ordinal only, because the
+ * source available gives the comparison and not the magnitudes (#121).
+ */
+export const pfCompressionSchema = z
+  .object({
+    model: z.literal('pf-compression'),
+    note: z.string(),
+    sources: z.array(sourceId).min(1),
+    /** Whole-degree bands tiling 0–90° (validate.ts), each with the source of its comparison. */
+    comparison: z
+      .array(
+        z
+          .object({
+            minDeg: z.number().int().min(0).max(90),
+            maxDeg: z.number().int().min(0).max(90),
+            /** The squat's joint stress against knee extension's at the same angle. */
+            squatVsExtension: z.enum(['higher', 'similar', 'lower']),
+            source: sourceId,
+          })
+          .strict(),
+      )
+      .min(1),
+    gait: gaitSchema,
+    insight: z
+      .object({ bands: z.array(insightBand).min(1) })
+      .strict()
+      .optional(),
+  })
+  .strict();
+
+export const simulationSchema = z.discriminatedUnion(
+  'model',
+  [itbCompressionSchema, pfCompressionSchema],
+  {
+    error: (issue) =>
+      issue.code === 'invalid_union' ? `model must be one of: ${SIM_MODELS.join(', ')}` : undefined,
+  },
+);
 export type Simulation = z.infer<typeof simulationSchema>;
 
 const heading = z.string().min(2);

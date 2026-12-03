@@ -449,3 +449,45 @@ export function tendonBands(
     quadriceps: { from: l.quadTendonTop, to: l.patellaBase, radius: radius * 1.2 },
   };
 }
+
+/**
+ * How far the patella turns about the knee axis, as a share of knee flexion. An
+ * illustration of the patella gliding down the trochlear groove as the knee bends, not a
+ * measured patellar kinematic (ADR 0003).
+ */
+export const PATELLA_FLEX_RATIO = 0.7;
+
+export function patellaFlexDeg(kneeDeg: number): number {
+  return PATELLA_FLEX_RATIO * kneeDeg;
+}
+
+export interface CurvePoint {
+  deg: number;
+  value: number;
+}
+
+/** Linear interpolation through points sorted by angle; flat beyond the ends. */
+export function curveAt(points: readonly CurvePoint[], deg: number): number {
+  const first = points[0];
+  const last = points[points.length - 1];
+  if (!first || !last) return 0;
+  if (deg <= first.deg) return first.value;
+  if (deg >= last.deg) return last.value;
+  for (let i = 1; i < points.length; i++) {
+    const a = points[i - 1];
+    const b = points[i];
+    if (a && b && deg <= b.deg)
+      return a.value + ((b.value - a.value) * (deg - a.deg)) / (b.deg - a.deg);
+  }
+  return last.value;
+}
+
+/** A curve scaled so that the largest value of any of `all` is 1. */
+export function relativeTo(
+  points: readonly CurvePoint[],
+  all: readonly (readonly CurvePoint[])[],
+  deg: number,
+): number {
+  const max = Math.max(...all.flat().map((p) => p.value));
+  return max > 0 ? curveAt(points, deg) / max : 0;
+}

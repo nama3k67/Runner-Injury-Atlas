@@ -9,7 +9,7 @@ describe('simulation model registry', () => {
 
   it('gives the ITBS model its zone, load and hip control from the content', () => {
     const sim = content.injuries[0]?.simulation;
-    if (!sim) throw new Error('fixture missing');
+    if (sim?.model !== 'itb-compression') throw new Error('fixture missing');
     const model = modelFor(sim);
     expect(model).toBe(MODELS['itb-compression']);
     expect(model.zone(sim)).toEqual(sim.impingementZone);
@@ -21,8 +21,44 @@ describe('simulation model registry', () => {
   it('fails loudly on a model name the app does not know', () => {
     const sim = content.injuries[0]?.simulation;
     if (!sim) throw new Error('fixture missing');
-    expect(() => modelFor({ ...sim, model: 'pf-compression' } as never)).toThrow(
-      /No simulation model "pf-compression"/,
+    expect(() => modelFor({ ...sim, model: 'no-such-model' } as never)).toThrow(
+      /No simulation model "no-such-model"/,
     );
+  });
+});
+
+describe('pf-compression model', () => {
+  const itbs = content.injuries[0]?.simulation;
+  if (!itbs) throw new Error('fixture missing');
+  const pf = {
+    model: 'pf-compression' as const,
+    note: 'Minh họa định tính.',
+    sources: ['r28'],
+    comparison: [
+      { minDeg: 0, maxDeg: 37, squatVsExtension: 'lower' as const, source: 'r28' },
+      { minDeg: 38, maxDeg: 52, squatVsExtension: 'similar' as const, source: 'r28' },
+      { minDeg: 53, maxDeg: 90, squatVsExtension: 'higher' as const, source: 'r28' },
+    ],
+    gait: itbs.gait,
+  };
+
+  it('is registered and has no hip control', () => {
+    const model = modelFor(pf);
+    expect(model).toBe(MODELS['pf-compression']);
+    expect(model.hipMaxDeg(pf)).toBeNull();
+    expect(model.layers).toEqual(['bone', 'muscle']);
+  });
+
+  it('reads the comparison band for the angle, in words, never as a percentage', () => {
+    const model = modelFor(pf);
+    expect(model.loadText(pf, 10, 0)).toBe('Ít hơn');
+    expect(model.loadText(pf, 45, 0)).toBe('Tương đương');
+    expect(model.loadText(pf, 80, 0)).toBe('Nhiều hơn');
+    expect(model.load(pf, 80, 0)).toBeGreaterThan(model.load(pf, 10, 0));
+    for (const deg of [0, 30, 45, 60, 90]) expect(model.loadText(pf, deg, 0)).not.toMatch(/%/);
+  });
+
+  it('highlights the angles where the squat loads the joint more', () => {
+    expect(modelFor(pf).zone(pf)).toEqual({ minDeg: 53, maxDeg: 90 });
   });
 });
