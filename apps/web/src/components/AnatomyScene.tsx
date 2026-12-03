@@ -4,11 +4,11 @@ import { Canvas, useFrame, useLoader, useThree } from '@react-three/fiber';
 import { Suspense, useEffect, useMemo, useRef } from 'react';
 import { PMREMGenerator, Raycaster, Vector2, type Vector3 } from 'three';
 import type { OrbitControls as OrbitControlsImpl } from 'three/addons/controls/OrbitControls.js';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { CSS2DObject, CSS2DRenderer } from 'three/addons/renderers/CSS2DRenderer.js';
 import { modelFor } from '../models/registry';
 import type { Rig } from '../models/types';
+import { ENVIRONMENT_INTENSITY, roomEnvironment } from '../scene/environment';
 import { cameraPose, FOOT_Y } from '../scene/itbsRig';
 import { LABELS, labelShown } from '../scene/labels';
 import { isClick } from '../scene/picking';
@@ -209,10 +209,12 @@ function RoomLighting() {
   const scene = useThree((s) => s.scene);
   useEffect(() => {
     const pmrem = new PMREMGenerator(gl);
-    const env = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    const env = pmrem.fromScene(roomEnvironment(), 0.04).texture;
     scene.environment = env;
+    scene.environmentIntensity = ENVIRONMENT_INTENSITY;
     return () => {
       scene.environment = null;
+      scene.environmentIntensity = 1;
       env.dispose();
       pmrem.dispose();
     };
