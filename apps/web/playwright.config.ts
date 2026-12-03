@@ -6,7 +6,8 @@ const ADMIN_API_KEY = 'e2e-admin-key-e2e-admin-key-e2e';
 // prerendered web app. No Docker, no shared state between runs.
 export default defineConfig({
   testDir: './e2e',
-  fullyParallel: false,
+  // Lets --shard split by test, not by file. Tests still run one at a time (workers: 1).
+  fullyParallel: true,
   workers: 1,
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? 'github' : 'list',
