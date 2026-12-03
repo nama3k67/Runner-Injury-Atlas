@@ -10,7 +10,8 @@ import {
   useRef,
   useState,
 } from 'react';
-import { type CameraView, LAYERS, type Layer, useSimStore } from '../simStore';
+import { modelFor } from '../models/registry';
+import { type CameraView, type Layer, useSimStore } from '../simStore';
 import { Popover } from './Popover';
 import { TourPlayer } from './Tour';
 
@@ -43,7 +44,8 @@ const hasWebGL = (): boolean => {
 };
 
 /** The layer toggles, behind a "Lớp" button on the stage next to the view buttons (#93). */
-function LayerMenu() {
+function LayerMenu({ sim }: { sim: SimulationContent }) {
+  const model = modelFor(sim);
   const labels = useSimStore((s) => s.labels);
   const tension = useSimStore((s) => s.tension);
   const layers = useSimStore((s) => s.layers);
@@ -52,7 +54,7 @@ function LayerMenu() {
     <Popover label="Lớp" className="layer-menu">
       <fieldset className="layers">
         <legend>Lớp hiển thị</legend>
-        {LAYERS.map((layer) => (
+        {model.layers.map((layer) => (
           <button
             key={layer}
             type="button"
@@ -68,10 +70,12 @@ function LayerMenu() {
           <i className="swatch" style={{ background: '#ffffff' }} aria-hidden />
           Nhãn
         </button>
-        <button type="button" className="btn" aria-pressed={tension} onClick={toggleTension}>
-          <i className="swatch" style={{ background: '#f5a524' }} aria-hidden />
-          Sợi căng
-        </button>
+        {model.fibreView && (
+          <button type="button" className="btn" aria-pressed={tension} onClick={toggleTension}>
+            <i className="swatch" style={{ background: '#f5a524' }} aria-hidden />
+            Sợi căng
+          </button>
+        )}
       </fieldset>
     </Popover>
   );
@@ -105,7 +109,7 @@ function ViewButtons() {
 function Readout({ sim }: { sim: SimulationContent }) {
   // Rounded in the selector: a run mode changes the knee every frame, the readout only per degree.
   const knee = useSimStore((s) => Math.round(s.knee));
-  const hot = inZone(knee, sim.impingementZone);
+  const hot = inZone(knee, modelFor(sim).zone(sim));
   return (
     <div className="readout">
       <div className="readout-angle">{knee}°</div>
@@ -163,18 +167,13 @@ export function Stage({
       {state !== 'error' && (
         <SceneBoundary onError={failed}>
           <Suspense fallback={null}>
-            <AnatomyScene
-              params={sim.compression}
-              structures={structures}
-              onHover={hover}
-              onReady={ready}
-            />
+            <AnatomyScene sim={sim} structures={structures} onHover={hover} onReady={ready} />
           </Suspense>
         </SceneBoundary>
       )}
       <div className="hud">
         <ViewButtons />
-        <LayerMenu />
+        <LayerMenu sim={sim} />
       </div>
       <Readout sim={sim} />
       <p className="stage-hint">

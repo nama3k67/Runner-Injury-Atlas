@@ -1,5 +1,6 @@
 import type { Simulation } from '@atlas/content-schema';
 import { type GaitKeyframe, gaitAngle, touchdownVerdict } from '@atlas/sim';
+import { modelFor } from '../models/registry';
 import { RUN_MODE_UI } from '../runModes';
 import { useSimStore } from '../simStore';
 import { Inline } from './RichText';
@@ -37,7 +38,7 @@ export function GaitChart({ sim }: { sim: Simulation }) {
   // Tay still shows one curve, so the chart reads before any click; only a run mode animates.
   const shown: GaitMode = mode === 'manual' ? 'flat' : mode;
   const { stanceEnd, keyframes } = sim.gait[shown];
-  const zone = sim.impingementZone;
+  const zone = modelFor(sim).zone(sim);
   const verdict = touchdownVerdict(keyframes, zone);
 
   return (

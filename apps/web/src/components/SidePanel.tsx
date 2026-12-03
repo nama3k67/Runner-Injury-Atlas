@@ -1,6 +1,7 @@
 import type { Simulation as SimulationContent, Term, Tour } from '@atlas/content-schema';
-import { bandIndex, compression } from '@atlas/sim';
+import { bandIndex } from '@atlas/sim';
 import { type CSSProperties, memo, type ReactNode, useEffect, useState } from 'react';
+import { modelFor } from '../models/registry';
 import { RUN_MODE_UI, RUN_MODES } from '../runModes';
 import { useSimStore } from '../simStore';
 import { Popover } from './Popover';
@@ -66,8 +67,10 @@ function Controls({ sim, tour, slug }: { sim: SimulationContent; tour: Tour; slu
   const mode = useSimStore((s) => s.mode);
   const { setKnee, setHip, setMode, userPause, stopTour } = useSimStore.getState();
 
-  const pressure = Math.round(compression(knee, hip, sim.compression) * 100);
-  const { minDeg, maxDeg } = sim.impingementZone;
+  const model = modelFor(sim);
+  const pressure = Math.round(model.load(sim, knee, hip) * 100);
+  const hipMax = model.hipMaxDeg(sim);
+  const { minDeg, maxDeg } = model.zone(sim);
   // The zone is tinted on the knee slider's track (styles.css reads these).
   const zone = {
     '--zone-from': `${(minDeg / KNEE_MAX_DEG) * 100}%`,
@@ -137,30 +140,32 @@ function Controls({ sim, tour, slug }: { sim: SimulationContent; tour: Tour; slu
       </fieldset>
       <div className="insight-card" data-testid="sim-insight-card">
         <div className="meter">
-          <span id="sim-meter-label">Mức ép lớp mỡ (minh họa)</span>
+          <span id="sim-meter-label">{model.copy.meter}</span>
           <meter aria-labelledby="sim-meter-label" min={0} max={100} value={pressure} />
           <strong data-testid="sim-compression">{pressure}%</strong>
         </div>
         <Insight sim={sim} />
       </div>
-      <div className="ctl">
-        <label>
-          <span className="ctl-head">
-            Độ sụp hông bên đối diện <span>{hip}°</span>
-          </span>
-          <input
-            type="range"
-            min={0}
-            max={sim.compression.hipDropMaxDeg}
-            step={0.5}
-            value={hip}
-            onChange={(e) => {
-              userPause('hip');
-              setHip(e.target.valueAsNumber);
-            }}
-          />
-        </label>
-      </div>
+      {hipMax !== null && (
+        <div className="ctl">
+          <label>
+            <span className="ctl-head">
+              Độ sụp hông bên đối diện <span>{hip}°</span>
+            </span>
+            <input
+              type="range"
+              min={0}
+              max={hipMax}
+              step={0.5}
+              value={hip}
+              onChange={(e) => {
+                userPause('hip');
+                setHip(e.target.valueAsNumber);
+              }}
+            />
+          </label>
+        </div>
+      )}
     </>
   );
 }
@@ -171,14 +176,15 @@ function Controls({ sim, tour, slug }: { sim: SimulationContent; tour: Tour; slu
  * reader's announcement) changes only when the band does.
  */
 const Insight = memo(function Insight({ sim }: { sim: SimulationContent }) {
-  const insight = sim.insight;
+  const model = modelFor(sim);
+  const insight = model.insight(sim);
   const view = useSimStore((s) => {
     if (s.mode !== 'manual') return s.mode;
     if (!insight) return null;
-    return `${bandIndex(insight.bands, s.knee)}:${s.hip >= insight.hipDrop.minDeg}`;
+    return `${bandIndex(insight.bands, s.knee)}:${insight.hip !== undefined && s.hip >= insight.hip.minDeg}`;
   });
   if (!insight || view === null) return null;
-  const { minDeg, maxDeg } = sim.impingementZone;
+  const { minDeg, maxDeg } = model.zone(sim);
   let body: ReactNode;
   if (view === 'flat' || view === 'down' || view === 'fast') {
     body = (
@@ -189,8 +195,7 @@ const Insight = memo(function Insight({ sim }: { sim: SimulationContent }) {
           <strong>lúc tiếp đất</strong> (đầu chu kỳ) gối đang ở đâu so với vùng ép.
         </p>
         <p>
-          Lớp mỡ ở gối sẽ đỏ lên mỗi khi gối đi qua vùng ép. Chọn <strong>"Tay"</strong> để quay lại
-          kéo góc gối bằng tay.
+          {model.copy.runHint} Chọn <strong>"Tay"</strong> để quay lại kéo góc gối bằng tay.
         </p>
       </>
     );
@@ -204,10 +209,10 @@ const Insight = memo(function Insight({ sim }: { sim: SimulationContent }) {
             <Inline text={text} />
           </p>
         )}
-        {hipDropped === 'true' && (
+        {hipDropped === 'true' && insight.hip && (
           <p data-testid="sim-insight-hip">
-            <strong className="tense">+ Hông rơi từ {insight.hipDrop.minDeg}° trở lên:</strong>{' '}
-            <Inline text={insight.hipDrop.text} />
+            <strong className="tense">+ Hông rơi từ {insight.hip.minDeg}° trở lên:</strong>{' '}
+            <Inline text={insight.hip.text} />
           </p>
         )}
       </>

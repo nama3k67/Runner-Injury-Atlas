@@ -19,7 +19,8 @@ import {
 } from '@atlas/sim';
 import * as THREE from 'three';
 import meta from '../../public/anatomy/leg-right.meta.json';
-import { type CameraView, LAYERS, type Layer, type LayerVisibility } from '../simStore';
+import type { Rig } from '../models/types';
+import { type CameraView, LAYERS, type Layer } from '../simStore';
 import { LABELS } from './labels';
 import { PART_TERM, termAt } from './picking';
 
@@ -229,26 +230,13 @@ const FAT_GLOW = new THREE.Color(0x7a0a0a);
 const BLACK = new THREE.Color(0x000000);
 const HIGHLIGHT = new THREE.Color(0x1f5f8f);
 
-export interface ItbsRig {
-  root: THREE.Group;
-  /** Pose the rig and recolour tissue. Call once per frame. */
-  update(kneeDeg: number, hipDropDeg: number, fibreView?: boolean): void;
-  /** Show or hide whole layers. Cheap enough to call every frame. */
-  showLayers(layers: LayerVisibility): void;
-  /** Where each label in LABELS sits; each anchor follows its bone and its layer. */
-  labelAnchors: readonly { id: string; object: THREE.Object3D }[];
-  /** Term of the nearest visible structure under the ray, or null. */
-  pick(raycaster: THREE.Raycaster): string | null;
-  /** Pulse one structure (a term id), or none. Call every frame after `update`. */
-  highlight(structure: string | null, seconds: number): void;
-  dispose(): void;
-}
+/** The ITBS rig is a `Rig` (models/types.ts); the alias keeps its name readable here. */
+export type ItbsRig = Rig;
 
 /**
  * The parts this rig skins and colours. The GLB also carries parts for other injuries
  * (vastus medialis and intermedius for patellofemoral pain), which stay out of the ITBS
- * scene. The simulation model registry (ADR 0017, #119) replaces this list with the
- * injury's own `structures`.
+ * scene. Each model's rig lists its own parts (ADR 0017).
  */
 export const ITBS_PARTS: ReadonlySet<string> = new Set([
   'pelvisR',
