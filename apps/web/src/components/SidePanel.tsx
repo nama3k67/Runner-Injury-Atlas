@@ -143,7 +143,7 @@ function Controls({ sim, tour, slug }: { sim: SimulationContent; tour: Tour; slu
         ))}
       </fieldset>
       <div className="insight-card" data-testid="sim-insight-card">
-        {(mode === 'manual' || model.runMeter) && (
+        {(mode === 'manual' || model.runLoad) && (
           <div className="meter">
             <span id="sim-meter-label">{model.copy.meter}</span>
             <meter aria-labelledby="sim-meter-label" min={0} max={100} value={pressure} />

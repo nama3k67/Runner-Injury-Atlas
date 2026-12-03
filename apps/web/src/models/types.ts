@@ -6,8 +6,11 @@ import type { Layer, LayerVisibility } from '../simStore';
 /** What the scene needs from a model's rig. Every rig builds one from the anatomy GLB. */
 export interface Rig {
   root: THREE.Group;
-  /** Pose the rig and recolour tissue. Call once per frame. */
-  update(kneeDeg: number, hipDropDeg: number, fibreView?: boolean): void;
+  /**
+   * Pose the rig and recolour tissue. Call once per frame. With `loadShown` false the tissue
+   * is drawn as at zero load (see `SimModel.runLoad`).
+   */
+  update(kneeDeg: number, hipDropDeg: number, fibreView?: boolean, loadShown?: boolean): void;
   /** Show or hide whole layers. Cheap enough to call every frame. */
   showLayers(layers: LayerVisibility): void;
   /** Where each label sits; each anchor follows its bone and its layer. */
@@ -44,8 +47,11 @@ export interface SimModel<S extends Simulation = Simulation> {
   layers: readonly Layer[];
   /** Whether the "Sợi căng" fibre view exists for this model. */
   fibreView: boolean;
-  /** Whether the meter stays in the insight card while a run mode plays (#157). */
-  runMeter: boolean;
+  /**
+   * Whether the load illustration follows the knee while a run mode plays: the meter, the
+   * tissue tint and the zone line of the readout (#157, #160).
+   */
+  runLoad: boolean;
   /** Reader-facing words that belong to this model. */
   copy: {
     /** The highlighted knee band, as the reader sees it named: "vùng ép". */

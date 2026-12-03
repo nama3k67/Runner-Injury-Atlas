@@ -22,17 +22,22 @@ test('the patellofemoral page loads its own model and compares in words', async 
   await expect(page.getByText('Độ sụp hông bên đối diện')).toHaveCount(0);
   await expect(page.getByTestId('sim-illustration-note')).toContainText('minh họa');
 
-  // Only the run modes PFPS has, and no exercise meter while one plays (#157).
+  // Only the run modes PFPS has, and no exercise meter or squat readout while one plays (#157, #160).
   const modes = page.getByRole('group', { name: 'Xem gối khi chạy' });
   await expect(modes.getByRole('button')).toHaveText(['Đường phẳng', 'Xuống dốc']);
   await expect(page.getByTestId('gait-chart').getByRole('group').getByRole('button')).toHaveCount(
     2,
   );
+  const zone = page.getByTestId('sim-zone');
+  await expect(zone).toHaveText('Ngoài vùng gập sâu');
   await modes.getByRole('button', { name: 'Xuống dốc', exact: true }).click();
   await expect(meter).toHaveCount(0);
-  await expect(page.getByTestId('sim-insight')).toContainText('lúc gối gập nhiều nhất');
+  await expect(zone).toHaveCount(0);
+  await expect(page.locator('.readout-angle')).toBeVisible();
+  await expect(page.getByTestId('sim-insight')).toContainText('màu đỏ sau bánh chè');
   await modes.getByRole('button', { name: 'Xuống dốc', exact: true }).click();
   await expect(meter).toBeVisible();
+  await expect(zone).toBeVisible();
 
   // Its own tour length and band name, not ITBS's (#151).
   await expect(page.getByRole('button', { name: /Nghe thuyết minh/ })).toHaveText(/· 1 phút$/);

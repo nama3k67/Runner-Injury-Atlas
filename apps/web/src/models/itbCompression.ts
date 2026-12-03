@@ -19,7 +19,7 @@ export const itbCompression: SimModel<Itb> = {
     },
   layers: ['bone', 'muscle', 'itb', 'fat'],
   fibreView: true,
-  runMeter: true,
+  runLoad: true,
   copy: {
     zone: 'vùng ép',
     zoneInside: 'TRONG VÙNG ÉP',

@@ -40,15 +40,15 @@ export const pfCompression: SimModel<Pf> = {
   insight: (sim) => sim.insight && { bands: sim.insight.bands },
   layers: ['bone', 'muscle'],
   fibreView: false,
-  // The meter compares two exercises, not a stride (#157).
-  runMeter: false,
+  // The comparison is between two exercises, not a stride (#157, #160).
+  runLoad: false,
   copy: {
     zone: 'vùng gập sâu',
     zoneInside: 'GẬP SÂU: NGỒI XỔM ÉP HƠN',
     zoneOutside: 'Ngoài vùng gập sâu',
     meter: 'Ngồi xổm ép khớp bánh chè–đùi so với đá đùi bằng máy, cùng góc gối (định tính)',
     runHint:
-      'Hãy để ý **lúc gối gập nhiều nhất** trong pha chịu lực, rồi đọc giải thích dưới biểu đồ. Thanh so sánh ngồi xổm với đá đùi được ẩn khi chạy, vì nó so hai bài tập, không phải bước chạy.',
+      'Hãy để ý **lúc gối gập nhiều nhất** trong pha chịu lực, rồi đọc giải thích dưới biểu đồ. Thanh so sánh ngồi xổm với đá đùi và màu đỏ sau bánh chè được tắt khi chạy, vì chúng so hai bài tập, không phải bước chạy.',
     illustration:
       'Gân bánh chè, gân cơ tứ đầu, chuyển động của bánh chè và vùng đỏ sau bánh chè là phần minh họa thêm. Thanh đo chỉ so sánh định tính giữa hai bài tập, không phải số đo.',
   },

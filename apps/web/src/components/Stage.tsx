@@ -109,14 +109,17 @@ function ViewButtons() {
 function Readout({ sim }: { sim: SimulationContent }) {
   // Rounded in the selector: a run mode changes the knee every frame, the readout only per degree.
   const knee = useSimStore((s) => Math.round(s.knee));
+  const loadShown = useSimStore((s) => s.mode === 'manual');
   const model = modelFor(sim);
   const hot = inZone(knee, model.zone(sim));
   return (
     <div className="readout">
       <div className="readout-angle">{knee}°</div>
-      <div className={hot ? 'readout-zone hot' : 'readout-zone'} data-testid="sim-zone">
-        {hot ? model.copy.zoneInside : model.copy.zoneOutside}
-      </div>
+      {(loadShown || model.runLoad) && (
+        <div className={hot ? 'readout-zone hot' : 'readout-zone'} data-testid="sim-zone">
+          {hot ? model.copy.zoneInside : model.copy.zoneOutside}
+        </div>
+      )}
     </div>
   );
 }
