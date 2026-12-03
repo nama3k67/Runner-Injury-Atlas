@@ -43,6 +43,27 @@ export const pickVietnameseVoice = <V extends Voice>(voices: readonly V[]): V | 
 /** How long a caption stays up when no voice reads it. */
 export const readingMs = (text: string): number => Math.max(2200, text.length * 68);
 
+// Pauses from v0.3: after a line, and before the next step.
+export const LINE_GAP_MS = 280;
+export const STEP_GAP_MS = 700;
+
+/**
+ * The tour's length in whole minutes, never 0, for the start button. Each line counts its
+ * recorded length when the chosen voice has one (`recorded`: that voice's manifest lines),
+ * else its caption time, plus the pauses between lines and steps.
+ */
+export const tourMinutes = (
+  tour: Tour,
+  recorded: Readonly<Record<string, { durationMs?: number }>> | undefined,
+): number => {
+  const lines = tour.steps.flatMap((s) => s.lines);
+  const ms =
+    lines.reduce((sum, l) => sum + (recorded?.[l.id]?.durationMs ?? readingMs(l.text)), 0) +
+    Math.max(0, lines.length - 1) * LINE_GAP_MS +
+    Math.max(0, tour.steps.length - 1) * STEP_GAP_MS;
+  return Math.max(1, Math.round(ms / 60_000));
+};
+
 /** The parts of the audio element a line uses; the app passes its one shared player. */
 export type LineAudio = Pick<HTMLAudioElement, 'src' | 'onended' | 'onerror' | 'play' | 'pause'>;
 

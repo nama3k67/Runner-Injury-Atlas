@@ -13,7 +13,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 3040
         },
         "s1-l2": {
           "textSha256": "9145a63f93342c082a403e8fc335b04030ec67ae31907d9dc5e3b29c25e832b7",
@@ -26,7 +27,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 5280
         },
         "s2-l1": {
           "textSha256": "8bca75a03d22f2d8e54cf7ced2a9fa40947cfa154c060e78642af8589d589410",
@@ -39,7 +41,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 3840
         },
         "s2-l2": {
           "textSha256": "6604730c1cde19a85185525586d6d08cdc83d66cf4d38732a127d8a3f4792352",
@@ -52,7 +55,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 4320
         },
         "s2-l3": {
           "textSha256": "92b149f3be80ea7eecd77e211f481452d1d0b164d5617077b0c3acc56a88df7b",
@@ -65,7 +69,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 3920
         },
         "s3-l1": {
           "textSha256": "4585735fec6b605cbf7483bc6a76d7597e071e03189abdc2dfd648886b385a3a",
@@ -78,7 +83,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 2720
         },
         "s3-l2": {
           "textSha256": "df5df7aaca819a9ab4c45773b7f4cb60ebd02101af6699e0b23ac40ffe076d82",
@@ -91,7 +97,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 2800
         },
         "s3-l3": {
           "textSha256": "dc90f3482096f5552f5c3385735d9b8ae5a64b99c8018793249a4a6fbb6c6a41",
@@ -104,7 +111,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 2320
         },
         "s3-l4": {
           "textSha256": "53984bb6203a60a1ba98cd3e0f5388275c7156bd25cfcf77e9b4697c4c62387d",
@@ -117,7 +125,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 4320
         },
         "s4-l1": {
           "textSha256": "ff82cb4c54983f751ac7574f232c7036d76abb5d4e2c4920fe8085e46e3e596b",
@@ -130,7 +139,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 1920
         },
         "s4-l2": {
           "textSha256": "14e8cd3a8c218effb3cd7713f0a5a3dabc3cde047ebbc3f685b582b7cb940139",
@@ -143,7 +153,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 5280
         },
         "s4-l3": {
           "textSha256": "daef619b42fcb5c8a91baf124131c560033cffe64d25517b2b0cfe3f499b851a",
@@ -156,7 +167,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 4640
         },
         "s5-l1": {
           "textSha256": "46dcace2cde1fa0502f3c9736a8c5da7639671fe7b2e7c650d2cc6d711d7e788",
@@ -169,7 +181,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 2400
         },
         "s5-l2": {
           "textSha256": "51cf493e9b51415b54c193f14424b0a0ae45ba3a07e25d82f05674d1959edbba",
@@ -182,7 +195,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 3280
         },
         "s5-l3": {
           "textSha256": "816951be3e30e1b413be647868652e4a9e627161b009529528348f0605798d75",
@@ -195,7 +209,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 4160
         },
         "s6-l1": {
           "textSha256": "f7a082a2e6b3069409db3db409a0f34736d50ff9e5158a5b94045d458716bd3a",
@@ -208,7 +223,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 2480
         },
         "s6-l2": {
           "textSha256": "3d0fe0009c0cbb34e5849d2e38a71cf9bf420c997534be3c04229be17a30d697",
@@ -221,7 +237,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 5840
         },
         "s6-l3": {
           "textSha256": "6fe4cb0633ec5691698275737fb36b234cef1fe24e1b845eec5969cbc23e06ec",
@@ -234,7 +251,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 3120
         },
         "s7-l1": {
           "textSha256": "cb52ca625c44eacf897c4ce5281453334ac7981eeeff161640fb34fb32c644ec",
@@ -247,7 +265,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 2160
         },
         "s7-l2": {
           "textSha256": "11a4dcb2e5960051cb6da0477fa1141579192626543c6b611dc5bbbca35fcf0f",
@@ -260,7 +279,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 6240
         },
         "s7-l3": {
           "textSha256": "396628f22c4120ae7f1e699b645e1527739246229cd29dc84846eeb8454ef6fa",
@@ -273,7 +293,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 5120
         },
         "s8-l1": {
           "textSha256": "39125f1e84e77e254e7259672c7b4f32f9a3c47c712fde827d1fe145b27d06c0",
@@ -286,7 +307,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 1200
         },
         "s8-l2": {
           "textSha256": "efd5122dce02c2a5ef91d5ae16b6c46255de0ce7533cfad88de4e41d5fb52f11",
@@ -299,7 +321,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 3680
         },
         "s8-l3": {
           "textSha256": "611379d6e7c78c119e32d11b6c47ecd465b3336f9c81dd22e3259dd4f361e60e",
@@ -312,7 +335,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 6240
         },
         "s8-l4": {
           "textSha256": "7998a6d42cf645a4e0ec6722e561a883ba6b491bbc7b7db020c2a9886f17fc65",
@@ -325,7 +349,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 4560
         },
         "s9-l1": {
           "textSha256": "66c80e0673e12aa5c80995d8008bb35bf9702efd772fa411865b10d7adcf5105",
@@ -338,7 +363,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 3440
         },
         "s9-l2": {
           "textSha256": "e1e2e623c81a57817fcf9490062ac82603da693dc2cc0c93ba77feaa09e04d57",
@@ -351,7 +377,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 5760
         },
         "s9-l3": {
           "textSha256": "cfc978dbc3ce1b8ea2d8dcd5d1ca2c335c672a4b03c66a3fbb58ba1721c30b40",
@@ -364,7 +391,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 5040
         },
         "s10-l1": {
           "textSha256": "a7ee235fa7eed11994a1f4412f71c3a6402d281adf2f882433eb43982d9742a3",
@@ -377,7 +405,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 5280
         },
         "s10-l2": {
           "textSha256": "102462c9ea73fd9bf7ed8ab7f54710413b213d0639aa2f699a93d0fd27a57e2f",
@@ -390,7 +419,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 4080
         },
         "s11-l1": {
           "textSha256": "32f0c2aee8ed3f65d497e6cf26fe6695fc85ded70b7f10dc712f356380d7afae",
@@ -403,7 +433,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 3600
         },
         "s11-l2": {
           "textSha256": "149f1ce053cd1ac938bfd37eec823f3b6d913c7464f9c571de67582ec90926ee",
@@ -416,7 +447,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 3520
         },
         "s12-l1": {
           "textSha256": "a7a7ecb7bbf51775f412196f0c51b34a23078c77db086b2d973f0fecd3c48037",
@@ -429,7 +461,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 4240
         },
         "s12-l2": {
           "textSha256": "99b18ca83d3b4e9def1ea2f1ae306a66cbdb8309dcc3c44a5e7d75155b34edfb",
@@ -442,7 +475,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 5120
         },
         "s12-l3": {
           "textSha256": "5e2374231d7d24584baaa630eb39a530ffcbd6ccc4e783f8d839aaad44b1cd3d",
@@ -455,7 +489,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 4720
         },
         "s12-l4": {
           "textSha256": "5105265ed8d11b9e7a19dc8faae007212471defe6d96d2a41121a167de3dcf9e",
@@ -468,7 +503,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 7680
         }
       },
       "label": "Ngọc Huyền",
@@ -488,7 +524,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 2320
         },
         "s1-l2": {
           "textSha256": "9145a63f93342c082a403e8fc335b04030ec67ae31907d9dc5e3b29c25e832b7",
@@ -501,7 +538,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 4800
         },
         "s2-l1": {
           "textSha256": "8bca75a03d22f2d8e54cf7ced2a9fa40947cfa154c060e78642af8589d589410",
@@ -514,7 +552,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 3200
         },
         "s2-l2": {
           "textSha256": "6604730c1cde19a85185525586d6d08cdc83d66cf4d38732a127d8a3f4792352",
@@ -527,7 +566,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 3840
         },
         "s2-l3": {
           "textSha256": "92b149f3be80ea7eecd77e211f481452d1d0b164d5617077b0c3acc56a88df7b",
@@ -540,7 +580,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 3280
         },
         "s3-l1": {
           "textSha256": "4585735fec6b605cbf7483bc6a76d7597e071e03189abdc2dfd648886b385a3a",
@@ -553,7 +594,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 2480
         },
         "s3-l2": {
           "textSha256": "df5df7aaca819a9ab4c45773b7f4cb60ebd02101af6699e0b23ac40ffe076d82",
@@ -566,7 +608,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 2320
         },
         "s3-l3": {
           "textSha256": "dc90f3482096f5552f5c3385735d9b8ae5a64b99c8018793249a4a6fbb6c6a41",
@@ -579,7 +622,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 1920
         },
         "s3-l4": {
           "textSha256": "53984bb6203a60a1ba98cd3e0f5388275c7156bd25cfcf77e9b4697c4c62387d",
@@ -592,7 +636,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 3920
         },
         "s4-l1": {
           "textSha256": "ff82cb4c54983f751ac7574f232c7036d76abb5d4e2c4920fe8085e46e3e596b",
@@ -605,7 +650,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 1520
         },
         "s4-l2": {
           "textSha256": "14e8cd3a8c218effb3cd7713f0a5a3dabc3cde047ebbc3f685b582b7cb940139",
@@ -618,7 +664,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 4560
         },
         "s4-l3": {
           "textSha256": "daef619b42fcb5c8a91baf124131c560033cffe64d25517b2b0cfe3f499b851a",
@@ -631,7 +678,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 4240
         },
         "s5-l1": {
           "textSha256": "46dcace2cde1fa0502f3c9736a8c5da7639671fe7b2e7c650d2cc6d711d7e788",
@@ -644,7 +692,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 2080
         },
         "s5-l2": {
           "textSha256": "51cf493e9b51415b54c193f14424b0a0ae45ba3a07e25d82f05674d1959edbba",
@@ -657,7 +706,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 2560
         },
         "s5-l3": {
           "textSha256": "816951be3e30e1b413be647868652e4a9e627161b009529528348f0605798d75",
@@ -670,7 +720,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 3760
         },
         "s6-l1": {
           "textSha256": "f7a082a2e6b3069409db3db409a0f34736d50ff9e5158a5b94045d458716bd3a",
@@ -683,7 +734,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 2080
         },
         "s6-l2": {
           "textSha256": "3d0fe0009c0cbb34e5849d2e38a71cf9bf420c997534be3c04229be17a30d697",
@@ -696,7 +748,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 5200
         },
         "s6-l3": {
           "textSha256": "6fe4cb0633ec5691698275737fb36b234cef1fe24e1b845eec5969cbc23e06ec",
@@ -709,7 +762,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 2880
         },
         "s7-l1": {
           "textSha256": "cb52ca625c44eacf897c4ce5281453334ac7981eeeff161640fb34fb32c644ec",
@@ -722,7 +776,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 1920
         },
         "s7-l2": {
           "textSha256": "11a4dcb2e5960051cb6da0477fa1141579192626543c6b611dc5bbbca35fcf0f",
@@ -735,7 +790,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 5200
         },
         "s7-l3": {
           "textSha256": "396628f22c4120ae7f1e699b645e1527739246229cd29dc84846eeb8454ef6fa",
@@ -748,7 +804,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 4720
         },
         "s8-l1": {
           "textSha256": "39125f1e84e77e254e7259672c7b4f32f9a3c47c712fde827d1fe145b27d06c0",
@@ -761,7 +818,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 1120
         },
         "s8-l2": {
           "textSha256": "efd5122dce02c2a5ef91d5ae16b6c46255de0ce7533cfad88de4e41d5fb52f11",
@@ -774,7 +832,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 3520
         },
         "s8-l3": {
           "textSha256": "611379d6e7c78c119e32d11b6c47ecd465b3336f9c81dd22e3259dd4f361e60e",
@@ -787,7 +846,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 5200
         },
         "s8-l4": {
           "textSha256": "7998a6d42cf645a4e0ec6722e561a883ba6b491bbc7b7db020c2a9886f17fc65",
@@ -800,7 +860,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 4080
         },
         "s9-l1": {
           "textSha256": "66c80e0673e12aa5c80995d8008bb35bf9702efd772fa411865b10d7adcf5105",
@@ -813,7 +874,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 2880
         },
         "s9-l2": {
           "textSha256": "e1e2e623c81a57817fcf9490062ac82603da693dc2cc0c93ba77feaa09e04d57",
@@ -826,7 +888,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 5200
         },
         "s9-l3": {
           "textSha256": "cfc978dbc3ce1b8ea2d8dcd5d1ca2c335c672a4b03c66a3fbb58ba1721c30b40",
@@ -839,7 +902,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 4560
         },
         "s10-l1": {
           "textSha256": "a7ee235fa7eed11994a1f4412f71c3a6402d281adf2f882433eb43982d9742a3",
@@ -852,7 +916,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 4880
         },
         "s10-l2": {
           "textSha256": "102462c9ea73fd9bf7ed8ab7f54710413b213d0639aa2f699a93d0fd27a57e2f",
@@ -865,7 +930,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 3760
         },
         "s11-l1": {
           "textSha256": "32f0c2aee8ed3f65d497e6cf26fe6695fc85ded70b7f10dc712f356380d7afae",
@@ -878,7 +944,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 3200
         },
         "s11-l2": {
           "textSha256": "149f1ce053cd1ac938bfd37eec823f3b6d913c7464f9c571de67582ec90926ee",
@@ -891,7 +958,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 2800
         },
         "s12-l1": {
           "textSha256": "a7a7ecb7bbf51775f412196f0c51b34a23078c77db086b2d973f0fecd3c48037",
@@ -904,7 +972,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 3520
         },
         "s12-l2": {
           "textSha256": "99b18ca83d3b4e9def1ea2f1ae306a66cbdb8309dcc3c44a5e7d75155b34edfb",
@@ -917,7 +986,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 4560
         },
         "s12-l3": {
           "textSha256": "5e2374231d7d24584baaa630eb39a530ffcbd6ccc4e783f8d839aaad44b1cd3d",
@@ -930,7 +1000,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 3920
         },
         "s12-l4": {
           "textSha256": "5105265ed8d11b9e7a19dc8faae007212471defe6d96d2a41121a167de3dcf9e",
@@ -943,7 +1014,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 7040
         }
       },
       "label": "Trúc Ly",
@@ -963,7 +1035,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 2560
         },
         "s1-l2": {
           "textSha256": "9145a63f93342c082a403e8fc335b04030ec67ae31907d9dc5e3b29c25e832b7",
@@ -976,7 +1049,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 4960
         },
         "s2-l1": {
           "textSha256": "8bca75a03d22f2d8e54cf7ced2a9fa40947cfa154c060e78642af8589d589410",
@@ -989,7 +1063,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 3360
         },
         "s2-l2": {
           "textSha256": "6604730c1cde19a85185525586d6d08cdc83d66cf4d38732a127d8a3f4792352",
@@ -1002,7 +1077,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 3920
         },
         "s2-l3": {
           "textSha256": "92b149f3be80ea7eecd77e211f481452d1d0b164d5617077b0c3acc56a88df7b",
@@ -1015,7 +1091,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 3760
         },
         "s3-l1": {
           "textSha256": "4585735fec6b605cbf7483bc6a76d7597e071e03189abdc2dfd648886b385a3a",
@@ -1028,7 +1105,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 2560
         },
         "s3-l2": {
           "textSha256": "df5df7aaca819a9ab4c45773b7f4cb60ebd02101af6699e0b23ac40ffe076d82",
@@ -1041,7 +1119,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 2640
         },
         "s3-l3": {
           "textSha256": "dc90f3482096f5552f5c3385735d9b8ae5a64b99c8018793249a4a6fbb6c6a41",
@@ -1054,7 +1133,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 2000
         },
         "s3-l4": {
           "textSha256": "53984bb6203a60a1ba98cd3e0f5388275c7156bd25cfcf77e9b4697c4c62387d",
@@ -1067,7 +1147,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 4160
         },
         "s4-l1": {
           "textSha256": "ff82cb4c54983f751ac7574f232c7036d76abb5d4e2c4920fe8085e46e3e596b",
@@ -1080,7 +1161,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 1760
         },
         "s4-l2": {
           "textSha256": "14e8cd3a8c218effb3cd7713f0a5a3dabc3cde047ebbc3f685b582b7cb940139",
@@ -1093,7 +1175,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 4960
         },
         "s4-l3": {
           "textSha256": "daef619b42fcb5c8a91baf124131c560033cffe64d25517b2b0cfe3f499b851a",
@@ -1106,7 +1189,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 4400
         },
         "s5-l1": {
           "textSha256": "46dcace2cde1fa0502f3c9736a8c5da7639671fe7b2e7c650d2cc6d711d7e788",
@@ -1119,7 +1203,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 2080
         },
         "s5-l2": {
           "textSha256": "51cf493e9b51415b54c193f14424b0a0ae45ba3a07e25d82f05674d1959edbba",
@@ -1132,7 +1217,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 2560
         },
         "s5-l3": {
           "textSha256": "816951be3e30e1b413be647868652e4a9e627161b009529528348f0605798d75",
@@ -1145,7 +1231,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 3920
         },
         "s6-l1": {
           "textSha256": "f7a082a2e6b3069409db3db409a0f34736d50ff9e5158a5b94045d458716bd3a",
@@ -1158,7 +1245,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 2240
         },
         "s6-l2": {
           "textSha256": "3d0fe0009c0cbb34e5849d2e38a71cf9bf420c997534be3c04229be17a30d697",
@@ -1171,7 +1259,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 5520
         },
         "s6-l3": {
           "textSha256": "6fe4cb0633ec5691698275737fb36b234cef1fe24e1b845eec5969cbc23e06ec",
@@ -1184,7 +1273,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 2960
         },
         "s7-l1": {
           "textSha256": "cb52ca625c44eacf897c4ce5281453334ac7981eeeff161640fb34fb32c644ec",
@@ -1197,7 +1287,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 1920
         },
         "s7-l2": {
           "textSha256": "11a4dcb2e5960051cb6da0477fa1141579192626543c6b611dc5bbbca35fcf0f",
@@ -1210,7 +1301,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 5920
         },
         "s7-l3": {
           "textSha256": "396628f22c4120ae7f1e699b645e1527739246229cd29dc84846eeb8454ef6fa",
@@ -1223,7 +1315,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 5200
         },
         "s8-l1": {
           "textSha256": "39125f1e84e77e254e7259672c7b4f32f9a3c47c712fde827d1fe145b27d06c0",
@@ -1236,7 +1329,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 1120
         },
         "s8-l2": {
           "textSha256": "efd5122dce02c2a5ef91d5ae16b6c46255de0ce7533cfad88de4e41d5fb52f11",
@@ -1249,7 +1343,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 3520
         },
         "s8-l3": {
           "textSha256": "611379d6e7c78c119e32d11b6c47ecd465b3336f9c81dd22e3259dd4f361e60e",
@@ -1262,7 +1357,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 5280
         },
         "s8-l4": {
           "textSha256": "7998a6d42cf645a4e0ec6722e561a883ba6b491bbc7b7db020c2a9886f17fc65",
@@ -1275,7 +1371,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 4560
         },
         "s9-l1": {
           "textSha256": "66c80e0673e12aa5c80995d8008bb35bf9702efd772fa411865b10d7adcf5105",
@@ -1288,7 +1385,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 3120
         },
         "s9-l2": {
           "textSha256": "e1e2e623c81a57817fcf9490062ac82603da693dc2cc0c93ba77feaa09e04d57",
@@ -1301,7 +1399,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 5280
         },
         "s9-l3": {
           "textSha256": "cfc978dbc3ce1b8ea2d8dcd5d1ca2c335c672a4b03c66a3fbb58ba1721c30b40",
@@ -1314,7 +1413,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 5040
         },
         "s10-l1": {
           "textSha256": "a7ee235fa7eed11994a1f4412f71c3a6402d281adf2f882433eb43982d9742a3",
@@ -1327,7 +1427,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 5120
         },
         "s10-l2": {
           "textSha256": "102462c9ea73fd9bf7ed8ab7f54710413b213d0639aa2f699a93d0fd27a57e2f",
@@ -1340,7 +1441,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 4000
         },
         "s11-l1": {
           "textSha256": "32f0c2aee8ed3f65d497e6cf26fe6695fc85ded70b7f10dc712f356380d7afae",
@@ -1353,7 +1455,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 3520
         },
         "s11-l2": {
           "textSha256": "149f1ce053cd1ac938bfd37eec823f3b6d913c7464f9c571de67582ec90926ee",
@@ -1366,7 +1469,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 2960
         },
         "s12-l1": {
           "textSha256": "a7a7ecb7bbf51775f412196f0c51b34a23078c77db086b2d973f0fecd3c48037",
@@ -1379,7 +1483,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 3840
         },
         "s12-l2": {
           "textSha256": "99b18ca83d3b4e9def1ea2f1ae306a66cbdb8309dcc3c44a5e7d75155b34edfb",
@@ -1392,7 +1497,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 5040
         },
         "s12-l3": {
           "textSha256": "5e2374231d7d24584baaa630eb39a530ffcbd6ccc4e783f8d839aaad44b1cd3d",
@@ -1405,7 +1511,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 4160
         },
         "s12-l4": {
           "textSha256": "5105265ed8d11b9e7a19dc8faae007212471defe6d96d2a41121a167de3dcf9e",
@@ -1418,7 +1525,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 7200
         }
       },
       "label": "Hải Đăng",
@@ -1438,7 +1546,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 3440
         },
         "s1-l2": {
           "textSha256": "9145a63f93342c082a403e8fc335b04030ec67ae31907d9dc5e3b29c25e832b7",
@@ -1451,7 +1560,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 6080
         },
         "s2-l1": {
           "textSha256": "8bca75a03d22f2d8e54cf7ced2a9fa40947cfa154c060e78642af8589d589410",
@@ -1464,7 +1574,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 4080
         },
         "s2-l2": {
           "textSha256": "6604730c1cde19a85185525586d6d08cdc83d66cf4d38732a127d8a3f4792352",
@@ -1477,7 +1588,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 4640
         },
         "s2-l3": {
           "textSha256": "92b149f3be80ea7eecd77e211f481452d1d0b164d5617077b0c3acc56a88df7b",
@@ -1490,7 +1602,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 4320
         },
         "s3-l1": {
           "textSha256": "4585735fec6b605cbf7483bc6a76d7597e071e03189abdc2dfd648886b385a3a",
@@ -1503,7 +1616,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 3200
         },
         "s3-l2": {
           "textSha256": "df5df7aaca819a9ab4c45773b7f4cb60ebd02101af6699e0b23ac40ffe076d82",
@@ -1516,7 +1630,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 2960
         },
         "s3-l3": {
           "textSha256": "dc90f3482096f5552f5c3385735d9b8ae5a64b99c8018793249a4a6fbb6c6a41",
@@ -1529,7 +1644,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 2400
         },
         "s3-l4": {
           "textSha256": "53984bb6203a60a1ba98cd3e0f5388275c7156bd25cfcf77e9b4697c4c62387d",
@@ -1542,7 +1658,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 4880
         },
         "s4-l1": {
           "textSha256": "ff82cb4c54983f751ac7574f232c7036d76abb5d4e2c4920fe8085e46e3e596b",
@@ -1555,7 +1672,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 2480
         },
         "s4-l2": {
           "textSha256": "14e8cd3a8c218effb3cd7713f0a5a3dabc3cde047ebbc3f685b582b7cb940139",
@@ -1568,7 +1686,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 6400
         },
         "s4-l3": {
           "textSha256": "daef619b42fcb5c8a91baf124131c560033cffe64d25517b2b0cfe3f499b851a",
@@ -1581,7 +1700,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 5360
         },
         "s5-l1": {
           "textSha256": "46dcace2cde1fa0502f3c9736a8c5da7639671fe7b2e7c650d2cc6d711d7e788",
@@ -1594,7 +1714,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 2720
         },
         "s5-l2": {
           "textSha256": "51cf493e9b51415b54c193f14424b0a0ae45ba3a07e25d82f05674d1959edbba",
@@ -1607,7 +1728,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 4160
         },
         "s5-l3": {
           "textSha256": "816951be3e30e1b413be647868652e4a9e627161b009529528348f0605798d75",
@@ -1620,7 +1742,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 4960
         },
         "s6-l1": {
           "textSha256": "f7a082a2e6b3069409db3db409a0f34736d50ff9e5158a5b94045d458716bd3a",
@@ -1633,7 +1756,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 2800
         },
         "s6-l2": {
           "textSha256": "3d0fe0009c0cbb34e5849d2e38a71cf9bf420c997534be3c04229be17a30d697",
@@ -1646,7 +1770,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 6800
         },
         "s6-l3": {
           "textSha256": "6fe4cb0633ec5691698275737fb36b234cef1fe24e1b845eec5969cbc23e06ec",
@@ -1659,7 +1784,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 3920
         },
         "s7-l1": {
           "textSha256": "cb52ca625c44eacf897c4ce5281453334ac7981eeeff161640fb34fb32c644ec",
@@ -1672,7 +1798,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 2720
         },
         "s7-l2": {
           "textSha256": "11a4dcb2e5960051cb6da0477fa1141579192626543c6b611dc5bbbca35fcf0f",
@@ -1685,7 +1812,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 6880
         },
         "s7-l3": {
           "textSha256": "396628f22c4120ae7f1e699b645e1527739246229cd29dc84846eeb8454ef6fa",
@@ -1698,7 +1826,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 5760
         },
         "s8-l1": {
           "textSha256": "39125f1e84e77e254e7259672c7b4f32f9a3c47c712fde827d1fe145b27d06c0",
@@ -1711,7 +1840,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 1440
         },
         "s8-l2": {
           "textSha256": "efd5122dce02c2a5ef91d5ae16b6c46255de0ce7533cfad88de4e41d5fb52f11",
@@ -1724,7 +1854,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 3840
         },
         "s8-l3": {
           "textSha256": "611379d6e7c78c119e32d11b6c47ecd465b3336f9c81dd22e3259dd4f361e60e",
@@ -1737,7 +1868,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 7520
         },
         "s8-l4": {
           "textSha256": "7998a6d42cf645a4e0ec6722e561a883ba6b491bbc7b7db020c2a9886f17fc65",
@@ -1750,7 +1882,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 5280
         },
         "s9-l1": {
           "textSha256": "66c80e0673e12aa5c80995d8008bb35bf9702efd772fa411865b10d7adcf5105",
@@ -1763,7 +1896,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 3520
         },
         "s9-l2": {
           "textSha256": "e1e2e623c81a57817fcf9490062ac82603da693dc2cc0c93ba77feaa09e04d57",
@@ -1776,7 +1910,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 7040
         },
         "s9-l3": {
           "textSha256": "cfc978dbc3ce1b8ea2d8dcd5d1ca2c335c672a4b03c66a3fbb58ba1721c30b40",
@@ -1789,7 +1924,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 6160
         },
         "s10-l1": {
           "textSha256": "a7ee235fa7eed11994a1f4412f71c3a6402d281adf2f882433eb43982d9742a3",
@@ -1802,7 +1938,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 5920
         },
         "s10-l2": {
           "textSha256": "102462c9ea73fd9bf7ed8ab7f54710413b213d0639aa2f699a93d0fd27a57e2f",
@@ -1815,7 +1952,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 4880
         },
         "s11-l1": {
           "textSha256": "32f0c2aee8ed3f65d497e6cf26fe6695fc85ded70b7f10dc712f356380d7afae",
@@ -1828,7 +1966,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 3920
         },
         "s11-l2": {
           "textSha256": "149f1ce053cd1ac938bfd37eec823f3b6d913c7464f9c571de67582ec90926ee",
@@ -1841,7 +1980,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 4000
         },
         "s12-l1": {
           "textSha256": "a7a7ecb7bbf51775f412196f0c51b34a23078c77db086b2d973f0fecd3c48037",
@@ -1854,7 +1994,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 4640
         },
         "s12-l2": {
           "textSha256": "99b18ca83d3b4e9def1ea2f1ae306a66cbdb8309dcc3c44a5e7d75155b34edfb",
@@ -1867,7 +2008,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 6560
         },
         "s12-l3": {
           "textSha256": "5e2374231d7d24584baaa630eb39a530ffcbd6ccc4e783f8d839aaad44b1cd3d",
@@ -1880,7 +2022,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 5200
         },
         "s12-l4": {
           "textSha256": "5105265ed8d11b9e7a19dc8faae007212471defe6d96d2a41121a167de3dcf9e",
@@ -1893,7 +2036,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 8960
         }
       },
       "label": "Ngọc Trân",
@@ -1913,7 +2057,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 3520
         },
         "s1-l2": {
           "textSha256": "9145a63f93342c082a403e8fc335b04030ec67ae31907d9dc5e3b29c25e832b7",
@@ -1926,7 +2071,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 6480
         },
         "s2-l1": {
           "textSha256": "8bca75a03d22f2d8e54cf7ced2a9fa40947cfa154c060e78642af8589d589410",
@@ -1939,7 +2085,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 4640
         },
         "s2-l2": {
           "textSha256": "6604730c1cde19a85185525586d6d08cdc83d66cf4d38732a127d8a3f4792352",
@@ -1952,7 +2099,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 4880
         },
         "s2-l3": {
           "textSha256": "92b149f3be80ea7eecd77e211f481452d1d0b164d5617077b0c3acc56a88df7b",
@@ -1965,7 +2113,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 4240
         },
         "s3-l1": {
           "textSha256": "4585735fec6b605cbf7483bc6a76d7597e071e03189abdc2dfd648886b385a3a",
@@ -1978,7 +2127,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 2880
         },
         "s3-l2": {
           "textSha256": "df5df7aaca819a9ab4c45773b7f4cb60ebd02101af6699e0b23ac40ffe076d82",
@@ -1991,7 +2141,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 3600
         },
         "s3-l3": {
           "textSha256": "dc90f3482096f5552f5c3385735d9b8ae5a64b99c8018793249a4a6fbb6c6a41",
@@ -2004,7 +2155,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 2880
         },
         "s3-l4": {
           "textSha256": "53984bb6203a60a1ba98cd3e0f5388275c7156bd25cfcf77e9b4697c4c62387d",
@@ -2017,7 +2169,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 5040
         },
         "s4-l1": {
           "textSha256": "ff82cb4c54983f751ac7574f232c7036d76abb5d4e2c4920fe8085e46e3e596b",
@@ -2030,7 +2183,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 2160
         },
         "s4-l2": {
           "textSha256": "14e8cd3a8c218effb3cd7713f0a5a3dabc3cde047ebbc3f685b582b7cb940139",
@@ -2043,7 +2197,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 6400
         },
         "s4-l3": {
           "textSha256": "daef619b42fcb5c8a91baf124131c560033cffe64d25517b2b0cfe3f499b851a",
@@ -2056,7 +2211,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 5600
         },
         "s5-l1": {
           "textSha256": "46dcace2cde1fa0502f3c9736a8c5da7639671fe7b2e7c650d2cc6d711d7e788",
@@ -2069,7 +2225,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 3120
         },
         "s5-l2": {
           "textSha256": "51cf493e9b51415b54c193f14424b0a0ae45ba3a07e25d82f05674d1959edbba",
@@ -2082,7 +2239,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 4080
         },
         "s5-l3": {
           "textSha256": "816951be3e30e1b413be647868652e4a9e627161b009529528348f0605798d75",
@@ -2095,7 +2253,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 4480
         },
         "s6-l1": {
           "textSha256": "f7a082a2e6b3069409db3db409a0f34736d50ff9e5158a5b94045d458716bd3a",
@@ -2108,7 +2267,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 3680
         },
         "s6-l2": {
           "textSha256": "3d0fe0009c0cbb34e5849d2e38a71cf9bf420c997534be3c04229be17a30d697",
@@ -2121,7 +2281,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 7040
         },
         "s6-l3": {
           "textSha256": "6fe4cb0633ec5691698275737fb36b234cef1fe24e1b845eec5969cbc23e06ec",
@@ -2134,7 +2295,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 3360
         },
         "s7-l1": {
           "textSha256": "cb52ca625c44eacf897c4ce5281453334ac7981eeeff161640fb34fb32c644ec",
@@ -2147,7 +2309,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 2960
         },
         "s7-l2": {
           "textSha256": "11a4dcb2e5960051cb6da0477fa1141579192626543c6b611dc5bbbca35fcf0f",
@@ -2160,7 +2323,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 8080
         },
         "s7-l3": {
           "textSha256": "396628f22c4120ae7f1e699b645e1527739246229cd29dc84846eeb8454ef6fa",
@@ -2173,7 +2337,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 5600
         },
         "s8-l1": {
           "textSha256": "39125f1e84e77e254e7259672c7b4f32f9a3c47c712fde827d1fe145b27d06c0",
@@ -2186,7 +2351,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 1520
         },
         "s8-l2": {
           "textSha256": "efd5122dce02c2a5ef91d5ae16b6c46255de0ce7533cfad88de4e41d5fb52f11",
@@ -2199,7 +2365,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 4240
         },
         "s8-l3": {
           "textSha256": "611379d6e7c78c119e32d11b6c47ecd465b3336f9c81dd22e3259dd4f361e60e",
@@ -2212,7 +2379,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 7920
         },
         "s8-l4": {
           "textSha256": "7998a6d42cf645a4e0ec6722e561a883ba6b491bbc7b7db020c2a9886f17fc65",
@@ -2225,7 +2393,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 5680
         },
         "s9-l1": {
           "textSha256": "66c80e0673e12aa5c80995d8008bb35bf9702efd772fa411865b10d7adcf5105",
@@ -2238,7 +2407,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 3840
         },
         "s9-l2": {
           "textSha256": "e1e2e623c81a57817fcf9490062ac82603da693dc2cc0c93ba77feaa09e04d57",
@@ -2251,7 +2421,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 6960
         },
         "s9-l3": {
           "textSha256": "cfc978dbc3ce1b8ea2d8dcd5d1ca2c335c672a4b03c66a3fbb58ba1721c30b40",
@@ -2264,7 +2435,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 6080
         },
         "s10-l1": {
           "textSha256": "a7ee235fa7eed11994a1f4412f71c3a6402d281adf2f882433eb43982d9742a3",
@@ -2277,7 +2449,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 6000
         },
         "s10-l2": {
           "textSha256": "102462c9ea73fd9bf7ed8ab7f54710413b213d0639aa2f699a93d0fd27a57e2f",
@@ -2290,7 +2463,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 4480
         },
         "s11-l1": {
           "textSha256": "32f0c2aee8ed3f65d497e6cf26fe6695fc85ded70b7f10dc712f356380d7afae",
@@ -2303,7 +2477,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 3680
         },
         "s11-l2": {
           "textSha256": "149f1ce053cd1ac938bfd37eec823f3b6d913c7464f9c571de67582ec90926ee",
@@ -2316,7 +2491,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 3920
         },
         "s12-l1": {
           "textSha256": "a7a7ecb7bbf51775f412196f0c51b34a23078c77db086b2d973f0fecd3c48037",
@@ -2329,7 +2505,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 5120
         },
         "s12-l2": {
           "textSha256": "99b18ca83d3b4e9def1ea2f1ae306a66cbdb8309dcc3c44a5e7d75155b34edfb",
@@ -2342,7 +2519,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 6560
         },
         "s12-l3": {
           "textSha256": "5e2374231d7d24584baaa630eb39a530ffcbd6ccc4e783f8d839aaad44b1cd3d",
@@ -2355,7 +2533,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 6080
         },
         "s12-l4": {
           "textSha256": "5105265ed8d11b9e7a19dc8faae007212471defe6d96d2a41121a167de3dcf9e",
@@ -2368,7 +2547,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 8240
         }
       },
       "label": "Quang Sơn",
@@ -2388,7 +2568,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 2480
         },
         "s1-l2": {
           "textSha256": "9145a63f93342c082a403e8fc335b04030ec67ae31907d9dc5e3b29c25e832b7",
@@ -2401,7 +2582,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 4640
         },
         "s2-l1": {
           "textSha256": "8bca75a03d22f2d8e54cf7ced2a9fa40947cfa154c060e78642af8589d589410",
@@ -2414,7 +2596,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 3280
         },
         "s2-l2": {
           "textSha256": "6604730c1cde19a85185525586d6d08cdc83d66cf4d38732a127d8a3f4792352",
@@ -2427,7 +2610,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 3680
         },
         "s2-l3": {
           "textSha256": "92b149f3be80ea7eecd77e211f481452d1d0b164d5617077b0c3acc56a88df7b",
@@ -2440,7 +2624,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 3360
         },
         "s3-l1": {
           "textSha256": "4585735fec6b605cbf7483bc6a76d7597e071e03189abdc2dfd648886b385a3a",
@@ -2453,7 +2638,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 2400
         },
         "s3-l2": {
           "textSha256": "df5df7aaca819a9ab4c45773b7f4cb60ebd02101af6699e0b23ac40ffe076d82",
@@ -2466,7 +2652,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 2400
         },
         "s3-l3": {
           "textSha256": "dc90f3482096f5552f5c3385735d9b8ae5a64b99c8018793249a4a6fbb6c6a41",
@@ -2479,7 +2666,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 1920
         },
         "s3-l4": {
           "textSha256": "53984bb6203a60a1ba98cd3e0f5388275c7156bd25cfcf77e9b4697c4c62387d",
@@ -2492,7 +2680,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 4160
         },
         "s4-l1": {
           "textSha256": "ff82cb4c54983f751ac7574f232c7036d76abb5d4e2c4920fe8085e46e3e596b",
@@ -2505,7 +2694,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 1520
         },
         "s4-l2": {
           "textSha256": "14e8cd3a8c218effb3cd7713f0a5a3dabc3cde047ebbc3f685b582b7cb940139",
@@ -2518,7 +2708,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 4480
         },
         "s4-l3": {
           "textSha256": "daef619b42fcb5c8a91baf124131c560033cffe64d25517b2b0cfe3f499b851a",
@@ -2531,7 +2722,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 4320
         },
         "s5-l1": {
           "textSha256": "46dcace2cde1fa0502f3c9736a8c5da7639671fe7b2e7c650d2cc6d711d7e788",
@@ -2544,7 +2736,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 2080
         },
         "s5-l2": {
           "textSha256": "51cf493e9b51415b54c193f14424b0a0ae45ba3a07e25d82f05674d1959edbba",
@@ -2557,7 +2750,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 2560
         },
         "s5-l3": {
           "textSha256": "816951be3e30e1b413be647868652e4a9e627161b009529528348f0605798d75",
@@ -2570,7 +2764,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 3440
         },
         "s6-l1": {
           "textSha256": "f7a082a2e6b3069409db3db409a0f34736d50ff9e5158a5b94045d458716bd3a",
@@ -2583,7 +2778,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 2240
         },
         "s6-l2": {
           "textSha256": "3d0fe0009c0cbb34e5849d2e38a71cf9bf420c997534be3c04229be17a30d697",
@@ -2596,7 +2792,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 5360
         },
         "s6-l3": {
           "textSha256": "6fe4cb0633ec5691698275737fb36b234cef1fe24e1b845eec5969cbc23e06ec",
@@ -2609,7 +2806,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 2800
         },
         "s7-l1": {
           "textSha256": "cb52ca625c44eacf897c4ce5281453334ac7981eeeff161640fb34fb32c644ec",
@@ -2622,7 +2820,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 1840
         },
         "s7-l2": {
           "textSha256": "11a4dcb2e5960051cb6da0477fa1141579192626543c6b611dc5bbbca35fcf0f",
@@ -2635,7 +2834,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 5440
         },
         "s7-l3": {
           "textSha256": "396628f22c4120ae7f1e699b645e1527739246229cd29dc84846eeb8454ef6fa",
@@ -2648,7 +2848,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 4960
         },
         "s8-l1": {
           "textSha256": "39125f1e84e77e254e7259672c7b4f32f9a3c47c712fde827d1fe145b27d06c0",
@@ -2661,7 +2862,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 960
         },
         "s8-l2": {
           "textSha256": "efd5122dce02c2a5ef91d5ae16b6c46255de0ce7533cfad88de4e41d5fb52f11",
@@ -2674,7 +2876,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 3360
         },
         "s8-l3": {
           "textSha256": "611379d6e7c78c119e32d11b6c47ecd465b3336f9c81dd22e3259dd4f361e60e",
@@ -2687,7 +2890,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 5200
         },
         "s8-l4": {
           "textSha256": "7998a6d42cf645a4e0ec6722e561a883ba6b491bbc7b7db020c2a9886f17fc65",
@@ -2700,7 +2904,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 4080
         },
         "s9-l1": {
           "textSha256": "66c80e0673e12aa5c80995d8008bb35bf9702efd772fa411865b10d7adcf5105",
@@ -2713,7 +2918,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 2960
         },
         "s9-l2": {
           "textSha256": "e1e2e623c81a57817fcf9490062ac82603da693dc2cc0c93ba77feaa09e04d57",
@@ -2726,7 +2932,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 5040
         },
         "s9-l3": {
           "textSha256": "cfc978dbc3ce1b8ea2d8dcd5d1ca2c335c672a4b03c66a3fbb58ba1721c30b40",
@@ -2739,7 +2946,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 4560
         },
         "s10-l1": {
           "textSha256": "a7ee235fa7eed11994a1f4412f71c3a6402d281adf2f882433eb43982d9742a3",
@@ -2752,7 +2960,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 4640
         },
         "s10-l2": {
           "textSha256": "102462c9ea73fd9bf7ed8ab7f54710413b213d0639aa2f699a93d0fd27a57e2f",
@@ -2765,7 +2974,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 3920
         },
         "s11-l1": {
           "textSha256": "32f0c2aee8ed3f65d497e6cf26fe6695fc85ded70b7f10dc712f356380d7afae",
@@ -2778,7 +2988,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 3120
         },
         "s11-l2": {
           "textSha256": "149f1ce053cd1ac938bfd37eec823f3b6d913c7464f9c571de67582ec90926ee",
@@ -2791,7 +3002,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 2880
         },
         "s12-l1": {
           "textSha256": "a7a7ecb7bbf51775f412196f0c51b34a23078c77db086b2d973f0fecd3c48037",
@@ -2804,7 +3016,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 3520
         },
         "s12-l2": {
           "textSha256": "99b18ca83d3b4e9def1ea2f1ae306a66cbdb8309dcc3c44a5e7d75155b34edfb",
@@ -2817,7 +3030,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 4640
         },
         "s12-l3": {
           "textSha256": "5e2374231d7d24584baaa630eb39a530ffcbd6ccc4e783f8d839aaad44b1cd3d",
@@ -2830,7 +3044,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 3920
         },
         "s12-l4": {
           "textSha256": "5105265ed8d11b9e7a19dc8faae007212471defe6d96d2a41121a167de3dcf9e",
@@ -2843,7 +3058,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 7040
         }
       },
       "label": "Thùy Dung",
@@ -2863,7 +3079,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 2880
         },
         "s1-l2": {
           "textSha256": "9145a63f93342c082a403e8fc335b04030ec67ae31907d9dc5e3b29c25e832b7",
@@ -2876,7 +3093,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 5200
         },
         "s2-l1": {
           "textSha256": "8bca75a03d22f2d8e54cf7ced2a9fa40947cfa154c060e78642af8589d589410",
@@ -2889,7 +3107,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 3600
         },
         "s2-l2": {
           "textSha256": "6604730c1cde19a85185525586d6d08cdc83d66cf4d38732a127d8a3f4792352",
@@ -2902,7 +3121,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 4240
         },
         "s2-l3": {
           "textSha256": "92b149f3be80ea7eecd77e211f481452d1d0b164d5617077b0c3acc56a88df7b",
@@ -2915,7 +3135,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 3840
         },
         "s3-l1": {
           "textSha256": "4585735fec6b605cbf7483bc6a76d7597e071e03189abdc2dfd648886b385a3a",
@@ -2928,7 +3149,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 2720
         },
         "s3-l2": {
           "textSha256": "df5df7aaca819a9ab4c45773b7f4cb60ebd02101af6699e0b23ac40ffe076d82",
@@ -2941,7 +3163,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 2560
         },
         "s3-l3": {
           "textSha256": "dc90f3482096f5552f5c3385735d9b8ae5a64b99c8018793249a4a6fbb6c6a41",
@@ -2954,7 +3177,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 2160
         },
         "s3-l4": {
           "textSha256": "53984bb6203a60a1ba98cd3e0f5388275c7156bd25cfcf77e9b4697c4c62387d",
@@ -2967,7 +3191,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 4080
         },
         "s4-l1": {
           "textSha256": "ff82cb4c54983f751ac7574f232c7036d76abb5d4e2c4920fe8085e46e3e596b",
@@ -2980,7 +3205,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 2000
         },
         "s4-l2": {
           "textSha256": "14e8cd3a8c218effb3cd7713f0a5a3dabc3cde047ebbc3f685b582b7cb940139",
@@ -2993,7 +3219,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 4960
         },
         "s4-l3": {
           "textSha256": "daef619b42fcb5c8a91baf124131c560033cffe64d25517b2b0cfe3f499b851a",
@@ -3006,7 +3233,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 4640
         },
         "s5-l1": {
           "textSha256": "46dcace2cde1fa0502f3c9736a8c5da7639671fe7b2e7c650d2cc6d711d7e788",
@@ -3019,7 +3247,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 2560
         },
         "s5-l2": {
           "textSha256": "51cf493e9b51415b54c193f14424b0a0ae45ba3a07e25d82f05674d1959edbba",
@@ -3032,7 +3261,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 2880
         },
         "s5-l3": {
           "textSha256": "816951be3e30e1b413be647868652e4a9e627161b009529528348f0605798d75",
@@ -3045,7 +3275,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 4080
         },
         "s6-l1": {
           "textSha256": "f7a082a2e6b3069409db3db409a0f34736d50ff9e5158a5b94045d458716bd3a",
@@ -3058,7 +3289,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 2400
         },
         "s6-l2": {
           "textSha256": "3d0fe0009c0cbb34e5849d2e38a71cf9bf420c997534be3c04229be17a30d697",
@@ -3071,7 +3303,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 5680
         },
         "s6-l3": {
           "textSha256": "6fe4cb0633ec5691698275737fb36b234cef1fe24e1b845eec5969cbc23e06ec",
@@ -3084,7 +3317,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 3120
         },
         "s7-l1": {
           "textSha256": "cb52ca625c44eacf897c4ce5281453334ac7981eeeff161640fb34fb32c644ec",
@@ -3097,7 +3331,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 2240
         },
         "s7-l2": {
           "textSha256": "11a4dcb2e5960051cb6da0477fa1141579192626543c6b611dc5bbbca35fcf0f",
@@ -3110,7 +3345,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 6000
         },
         "s7-l3": {
           "textSha256": "396628f22c4120ae7f1e699b645e1527739246229cd29dc84846eeb8454ef6fa",
@@ -3123,7 +3359,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 4880
         },
         "s8-l1": {
           "textSha256": "39125f1e84e77e254e7259672c7b4f32f9a3c47c712fde827d1fe145b27d06c0",
@@ -3136,7 +3373,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 1280
         },
         "s8-l2": {
           "textSha256": "efd5122dce02c2a5ef91d5ae16b6c46255de0ce7533cfad88de4e41d5fb52f11",
@@ -3149,7 +3387,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 3680
         },
         "s8-l3": {
           "textSha256": "611379d6e7c78c119e32d11b6c47ecd465b3336f9c81dd22e3259dd4f361e60e",
@@ -3162,7 +3401,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 5840
         },
         "s8-l4": {
           "textSha256": "7998a6d42cf645a4e0ec6722e561a883ba6b491bbc7b7db020c2a9886f17fc65",
@@ -3175,7 +3415,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 4400
         },
         "s9-l1": {
           "textSha256": "66c80e0673e12aa5c80995d8008bb35bf9702efd772fa411865b10d7adcf5105",
@@ -3188,7 +3429,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 3200
         },
         "s9-l2": {
           "textSha256": "e1e2e623c81a57817fcf9490062ac82603da693dc2cc0c93ba77feaa09e04d57",
@@ -3201,7 +3443,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 5600
         },
         "s9-l3": {
           "textSha256": "cfc978dbc3ce1b8ea2d8dcd5d1ca2c335c672a4b03c66a3fbb58ba1721c30b40",
@@ -3214,7 +3457,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 5280
         },
         "s10-l1": {
           "textSha256": "a7ee235fa7eed11994a1f4412f71c3a6402d281adf2f882433eb43982d9742a3",
@@ -3227,7 +3471,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 5120
         },
         "s10-l2": {
           "textSha256": "102462c9ea73fd9bf7ed8ab7f54710413b213d0639aa2f699a93d0fd27a57e2f",
@@ -3240,7 +3485,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 4400
         },
         "s11-l1": {
           "textSha256": "32f0c2aee8ed3f65d497e6cf26fe6695fc85ded70b7f10dc712f356380d7afae",
@@ -3253,7 +3499,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 3680
         },
         "s11-l2": {
           "textSha256": "149f1ce053cd1ac938bfd37eec823f3b6d913c7464f9c571de67582ec90926ee",
@@ -3266,7 +3513,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 3280
         },
         "s12-l1": {
           "textSha256": "a7a7ecb7bbf51775f412196f0c51b34a23078c77db086b2d973f0fecd3c48037",
@@ -3279,7 +3527,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 3840
         },
         "s12-l2": {
           "textSha256": "99b18ca83d3b4e9def1ea2f1ae306a66cbdb8309dcc3c44a5e7d75155b34edfb",
@@ -3292,7 +3541,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 5120
         },
         "s12-l3": {
           "textSha256": "5e2374231d7d24584baaa630eb39a530ffcbd6ccc4e783f8d839aaad44b1cd3d",
@@ -3305,7 +3555,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 4640
         },
         "s12-l4": {
           "textSha256": "5105265ed8d11b9e7a19dc8faae007212471defe6d96d2a41121a167de3dcf9e",
@@ -3318,7 +3569,8 @@
             "temperature": 0.8,
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 7600
         }
       },
       "label": "Adam",

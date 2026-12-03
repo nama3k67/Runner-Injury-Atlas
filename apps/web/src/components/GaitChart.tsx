@@ -81,7 +81,7 @@ export function GaitChart({ sim }: { sim: Simulation }) {
           viewBox="0 0 100 100"
           preserveAspectRatio="none"
           role="img"
-          aria-label={`Góc gối theo chu kỳ bước chạy của ba chế độ chạy. Đang tô đậm: ${RUN_MODE_UI[shown].label}. Vùng ép tô đỏ trong pha chạm đất.`}
+          aria-label={`Góc gối theo chu kỳ bước chạy của ba chế độ chạy. Đang tô đậm: ${RUN_MODE_UI[shown].label}. Dải đỏ trong pha chạm đất là ${model.copy.zone}.`}
         >
           <rect
             x={X(0)}

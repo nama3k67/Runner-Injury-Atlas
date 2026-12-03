@@ -77,7 +77,8 @@ apps/web/public/narration/<injury>/
             "temperature": 0.8,
             "loudnessLufs": -21,
             "format": "ogg-opus"
-          }
+          },
+          "durationMs": 3120
         }
       }
     }
@@ -90,6 +91,9 @@ The file of a line is `<voice id>/<line id>.ogg`, next to the manifest.
 `gender` is `nu` or `nam`, and `region` (the accent) is `bac`, `trung` or `nam`, as the SDK
 labels its presets. The voice menu groups by them and shows Vietnamese names for them. They
 are not generator settings: changing them rewrites the manifest without making any audio stale.
+
+`durationMs` is the line's audio length. The tour button adds them up for the chosen voice to
+show how long the tour runs (#151).
 
 ## Pinned versions
 

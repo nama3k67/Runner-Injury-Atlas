@@ -2,8 +2,10 @@ import type { Simulation as SimulationContent, Term, Tour } from '@atlas/content
 import { bandIndex } from '@atlas/sim';
 import { type CSSProperties, memo, type ReactNode, useEffect, useState } from 'react';
 import { modelFor } from '../models/registry';
+import { useNarration } from '../narration';
 import { RUN_MODE_UI, RUN_MODES } from '../runModes';
 import { useSimStore } from '../simStore';
+import { tourMinutes } from '../tour';
 import { Popover } from './Popover';
 import { Inline } from './RichText';
 import type { Props } from './Simulation';
@@ -66,6 +68,7 @@ function Controls({ sim, tour, slug }: { sim: SimulationContent; tour: Tour; slu
   const hip = useSimStore((s) => s.hip);
   const mode = useSimStore((s) => s.mode);
   const { setKnee, setHip, setMode, userPause, stopTour } = useSimStore.getState();
+  const minutes = useNarration((s) => tourMinutes(tour, s.manifest?.voices[s.voice]?.lines));
 
   const model = modelFor(sim);
   const pressure = Math.round(model.load(sim, knee, hip) * 100);
@@ -91,7 +94,7 @@ function Controls({ sim, tour, slug }: { sim: SimulationContent; tour: Tour; slu
               ?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
           }}
         >
-          {touring ? '■ Dừng thuyết minh' : '▶ Nghe thuyết minh · 3 phút'}
+          {touring ? '■ Dừng thuyết minh' : `▶ Nghe thuyết minh · ${minutes} phút`}
         </button>
         <Popover className="voice" label={<span aria-hidden>⚙</span>} title="Cài đặt thuyết minh">
           <VoiceMenu slug={slug} />
@@ -118,7 +121,7 @@ function Controls({ sim, tour, slug }: { sim: SimulationContent; tour: Tour; slu
           />
         </label>
         <span id="sim-knee-zone" className="sr-only">
-          Vùng ép {minDeg}–{maxDeg}°, tô đỏ trên thanh trượt.
+          Dải đỏ trên thanh trượt là {model.copy.zone} {minDeg}–{maxDeg}°.
         </span>
       </div>
       <fieldset className="ctl layers modes">
