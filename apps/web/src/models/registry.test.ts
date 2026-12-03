@@ -62,3 +62,15 @@ describe('pf-compression model', () => {
     expect(modelFor(pf).zone(pf)).toEqual({ minDeg: 53, maxDeg: 90 });
   });
 });
+
+describe('model wording', () => {
+  it('names each model its own highlighted band and readout', () => {
+    expect(MODELS['itb-compression'].copy).toMatchObject({
+      zone: 'vùng ép',
+      zoneInside: 'TRONG VÙNG ÉP',
+      zoneOutside: 'Ngoài vùng ép',
+    });
+    expect(MODELS['pf-compression'].copy.zone).toBe('vùng gập sâu');
+    expect(MODELS['pf-compression'].copy.zoneInside).not.toMatch(/VÙNG ÉP/);
+  });
+});

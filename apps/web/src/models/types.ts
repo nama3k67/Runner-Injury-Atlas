@@ -46,6 +46,11 @@ export interface SimModel<S extends Simulation = Simulation> {
   fibreView: boolean;
   /** Reader-facing words that belong to this model. */
   copy: {
+    /** The highlighted knee band, as the reader sees it named: "vùng ép". */
+    zone: string;
+    /** The readout over the scene inside and outside that band. */
+    zoneInside: string;
+    zoneOutside: string;
     meter: string;
     /** Second paragraph of the insight while a run mode plays. */
     runHint: string;

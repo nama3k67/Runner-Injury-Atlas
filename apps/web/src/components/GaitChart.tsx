@@ -10,9 +10,9 @@ type GaitMode = keyof Gait;
 
 const GAIT_MODES = ['flat', 'down', 'fast'] as const satisfies readonly GaitMode[];
 const WHERE: Readonly<Record<ReturnType<typeof touchdownVerdict>['where'], string>> = {
-  below: 'duỗi hơn vùng ép',
-  in: 'trong vùng ép',
-  above: 'đã gập quá vùng ép',
+  below: 'duỗi hơn',
+  in: 'trong',
+  above: 'đã gập quá',
 };
 
 // The SVG stretches to the box (preserveAspectRatio="none"), so text and dots are HTML laid
@@ -38,7 +38,8 @@ export function GaitChart({ sim }: { sim: Simulation }) {
   // Tay still shows one curve, so the chart reads before any click; only a run mode animates.
   const shown: GaitMode = mode === 'manual' ? 'flat' : mode;
   const { stanceEnd, keyframes } = sim.gait[shown];
-  const zone = modelFor(sim).zone(sim);
+  const model = modelFor(sim);
+  const zone = model.zone(sim);
   const verdict = touchdownVerdict(keyframes, zone);
 
   return (
@@ -48,7 +49,8 @@ export function GaitChart({ sim }: { sim: Simulation }) {
         <span className="note">{sim.note}</span>
       </figcaption>
       <p className={`gait-verdict ${verdict.where}`} data-testid="gait-verdict">
-        {RUN_MODE_UI[shown].label} — tiếp đất ~{verdict.deg}°: {WHERE[verdict.where]}
+        {RUN_MODE_UI[shown].label} — tiếp đất ~{verdict.deg}°: {WHERE[verdict.where]}{' '}
+        {model.copy.zone}
       </p>
       <div className="gait-legend">
         <fieldset aria-label="Đường cong trên biểu đồ">
@@ -71,7 +73,7 @@ export function GaitChart({ sim }: { sim: Simulation }) {
         </fieldset>
         <span className="gait-zone-key">
           <i aria-hidden />
-          vùng ép {zone.minDeg}–{zone.maxDeg}°
+          {model.copy.zone} {zone.minDeg}–{zone.maxDeg}°
         </span>
       </div>
       <div className="gait-plot">
@@ -168,7 +170,7 @@ export function GaitChart({ sim }: { sim: Simulation }) {
       </div>
       <p className="gait-msg" data-testid="gait-msg">
         {mode === 'manual' ? (
-          'Bấm một chế độ chạy để xem gối đi qua vùng ép lúc nào.'
+          `Bấm một chế độ chạy để xem gối đi qua ${model.copy.zone} lúc nào.`
         ) : (
           <Inline text={sim.gait[mode].explanation} />
         )}
