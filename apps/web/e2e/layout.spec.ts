@@ -36,7 +36,7 @@ test.describe('simulation panel at a desktop width', () => {
     await fits();
     // A run mode shows its own guidance instead.
     await page
-      .getByRole('group', { name: 'Chế độ chạy' })
+      .getByRole('group', { name: 'Xem gối khi chạy' })
       .getByRole('button', { name: 'Xuống dốc', exact: true })
       .click();
     await expect(page.getByTestId('sim-insight')).toContainText('Đang mô phỏng');
@@ -54,7 +54,7 @@ test.describe('simulation panel at a desktop width', () => {
     const order = [
       pane.getByRole('button', { name: /Nghe thuyết minh/ }),
       pane.getByRole('slider', { name: /Góc gập gối/ }),
-      pane.getByRole('group', { name: 'Chế độ chạy' }),
+      pane.getByRole('group', { name: 'Xem gối khi chạy' }),
       pane.getByTestId('sim-insight-card'),
       pane.getByRole('slider', { name: /Độ sụp hông/ }),
     ];
@@ -127,12 +127,22 @@ test.describe('simulation panel at a desktop width', () => {
     await expect(button).toBeFocused();
   });
 
-  test('the four run modes share one row, in v0.3 order', async ({ page }) => {
+  test('the three run modes share one row, one line each, in v0.3 order', async ({ page }) => {
     await open(page);
-    const buttons = page.getByRole('group', { name: 'Chế độ chạy' }).getByRole('button');
-    await expect(buttons).toHaveText(['Tay', 'Đường phẳng', 'Xuống dốc', 'Chạy nhanh']);
-    const tops = await buttons.evaluateAll((els) => els.map((e) => e.getBoundingClientRect().top));
-    expect(new Set(tops).size).toBe(1);
+    const buttons = page.getByRole('group', { name: 'Xem gối khi chạy' }).getByRole('button');
+    await expect(buttons).toHaveText(['Đường phẳng', 'Xuống dốc', 'Chạy nhanh']);
+    const boxes = await buttons.evaluateAll((els) =>
+      els.map((e) => {
+        const r = e.getBoundingClientRect();
+        // One client rect per line box the label's text occupies.
+        const text = document.createRange();
+        text.selectNodeContents(e);
+        return { top: r.top, height: r.height, lines: text.getClientRects().length };
+      }),
+    );
+    expect(new Set(boxes.map((b) => b.top)).size).toBe(1);
+    expect(new Set(boxes.map((b) => b.height)).size).toBe(1);
+    for (const b of boxes) expect(b.lines).toBe(1);
   });
 
   test('the tour button is the filled call to action, with a focus ring', async ({ page }) => {

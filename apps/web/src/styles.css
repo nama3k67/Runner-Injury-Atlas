@@ -469,7 +469,7 @@ h2 {
   font-weight: 600;
 }
 .modes {
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
 }
 .modes .btn {
   justify-content: center;

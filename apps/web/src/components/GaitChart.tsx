@@ -1,14 +1,10 @@
 import type { Simulation } from '@atlas/content-schema';
 import { type GaitKeyframe, gaitAngle, touchdownVerdict } from '@atlas/sim';
 import { modelFor } from '../models/registry';
-import { RUN_MODE_UI } from '../runModes';
+import { GAIT_MODES, type GaitMode, RUN_MODE_UI } from '../runModes';
 import { useSimStore } from '../simStore';
 import { Inline } from './RichText';
 
-type Gait = Simulation['gait'];
-type GaitMode = keyof Gait;
-
-const GAIT_MODES = ['flat', 'down', 'fast'] as const satisfies readonly GaitMode[];
 const WHERE: Readonly<Record<ReturnType<typeof touchdownVerdict>['where'], string>> = {
   below: 'duỗi hơn',
   in: 'trong',
@@ -35,7 +31,7 @@ function curve(keyframes: readonly GaitKeyframe[], from: number, to: number): st
 
 export function GaitChart({ sim }: { sim: Simulation }) {
   const mode = useSimStore((s) => s.mode);
-  // Tay still shows one curve, so the chart reads before any click; only a run mode animates.
+  // With no run mode the chart still shows one curve, so the chart reads before any click; only a run mode animates.
   const shown: GaitMode = mode === 'manual' ? 'flat' : mode;
   const { stanceEnd, keyframes } = sim.gait[shown];
   const model = modelFor(sim);

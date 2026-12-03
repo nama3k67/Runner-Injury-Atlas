@@ -3,7 +3,7 @@ import { bandIndex } from '@atlas/sim';
 import { type CSSProperties, memo, type ReactNode, useEffect, useState } from 'react';
 import { modelFor } from '../models/registry';
 import { useNarration } from '../narration';
-import { RUN_MODE_UI, RUN_MODES } from '../runModes';
+import { GAIT_MODES, RUN_MODE_UI } from '../runModes';
 import { useSimStore } from '../simStore';
 import { tourMinutes } from '../tour';
 import { Popover } from './Popover';
@@ -125,8 +125,8 @@ function Controls({ sim, tour, slug }: { sim: SimulationContent; tour: Tour; slu
         </span>
       </div>
       <fieldset className="ctl layers modes">
-        <legend>Chế độ chạy</legend>
-        {RUN_MODES.map((m) => (
+        <legend>Xem gối khi chạy</legend>
+        {GAIT_MODES.map((m) => (
           <button
             key={m}
             type="button"
@@ -134,7 +134,8 @@ function Controls({ sim, tour, slug }: { sim: SimulationContent; tour: Tour; slu
             aria-pressed={mode === m}
             onClick={() => {
               userPause('knee');
-              setMode(m);
+              // The slider is the manual control: pressing the playing mode hands it back.
+              setMode(mode === m ? 'manual' : m);
             }}
           >
             {RUN_MODE_UI[m].label}
@@ -198,7 +199,8 @@ const Insight = memo(function Insight({ sim }: { sim: SimulationContent }) {
           <strong>lúc tiếp đất</strong> (đầu chu kỳ) gối đang ở đâu so với {model.copy.zone}.
         </p>
         <p>
-          {model.copy.runHint} Chọn <strong>"Tay"</strong> để quay lại kéo góc gối bằng tay.
+          {model.copy.runHint} Bấm lại <strong>"{RUN_MODE_UI[view].label}"</strong> hoặc kéo góc gối
+          để dừng.
         </p>
       </>
     );
