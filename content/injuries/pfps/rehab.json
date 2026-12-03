@@ -9,7 +9,7 @@
       "label": "GĐ 1",
       "title": "Điều chỉnh hoạt động",
       "focus": "Đau chiếm ưu thế",
-      "goal": "Giảm các hoạt động làm đau xuống mức chịu được và theo dõi cơn đau, nhưng không ngừng vận động.",
+      "goal": "Giảm các hoạt động làm đau xuống mức chịu được và theo dõi cơn đau. Trong nghiên cứu ở thiếu niên, thể thao được tạm dừng 4 tuần đầu trong khi các hoạt động khác tăng dần theo thang hoạt động[^r29].",
       "do": [
         "Theo dõi cơn đau trong lúc làm, ngay sau đó và sáng hôm sau. Một nghiên cứu ở thiếu niên 10–14 tuổi dùng ngưỡng đau tối đa 2 trên thang điểm số; nghiên cứu này không nói về người lớn[^r29]",
         "Tạm bớt hoạt động vượt ngưỡng đau rồi tăng lại từng bậc, như cách nghiên cứu trên áp dụng ở thiếu niên[^r29]",
@@ -22,21 +22,23 @@
         "Kim khô (dry needling)[^r24][^r27]",
         "Nẹp, đai hoặc ống bó gối[^r24]"
       ],
-      "gate": "Làm được một hoạt động trong ngưỡng đau mà **không bùng đau** hôm sau thì lên bậc tiếp theo. Đây là cách tiến bậc của nghiên cứu ở thiếu niên[^r29]"
+      "gate": "Làm được một hoạt động trong ngưỡng đau mà **không bùng đau** hôm sau thì lên bậc tiếp theo của thang hoạt động. Đây là cách tiến bậc của nghiên cứu ở thiếu niên[^r29]"
     },
     {
       "id": "phase-2",
       "label": "GĐ 2",
       "title": "Bài tập gối và hông",
       "focus": "Tăng sức chịu tải",
-      "goal": "Bài tập là điều trị chính: kết hợp bài tập cho gối và hông, tăng dần tải theo ngưỡng đau.",
+      "goal": "Bài tập là điều trị chính: kết hợp bài tập cho gối và hông[^r23][^r27].",
       "do": [
         "Kết hợp bài tập cho gối và hông[^r23][^r24]",
         "Thông tin cho người hướng dẫn tập: ở 10 người khỏe, ước tính bằng mô hình, ngồi xổm tải khớp chè đùi thấp hơn đá đùi bằng máy ở 0–30° và cao hơn ở 60–90°[^r28]",
         "Miếng lót giày làm sẵn, kèm bài tập, có thể giảm đau trong khoảng 6 tuần ở người có bàn chân sấp nhiều hơn bình thường[^r24]",
         "Dán băng bánh chè theo từng người, kèm bài tập, có thể giảm đau ngay và trong khoảng 4 tuần[^r24]; vai trò của nó vẫn chưa chắc chắn[^r23]"
       ],
-      "avoid": ["Tăng tải khi cơn đau vượt ngưỡng hoặc bùng lên hôm sau[^r29]"],
+      "avoid": [
+        "Tăng tải khi cơn đau vượt ngưỡng hoặc bùng lên hôm sau (cách theo dõi của nghiên cứu ở thiếu niên, áp dụng cho thang hoạt động)[^r29]"
+      ],
       "gate": "**Chưa có nguồn nào** đưa ra tiêu chí để bắt đầu chạy lại; nên để chuyên viên vật lý trị liệu đánh giá. Nếu sau ít nhất 6 tuần chưa cải thiện, nên được đánh giá lại[^r27]"
     },
     {
@@ -48,10 +50,12 @@
       "do": [
         "Tăng dần thời gian chạy. Ở thiếu niên, nghiên cứu cho quay lại thể thao bằng cách thêm 15 phút mỗi tuần, dựa vào theo dõi cơn đau[^r29]; chưa có nguồn tương tự cho runner người lớn",
         "Tăng nhịp bước 10% làm lực khớp chè đùi lớn nhất giảm khoảng 14% ở runner khỏe[^r32]. Ở người bị đau, khuyến nghị tập lại kỹ thuật chạy còn yếu và chưa thống nhất[^r24][^r23][^r27]",
-        "Để chạy xuống dốc lại sau: ở runner phong trào, xuống dốc 6° có áp lực khớp chè đùi lớn nhất cao hơn chạy đường bằng[^r34]",
+        "Thông tin: ở 20 runner phong trào, xuống dốc 6° có áp lực khớp chè đùi lớn nhất cao hơn chạy đường bằng[^r34]. Chưa có nguồn nào cho biết điều này gây đau hay nên hoãn chạy dốc",
         "Duy trì bài tập gối và hông[^r23]"
       ],
-      "avoid": ["Tăng khối lượng khi cơn đau vượt ngưỡng hoặc bùng lên hôm sau[^r29]"],
+      "avoid": [
+        "Tăng khối lượng khi cơn đau vượt ngưỡng hoặc bùng lên hôm sau. Cách theo dõi này lấy từ nghiên cứu ở thiếu niên quay lại thể thao, không phải ở runner[^r29]"
+      ],
       "gate": "Chạy được khối lượng mong muốn mà cơn đau vẫn trong ngưỡng, không bùng đau hôm sau. Cách theo dõi này lấy từ nghiên cứu ở thiếu niên[^r29]; chưa có tiêu chí riêng cho runner người lớn"
     }
   ]

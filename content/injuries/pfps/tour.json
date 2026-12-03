@@ -19,7 +19,7 @@
         },
         {
           "id": "s1-l2",
-          "text": "Mình sẽ cùng xem vì sao vùng quanh bánh chè có thể đau khi bạn ngồi xổm, lên xuống cầu thang hay chạy."
+          "text": "Mình sẽ cùng xem những điều đã biết về tải lên khớp chè đùi khi bạn ngồi xổm, lên xuống cầu thang hay chạy."
         }
       ]
     },
@@ -33,7 +33,7 @@
       "lines": [
         {
           "id": "s2-l1",
-          "text": "Đây là xương bánh chè. Mặt sau của nó tì lên đầu dưới xương đùi, tạo thành khớp chè đùi."
+          "text": "Đây là xương bánh chè."
         },
         {
           "id": "s2-l2",
@@ -51,7 +51,7 @@
       "lines": [
         {
           "id": "s3-l1",
-          "text": "Phía trên là nhóm cơ tứ đầu đùi, nhóm cơ duỗi gối.",
+          "text": "Phía trên là nhóm cơ tứ đầu đùi.",
           "actions": [
             {
               "type": "highlight",
@@ -92,7 +92,7 @@
         },
         {
           "id": "s4-l3",
-          "text": "Khi gối gập sâu, từ khoảng sáu mươi độ, ngồi xổm lại ép khớp nhiều hơn.",
+          "text": "Khi gối gập sâu, từ khoảng sáu mươi độ, ngồi xổm lại tạo áp lực khớp cao hơn đá đùi.",
           "actions": [
             {
               "type": "tween",

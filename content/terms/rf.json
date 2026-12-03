@@ -15,7 +15,7 @@
       }
     },
     "pfps": {
-      "role": "Một phần của cơ tứ đầu, nhóm cơ duỗi gối kéo qua bánh chè.",
+      "role": "Cấu trúc nền, giúp định hướng.",
       "scene": {
         "structure": "rf",
         "camera": "front"

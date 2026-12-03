@@ -15,7 +15,7 @@
         "Chưa có nghiên cứu theo dõi nào chứng minh áp lực cơ học cao **dẫn đến** đau khớp chè đùi[^r22].",
         "Chưa biết chính xác **mô nào** gây ra cơn đau[^r22].",
         "Cơ tứ đầu đùi hoạt động kém là phát hiện hay gặp, nhưng vai trò của nó trong việc bánh chè lệch thì chưa rõ[^r22].",
-        "Ở người khỏe, ước tính bằng mô hình: chạy với thân **thẳng đứng hơn** đi kèm mô-men duỗi gối và áp lực khớp chè đùi cao hơn[^r22]; chạy xuống dốc 6° có áp lực khớp chè đùi lớn nhất cao hơn chạy đường bằng[^r34]; tăng nhịp bước 10% làm lực khớp chè đùi lớn nhất giảm khoảng 14%, giảm nhịp bước 10% làm nó tăng khoảng 15%[^r32]. Đây là số liệu về tải, không chứng minh các yếu tố này gây ra đau."
+        "Về tải khớp khi chạy: chạy với thân **thẳng đứng hơn** đi kèm mô-men duỗi gối và áp lực khớp chè đùi cao hơn[^r22]. Ở 20 runner phong trào, chạy xuống dốc 6° có áp lực khớp chè đùi lớn nhất cao hơn chạy đường bằng[^r34]. Ở 30 runner khỏe, ước tính bằng mô hình, tăng nhịp bước 10% làm lực khớp chè đùi lớn nhất giảm khoảng 14%, giảm nhịp bước 10% làm nó tăng khoảng 15%[^r32]. Đây là số liệu về tải, không chứng minh các yếu tố này gây ra đau."
       ]
     },
     "whyItMatters": {
@@ -41,7 +41,7 @@
       },
       {
         "title": "Hông: nguyên nhân hay hệ quả?",
-        "text": "Hông yếu không phải yếu tố nguy cơ khi xét chung[^r25]. Người bị đau có cử động hông khác thường, nhưng kết quả không thống nhất, và hông yếu có thể là **hệ quả** của cơn đau[^r22]."
+        "text": "Hông yếu chưa thấy là yếu tố nguy cơ khi xét chung[^r25]. Người bị đau có cử động hông khác thường, nhưng kết quả không thống nhất, và hông yếu có thể là **hệ quả** của cơn đau[^r22]."
       },
       {
         "title": "Chưa thấy là yếu tố nguy cơ",
@@ -55,7 +55,7 @@
       "Đau **quanh hoặc sau** xương bánh chè, tăng lên khi gối gập và chịu sức nặng[^r20].",
       "Các hoạt động hay làm đau: ngồi xổm, lên xuống cầu thang, chạy bộ, bật nhảy[^r20].",
       "Đau thường đến **từ từ**, lan tỏa, khó chỉ đúng một điểm[^r27].",
-      "Có thể đau khi ngồi lâu, khi đứng dậy hoặc khi duỗi gối sau lúc ngồi; có thể có tiếng **lạo xạo**. Những dấu hiệu này hay gặp nhưng không bắt buộc phải có[^r20].",
+      "Có thể đau khi ngồi lâu, khi đứng dậy hoặc khi duỗi gối sau lúc ngồi; có thể có tiếng **lạo xạo**. Đây là các dấu hiệu bổ sung, không bắt buộc phải có[^r20].",
       "Đau khớp chè đùi **dễ kéo dài**: hơn một nửa số người vẫn còn đau sau 5 năm kể từ khi được chẩn đoán, dù đã điều trị[^r27]."
     ],
     "redFlags": [
@@ -63,13 +63,13 @@
       "Sau một **chấn thương cấp** như cú xoắn vặn, ngã hoặc va đập trực tiếp vào gối, gối **đau dữ dội và sưng ngay**, kèm theo mất vững hoặc không dồn được sức nặng lên chân đó: cần được bác sĩ khám ngay, vì có thể là gãy xương, trật khớp hoặc đứt gân, dây chằng[^r17].",
       "**Sốt cao** kèm **gối đỏ hoặc nóng**: cần được bác sĩ tư vấn ngay, vì có thể là nhiễm trùng[^r16].",
       "Gối **sưng nhiều**, **đỏ** hoặc **nóng** không phải biểu hiện của đau khớp chè đùi và cần nghĩ đến bệnh khác: nên đi khám[^r35].",
-      "Đau gối **không đỡ sau vài tuần**: nên đi khám bác sĩ[^r16]."
+      "Đau gối **không đỡ sau vài tuần**: nên đi khám bác sĩ[^r16]. Với bài tập, nếu sau ít nhất 6 tuần chưa cải thiện thì nên được đánh giá lại (xem phần phục hồi)[^r27]."
     ],
     "seeExpert": "chuyên viên vật lý trị liệu hoặc bác sĩ y học thể thao. Chẩn đoán dựa vào bệnh sử và khám lâm sàng, sau khi đã loại trừ các nguyên nhân đau trước gối khác[^r24]; thường không cần chụp phim[^r35]. Có thể chụp phim nếu sau 4–8 tuần điều trị bảo tồn vẫn không đỡ; MRI không được khuyến nghị để chẩn đoán[^r35].",
     "differential": [
       {
-        "condition": "Viêm gân bánh chè",
-        "difference": "Ấn đau trên gân bánh chè, ngay dưới xương bánh chè; gân có thể dày lên nếu kéo dài[^r35]."
+        "condition": "Bệnh lý gân bánh chè",
+        "difference": "Ấn đau trên gân bánh chè; gân có thể dày lên nếu kéo dài[^r35]."
       },
       {
         "condition": "Osgood–Schlatter (ở tuổi thiếu niên)",
