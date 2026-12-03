@@ -19,7 +19,7 @@
         },
         {
           "id": "s1-l2",
-          "text": "Mình sẽ cùng xem vì sao xương bánh chè có thể đau khi bạn ngồi xổm, lên xuống cầu thang hay chạy."
+          "text": "Mình sẽ cùng xem vì sao vùng quanh bánh chè có thể đau khi bạn ngồi xổm, lên xuống cầu thang hay chạy."
         }
       ]
     },
@@ -51,11 +51,7 @@
       "lines": [
         {
           "id": "s3-l1",
-          "text": "Phía trên là nhóm cơ tứ đầu đùi, nhóm cơ duỗi gối."
-        },
-        {
-          "id": "s3-l2",
-          "text": "Lực của nó đi qua gân cơ tứ đầu, qua xương bánh chè, rồi qua gân bánh chè xuống xương chày.",
+          "text": "Phía trên là nhóm cơ tứ đầu đùi, nhóm cơ duỗi gối.",
           "actions": [
             {
               "type": "highlight",
@@ -108,7 +104,7 @@
         },
         {
           "id": "s4-l4",
-          "text": "Đây là so sánh định tính, đo ở người khỏe, không phải số đo trên người bị đau."
+          "text": "Đây là so sánh định tính, ước tính bằng mô hình ở mười người khỏe, không phải số đo trên người bị đau."
         }
       ]
     },
@@ -127,7 +123,7 @@
         },
         {
           "id": "s5-l2",
-          "text": "Bạn xem phần phục hồi bên dưới, và đi khám nếu gối sưng, bị kẹt, khuỵu, hoặc đau không đỡ sau vài tuần."
+          "text": "Bạn xem phần phục hồi bên dưới. Nếu có dấu hiệu cần đi khám trong phần triệu chứng, hoặc đau không đỡ sau vài tuần, hãy đi khám."
         }
       ]
     }

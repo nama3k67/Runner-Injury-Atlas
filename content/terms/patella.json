@@ -15,7 +15,7 @@
       }
     },
     "pfps": {
-      "role": "Xương mà khớp chè đùi đau quanh và sau nó.",
+      "role": "Đau khớp chè đùi nằm quanh hoặc sau xương này[^r20].",
       "scene": {
         "structure": "patella",
         "camera": "front"

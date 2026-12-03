@@ -1,6 +1,6 @@
 {
   "model": "pf-compression",
-  "note": "So sánh định tính giữa ngồi xổm và đá đùi bằng máy ở cùng góc gối, từ một nghiên cứu ở 10 người khỏe dùng mô hình để ước tính áp lực khớp (r28). Nghiên cứu đo ở 0°, 15°, …, 90°; ranh giới các dải giữa hai góc đo là ước lượng. Chuyển động của bánh chè, hai gân và vùng đỏ sau bánh chè là minh họa.",
+  "note": "So sánh định tính giữa ngồi xổm và đá đùi bằng máy ở cùng góc gối, từ một nghiên cứu ước tính áp lực khớp bằng mô hình ở 10 người khỏe, tại các góc 0°, 15°, …, 90° (r28). Ranh giới các dải giữa hai góc đã ước tính là ước lượng. Chuyển động của bánh chè, hai gân và vùng đỏ sau bánh chè là minh họa.",
   "sources": ["r28", "r30", "r31", "r32", "r34"],
   "comparison": [
     {
@@ -89,7 +89,7 @@
           "deg": 15
         }
       ],
-      "explanation": "**Xuống dốc:** ở dốc −10°, gối tiếp đất duỗi hơn (khoảng 15°) và gập nhiều hơn khi chống chân (khoảng 53,5°)[^r31]. Chạy xuống dốc 6° có áp lực khớp chè đùi lớn nhất cao hơn chạy đường bằng, liên quan đến việc thân ít gập về trước hơn[^r34]."
+      "explanation": "**Xuống dốc:** ở 6 runner nam được tập luyện tốt, trên dốc −10°, gối tiếp đất duỗi hơn (khoảng 15°) và gập nhiều hơn khi chống chân (khoảng 53,5°)[^r31]. Ở 20 runner phong trào, chạy xuống dốc 6° có áp lực khớp chè đùi lớn nhất cao hơn chạy đường bằng, liên quan đến việc thân ít gập về trước hơn[^r34]. Ngoài các góc này, phần còn lại của vòng bước là minh họa."
     },
     "fast": {
       "stanceEnd": 0.28,
@@ -123,7 +123,7 @@
           "deg": 22
         }
       ],
-      "explanation": "**Chạy nhanh:** ở 6 runner nam được tập luyện tốt, chạy nhanh hơn (khoảng 15,8 so với 12 km/h) không làm thay đổi đáng kể góc gối lúc tiếp đất hay góc gập lớn nhất khi chống chân[^r31]."
+      "explanation": "**Chạy nhanh:** ở 6 runner nam được tập luyện tốt, chạy nhanh hơn (khoảng 15,8 so với 12 km/h) không làm thay đổi đáng kể góc gối lúc tiếp đất hay góc gập lớn nhất khi chống chân[^r31]. Phần còn lại của vòng bước là minh họa."
     }
   },
   "insight": {
