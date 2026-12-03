@@ -1,0 +1,30 @@
+{
+  "source": "r27",
+  "studyType": "Best practice guide from a mixed-methods synthesis: systematic review with meta-analysis of 65 high-quality RCTs (3796 participants, searched to May 2022), interviews with 12 people with patellofemoral pain, interviews with 19 expert clinicians and focus groups with 9",
+  "supports": [
+    "People with patellofemoral pain typically report gradual-onset, diffuse pain behind and/or around the patella with squatting, stair use and running.",
+    "Exercise therapy and education should be delivered as the primary intervention for people with patellofemoral pain.",
+    "Knee-targeted exercise therapy, with hip-targeted exercise added as needed, should be delivered underpinned by education.",
+    "Hip exercises may be prioritised for people with poor tolerance to loaded knee flexion.",
+    "If outcomes are not favourable after a realistic period (minimum 6 weeks), assessment and engagement should be revisited.",
+    "Prefabricated foot orthoses may be prescribed to people who respond favourably to treatment-direction tests (high strength; short-term benefit).",
+    "Movement or running retraining may be considered when symptoms are linked to task-specific biomechanics, such as increasing step rate in a runner with excessive stride length (low strength).",
+    "Taping may be considered when symptom severity and irritability hinder rehabilitation (low strength).",
+    "Dry needling, with or without exercise, is not recommended outside a trial setting.",
+    "Education may challenge inaccurate beliefs, explain that pain does not always correlate with damage, set expected recovery timeframes, guide load management and reduce fear of movement.",
+    "Over 50% of people report persistent pain more than 5 years after diagnosis despite treatment (cited from a cohort study in the introduction)."
+  ],
+  "doesNotSupport": [
+    "Criteria or a timeline for return to running.",
+    "Any specific exercise dose, frequency or duration beyond the 6-week minimum review point.",
+    "Sitting as an aggravating activity; it is not listed among typical features.",
+    "Recommendations on imaging or bracing."
+  ],
+  "limits": [
+    "Not all recommendations rest on level 1 evidence from multiple RCTs.",
+    "Trials after May 2022 not included; search used keywords only, no MeSH terms.",
+    "Patient sample small (12) and mostly from the UK; the author team is mostly male and from one country.",
+    "The 5-year persistence figure is cited from another study, not produced by this review."
+  ],
+  "checked": false
+}

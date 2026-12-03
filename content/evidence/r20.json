@@ -1,0 +1,30 @@
+{
+  "source": "r20",
+  "studyType": "Consensus statement from structured whole-group discussion at the 4th International Patellofemoral Pain Research Retreat (Manchester, 2015); no formal evidence grading",
+  "supports": [
+    "'Patellofemoral pain' is the preferred term; synonyms include patellofemoral pain syndrome, chondromalacia patellae, anterior knee pain and runner's knee.",
+    "The core criterion for patellofemoral pain is pain around or behind the patella, aggravated by at least one activity that loads the patellofemoral joint during weight bearing on a flexed knee.",
+    "Activities listed as aggravating include squatting, stair ambulation, jogging/running and hopping/jumping.",
+    "Pain on sitting, on rising from sitting or on straightening the knee after sitting is an additional, non-essential criterion, as are crepitus, patellar facet tenderness and a small effusion.",
+    "Clinical examination is the cornerstone of diagnosis, but there is no definitive clinical test for patellofemoral pain.",
+    "The best available test is anterior knee pain elicited during a squat; patellofemoral pain is evident in 80% of people who are positive on this test.",
+    "Patellar grind and apprehension tests (for example Clarke's test) have low sensitivity and limited diagnostic accuracy for patellofemoral pain.",
+    "Increasing evidence suggests patellofemoral pain is a recalcitrant condition that persists for many years.",
+    "In young adolescents the reported prevalence is 7–28%; in military populations the annual incidence is 3.8% in men and 6.5% in women.",
+    "Quadriceps weakness is a risk factor for patellofemoral osteoarthritis, and the relationship between abnormal joint structure and pain is imprecise."
+  ],
+  "doesNotSupport": [
+    "Any figure for incidence or prevalence in runners; the numbers given are for adolescents and military populations.",
+    "A link from patellofemoral pain in runners to later patellofemoral osteoarthritis; the statement says the role of some factors remains unknown without longitudinal studies.",
+    "Any recommendation on imaging to diagnose patellofemoral pain; imaging is discussed only for osteoarthritis.",
+    "A time frame for how long symptoms persist beyond 'many years'.",
+    "Any treatment recommendation (those are in Part 2, r21)."
+  ],
+  "limits": [
+    "Consensus from whole-group discussion; the number of participants and the voting method are not reported, and no evidence grading is used.",
+    "Some examination findings are labelled 'limited evidence' only.",
+    "Dated 2016; the authors say the statements represent the contemporary status of knowledge and will change over time.",
+    "Natural-history numbers come from adolescent, military and single-sport athlete cohorts, not runners."
+  ],
+  "checked": false
+}

@@ -1,0 +1,29 @@
+{
+  "source": "r22",
+  "studyType": "Consensus statement: framework agreed at the 4th International Patellofemoral Pain Research Retreat, then built from a narrative literature review by the authors; described as a living document; no formal evidence grading",
+  "supports": [
+    "The model's premise is that patellofemoral pain is associated with abnormal loading of the patellofemoral joint (elevated joint stress).",
+    "People with patellofemoral pain exhibit elevated patellofemoral joint, cartilage and bone stress during functional tasks, but findings are not consistent.",
+    "No prospective studies have linked elevated mechanical stress to the development of patellofemoral pain.",
+    "The specific tissue sources of patellofemoral pain are not known.",
+    "Patellar malalignment or maltracking can reduce contact area, but only in a subset of people with patellofemoral pain.",
+    "Impaired quadriceps function is a common finding in people with patellofemoral pain, but its role in patellar malalignment is unclear.",
+    "People with patellofemoral pain exhibit altered hip kinematics, but findings are not consistent among studies; hip muscle weakness may develop as a consequence of the pain.",
+    "Foot and ankle findings consistent with excessive pronation are present in some people with patellofemoral pain, but not universally.",
+    "Running with a more upright trunk posture is associated with higher knee extensor moments and patellofemoral joint stress.",
+    "The static Q-angle is not a risk factor for patellofemoral pain."
+  ],
+  "doesNotSupport": [
+    "That any single biomechanical factor causes patellofemoral pain; the statement repeatedly notes some factors may be compensations or consequences of pain.",
+    "Any statement on running cadence, step rate or foot-strike pattern.",
+    "Any treatment recommendation.",
+    "Statements about patellofemoral osteoarthritis or patellar instability, which are outside its scope."
+  ],
+  "limits": [
+    "Not a systematic review: method is retreat agreement on the framework plus the authors' literature review.",
+    "Evidence is mostly cross-sectional, in people who already have pain; few prospective studies.",
+    "Dated 2017; described by the authors as a living document.",
+    "Read from the BJSM full-text HTML; the abstract itself was not displayed."
+  ],
+  "checked": false
+}
