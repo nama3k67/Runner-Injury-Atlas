@@ -5,6 +5,7 @@ import {
   checkLessons,
   checkPaths,
   checkRule,
+  isIgnored,
   referencedPaths,
   rulePaths,
 } from './docs-lint.mjs';
@@ -160,5 +161,17 @@ describe('rules files', () => {
       '`apps/old/**` matches no file, so this rule never loads.',
     ]);
     expect(checkRule('# Rule with no frontmatter\n', matches)[0]).toMatch(/no `paths:`/);
+  });
+});
+
+describe('ignored paths', () => {
+  it('skips dependencies, git data and agent worktrees, but not the docs themselves', () => {
+    expect(isIgnored('node_modules')).toBe(true);
+    expect(isIgnored('apps/web/node_modules/x/README.md')).toBe(true);
+    expect(isIgnored('.git')).toBe(true);
+    expect(isIgnored('.claude/worktrees/some-name/docs/adr/0010-x.md')).toBe(true);
+    expect(isIgnored('.claude/worktrees/some-name/.claude/rules/api.md')).toBe(true);
+    expect(isIgnored('.claude/rules/api.md')).toBe(false);
+    expect(isIgnored('docs/worktrees.md')).toBe(false);
   });
 });

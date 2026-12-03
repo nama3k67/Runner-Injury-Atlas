@@ -10,19 +10,23 @@ import {
   checkLessons,
   checkPaths,
   checkRule,
+  isIgnored,
   RULES_MAX_LINES,
   referencedPaths,
 } from './docs-lint.mjs';
 
 const root = resolve(process.argv[2] ?? '.');
 const read = (p) => readFileSync(join(root, p), 'utf8');
-const skip = (p) => /(^|\/)(node_modules|\.git)(\/|$)/.test(String(p));
-const matchesAny = (glob) => globSync(glob, { cwd: root, exclude: skip }).length > 0;
+// `exclude` prunes the walk, but Node 22 passes it only the entry's name, so the
+// results are filtered again on their full path to drop .claude/worktrees.
+const glob = (pattern) =>
+  globSync(pattern, { cwd: root, exclude: isIgnored }).filter((p) => !isIgnored(p));
+const matchesAny = (pattern) => glob(pattern).length > 0;
 const exists = (p) => (p.includes('*') ? matchesAny(p) : existsSync(join(root, p)));
 
 const topLevel = new Set(
   readdirSync(root, { withFileTypes: true })
-    .filter((d) => d.isDirectory() && !skip(d.name))
+    .filter((d) => d.isDirectory() && !isIgnored(d.name))
     .map((d) => d.name),
 );
 
@@ -32,18 +36,13 @@ const add = (file, issues) => issues.length > 0 && report.push([file, issues]);
 
 add('CLAUDE.md', checkLength(read('CLAUDE.md'), CLAUDE_MD_MAX_LINES));
 
-const rules = globSync('.claude/rules/*.md', { cwd: root });
+const rules = glob('.claude/rules/*.md');
 for (const file of rules) {
   const text = read(file);
   add(file, [...checkLength(text, RULES_MAX_LINES), ...checkRule(text, matchesAny)]);
 }
 
-const living = [
-  'CLAUDE.md',
-  'README.md',
-  'docs/process.md',
-  ...globSync('.claude/**/*.md', { cwd: root, exclude: skip }),
-];
+const living = ['CLAUDE.md', 'README.md', 'docs/process.md', ...glob('.claude/**/*.md')];
 for (const file of living) {
   if (existsSync(join(root, file)))
     add(file, checkPaths(referencedPaths(read(file), topLevel), exists));
