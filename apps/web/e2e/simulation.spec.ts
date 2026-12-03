@@ -80,15 +80,18 @@ test.describe('run modes', () => {
     });
   });
 
-  test('a run mode drives the knee along its curve, and Tay stops it', async ({ page }) => {
-    const modes = page.getByRole('group', { name: 'Chế độ chạy' });
-    const manual = modes.getByRole('button', { name: 'Tay', exact: true });
+  test('a run mode drives the knee along its curve, and pressing it again stops it', async ({
+    page,
+  }) => {
+    const modes = page.getByRole('group', { name: 'Xem gối khi chạy' });
+    const down = modes.getByRole('button', { name: 'Xuống dốc', exact: true });
     const knee = page.getByTestId('sim-knee');
     const chart = page.getByTestId('gait-chart');
-    await expect(manual).toHaveAttribute('aria-pressed', 'true');
+    await expect(modes.getByRole('button', { pressed: true })).toHaveCount(0);
     await expect(page.getByTestId('gait-now')).toHaveCount(0);
 
-    await modes.getByRole('button', { name: 'Xuống dốc', exact: true }).click();
+    await down.click();
+    await expect(down).toHaveAttribute('aria-pressed', 'true');
     await expect(chart).toHaveAttribute('data-mode', 'down');
     await expect(chart.locator('path[data-active]')).toHaveAttribute('data-mode', 'down');
     await expect(page.getByTestId('gait-stance')).toHaveCount(1);
@@ -100,8 +103,9 @@ test.describe('run modes', () => {
       .poll(async () => seen.add((await knee.textContent()) ?? '').size, { timeout: 10_000 })
       .toBeGreaterThan(3);
 
-    await manual.click();
-    await expect(manual).toHaveAttribute('aria-pressed', 'true');
+    await down.click();
+    await expect(down).toHaveAttribute('aria-pressed', 'false');
+    await expect(chart).toHaveAttribute('data-mode', 'manual');
     await expect(page.getByTestId('gait-now')).toHaveCount(0);
     const stopped = await knee.textContent();
     // Nothing should change, so there is no event to wait for: watch for half a second.
@@ -114,7 +118,7 @@ test.describe('run modes', () => {
   });
 
   test('the chart legend picks the run mode, in sync with the panel', async ({ page }) => {
-    const panel = page.getByRole('group', { name: 'Chế độ chạy' });
+    const panel = page.getByRole('group', { name: 'Xem gối khi chạy' });
     const legend = page.getByTestId('gait-chart').getByRole('group');
     const down = legend.getByRole('button', { name: 'Xuống dốc', exact: true });
     await expect(down).toHaveAttribute('aria-pressed', 'false');
@@ -135,7 +139,7 @@ test.describe('run modes', () => {
     await expect(down).toHaveAttribute('aria-pressed', 'false');
   });
 
-  test('in Tay mode the chart highlights the flat curve and stays still', async ({ page }) => {
+  test('with no run mode the chart highlights the flat curve and stays still', async ({ page }) => {
     const chart = page.getByTestId('gait-chart');
     await expect(chart).toHaveAttribute('data-mode', 'manual');
     await expect(chart.locator('path[data-active]')).toHaveAttribute('data-mode', 'flat');
@@ -168,14 +172,14 @@ test.describe('run modes', () => {
     expect(await sameSpan()).toBeLessThan(flatWidth);
   });
 
-  test('moving the knee slider during a run mode returns to Tay', async ({ page }) => {
-    const modes = page.getByRole('group', { name: 'Chế độ chạy' });
-    await modes.getByRole('button', { name: 'Chạy nhanh', exact: true }).click();
+  test('moving the knee slider during a run mode stops it', async ({ page }) => {
+    const modes = page.getByRole('group', { name: 'Xem gối khi chạy' });
+    const fast = modes.getByRole('button', { name: 'Chạy nhanh', exact: true });
+    await fast.click();
+    await expect(fast).toHaveAttribute('aria-pressed', 'true');
     await page.getByLabel('Góc gập gối').fill('10');
-    await expect(modes.getByRole('button', { name: 'Tay', exact: true })).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    );
+    await expect(fast).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.getByTestId('gait-chart')).toHaveAttribute('data-mode', 'manual');
     await expect(page.getByTestId('sim-knee')).toHaveText('10°');
   });
 });
@@ -409,11 +413,14 @@ test.describe('insight box (#89)', () => {
 
   test('a run mode shows how to read it instead of the angle text', async ({ page }) => {
     const box = page.getByTestId('sim-insight');
-    const modes = page.getByRole('group', { name: 'Chế độ chạy' });
-    await modes.getByRole('button', { name: 'Đường phẳng', exact: true }).click();
+    const modes = page.getByRole('group', { name: 'Xem gối khi chạy' });
+    const flat = modes.getByRole('button', { name: 'Đường phẳng', exact: true });
+    await flat.click();
     await expect(box).toContainText('Đang mô phỏng: đường phẳng, pace dễ.');
+    await expect(box).toContainText('Bấm lại "Đường phẳng" hoặc kéo góc gối để dừng.');
+    await expect(box).not.toContainText('Tay');
 
-    await modes.getByRole('button', { name: 'Tay', exact: true }).click();
+    await flat.click();
     await expect(box).not.toContainText('Đang mô phỏng');
   });
 });
