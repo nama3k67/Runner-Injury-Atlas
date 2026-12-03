@@ -11,6 +11,13 @@ export const CLAUDE_MD_MAX_LINES = 150;
 export const RULES_MAX_LINES = 80;
 export const MAX_ACTIVE_LESSONS = 25;
 
+/**
+ * Paths the docs lint never reads: dependencies, git data, and agent worktrees
+ * (`.claude/worktrees/<name>/` is a full checkout of another branch).
+ */
+export const isIgnored = (path) =>
+  /(^|\/)(node_modules|\.git)(\/|$)|^\.claude\/worktrees(\/|$)/.test(String(path));
+
 const lineCount = (text) => text.replace(/\n$/, '').split('\n').length;
 
 /** At most `max` lines. */
