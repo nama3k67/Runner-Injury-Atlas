@@ -1,7 +1,7 @@
 import type { Simulation } from '@atlas/content-schema';
 import { type GaitKeyframe, gaitAngle, touchdownVerdict } from '@atlas/sim';
 import { modelFor } from '../models/registry';
-import { GAIT_MODES, type GaitMode, RUN_MODE_UI } from '../runModes';
+import { gaitModesOf, RUN_MODE_UI } from '../runModes';
 import { useSimStore } from '../simStore';
 import { Inline } from './RichText';
 
@@ -31,9 +31,13 @@ function curve(keyframes: readonly GaitKeyframe[], from: number, to: number): st
 
 export function GaitChart({ sim }: { sim: Simulation }) {
   const mode = useSimStore((s) => s.mode);
-  // With no run mode the chart still shows one curve, so the chart reads before any click; only a run mode animates.
-  const shown: GaitMode = mode === 'manual' ? 'flat' : mode;
-  const { stanceEnd, keyframes } = sim.gait[shown];
+  const modes = gaitModesOf(sim.gait);
+  // With no run mode the chart still shows the injury's first curve, so the chart reads before
+  // any click; only a run mode animates.
+  const shown = mode !== 'manual' && sim.gait[mode] ? mode : modes[0];
+  const active = shown && sim.gait[shown];
+  if (!shown || !active) return null; // the schema requires at least one mode
+  const { stanceEnd, keyframes } = active;
   const model = modelFor(sim);
   const zone = model.zone(sim);
   const verdict = touchdownVerdict(keyframes, zone);
@@ -50,7 +54,7 @@ export function GaitChart({ sim }: { sim: Simulation }) {
       </p>
       <div className="gait-legend">
         <fieldset aria-label="Đường cong trên biểu đồ">
-          {GAIT_MODES.map((m) => (
+          {modes.map((m) => (
             <button
               key={m}
               type="button"
@@ -77,7 +81,7 @@ export function GaitChart({ sim }: { sim: Simulation }) {
           viewBox="0 0 100 100"
           preserveAspectRatio="none"
           role="img"
-          aria-label={`Góc gối theo chu kỳ bước chạy của ba chế độ chạy. Đang tô đậm: ${RUN_MODE_UI[shown].label}. Dải đỏ trong pha chạm đất là ${model.copy.zone}.`}
+          aria-label={`Góc gối theo chu kỳ bước chạy: ${modes.map((m) => RUN_MODE_UI[m].label).join(', ')}. Đang tô đậm: ${RUN_MODE_UI[shown].label}. Dải đỏ trong pha chạm đất là ${model.copy.zone}.`}
         >
           <rect
             x={X(0)}
@@ -108,9 +112,10 @@ export function GaitChart({ sim }: { sim: Simulation }) {
             vectorEffect="non-scaling-stroke"
           />
           {/* The highlighted curve last, so it is drawn on top. */}
-          {[...GAIT_MODES.filter((m) => m !== shown), shown].map((m) => {
+          {[...modes.filter((m) => m !== shown), shown].map((m) => {
             const on = m === shown;
             const g = sim.gait[m];
+            if (!g) return null;
             return (
               <g
                 key={m}
@@ -168,7 +173,7 @@ export function GaitChart({ sim }: { sim: Simulation }) {
         {mode === 'manual' ? (
           `Bấm một chế độ chạy để xem gối đi qua ${model.copy.zone} lúc nào.`
         ) : (
-          <Inline text={sim.gait[mode].explanation} />
+          <Inline text={active.explanation} />
         )}
       </p>
     </figure>

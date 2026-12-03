@@ -19,12 +19,14 @@ export const itbCompression: SimModel<Itb> = {
     },
   layers: ['bone', 'muscle', 'itb', 'fat'],
   fibreView: true,
+  runMeter: true,
   copy: {
     zone: 'vùng ép',
     zoneInside: 'TRONG VÙNG ÉP',
     zoneOutside: 'Ngoài vùng ép',
     meter: 'Mức ép lớp mỡ (minh họa)',
-    runHint: 'Lớp mỡ ở gối sẽ đỏ lên mỗi khi gối đi qua vùng ép.',
+    runHint:
+      'Hãy để ý **lúc tiếp đất** (đầu chu kỳ) gối đang ở đâu so với vùng ép. Lớp mỡ ở gối sẽ đỏ lên mỗi khi gối đi qua vùng ép.',
     illustration:
       'Lớp mỡ, sợi Kaplan và mũi tên là phần minh họa thêm, không có trong dữ liệu gốc. Mức ép (%) và màu "Sợi căng" là minh họa định tính, không phải số đo.',
   },

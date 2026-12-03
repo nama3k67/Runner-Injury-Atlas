@@ -90,40 +90,6 @@
         }
       ],
       "explanation": "**Xuống dốc:** ở 6 runner nam được tập luyện tốt, trên dốc −10°, gối tiếp đất duỗi hơn (khoảng 15°) và gập nhiều hơn khi chống chân (khoảng 53,5°)[^r31]. Ở 20 runner phong trào, chạy xuống dốc 6° có áp lực khớp chè đùi lớn nhất cao hơn chạy đường bằng, liên quan đến việc thân ít gập về trước hơn[^r34]. Ngoài các góc này, phần còn lại của vòng bước là minh họa."
-    },
-    "fast": {
-      "stanceEnd": 0.28,
-      "keyframes": [
-        {
-          "phase": 0,
-          "deg": 22
-        },
-        {
-          "phase": 0.11,
-          "deg": 52
-        },
-        {
-          "phase": 0.28,
-          "deg": 28
-        },
-        {
-          "phase": 0.45,
-          "deg": 80
-        },
-        {
-          "phase": 0.62,
-          "deg": 90
-        },
-        {
-          "phase": 0.88,
-          "deg": 20
-        },
-        {
-          "phase": 1,
-          "deg": 22
-        }
-      ],
-      "explanation": "**Chạy nhanh:** ở 6 runner nam được tập luyện tốt, chạy nhanh hơn (khoảng 15,8 so với 12 km/h) không làm thay đổi đáng kể góc gối lúc tiếp đất hay góc gập lớn nhất khi chống chân[^r31]. Phần còn lại của vòng bước là minh họa."
     }
   },
   "insight": {

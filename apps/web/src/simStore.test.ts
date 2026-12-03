@@ -128,6 +128,15 @@ describe('useSimStore', () => {
       reset();
     });
 
+    it('a mode this injury lacks leaves the knee where it is (#157)', () => {
+      const { setMode, advanceGait, reset } = useSimStore.getState();
+      setMode('fast');
+      const { knee, phase } = useSimStore.getState();
+      advanceGait(0.05, { flat: GAIT.flat });
+      expect(useSimStore.getState()).toMatchObject({ knee, phase });
+      reset();
+    });
+
     it('opening a term with a knee angle returns to manual mode', () => {
       const { setMode, openTerm, reset } = useSimStore.getState();
       setMode('down');

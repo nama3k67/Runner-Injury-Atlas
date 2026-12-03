@@ -44,6 +44,8 @@ export interface SimModel<S extends Simulation = Simulation> {
   layers: readonly Layer[];
   /** Whether the "Sợi căng" fibre view exists for this model. */
   fibreView: boolean;
+  /** Whether the meter stays in the insight card while a run mode plays (#157). */
+  runMeter: boolean;
   /** Reader-facing words that belong to this model. */
   copy: {
     /** The highlighted knee band, as the reader sees it named: "vùng ép". */
@@ -52,7 +54,7 @@ export interface SimModel<S extends Simulation = Simulation> {
     zoneInside: string;
     zoneOutside: string;
     meter: string;
-    /** Second paragraph of the insight while a run mode plays. */
+    /** Second paragraph of the insight while a run mode plays: the moment to watch, and why. */
     runHint: string;
     /** What in the scene is illustration, under the viewer. */
     illustration: string;

@@ -1,8 +1,12 @@
-import { runModeSchema } from '@atlas/content-schema';
+import { runModeSchema, type Simulation } from '@atlas/content-schema';
 
 /** The running modes; `manual` is the knee slider, not a mode with a button (#147). */
 export const GAIT_MODES = runModeSchema.exclude(['manual']).options;
 export type GaitMode = (typeof GAIT_MODES)[number];
+
+/** The run modes this injury has, in the fixed order of `GAIT_MODES` (#157). */
+export const gaitModesOf = (gait: Simulation['gait']): GaitMode[] =>
+  GAIT_MODES.filter((m) => gait[m] !== undefined);
 
 interface GaitModeUi {
   /** On the mode buttons and the chart legend. */
