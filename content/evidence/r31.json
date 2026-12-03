@@ -1,0 +1,24 @@
+{
+  "source": "r31",
+  "studyType": "Within-subject experimental study, 6 well-trained male runners on a treadmill at two speeds (12 km/h and 80% of VO2max speed) and three slopes (0°, -5°, -10°)",
+  "supports": [
+    "In 6 well-trained male runners on a level treadmill, knee flexion at touchdown was 20.6 ± 3.8° at 12 km/h and 21.6 ± 4.2° at about 15.8 km/h.",
+    "In the same runners on a level treadmill, peak knee flexion in stance was 50.3 ± 3.9° at 12 km/h and 51.5 ± 4.0° at about 15.8 km/h.",
+    "Knee flexion at touchdown decreased (the knee was more extended) as the downhill slope got steeper, to 15.4 ± 5.7° at 12 km/h and 13.4 ± 4.2° at the faster speed on a -10° slope.",
+    "Maximal knee flexion during stance was greater on a -10° slope than on level ground or a -5° slope (about 53.5° at both speeds).",
+    "Running speed (12 km/h vs about 15.8 km/h) had no significant effect on knee flexion at touchdown or on peak knee flexion in stance."
+  ],
+  "doesNotSupport": [
+    "That downhill running increases knee flexion at foot contact; in this study it decreased. (A 2025 narrative review, Lu et al., Front Bioeng Biotechnol, states the opposite for touchdown; the conflict is unresolved.)",
+    "Any knee load, force or patellofemoral stress value.",
+    "That a speed effect on knee angles is absent in general; the study had 6 participants and only two speeds."
+  ],
+  "limits": [
+    "Very small sample (n = 6), all well-trained men used to trail and hilly running.",
+    "Treadmill running, which the authors say constrains applicability to trail running.",
+    "Knee angles from an OpenSim model (Gait2392); the Methods do not state explicitly that 0° is full extension.",
+    "The Discussion calls the touchdown change 'knee extension' while the table labels it 'knee flexion'.",
+    "Read through an automated fetch of the Frontiers full text; table values were read via the fetch."
+  ],
+  "checked": false
+}

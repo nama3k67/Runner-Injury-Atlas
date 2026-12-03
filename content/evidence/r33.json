@@ -1,0 +1,22 @@
+{
+  "source": "r33",
+  "studyType": "Computational study driven by motion capture, 22 healthy recreational runners (15 male) on an instrumented treadmill at 90%, 100% and 110% of preferred step rate, with a 6-degree-of-freedom knee model and elastic-foundation cartilage contact",
+  "supports": [
+    "In 22 healthy recreational runners, modelled mean and peak patellar cartilage contact pressures at the preferred step rate were 5.1 ± 0.7 MPa and 9.8 ± 1.4 MPa, with a contact area of 637 ± 75 mm².",
+    "Increasing step rate by 10% reduced modelled mean patellofemoral contact pressure by 10.4% and contact area by 7.4%.",
+    "Increasing step rate by 10% gave a 16.6% lower net patellofemoral force.",
+    "The authors conclude that step rate tends to primarily modulate the magnitude of contact pressure and contact area."
+  ],
+  "doesNotSupport": [
+    "A change in peak contact pressure with step rate; no number for this is reported in the text read.",
+    "Any effect in people with patellofemoral pain; all runners were injury-free.",
+    "Anything about downhill running."
+  ],
+  "limits": [
+    "Model estimates, not measurements; a single generic knee model scaled to each runner.",
+    "Healthy runners only; age not reported in the text read.",
+    "Treadmill running, single session.",
+    "Read through an automated fetch of the PMC author manuscript; citation details confirmed on the PubMed record."
+  ],
+  "checked": false
+}

@@ -1,0 +1,21 @@
+{
+  "source": "r34",
+  "studyType": "Experimental laboratory study, 20 recreational runners on a treadmill at level, 6° incline and 6° decline, with a biomechanical model of patellofemoral joint stress (abstract only)",
+  "supports": [
+    "In 20 recreational runners, peak patellofemoral joint stress and the stress-time integral were significantly higher during 6° decline running than during level or 6° incline running.",
+    "There was no difference in peak patellofemoral joint stress or stress-time integral between level and incline running.",
+    "The higher peak stress during decline running was related to a higher patellofemoral joint reaction force, which resulted from less trunk flexion.",
+    "The authors suggest a posture with more trunk flexion as a strategy to limit patellofemoral joint stress during decline running."
+  ],
+  "doesNotSupport": [
+    "Any number for how much higher the stress is downhill; the abstract gives none.",
+    "That decline running causes patellofemoral pain or injury.",
+    "That more trunk flexion reduces pain; this is the authors' suggestion, not tested."
+  ],
+  "limits": [
+    "Only the abstract was read (UNLV repository record); the full text is behind a paywall, so methods, speed, participant details and values were not checked.",
+    "Model-estimated stress, single 6° slope, treadmill running.",
+    "Small sample (20) of recreational runners; injury status not stated in the abstract."
+  ],
+  "checked": false
+}

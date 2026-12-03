@@ -1,0 +1,26 @@
+{
+  "source": "r30",
+  "studyType": "Repeated-measures laboratory study, 45 healthy recreational runners on a treadmill at preferred speed with five step-rate conditions (preferred, ±5%, ±10%)",
+  "supports": [
+    "In 45 healthy runners (age 32.7 ± 15.5 years) at a preferred speed of 2.9 ± 0.5 m/s and preferred step rate of 172.6 ± 8.8 steps/min, knee flexion at initial contact was 17.8° (SD 4.0).",
+    "In the same runners at the preferred step rate, peak knee flexion during stance was 46.3° (SD 4.5).",
+    "Increasing step rate by 10% gave a slightly more flexed knee at initial contact (19.6°, SD 4.2) and less peak knee flexion in stance (42.8°, SD 4.4); +5% reduced peak stance flexion to 44.1° (SD 4.7).",
+    "Less mechanical energy was absorbed at the knee at +5% and +10% step rate, about 20% and 34% less than at the preferred rate.",
+    "Peak knee extension moment fell from 2.5 (SD 0.6) Nm/kg at the preferred step rate to 2.2 (SD 0.4) Nm/kg at +10%; the change at +5% was not significant.",
+    "Centre-of-mass vertical excursion and braking impulse decreased as step rate increased."
+  ],
+  "doesNotSupport": [
+    "Any patellofemoral joint force or stress value; patellofemoral outcomes were not measured.",
+    "That a higher step rate prevents or treats patellofemoral pain; the authors say this remains undetermined for other running injuries.",
+    "Knee angles for downhill running or at different running speeds.",
+    "Any long-term effect of changing step rate."
+  ],
+  "limits": [
+    "Healthy, uninjured runners; sex distribution not reported in the text.",
+    "Treadmill running, which the authors say may limit generalisation to overground running.",
+    "Short-term, single-session changes only.",
+    "Only sagittal-plane knee and ankle data were calculated.",
+    "Read through an automated fetch of the PMC author manuscript; tables were read via the fetch, figures not checked."
+  ],
+  "checked": false
+}

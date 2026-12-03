@@ -13,6 +13,13 @@
         "structure": "femur",
         "camera": "lateral"
       }
+    },
+    "pfps": {
+      "role": "Đầu dưới xương đùi là mặt khớp mà bánh chè trượt lên.",
+      "scene": {
+        "structure": "femur",
+        "camera": "front"
+      }
     }
   }
 }

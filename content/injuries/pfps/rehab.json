@@ -1,0 +1,57 @@
+{
+  "painRule": {
+    "acceptableMax": 2,
+    "source": "r29"
+  },
+  "phases": [
+    {
+      "id": "phase-1",
+      "label": "GĐ 1",
+      "title": "Điều chỉnh hoạt động",
+      "focus": "Đau chiếm ưu thế",
+      "goal": "Giảm các hoạt động làm đau xuống mức chịu được, theo dõi cơn đau, nhưng không ngừng vận động.",
+      "do": [
+        "Theo dõi cơn đau trong lúc làm, ngay sau đó và sáng hôm sau; giữ ở mức tối đa 2/10. Ngưỡng này lấy từ một nghiên cứu ở thiếu niên 10–14 tuổi[^r29]",
+        "Tạm bớt các hoạt động vượt ngưỡng đau, như chạy, xuống dốc, ngồi xổm sâu, rồi tăng lại từng bậc[^r29]",
+        "Nếu gập gối có tải còn đau nhiều, ưu tiên bài tập hông trước[^r27][^r24]",
+        "Tìm hiểu về cơn đau và cách quản lý tải: đau không phải lúc nào cũng có nghĩa là tổn thương[^r27]"
+      ],
+      "avoid": [
+        "Chỉ dùng biện pháp thụ động: di động khớp đơn thuần, siêu âm, điện trị liệu, chườm, laser[^r23][^r24]",
+        "Kim khô (dry needling)[^r24][^r27]",
+        "Nẹp, đai hoặc ống bó gối[^r24]"
+      ],
+      "gate": "Làm được một hoạt động trong vùng đau chấp nhận được mà **không bùng đau** hôm sau, thì lên bậc tiếp theo[^r29]"
+    },
+    {
+      "id": "phase-2",
+      "label": "GĐ 2",
+      "title": "Bài tập gối và hông",
+      "focus": "Tăng sức chịu tải",
+      "goal": "Bài tập là điều trị chính: kết hợp bài tập cho gối và hông, tăng dần tải theo ngưỡng đau.",
+      "do": [
+        "Kết hợp bài tập cho gối và hông[^r23][^r24]",
+        "Ở người khỏe, ngồi xổm ép khớp ít hơn ở 0–45°, đá đùi bằng máy ít hơn ở 90–45°: có thể bắt đầu trong các khoảng này[^r28]",
+        "Có thể dùng miếng lót giày làm sẵn để giảm đau ngắn hạn, cùng với bài tập[^r23][^r24]",
+        "Dán băng bánh chè kèm bài tập có thể giúp giảm đau ngắn hạn khi đau cản trở việc tập[^r24][^r27]"
+      ],
+      "avoid": ["Tăng tải khi cơn đau vượt ngưỡng hoặc bùng lên hôm sau[^r29]"],
+      "gate": "Các bài tập ở mức tải hiện tại nằm trong vùng đau chấp nhận được, không bùng đau hôm sau[^r29]. Nếu sau ít nhất **6 tuần** chưa cải thiện, nên được đánh giá lại[^r27]"
+    },
+    {
+      "id": "phase-3",
+      "label": "GĐ 3",
+      "title": "Quay lại chạy",
+      "focus": "Tăng dần khối lượng chạy",
+      "goal": "Quay lại chạy từ từ, dùng cách theo dõi cơn đau làm thước đo. Các nguồn hiện có không đưa ra tiêu chí hay mốc thời gian cụ thể để quay lại chạy.",
+      "do": [
+        "Tăng dần thời gian chạy, theo dõi cơn đau như ở GĐ 1[^r29]",
+        "Có thể thử tăng nhịp bước 5–10%: ở runner khỏe, lực khớp chè đùi giảm khi tăng nhịp bước[^r32]. Bằng chứng ở người bị đau còn yếu[^r24][^r27]",
+        "Để chạy xuống dốc lại sau: xuống dốc có áp lực khớp chè đùi cao hơn đường bằng[^r34]",
+        "Duy trì bài tập gối và hông[^r23]"
+      ],
+      "avoid": ["Tăng khối lượng khi cơn đau vượt ngưỡng hoặc bùng lên hôm sau[^r29]"],
+      "gate": "Chạy được khối lượng mong muốn trong vùng đau chấp nhận được, không bùng đau hôm sau[^r29]"
+    }
+  ]
+}

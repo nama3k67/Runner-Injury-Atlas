@@ -1,0 +1,33 @@
+{
+  "source": "r35",
+  "studyType": "Narrative clinical review in American Family Physician (search of PubMed, Cochrane and other databases focused on systematic reviews, meta-analyses and RCTs, 2017); differential-diagnosis table adapted from Dixit et al. 2007",
+  "supports": [
+    "Patellofemoral pain syndrome is usually diagnosed using history and physical examination findings; imaging is not required for the diagnosis.",
+    "Pain with squatting was the most sensitive physical examination finding for patellofemoral pain syndrome (sensitivity 91%, specificity 50%).",
+    "Large joint effusion, erythema and increased warmth are not features of patellofemoral pain syndrome and should prompt consideration of other diagnoses.",
+    "Locking and clicking in the knee are not consistent with patellofemoral pain syndrome and suggest internal derangement such as a meniscal tear.",
+    "Patellar tendinopathy: tenderness of the tendon, which may be thickened if chronic; quadriceps tendinopathy: tenderness over the tendon.",
+    "Osgood-Schlatter disease: tenderness and swelling at the patellar tendon insertion at the tibial tubercle in an adolescent.",
+    "Sinding-Larsen-Johansson syndrome: tenderness at the patellar tendon insertion at the inferior pole of the patella in an adolescent.",
+    "Hoffa (fat pad) disease: pain and tenderness localised to the infrapatellar fat pad.",
+    "Plica syndrome: may be medial or lateral to the patella; if symptomatic, tenderness can be demonstrated on examination.",
+    "Patellar instability or subluxation: intermittent pain with a sensation of instability or movement of the patella; may have swelling and tenderness over the medial retinaculum.",
+    "Patellofemoral osteoarthritis: may have crepitus or effusion, with characteristic radiographic findings.",
+    "Iliotibial band syndrome typically presents as lateral pain and tenderness over the lateral femoral epicondyle; pes anserine bursitis pain is usually medial rather than anterior.",
+    "Referred pain from the lumbar spine or hip: symptoms depend on the origin, and the knee examination is usually normal.",
+    "Imaging may be beneficial if pain has not improved after four to eight weeks of conservative measures; plain radiographs can rule out osteoarthritis in patients older than 50, fracture after trauma, and osteochondritis.",
+    "Magnetic resonance imaging is not recommended in the evaluation for patellofemoral pain syndrome."
+  ],
+  "doesNotSupport": [
+    "Any prevalence of patellofemoral pain in runners; only a general US incidence of 3% to 6% is given.",
+    "Diagnostic accuracy figures for the features in the differential-diagnosis table; they are descriptive.",
+    "Any SORT-graded recommendation on diagnosis or imaging; its three key recommendations cover exercise therapy, NSAIDs and taping.",
+    "A list of red flags beyond effusion, warmth, erythema, locking and clicking."
+  ],
+  "limits": [
+    "Narrative review for family physicians, not a systematic review; search dates September-December 2017.",
+    "The differential-diagnosis table is adapted from a 2007 AFP article and is expert description, not graded evidence.",
+    "Read through an automated fetch of the AAFP full-text page; tables were read via the fetch."
+  ],
+  "checked": false
+}

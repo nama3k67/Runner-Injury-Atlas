@@ -1,0 +1,26 @@
+{
+  "source": "r32",
+  "studyType": "Repeated-measures laboratory study with musculoskeletal modelling, 30 healthy recreational runners (15 male) on an instrumented treadmill at 90%, 100% and 110% of preferred step rate",
+  "supports": [
+    "In 30 healthy recreational runners at their preferred speed (2.81 ± 0.38 m/s), the modelled peak patellofemoral joint force averaged 5.76 ± 1.02 times body weight at the preferred step rate.",
+    "Increasing step rate by 10% gave a 14% lower peak patellofemoral joint force (4.96 ± 1.05 times body weight); decreasing it by 10% gave a 15% higher peak force (6.64 ± 1.06 times body weight).",
+    "At +10% step rate, the peak loading rate of patellofemoral force was 11% lower and the stance-phase impulse 20% lower.",
+    "At +10% step rate, knee flexion at initial contact increased by 1.8° and peak stance knee flexion decreased by 3.3°.",
+    "Peak stance knee flexion explained 68% of the variance in peak patellofemoral force; each 1° more peak knee flexion went with 0.21 times body weight more patellofemoral force.",
+    "Increasing step rate reduced vasti, gluteal, soleus and patellar tendon forces during stance.",
+    "The authors suggest a prescribed increase in step rate may be a simple strategy to attempt to mitigate patellofemoral pain that arises from excessive force."
+  ],
+  "doesNotSupport": [
+    "Any patellofemoral stress or cartilage pressure value; the model had no cartilage contact model.",
+    "That increasing step rate reduces pain in people with patellofemoral pain; only healthy runners were tested.",
+    "Anything about downhill running; all testing was level.",
+    "Measured joint forces; the forces are model estimates that cannot be directly validated."
+  ],
+  "limits": [
+    "Healthy runners only; the authors say further work is needed in people with patellofemoral pain.",
+    "One-degree-of-freedom patellofemoral joint model; muscle forces estimated by optimisation.",
+    "Treadmill rather than overground running; short-term single session.",
+    "Read through an automated fetch of a PDF on the authors' lab website (uwnmbl.engr.wisc.edu), not the publisher's version; the degree sign was lost in extraction for the 1.8° and 1° values."
+  ],
+  "checked": false
+}

@@ -13,6 +13,13 @@
         "structure": "patella",
         "camera": "front"
       }
+    },
+    "pfps": {
+      "role": "Xương mà khớp chè đùi đau quanh và sau nó.",
+      "scene": {
+        "structure": "patella",
+        "camera": "front"
+      }
     }
   }
 }

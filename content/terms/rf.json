@@ -13,6 +13,13 @@
         "structure": "rf",
         "camera": "front"
       }
+    },
+    "pfps": {
+      "role": "Một phần của cơ tứ đầu, nhóm cơ duỗi gối kéo qua bánh chè.",
+      "scene": {
+        "structure": "rf",
+        "camera": "front"
+      }
     }
   }
 }
