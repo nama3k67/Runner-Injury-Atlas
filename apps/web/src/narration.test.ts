@@ -13,17 +13,17 @@ const manifest: NarrationManifest = {
 };
 
 describe('voiceGroups', () => {
-  it('groups voices by region, then gender, keeping manifest order inside a group', () => {
+  it('groups voices by region, women first, keeping manifest order, gender in brackets', () => {
     expect(voiceGroups(manifest)).toEqual([
       {
-        label: 'Giọng nữ miền Bắc',
+        label: 'Miền Bắc',
         voices: [
-          { id: 'ngoc-huyen', label: 'Ngọc Huyền' },
-          { id: 'truc-ly', label: 'Trúc Ly' },
+          { id: 'ngoc-huyen', label: 'Ngọc Huyền (nữ)' },
+          { id: 'truc-ly', label: 'Trúc Ly (nữ)' },
+          { id: 'hai-dang', label: 'Hải Đăng (nam)' },
         ],
       },
-      { label: 'Giọng nam miền Bắc', voices: [{ id: 'hai-dang', label: 'Hải Đăng' }] },
-      { label: 'Giọng nữ miền Trung', voices: [{ id: 'ngoc-tran', label: 'Ngọc Trân' }] },
+      { label: 'Miền Trung', voices: [{ id: 'ngoc-tran', label: 'Ngọc Trân (nữ)' }] },
     ]);
   });
   it('is empty without a manifest', () => {
