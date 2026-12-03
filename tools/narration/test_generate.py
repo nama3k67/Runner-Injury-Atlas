@@ -20,7 +20,7 @@ VOICES = {"ngoc-huyen": g.Voice(preset="Ngọc Huyền", label="Ngọc Huyền",
 def fresh_manifest(lines):
     manifest = g.empty_manifest()
     for line_id, text in lines:
-        g.record(manifest, "ngoc-huyen", VOICES["ngoc-huyen"], line_id, text)
+        g.record(manifest, "ngoc-huyen", VOICES["ngoc-huyen"], line_id, text, 1234)
     return manifest
 
 
@@ -90,7 +90,7 @@ class Plan(unittest.TestCase):
 
 
 class Manifest(unittest.TestCase):
-    def test_record_stores_hash_and_settings_per_line(self):
+    def test_record_stores_hash_settings_and_length_per_line(self):
         manifest = fresh_manifest([("s1-l1", "Chào bạn.")])
         voice = manifest["voices"]["ngoc-huyen"]
         self.assertEqual(
@@ -100,6 +100,7 @@ class Manifest(unittest.TestCase):
         entry = voice["lines"]["s1-l1"]
         self.assertEqual(entry["textSha256"], g.text_sha256("Chào bạn."))
         self.assertEqual(entry["settings"], g.settings(VOICES["ngoc-huyen"]))
+        self.assertEqual(entry["durationMs"], 1234)
 
     def test_settings_name_the_pinned_versions(self):
         s = g.settings(VOICES["ngoc-huyen"])

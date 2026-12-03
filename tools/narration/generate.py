@@ -105,11 +105,12 @@ def describe(manifest: dict, voices: dict[str, Voice]) -> None:
         entry.update(label=voice.label, gender=voice.gender, region=voice.region)
 
 
-def record(manifest: dict, voice_id: str, voice: Voice, line_id: str, text: str) -> None:
+def record(manifest: dict, voice_id: str, voice: Voice, line_id: str, text: str, duration_ms: int) -> None:
     describe(manifest, {voice_id: voice})
     manifest["voices"][voice_id]["lines"][line_id] = {
         "textSha256": text_sha256(text),
         "settings": settings(voice),
+        "durationMs": duration_ms,  # for the tour button's duration (#151)
     }
 
 
@@ -202,7 +203,8 @@ def load_tts():
     return tts
 
 
-def synthesise(tts, voice: Voice, text: str, path: Path) -> None:
+def synthesise(tts, voice: Voice, text: str, path: Path) -> int:
+    """Write the line's audio and return its length in milliseconds."""
     import numpy as np
     import pyloudnorm
     import soundfile
@@ -216,6 +218,7 @@ def synthesise(tts, voice: Voice, text: str, path: Path) -> None:
     audio = audio * loudness_gain(measured, float(np.max(np.abs(audio))), TARGET_LUFS, CEILING_DBFS)
     path.parent.mkdir(parents=True, exist_ok=True)
     soundfile.write(path, audio, SAMPLE_RATE, format="OGG", subtype="OPUS")
+    return round(len(audio) * 1000 / SAMPLE_RATE)
 
 
 # --- CLI ----------------------------------------------------------------------------------
@@ -261,8 +264,8 @@ def main(argv: list[str] | None = None) -> None:
         tts = load_tts()
         for n, (voice_id, line_id) in enumerate(todo, 1):
             voice = VOICES[voice_id]
-            synthesise(tts, voice, texts[line_id], out / voice_id / f"{line_id}.ogg")
-            record(manifest, voice_id, voice, line_id, texts[line_id])
+            duration_ms = synthesise(tts, voice, texts[line_id], out / voice_id / f"{line_id}.ogg")
+            record(manifest, voice_id, voice, line_id, texts[line_id], duration_ms)
             save()  # after every line, so an interrupted run keeps what it made
             print(f"[{n}/{len(todo)}] {voice_id}/{line_id}.ogg")
         print(f"\n{len(todo)} file(s) written. Listen to every one before committing (ADR 0014).")

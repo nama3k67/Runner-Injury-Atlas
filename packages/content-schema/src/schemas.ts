@@ -390,6 +390,7 @@ export interface InjuryBundle {
  * apps/web/public/narration/<injury>/manifest.json, written by tools/narration (ADR 0014).
  * The audio of a line is <voice id>/<line id>.ogg next to it. `textSha256` is the sha256 of
  * the line's text as tour.json holds it; `settings` are the generator's, compared by the tool.
+ * `durationMs` is the audio's length, for the tour button's duration (#151).
  */
 export const narrationManifestSchema = z
   .object({
@@ -408,6 +409,7 @@ export const narrationManifestSchema = z
               .object({
                 textSha256: z.string().regex(/^[a-f0-9]{64}$/),
                 settings: z.record(z.string(), z.union([z.string(), z.number()])),
+                durationMs: z.number().int().positive().optional(),
               })
               .strict(),
           ),
