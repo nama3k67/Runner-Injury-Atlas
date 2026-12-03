@@ -1,4 +1,4 @@
-import type { CompressionParams } from '@atlas/sim';
+import type { Simulation } from '@atlas/content-schema';
 import { OrbitControls } from '@react-three/drei';
 import { Canvas, useFrame, useLoader, useThree } from '@react-three/fiber';
 import { Suspense, useEffect, useMemo, useRef } from 'react';
@@ -7,13 +7,15 @@ import type { OrbitControls as OrbitControlsImpl } from 'three/addons/controls/O
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { CSS2DObject, CSS2DRenderer } from 'three/addons/renderers/CSS2DRenderer.js';
-import { buildItbsRig, cameraPose, FOOT_Y, type ItbsRig } from '../scene/itbsRig';
+import { modelFor } from '../models/registry';
+import type { Rig } from '../models/types';
+import { cameraPose, FOOT_Y } from '../scene/itbsRig';
 import { LABELS, labelShown } from '../scene/labels';
 import { isClick } from '../scene/picking';
 import { useSimStore } from '../simStore';
 
 interface Props {
-  params: CompressionParams;
+  sim: Simulation;
   /** Term id -> the structure to highlight when that term is open. */
   structures: Readonly<Record<string, string>>;
   /** Term under the mouse (null when none), at canvas-relative pixels. */
@@ -52,9 +54,9 @@ export default function AnatomyScene(props: Props) {
   );
 }
 
-function Leg({ params, structures, onHover, onReady }: Props) {
+function Leg({ sim, structures, onHover, onReady }: Props) {
   const gltf = useLoader(GLTFLoader, GLB_URL);
-  const rig = useMemo(() => buildItbsRig(gltf.scene, params), [gltf, params]);
+  const rig = useMemo(() => modelFor(sim).buildRig(gltf.scene, sim), [gltf, sim]);
 
   useEffect(() => {
     onReady();
@@ -76,7 +78,7 @@ function Leg({ params, structures, onHover, onReady }: Props) {
 }
 
 /** HTML labels pinned to the rig's anchors, drawn by three's CSS2DRenderer over the canvas (v0.3). */
-function useLabels(rig: ItbsRig) {
+function useLabels(rig: Rig) {
   const gl = useThree((s) => s.gl);
   const width = useThree((s) => s.size.width);
   const height = useThree((s) => s.size.height);
@@ -130,7 +132,7 @@ function useLabels(rig: ItbsRig) {
 const HOVER_INTERVAL_MS = 90;
 
 /** Click or tap opens the term under the pointer; an orbit drag does not. Hover reports the term. */
-function usePicking(rig: ItbsRig, onHover: Props['onHover']) {
+function usePicking(rig: Rig, onHover: Props['onHover']) {
   const gl = useThree((s) => s.gl);
   const camera = useThree((s) => s.camera);
   useEffect(() => {

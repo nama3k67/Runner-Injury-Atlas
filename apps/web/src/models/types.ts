@@ -1,0 +1,53 @@
+import type { Simulation } from '@atlas/content-schema';
+import type { Band, Zone } from '@atlas/sim';
+import type * as THREE from 'three';
+import type { Layer, LayerVisibility } from '../simStore';
+
+/** What the scene needs from a model's rig. Every rig builds one from the anatomy GLB. */
+export interface Rig {
+  root: THREE.Group;
+  /** Pose the rig and recolour tissue. Call once per frame. */
+  update(kneeDeg: number, hipDropDeg: number, fibreView?: boolean): void;
+  /** Show or hide whole layers. Cheap enough to call every frame. */
+  showLayers(layers: LayerVisibility): void;
+  /** Where each label sits; each anchor follows its bone and its layer. */
+  labelAnchors: readonly { id: string; object: THREE.Object3D }[];
+  /** Term of the nearest visible structure under the ray, or null. */
+  pick(raycaster: THREE.Raycaster): string | null;
+  /** Pulse one structure (a term id), or none. Call every frame after `update`. */
+  highlight(structure: string | null, seconds: number): void;
+  dispose(): void;
+}
+
+/** Insight text by knee band, and an optional line once the hip drops far enough. */
+export interface ModelInsight {
+  bands: readonly (Band & { text: string })[];
+  hip?: { minDeg: number; text: string };
+}
+
+/**
+ * One simulation model (ADR 0017, decision 3): everything the page asks of it, so no
+ * component reads a model's own fields or compares an injury slug.
+ */
+export interface SimModel<S extends Simulation = Simulation> {
+  buildRig(gltfScene: THREE.Object3D, sim: S): Rig;
+  /** The knee band the model highlights on the slider, the readout and the gait chart. */
+  zone(sim: S): Zone;
+  /** The illustrated load at this pose, 0–1, for the meter. */
+  load(sim: S, kneeDeg: number, hipDropDeg: number): number;
+  /** Upper end of the hip-drop slider, or null when the model has no hip control. */
+  hipMaxDeg(sim: S): number | null;
+  insight(sim: S): ModelInsight | undefined;
+  /** The layer toggles this model offers. */
+  layers: readonly Layer[];
+  /** Whether the "Sợi căng" fibre view exists for this model. */
+  fibreView: boolean;
+  /** Reader-facing words that belong to this model. */
+  copy: {
+    meter: string;
+    /** Second paragraph of the insight while a run mode plays. */
+    runHint: string;
+    /** What in the scene is illustration, under the viewer. */
+    illustration: string;
+  };
+}

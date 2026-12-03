@@ -1,6 +1,7 @@
 import type { Simulation as SimulationContent, Term, Tour } from '@atlas/content-schema';
 import { ClientOnly } from '@tanstack/react-router';
 import { useEffect, useMemo } from 'react';
+import { modelFor } from '../models/registry';
 import { useSimStore } from '../simStore';
 import { GaitChart } from './GaitChart';
 import { Side } from './SidePanel';
@@ -57,8 +58,7 @@ export function Simulation({ sim, tour, terms, injury }: Props) {
         <Side sim={sim} tour={tour} terms={termById} injury={injury} />
       </div>
       <p className="note sim-note" data-testid="sim-illustration-note">
-        Lớp mỡ, sợi Kaplan và mũi tên là phần minh họa thêm, không có trong dữ liệu gốc. Mức ép (%)
-        và màu "Sợi căng" là minh họa định tính, không phải số đo.
+        {modelFor(sim).copy.illustration}
       </p>
       <GaitChart sim={sim} />
     </>
