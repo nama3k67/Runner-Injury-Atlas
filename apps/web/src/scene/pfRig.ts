@@ -1,17 +1,22 @@
-import { patellaFlexDeg, rigPose } from '@atlas/sim';
+import { patellaFlexDeg } from '@atlas/sim';
 import * as THREE from 'three';
 import meta from '../../public/anatomy/leg-right.meta.json';
 import type { Rig } from '../models/types';
-import { LAYERS, type Layer } from '../simStore';
-import { AXIS, applySkinWeights, FLEX_SIGN, HIP, PIVOT, vec } from './itbsRig';
-import { PART_TERM, termAt } from './picking';
+import { AXIS, buildLeg, FLEX_SIGN, HIP, PIVOT, vec } from './leg';
+import { PART_TERM } from './picking';
 
-// The patellofemoral rig (ADR 0017). Same three-bone skeleton as the ITBS rig; the patella
+// The patellofemoral rig (ADR 0017), on the leg the ITBS scene stands on too; the patella
 // turns about the knee axis by a share of knee flexion (an illustration), and the patellar
 // and quadriceps tendons, which BodyParts3D lacks, are drawn between pipeline landmarks.
 
-/** The parts this rig shows: the leg's bones and the four parts of the quadriceps. */
+/**
+ * The parts this rig shows: the whole leg but the ITB. The patella is the rig's own, as it
+ * moves on its own pivot.
+ */
 export const PF_PARTS: ReadonlySet<string> = new Set([
+  'pelvisR',
+  'pelvisL',
+  'sacrum',
   'femur',
   'tibia',
   'fibula',
@@ -27,24 +32,24 @@ export const PF_PARTS: ReadonlySet<string> = new Set([
   'mt3',
   'mt4',
   'mt5',
+  'gmax',
+  'gmed',
+  'tfl',
+  'bfl',
+  'bfs',
   'rf',
   'vl',
   'vm',
   'vi',
 ]);
 
-const QUAD_COLOUR: Readonly<Record<string, number>> = {
-  rf: 0x9a3f3a,
-  vl: 0xae463f,
-  vm: 0xb84a42,
-  vi: 0x8f3a36,
-};
-const BONE = 0xe6dcc6;
+/** Hip and hamstring muscles drawn see-through, so the quadriceps read first. */
+const CONTEXT_MUSCLES: ReadonlySet<string> = new Set(['gmax', 'gmed', 'tfl', 'bfl', 'bfs', 'vl']);
+
 const PATELLA_REST = new THREE.Color(0xe6dcc6);
 const PATELLA_HOT = new THREE.Color(0xff6b4a);
 const CONTACT_HOT = new THREE.Color(0xef4444);
 const TENDON = 0xd9e7f2;
-const HIGHLIGHT = new THREE.Color(0x1f5f8f);
 const D = THREE.MathUtils.degToRad;
 const point = (key: 'patellaBase' | 'patellaApex' | 'tibialTuberosity' | 'quadTendonTop') =>
   vec(meta[key]);
@@ -67,64 +72,8 @@ function stretch(mesh: THREE.Mesh, a: THREE.Vector3, b: THREE.Vector3): void {
  * 0–1, which colours the patella and the contact behind it.
  */
 export function buildPfRig(gltfScene: THREE.Object3D, load: (kneeDeg: number) => number): Rig {
-  const source: Record<string, THREE.BufferGeometry> = {};
-  gltfScene.traverse((o) => {
-    if (o instanceof THREE.Mesh) source[o.name] = o.geometry;
-  });
-
-  const root = new THREE.Group();
-  const pelvis = new THREE.Bone();
-  pelvis.position.copy(HIP);
-  const femur = new THREE.Bone();
-  pelvis.add(femur);
-  const tibia = new THREE.Bone();
-  tibia.position.copy(PIVOT).sub(HIP);
-  femur.add(tibia);
-  root.add(pelvis);
-  root.updateMatrixWorld(true);
-  const skeleton = new THREE.Skeleton([pelvis, femur, tibia]);
-
-  const disposables: { dispose(): void }[] = [];
-  const byLayer: Record<Layer, THREE.Object3D[]> = { bone: [], muscle: [], itb: [], fat: [] };
-  const skinned: THREE.SkinnedMesh[] = [];
-  const pickables: THREE.Object3D[] = [];
-  const glows: { term: string; material: THREE.MeshStandardMaterial; rest: THREE.Color }[] = [];
-
-  for (const [part, group] of Object.entries(meta.parts)) {
-    if (!PF_PARTS.has(part)) continue;
-    const original = source[part];
-    if (!original) continue;
-    const geo = original.clone();
-    geo.deleteAttribute('uv');
-    if (!geo.getAttribute('normal')) geo.computeVertexNormals();
-    applySkinWeights(geo, part);
-    const material = new THREE.MeshStandardMaterial(
-      group === 'bone'
-        ? { color: BONE, roughness: 0.62, envMapIntensity: 0.7 }
-        : {
-            color: QUAD_COLOUR[part] ?? 0xa8423d,
-            roughness: 0.55,
-            transparent: true,
-            opacity: 0.55,
-            depthWrite: false,
-            envMapIntensity: 0.5,
-          },
-    );
-    const mesh = new THREE.SkinnedMesh(geo, material);
-    mesh.name = part;
-    mesh.frustumCulled = false;
-    root.add(mesh);
-    mesh.bind(skeleton, new THREE.Matrix4());
-    skinned.push(mesh);
-    if (group === 'bone' || group === 'muscle') byLayer[group].push(mesh);
-    const term = PART_TERM[part];
-    if (term) {
-      mesh.userData.term = term;
-      pickables.push(mesh);
-      glows.push({ term, material, rest: material.emissive.clone() });
-    }
-    disposables.push(geo, material);
-  }
+  const leg = buildLeg(gltfScene, { parts: PF_PARTS, context: CONTEXT_MUSCLES });
+  const { root, femur, tibia, source, byLayer, pickables, glows, disposables } = leg;
 
   // The patella turns about the knee axis on its own pivot, a child of the femur.
   const patellaPivot = new THREE.Object3D();
@@ -201,22 +150,14 @@ export function buildPfRig(gltfScene: THREE.Object3D, load: (kneeDeg: number) =>
   const tuberosityAt = carry(tibia, point('tibialTuberosity'), PIVOT);
   const quadTopAt = carry(femur, point('quadTendonTop'), HIP);
 
-  const flex = new THREE.Quaternion();
-  const screw = new THREE.Quaternion();
   const a = new THREE.Vector3();
   const b = new THREE.Vector3();
-  let poseKey = '';
-  let boundsKey = '';
 
   return {
     root,
     labelAnchors: [],
     update(kneeDeg, _hipDropDeg, _fibreView, loadShown = true) {
-      poseKey = `${kneeDeg}`;
-      const pose = rigPose(kneeDeg, 0);
-      flex.setFromAxisAngle(AXIS, FLEX_SIGN * D(pose.tibiaFlexDeg));
-      screw.setFromAxisAngle(UP, D(pose.tibiaRotDeg));
-      tibia.quaternion.copy(flex).multiply(screw);
+      leg.pose(kneeDeg, 0);
       patellaPivot.quaternion.setFromAxisAngle(AXIS, FLEX_SIGN * D(patellaFlexDeg(kneeDeg)));
       root.updateMatrixWorld(true);
 
@@ -236,31 +177,10 @@ export function buildPfRig(gltfScene: THREE.Object3D, load: (kneeDeg: number) =>
       contactMat.opacity = 0.15 + 0.75 * l;
       contact.scale.set(1.0 + 0.6 * l, 1.2 + 0.6 * l, 0.35);
     },
-    showLayers(layers) {
-      for (const layer of LAYERS) for (const o of byLayer[layer]) o.visible = layers[layer];
-    },
-    pick(raycaster) {
-      root.updateMatrixWorld();
-      if (boundsKey !== poseKey) {
-        for (const m of skinned) {
-          m.computeBoundingSphere();
-          m.computeBoundingBox();
-        }
-        boundsKey = poseKey;
-      }
-      return termAt(raycaster.intersectObjects(pickables, true));
-    },
-    highlight(structure, seconds) {
-      const pulse = 0.5 + 0.5 * Math.sin(seconds * 5.5);
-      for (const g of glows) {
-        g.material.emissive.copy(g.rest);
-        if (g.term === structure) g.material.emissive.lerp(HIGHLIGHT, 0.5 + 0.5 * pulse);
-      }
-    },
-    dispose() {
-      for (const d of disposables) d.dispose();
-      skeleton.dispose();
-    },
+    showLayers: leg.showLayers,
+    pick: leg.pick,
+    highlight: leg.highlight,
+    dispose: leg.dispose,
   };
 }
 
