@@ -56,7 +56,8 @@ export default function AnatomyScene(props: Props) {
 
 function Leg({ sim, structures, onHover, onReady }: Props) {
   const gltf = useLoader(GLTFLoader, GLB_URL);
-  const rig = useMemo(() => modelFor(sim).buildRig(gltf.scene, sim), [gltf, sim]);
+  const model = modelFor(sim);
+  const rig = useMemo(() => model.buildRig(gltf.scene, sim), [gltf, model, sim]);
 
   useEffect(() => {
     onReady();
@@ -67,8 +68,8 @@ function Leg({ sim, structures, onHover, onReady }: Props) {
   useLabels(rig);
 
   useFrame(({ clock }) => {
-    const { knee, hip, layers, selected, highlight, tension } = useSimStore.getState();
-    rig.update(knee, hip, tension);
+    const { knee, hip, layers, selected, highlight, tension, mode } = useSimStore.getState();
+    rig.update(knee, hip, tension, mode === 'manual' || model.runLoad);
     rig.showLayers(layers);
     const term = selected ?? highlight;
     rig.highlight(term === null ? null : (structures[term] ?? null), clock.elapsedTime);

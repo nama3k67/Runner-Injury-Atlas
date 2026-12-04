@@ -77,4 +77,21 @@ describe('patellofemoral rig', () => {
     expect(opacity()).toBeGreaterThan(low);
     rig.dispose();
   });
+
+  it('draws the patella as at zero load when the load is not shown (#160)', () => {
+    const tint = (load: number, loadShown?: boolean) => {
+      const rig = buildPfRig(fakeGltf(), () => load);
+      rig.update(70, 0, false, loadShown);
+      const patella = rig.root.getObjectByName('patella') as THREE.Mesh;
+      const contact = rig.root.getObjectByName('pf-contact') as THREE.Mesh;
+      const out = {
+        colour: (patella.material as THREE.MeshStandardMaterial).color.getHex(),
+        opacity: (contact.material as THREE.MeshStandardMaterial).opacity,
+      };
+      rig.dispose();
+      return out;
+    };
+    expect(tint(0.85, false)).toEqual(tint(0));
+    expect(tint(0.85)).not.toEqual(tint(0));
+  });
 });

@@ -529,7 +529,7 @@ export function buildItbsRig(gltfScene: THREE.Object3D, params: CompressionParam
   return {
     root,
     labelAnchors,
-    update(kneeDeg, hipDropDeg, fibreView = false) {
+    update(kneeDeg, hipDropDeg, fibreView = false, loadShown = true) {
       poseKey = `${kneeDeg}|${hipDropDeg}`;
       const pose = rigPose(kneeDeg, hipDropDeg);
       flex.setFromAxisAngle(AXIS, FLEX_SIGN * D(pose.tibiaFlexDeg));
@@ -538,7 +538,7 @@ export function buildItbsRig(gltfScene: THREE.Object3D, params: CompressionParam
       pelvis.quaternion.setFromAxisAngle(Z, D(pose.pelvisRollDeg));
       femur.quaternion.setFromAxisAngle(Z, D(pose.femurRollDeg));
 
-      const c = compression(kneeDeg, hipDropDeg, params);
+      const c = loadShown ? compression(kneeDeg, hipDropDeg, params) : 0;
       const influences = itbMesh?.morphTargetInfluences;
       if (influences) influences[0] = c;
       paintItb(kneeDeg, hipDropDeg, c, fibreView);

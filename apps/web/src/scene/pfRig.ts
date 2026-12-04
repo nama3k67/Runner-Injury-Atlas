@@ -211,7 +211,7 @@ export function buildPfRig(gltfScene: THREE.Object3D, load: (kneeDeg: number) =>
   return {
     root,
     labelAnchors: [],
-    update(kneeDeg) {
+    update(kneeDeg, _hipDropDeg, _fibreView, loadShown = true) {
       poseKey = `${kneeDeg}`;
       const pose = rigPose(kneeDeg, 0);
       flex.setFromAxisAngle(AXIS, FLEX_SIGN * D(pose.tibiaFlexDeg));
@@ -231,7 +231,7 @@ export function buildPfRig(gltfScene: THREE.Object3D, load: (kneeDeg: number) =>
         root.worldToLocal(baseAt.getWorldPosition(b)),
       );
 
-      const l = Math.min(1, Math.max(0, load(kneeDeg)));
+      const l = loadShown ? Math.min(1, Math.max(0, load(kneeDeg))) : 0;
       patellaMat.color.copy(PATELLA_REST).lerp(PATELLA_HOT, l * 0.6);
       contactMat.opacity = 0.15 + 0.75 * l;
       contact.scale.set(1.0 + 0.6 * l, 1.2 + 0.6 * l, 0.35);

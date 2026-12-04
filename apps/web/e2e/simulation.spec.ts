@@ -97,6 +97,8 @@ test.describe('run modes', () => {
     await expect(page.getByTestId('gait-stance')).toHaveCount(1);
     await expect(page.getByTestId('gait-now')).toBeVisible();
     await expect(page.getByTestId('gait-msg')).toContainText('Xuống dốc');
+    // ITBS keeps its zone readout through the stride (#160).
+    await expect(page.getByTestId('sim-zone')).toBeVisible();
     // The knee keeps moving through the stride.
     const seen = new Set<string>();
     await expect
