@@ -12,49 +12,31 @@ import {
   itbHeat,
   itbVertexFeatures,
   kaplanFibres,
-  partWeights,
   pelvicBar,
-  rigPose,
   type Vec3,
 } from '@atlas/sim';
 import * as THREE from 'three';
 import meta from '../../public/anatomy/leg-right.meta.json';
 import type { Rig } from '../models/types';
-import { type CameraView, LAYERS, type Layer } from '../simStore';
+import type { CameraView } from '../simStore';
 import { LABELS } from './labels';
-import { PART_TERM, termAt } from './picking';
+import { buildLeg, HIP, PIVOT, vec } from './leg';
 
 // Imperative three.js on purpose (ADR 0002): skinning and per-vertex colour run every
 // frame and must not go through React. Ported from legacy/v0.3 (updateRig, prepITB, paintITB).
 
 type Triple = readonly number[];
 
-export function vec(a: Triple | undefined): THREE.Vector3 {
-  const [x, y, z] = a ?? [];
-  if (x === undefined || y === undefined || z === undefined) {
-    throw new Error('leg-right.meta.json: expected an [x, y, z] vector');
-  }
-  return new THREE.Vector3(x, y, z);
-}
-
 const bounds: Readonly<Record<string, readonly Triple[]>> = meta.bounds;
 const minY = (part: string): number => vec(bounds[part]?.[0]).y;
 const v3 = (p: Vec3): THREE.Vector3 => new THREE.Vector3(p.x, p.y, p.z);
 
-export const HIP = vec(meta.hip);
-export const PIVOT = vec(meta.pivot);
-export const AXIS = vec(meta.axis).normalize();
 const LFE = vec(meta.lfe);
 const GERDY = vec(meta.gerdy);
 const anchors: Readonly<Record<string, Triple>> = meta.anchors;
 const anchor = (id: string): THREE.Vector3 => vec(anchors[id]);
 const X = new THREE.Vector3(1, 0, 0);
 const Y = new THREE.Vector3(0, 1, 0);
-const Z = new THREE.Vector3(0, 0, 1);
-const D = THREE.MathUtils.degToRad;
-
-/** The foot must travel posterior (+z) when the knee flexes, whatever the sign of the mesh axis. */
-export const FLEX_SIGN = new THREE.Vector3(0, -30, 0).applyAxisAngle(AXIS, 0.3).z > 0 ? 1 : -1;
 
 export const FOOT_Y = Math.min(minY('calcaneus'), minY('mt1'));
 const CREST = vec(meta.crestTop);
@@ -113,42 +95,11 @@ export function cameraPose(
   return { position, target: p.target.clone() };
 }
 
-const MUSCLE_COLOUR: Readonly<Record<string, number>> = {
-  gmax: 0xa8423d,
-  gmed: 0xb44c44,
-  tfl: 0xc0584a,
-  vl: 0xae463f,
-  rf: 0x9a3f3a,
-  bfl: 0x8f3a36,
-  bfs: 0x8f3a36,
-};
-const DIM_BONES = new Set(['navicular', 'cuboid', 'talus', 'calcaneus', 'pelvisL', 'sacrum']);
-const CONTEXT_MUSCLES = new Set(['rf', 'bfl', 'bfs']);
+/** Muscles drawn see-through: in the ITBS scene they are context for the ITB and the hip muscles. */
+const CONTEXT_MUSCLES: ReadonlySet<string> = new Set(['rf', 'bfl', 'bfs']);
 
-function materialFor(part: string, group: string): THREE.MeshStandardMaterial {
-  if (group === 'bone') {
-    const dim = DIM_BONES.has(part) || part.startsWith('mt') || part.startsWith('cun');
-    return new THREE.MeshStandardMaterial(
-      dim
-        ? { color: 0xcfc6b2, roughness: 0.7, envMapIntensity: 0.5 }
-        : { color: 0xe6dcc6, roughness: 0.62, metalness: 0, envMapIntensity: 0.7 },
-    );
-  }
-  if (group === 'muscle') {
-    const color = MUSCLE_COLOUR[part] ?? 0xa8423d;
-    return new THREE.MeshStandardMaterial(
-      CONTEXT_MUSCLES.has(part)
-        ? {
-            color,
-            roughness: 0.55,
-            transparent: true,
-            opacity: 0.38,
-            depthWrite: false,
-            envMapIntensity: 0.4,
-          }
-        : { color, roughness: 0.5, metalness: 0, envMapIntensity: 0.6 },
-    );
-  }
+/** The ITB: see-through, its colour painted per vertex from the compression. */
+function itbMaterial(): THREE.MeshPhysicalMaterial {
   return new THREE.MeshPhysicalMaterial({
     vertexColors: true,
     roughness: 0.32,
@@ -178,19 +129,6 @@ export function cylinderBetween(
   mesh.position.copy(a).addScaledVector(d, 0.5);
   mesh.quaternion.setFromUnitVectors(Y, d.normalize());
   return mesh;
-}
-
-export function applySkinWeights(geo: THREE.BufferGeometry, part: string): void {
-  const pos = geo.getAttribute('position');
-  const index = new Uint16Array(pos.count * 4);
-  const weight = new Float32Array(pos.count * 4);
-  for (let i = 0; i < pos.count; i++) {
-    const w = partWeights(part, pos.getY(i), HIP.y, PIVOT.y);
-    index.set([0, 1, 2, 0], i * 4);
-    weight.set([w.pelvis, w.femur, w.tibia, 0], i * 4);
-  }
-  geo.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(index, 4));
-  geo.setAttribute('skinWeight', new THREE.Float32BufferAttribute(weight, 4));
 }
 
 interface ItbPaint {
@@ -228,7 +166,6 @@ const FAT_REST = new THREE.Color(0xf2cf63);
 const FAT_HOT = new THREE.Color(0xef4444);
 const FAT_GLOW = new THREE.Color(0x7a0a0a);
 const BLACK = new THREE.Color(0x000000);
-const HIGHLIGHT = new THREE.Color(0x1f5f8f);
 
 /** The ITBS rig is a `Rig` (models/types.ts); the alias keeps its name readable here. */
 export type ItbsRig = Rig;
@@ -268,67 +205,18 @@ export const ITBS_PARTS: ReadonlySet<string> = new Set([
   'itb',
 ]);
 
-/** Builds the skinned leg from the anatomy GLB. Geometry is cloned, so the loader cache stays intact. */
+/** Builds the ITBS scene on the shared leg: the ITB, the fat pad and the hip-drop bar. */
 export function buildItbsRig(gltfScene: THREE.Object3D, params: CompressionParams): ItbsRig {
-  const source: Record<string, THREE.BufferGeometry> = {};
-  gltfScene.traverse((o) => {
-    if (o instanceof THREE.Mesh) source[o.name] = o.geometry;
-  });
-
-  const root = new THREE.Group();
-  const pelvis = new THREE.Bone();
-  pelvis.position.copy(HIP);
-  const femur = new THREE.Bone();
-  pelvis.add(femur);
-  const tibia = new THREE.Bone();
-  tibia.position.copy(PIVOT).sub(HIP);
-  femur.add(tibia);
-  root.add(pelvis);
-  root.updateMatrixWorld(true);
-  // Bone inverses are taken from the current (rest) pose, so the skeleton must be built after the update above.
-  const skeleton = new THREE.Skeleton([pelvis, femur, tibia]);
-
-  const disposables: { dispose(): void }[] = [];
-  const byLayer: Record<Layer, THREE.Object3D[]> = { bone: [], muscle: [], itb: [], fat: [] };
-  const skinned: THREE.SkinnedMesh[] = [];
-  const pickables: THREE.Object3D[] = [];
-  /** `rest` is null when `update` rewrites the emissive every frame anyway. */
-  const glows: { term: string; material: THREE.MeshStandardMaterial; rest: THREE.Color | null }[] =
-    [];
+  const leg = buildLeg(gltfScene, { parts: ITBS_PARTS, context: CONTEXT_MUSCLES });
+  const { root, pelvis, femur, tibia, source, byLayer, pickables, disposables } = leg;
   const glow = (term: string, material: THREE.MeshStandardMaterial, rest = true) =>
-    glows.push({ term, material, rest: rest ? material.emissive.clone() : null });
-  let itbMesh: THREE.SkinnedMesh | null = null;
-  let itbPaint: ItbPaint | null = null;
+    leg.glows.push({ term, material, rest: rest ? material.emissive.clone() : null });
 
-  for (const [part, group] of Object.entries(meta.parts)) {
-    if (!ITBS_PARTS.has(part)) continue;
-    const original = source[part];
-    if (!original) continue;
-    const geo = original.clone();
-    geo.deleteAttribute('uv');
-    if (!geo.getAttribute('normal')) geo.computeVertexNormals();
-    if (group === 'itb') itbPaint = prepareItb(geo);
-    applySkinWeights(geo, part);
-    const material = materialFor(part, group);
-    const mesh = new THREE.SkinnedMesh(geo, material);
-    mesh.name = part;
-    mesh.frustumCulled = false;
-    root.add(mesh);
-    mesh.bind(skeleton, new THREE.Matrix4());
-    skinned.push(mesh);
-    const term = PART_TERM[part];
-    if (term) {
-      mesh.userData.term = term;
-      pickables.push(mesh);
-      glow(term, material);
-    }
-    if (group === 'bone' || group === 'muscle' || group === 'itb') byLayer[group].push(mesh);
-    if (group === 'itb') {
-      itbMesh = mesh;
-      mesh.renderOrder = 3;
-    }
-    disposables.push(geo, material);
-  }
+  let itbPaint: ItbPaint | null = null;
+  const itbMesh = leg.skin('itb', itbMaterial(), 'itb', (geo) => {
+    itbPaint = prepareItb(geo);
+  });
+  if (itbMesh) itbMesh.renderOrder = 3;
 
   const itbPos = source.itb?.getAttribute('position');
   const femurPos = source.femur?.getAttribute('position');
@@ -426,12 +314,8 @@ export function buildItbsRig(gltfScene: THREE.Object3D, params: CompressionParam
   byLayer.bone.push(bar, level);
   disposables.push(barMat, bar.geometry, levelGeo, levelMat);
 
-  const flex = new THREE.Quaternion();
-  const screw = new THREE.Quaternion();
   const tmp = new THREE.Color();
   let paintedKey = '';
-  let poseKey = '';
-  let boundsKey = '';
 
   function paintItb(kneeDeg: number, hipDropDeg: number, c: number, fibreView: boolean): void {
     if (!itbPaint) return;
@@ -530,13 +414,7 @@ export function buildItbsRig(gltfScene: THREE.Object3D, params: CompressionParam
     root,
     labelAnchors,
     update(kneeDeg, hipDropDeg, fibreView = false, loadShown = true) {
-      poseKey = `${kneeDeg}|${hipDropDeg}`;
-      const pose = rigPose(kneeDeg, hipDropDeg);
-      flex.setFromAxisAngle(AXIS, FLEX_SIGN * D(pose.tibiaFlexDeg));
-      screw.setFromAxisAngle(Y, D(pose.tibiaRotDeg));
-      tibia.quaternion.copy(flex).multiply(screw);
-      pelvis.quaternion.setFromAxisAngle(Z, D(pose.pelvisRollDeg));
-      femur.quaternion.setFromAxisAngle(Z, D(pose.femurRollDeg));
+      leg.pose(kneeDeg, hipDropDeg);
 
       const c = loadShown ? compression(kneeDeg, hipDropDeg, params) : 0;
       const influences = itbMesh?.morphTargetInfluences;
@@ -553,32 +431,13 @@ export function buildItbsRig(gltfScene: THREE.Object3D, params: CompressionParam
       arrows.visible = a.visible;
       for (const arrow of arrows.children) arrow.scale.setScalar(a.scale);
     },
-    showLayers(layers) {
-      for (const layer of LAYERS) for (const o of byLayer[layer]) o.visible = layers[layer];
-    },
-    pick(raycaster) {
-      root.updateMatrixWorld();
-      // three caches skinned bounds from the pose of the first raycast; stale bounds miss moved bones.
-      if (boundsKey !== poseKey) {
-        for (const m of skinned) {
-          m.computeBoundingSphere();
-          m.computeBoundingBox();
-        }
-        boundsKey = poseKey;
-      }
-      return termAt(raycaster.intersectObjects(pickables, true));
-    },
+    showLayers: leg.showLayers,
+    pick: leg.pick,
     highlight(structure, seconds) {
+      leg.highlight(structure, seconds);
       const pulse = 0.5 + 0.5 * Math.sin(seconds * 5.5);
-      for (const g of glows) {
-        if (g.rest) g.material.emissive.copy(g.rest);
-        if (g.term === structure) g.material.emissive.lerp(HIGHLIGHT, 0.5 + 0.5 * pulse);
-      }
       for (const m of markers) m.material.opacity = m.term === structure ? 0.35 + 0.35 * pulse : 0;
     },
-    dispose() {
-      for (const d of disposables) d.dispose();
-      skeleton.dispose();
-    },
+    dispose: leg.dispose,
   };
 }

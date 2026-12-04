@@ -41,6 +41,24 @@ describe('patellofemoral rig', () => {
     rig.dispose();
   });
 
+  it('stands on the whole leg, quadriceps solid and hip muscles as context', () => {
+    const gltf = fakeGltf();
+    for (const name of ['pelvisR', 'gmax']) {
+      const mesh = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1).translate(px, py + 30, pz));
+      mesh.name = name;
+      gltf.add(mesh);
+    }
+    const rig = buildPfRig(gltf, () => 0);
+    const material = (name: string) => {
+      const o = rig.root.getObjectByName(name);
+      return o instanceof THREE.Mesh ? (o.material as THREE.MeshStandardMaterial) : undefined;
+    };
+    expect(rig.root.getObjectByName('pelvisR')).toBeDefined();
+    expect(material('vm')?.transparent).toBe(false);
+    expect(material('gmax')?.transparent).toBe(true);
+    rig.dispose();
+  });
+
   it('moves the patella down and back as the knee bends, less than the tibia turns', () => {
     const rig = buildPfRig(fakeGltf(), () => 0);
     rig.update(0, 0);
