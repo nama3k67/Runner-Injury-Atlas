@@ -261,9 +261,27 @@ h2 {
   font-size: 11px;
   white-space: nowrap;
   pointer-events: none;
+  transition:
+    opacity 0.25s,
+    background-color 0.25s;
 }
 .lbl-near {
   border-color: rgba(242, 207, 99, 0.6);
+}
+/* The structure being narrated or selected: the highlight's blue, brighter text. */
+.lbl.lbl-focus {
+  border-color: #4db8ff;
+  background: rgba(14, 52, 88, 0.92);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 0 0 3px rgba(77, 184, 255, 0.25);
+}
+.lbl-dim {
+  opacity: 0.4;
+}
+.lbl-off {
+  opacity: 0;
 }
 .tip {
   position: absolute;

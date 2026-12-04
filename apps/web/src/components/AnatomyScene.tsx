@@ -10,7 +10,7 @@ import { modelFor } from '../models/registry';
 import type { Rig } from '../models/types';
 import { ENVIRONMENT_INTENSITY, roomEnvironment } from '../scene/environment';
 import { cameraPose, FOOT_Y } from '../scene/itbsRig';
-import { LABELS, labelShown } from '../scene/labels';
+import { LABELS, labelState } from '../scene/labels';
 import { isClick } from '../scene/picking';
 import { useSimStore } from '../simStore';
 
@@ -65,7 +65,7 @@ function Leg({ sim, structures, onHover, onReady }: Props) {
   }, [rig, onReady]);
 
   usePicking(rig, onHover);
-  useLabels(rig);
+  useLabels(rig, structures);
 
   useFrame(({ clock }) => {
     const { knee, hip, layers, selected, highlight, tension, mode } = useSimStore.getState();
@@ -78,14 +78,18 @@ function Leg({ sim, structures, onHover, onReady }: Props) {
   return <primitive object={rig.root} />;
 }
 
-/** HTML labels pinned to the rig's anchors, drawn by three's CSS2DRenderer over the canvas (v0.3). */
-function useLabels(rig: Rig) {
+/**
+ * HTML labels pinned to the rig's anchors, drawn by three's CSS2DRenderer over the canvas (v0.3).
+ * The label of the structure being narrated or selected stands out; during a tour, other labels
+ * under the caption are hidden so the caption stays readable.
+ */
+function useLabels(rig: Rig, structures: Props['structures']) {
   const gl = useThree((s) => s.gl);
   const width = useThree((s) => s.size.width);
   const height = useThree((s) => s.size.height);
   const labels = useRef<{
     renderer: CSS2DRenderer;
-    items: { object: CSS2DObject; near: boolean }[];
+    items: { id: string; object: CSS2DObject; near: boolean }[];
   }>(null);
 
   useEffect(() => {
@@ -94,15 +98,16 @@ function useLabels(rig: Rig) {
     const renderer = new CSS2DRenderer();
     renderer.domElement.className = 'labels';
     host.appendChild(renderer.domElement);
-    const items = rig.labelAnchors.flatMap(({ id, object: anchor }) => {
+    const items = rig.labelAnchors.flatMap(({ id, object: anchor, near: nearOverride }) => {
       const spec = LABELS[id];
       if (!spec) return [];
+      const near = nearOverride ?? spec.near;
       const el = document.createElement('div');
-      el.className = spec.near ? 'lbl lbl-near' : 'lbl';
+      el.className = near ? 'lbl lbl-near' : 'lbl';
       el.textContent = spec.text;
       const object = new CSS2DObject(el);
       anchor.add(object);
-      return [{ object, near: spec.near }];
+      return [{ id, object, near }];
     });
     labels.current = { renderer, items };
     return () => {
@@ -124,11 +129,49 @@ function useLabels(rig: Rig) {
     if (!l) return;
     const target = (controls as OrbitControlsImpl | null)?.target;
     const distance = target ? camera.position.distanceTo(target) : Infinity;
-    const on = useSimStore.getState().labels;
-    for (const item of l.items) item.object.visible = labelShown(item.near, distance, on);
+    const { labels: labelsOn, selected, highlight } = useSimStore.getState();
+    const term = selected ?? highlight;
+    const focus = term === null ? null : (structures[term] ?? null);
+    const caption = l.renderer.domElement.parentElement
+      ?.closest('.stage')
+      ?.querySelector('.tour-cap')
+      ?.getBoundingClientRect();
+    // Draw first, then measure: CSS2DRenderer places the labels as it renders.
+    const states = l.items.map((item) =>
+      labelState(item.id, { near: item.near, distance, labelsOn, focus, underCaption: false }),
+    );
+    l.items.forEach((item, i) => {
+      item.object.visible = states[i] !== 'hidden';
+    });
     l.renderer.render(scene, camera);
+    l.items.forEach((item, i) => {
+      const el = item.object.element;
+      let state = states[i];
+      if (
+        caption &&
+        state !== 'hidden' &&
+        state !== 'focus' &&
+        overlaps(el.getBoundingClientRect(), caption)
+      ) {
+        state = labelState(item.id, {
+          near: item.near,
+          distance,
+          labelsOn,
+          focus,
+          underCaption: true,
+        });
+      }
+      el.classList.toggle('lbl-focus', state === 'focus');
+      el.classList.toggle('lbl-dim', state === 'dim');
+      el.classList.toggle('lbl-off', state === 'hidden');
+      // The renderer restacks labels by depth on every render: put the narrated one on top.
+      if (state === 'focus') el.style.zIndex = '1000';
+    });
   });
 }
+
+const overlaps = (a: DOMRect, b: DOMRect): boolean =>
+  a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
 
 const HOVER_INTERVAL_MS = 90;
 

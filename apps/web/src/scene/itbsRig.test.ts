@@ -3,7 +3,6 @@ import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import meta from '../../public/anatomy/leg-right.meta.json';
 import { buildItbsRig, CAMERA_PRESETS, cameraPose, ITBS_PARTS } from './itbsRig';
-import { LABELS } from './labels';
 
 const params = { peakDeg: 25, widthDeg: 7.5, baseline: 0.55, hipDropGain: 0.45, hipDropMaxDeg: 10 };
 const [lx = 0, ly = 0, lz = 0] = meta.lfe;
@@ -257,7 +256,9 @@ describe('cameraPose', () => {
 describe('buildItbsRig label anchors', () => {
   it('has one anchor per label, hidden with the layer of its structure', () => {
     const rig = buildItbsRig(fakeGltf(), params);
-    expect(rig.labelAnchors.map((a) => a.id).sort()).toEqual(Object.keys(LABELS).sort());
+    expect(rig.labelAnchors.map((a) => a.id).sort()).toEqual(
+      ['fatpad', 'gerdy', 'gmax', 'gmed', 'itb', 'kaplan', 'lfe', 'tfl', 'vl'].sort(),
+    );
     const anchor = (id: string) => rig.labelAnchors.find((a) => a.id === id)?.object;
 
     rig.showLayers({ ...ALL_ON, muscle: false });

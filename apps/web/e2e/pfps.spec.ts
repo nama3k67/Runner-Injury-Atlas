@@ -46,3 +46,20 @@ test('the patellofemoral page loads its own model and compares in words', async 
     /Dải đỏ trong pha chạm đất là vùng gập sâu\./,
   );
 });
+
+test('names the knee structures, and lifts the label the tour is reading', async ({
+  page,
+}, info) => {
+  test.skip(info.project.name === 'mobile', 'Phones start without labels (v0.3).');
+  await page.goto('/pfps');
+  await expect(page.getByTestId('sim-stage')).toHaveAttribute('data-state', 'ready', {
+    timeout: 20_000,
+  });
+  const patella = page.locator('.lbl', { hasText: 'Xương bánh chè' });
+  await expect(patella).toBeVisible();
+  await expect(patella).not.toHaveClass(/lbl-focus/);
+
+  await page.getByRole('button', { name: /Nghe thuyết minh/ }).click();
+  await page.getByRole('button', { name: 'Bước 2: Khớp chè đùi', exact: true }).click();
+  await expect(patella).toHaveClass(/lbl-focus/);
+});

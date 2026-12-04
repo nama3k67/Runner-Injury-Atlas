@@ -10,7 +10,10 @@ export interface LabelSpec {
   layer: Layer;
 }
 
-/** Labels from legacy v0.3, short forms of the dictionary names. */
+/**
+ * Every scene label, keyed by the structure it names: short forms of the dictionary names
+ * (ITBS ones from legacy v0.3). Each rig anchors the ones its scene shows.
+ */
 export const LABELS: Readonly<Record<string, LabelSpec>> = {
   itb: { text: 'Dải chậu chày', near: false, layer: 'itb' },
   tfl: { text: 'Cơ căng mạc đùi', near: false, layer: 'muscle' },
@@ -21,6 +24,12 @@ export const LABELS: Readonly<Record<string, LabelSpec>> = {
   fatpad: { text: 'Lớp mỡ', near: true, layer: 'fat' },
   gerdy: { text: 'Lồi củ Gerdy', near: true, layer: 'bone' },
   kaplan: { text: 'Sợi Kaplan', near: true, layer: 'itb' },
+  patella: { text: 'Xương bánh chè', near: false, layer: 'bone' },
+  // PFPS: everything worth naming is at the knee, so from afar only the patella is named.
+  rf: { text: 'Cơ thẳng đùi', near: true, layer: 'muscle' },
+  // The two tendons are drawn by the PFPS rig: BodyParts3D lacks them.
+  patellarTendon: { text: 'Gân bánh chè', near: true, layer: 'muscle' },
+  quadTendon: { text: 'Gân cơ tứ đầu', near: true, layer: 'muscle' },
 };
 
 // Camera-to-target distances (cm) from v0.3. The ranges overlap, so mid-zoom shows both kinds.
@@ -30,3 +39,25 @@ const FAR_MIN = 34;
 /** Whether a label shows at this camera distance; v0.3 swaps detail and overview labels with zoom. */
 export const labelShown = (near: boolean, distance: number, labelsOn: boolean): boolean =>
   labelsOn && (near ? distance < NEAR_MAX : distance > FAR_MIN);
+
+export type LabelState = 'hidden' | 'normal' | 'focus' | 'dim';
+
+/**
+ * How one label shows this frame. `focus` is the structure being narrated or selected: its
+ * label shows at any distance and in front of the caption, and the others step back.
+ */
+export function labelState(
+  id: string,
+  o: {
+    near: boolean;
+    distance: number;
+    labelsOn: boolean;
+    focus: string | null;
+    underCaption: boolean;
+  },
+): LabelState {
+  if (!o.labelsOn) return 'hidden';
+  if (id === o.focus) return 'focus';
+  if (!labelShown(o.near, o.distance, true) || o.underCaption) return 'hidden';
+  return o.focus === null ? 'normal' : 'dim';
+}
