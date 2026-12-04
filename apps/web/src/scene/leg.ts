@@ -1,4 +1,4 @@
-import { partWeights, rigPose } from '@atlas/sim';
+import { partWeights, patellaFlexDeg, rigPose } from '@atlas/sim';
 import * as THREE from 'three';
 import meta from '../../public/anatomy/leg-right.meta.json';
 import type { Rig } from '../models/types';
@@ -94,6 +94,10 @@ export interface Leg extends Pick<Rig, 'showLayers' | 'pick' | 'dispose'> {
   pelvis: THREE.Bone;
   femur: THREE.Bone;
   tibia: THREE.Bone;
+  /** Null when the spec leaves the patella out. Rigs may recolour its material. */
+  patella: THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial> | null;
+  /** The patella's pivot on the knee axis: things carried with the patella hang here. */
+  patellaPivot: THREE.Object3D;
   /** The GLB's geometry by part name, uncloned: read it, do not change it. */
   source: Readonly<Record<string, THREE.BufferGeometry>>;
   byLayer: Record<Layer, THREE.Object3D[]>;
@@ -173,8 +177,35 @@ export function buildLeg(gltfScene: THREE.Object3D, spec: LegSpec): Leg {
   }
 
   for (const [part, group] of Object.entries(meta.parts)) {
-    if (!spec.parts.has(part) || (group !== 'bone' && group !== 'muscle')) continue;
+    if (!spec.parts.has(part) || part === 'patella') continue;
+    if (group !== 'bone' && group !== 'muscle') continue;
     skin(part, materialFor(part, group, spec.context.has(part)), group);
+  }
+
+  // The patella is not skinned: it turns on its own pivot on the knee axis by a share of knee
+  // flexion, gliding down the femoral groove (an illustration, ADR 0003). The same in every scene.
+  const patellaPivot = new THREE.Object3D();
+  patellaPivot.position.copy(PIVOT).sub(HIP);
+  femur.add(patellaPivot);
+  const patellaSource = spec.parts.has('patella') ? source.patella : undefined;
+  let patella: Leg['patella'] = null;
+  if (patellaSource) {
+    const geo = patellaSource.clone();
+    geo.deleteAttribute('uv');
+    if (!geo.getAttribute('normal')) geo.computeVertexNormals();
+    const material = materialFor('patella', 'bone', false);
+    patella = new THREE.Mesh(geo, material);
+    patella.name = 'patella';
+    patella.position.copy(PIVOT).negate();
+    patellaPivot.add(patella);
+    byLayer.bone.push(patella);
+    const term = PART_TERM.patella;
+    if (term) {
+      patella.userData.term = term;
+      pickables.push(patella);
+      glows.push({ term, material, rest: material.emissive.clone() });
+    }
+    disposables.push(geo, material);
   }
 
   const flex = new THREE.Quaternion();
@@ -187,6 +218,8 @@ export function buildLeg(gltfScene: THREE.Object3D, spec: LegSpec): Leg {
     pelvis,
     femur,
     tibia,
+    patella,
+    patellaPivot,
     source,
     byLayer,
     pickables,
@@ -201,6 +234,7 @@ export function buildLeg(gltfScene: THREE.Object3D, spec: LegSpec): Leg {
       tibia.quaternion.copy(flex).multiply(screw);
       pelvis.quaternion.setFromAxisAngle(Z, D(pose.pelvisRollDeg));
       femur.quaternion.setFromAxisAngle(Z, D(pose.femurRollDeg));
+      patellaPivot.quaternion.setFromAxisAngle(AXIS, FLEX_SIGN * D(patellaFlexDeg(kneeDeg)));
     },
     showLayers(layers) {
       for (const layer of LAYERS) for (const o of byLayer[layer]) o.visible = layers[layer];

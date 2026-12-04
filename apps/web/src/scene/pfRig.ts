@@ -1,23 +1,19 @@
-import { patellaFlexDeg } from '@atlas/sim';
 import * as THREE from 'three';
 import meta from '../../public/anatomy/leg-right.meta.json';
 import type { Rig } from '../models/types';
-import { AXIS, buildLeg, FLEX_SIGN, HIP, PIVOT, vec } from './leg';
-import { PART_TERM } from './picking';
+import { buildLeg, HIP, PIVOT, vec } from './leg';
 
-// The patellofemoral rig (ADR 0017), on the leg the ITBS scene stands on too; the patella
-// turns about the knee axis by a share of knee flexion (an illustration), and the patellar
-// and quadriceps tendons, which BodyParts3D lacks, are drawn between pipeline landmarks.
+// The patellofemoral rig (ADR 0017), on the leg the ITBS scene stands on too. It tints the
+// leg's patella with the load, and draws the patellar and quadriceps tendons, which
+// BodyParts3D lacks, between pipeline landmarks.
 
-/**
- * The parts this rig shows: the whole leg but the ITB. The patella is the rig's own, as it
- * moves on its own pivot.
- */
+/** The parts this rig shows: the whole leg but the ITB. */
 export const PF_PARTS: ReadonlySet<string> = new Set([
   'pelvisR',
   'pelvisL',
   'sacrum',
   'femur',
+  'patella',
   'tibia',
   'fibula',
   'talus',
@@ -44,13 +40,12 @@ export const PF_PARTS: ReadonlySet<string> = new Set([
 ]);
 
 /** Hip and hamstring muscles drawn see-through, so the quadriceps read first. */
-const CONTEXT_MUSCLES: ReadonlySet<string> = new Set(['gmax', 'gmed', 'tfl', 'bfl', 'bfs', 'vl']);
+const CONTEXT_MUSCLES: ReadonlySet<string> = new Set(['gmax', 'gmed', 'tfl', 'bfl', 'bfs']);
 
 const PATELLA_REST = new THREE.Color(0xe6dcc6);
 const PATELLA_HOT = new THREE.Color(0xff6b4a);
 const CONTACT_HOT = new THREE.Color(0xef4444);
 const TENDON = 0xd9e7f2;
-const D = THREE.MathUtils.degToRad;
 const point = (key: 'patellaBase' | 'patellaApex' | 'tibialTuberosity' | 'quadTendonTop') =>
   vec(meta[key]);
 
@@ -73,31 +68,12 @@ function stretch(mesh: THREE.Mesh, a: THREE.Vector3, b: THREE.Vector3): void {
  */
 export function buildPfRig(gltfScene: THREE.Object3D, load: (kneeDeg: number) => number): Rig {
   const leg = buildLeg(gltfScene, { parts: PF_PARTS, context: CONTEXT_MUSCLES });
-  const { root, femur, tibia, source, byLayer, pickables, glows, disposables } = leg;
-
-  // The patella turns about the knee axis on its own pivot, a child of the femur.
-  const patellaPivot = new THREE.Object3D();
-  patellaPivot.position.copy(PIVOT).sub(HIP);
-  femur.add(patellaPivot);
-  const patellaGeo = source.patella?.clone() ?? new THREE.BufferGeometry();
-  patellaGeo.deleteAttribute('uv');
-  if (!patellaGeo.getAttribute('normal')) patellaGeo.computeVertexNormals();
-  const patellaMat = new THREE.MeshStandardMaterial({ color: PATELLA_REST, roughness: 0.5 });
-  const patella = new THREE.Mesh(patellaGeo, patellaMat);
-  patella.name = 'patella';
-  patella.position.copy(PIVOT).negate();
-  patellaPivot.add(patella);
-  byLayer.bone.push(patella);
-  const patellaTerm = PART_TERM.patella;
-  if (patellaTerm) {
-    patella.userData.term = patellaTerm;
-    pickables.push(patella);
-    glows.push({ term: patellaTerm, material: patellaMat, rest: patellaMat.emissive.clone() });
-  }
-  disposables.push(patellaGeo, patellaMat);
+  const { root, femur, tibia, patella, patellaPivot, byLayer, disposables } = leg;
+  if (!patella) throw new Error('leg-right.glb: the patellofemoral scene needs the patella');
+  const patellaMat = patella.material;
 
   // Where the back of the patella meets the groove: a flattened glow behind it.
-  const pos = patellaGeo.getAttribute('position');
+  const pos = patella.geometry.getAttribute('position');
   const back = new THREE.Vector3();
   let n = 0;
   if (pos) {
@@ -158,7 +134,6 @@ export function buildPfRig(gltfScene: THREE.Object3D, load: (kneeDeg: number) =>
     labelAnchors: [],
     update(kneeDeg, _hipDropDeg, _fibreView, loadShown = true) {
       leg.pose(kneeDeg, 0);
-      patellaPivot.quaternion.setFromAxisAngle(AXIS, FLEX_SIGN * D(patellaFlexDeg(kneeDeg)));
       root.updateMatrixWorld(true);
 
       stretch(

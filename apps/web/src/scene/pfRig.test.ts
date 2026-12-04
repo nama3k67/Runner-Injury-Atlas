@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import meta from '../../public/anatomy/leg-right.meta.json';
+import { buildItbsRig } from './itbsRig';
 import { buildPfRig, PF_LANDMARKS, PF_PARTS } from './pfRig';
 
 const [px = 0, py = 0, pz = 0] = meta.pivot;
@@ -41,9 +42,9 @@ describe('patellofemoral rig', () => {
     rig.dispose();
   });
 
-  it('stands on the whole leg, quadriceps solid and hip muscles as context', () => {
+  it('stands on the whole leg, all four quadriceps parts solid and hip muscles as context', () => {
     const gltf = fakeGltf();
-    for (const name of ['pelvisR', 'gmax']) {
+    for (const name of ['pelvisR', 'gmax', 'vl']) {
       const mesh = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1).translate(px, py + 30, pz));
       mesh.name = name;
       gltf.add(mesh);
@@ -55,6 +56,7 @@ describe('patellofemoral rig', () => {
     };
     expect(rig.root.getObjectByName('pelvisR')).toBeDefined();
     expect(material('vm')?.transparent).toBe(false);
+    expect(material('vl')?.transparent).toBe(false);
     expect(material('gmax')?.transparent).toBe(true);
     rig.dispose();
   });
@@ -68,6 +70,27 @@ describe('patellofemoral rig', () => {
     expect(bent.y).toBeLessThan(straight.y);
     expect(bent.z).toBeGreaterThan(straight.z);
     rig.dispose();
+  });
+
+  it('moves the patella exactly as the ITBS scene does: one knee in every scene', () => {
+    const params = {
+      peakDeg: 25,
+      widthDeg: 7.5,
+      baseline: 0.55,
+      hipDropGain: 0.45,
+      hipDropMaxDeg: 10,
+    };
+    const pf = buildPfRig(fakeGltf(), () => 0);
+    const itbs = buildItbsRig(fakeGltf(), params);
+    for (const knee of [0, 30, 60, 90]) {
+      pf.update(knee, 0);
+      itbs.update(knee, 0);
+      const a = centre(pf.root.getObjectByName('patella'));
+      const b = centre(itbs.root.getObjectByName('patella'));
+      expect(a.distanceTo(b), `${knee}°`).toBeLessThan(1e-6);
+    }
+    pf.dispose();
+    itbs.dispose();
   });
 
   it('keeps the patellar tendon from the patella apex to the tibial tuberosity', () => {
