@@ -1,5 +1,5 @@
 import type { Simulation } from '@atlas/content-schema';
-import { buildPfRig } from '../scene/pfRig';
+import { buildPfRig, PF_CAMERAS } from '../scene/pfRig';
 import type { SimModel } from './types';
 
 type Pf = Extract<Simulation, { model: 'pf-compression' }>;
@@ -42,6 +42,7 @@ export const pfCompression: SimModel<Pf> = {
   fibreView: false,
   // The comparison is between two exercises, not a stride (#157, #160).
   runLoad: false,
+  cameras: PF_CAMERAS,
   copy: {
     zone: 'vùng gập sâu',
     zoneInside: 'GẬP SÂU: NGỒI XỔM ÉP HƠN',
