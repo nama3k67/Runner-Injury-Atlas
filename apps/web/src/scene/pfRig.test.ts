@@ -135,6 +135,34 @@ describe('patellofemoral rig', () => {
     expect(tint(0.85, false)).toEqual(tint(0));
     expect(tint(0.85)).not.toEqual(tint(0));
   });
+
+  it('labels the patella, the quadriceps and the two drawn tendons, each hidden with its layer', () => {
+    const rig = buildPfRig(fakeGltf(), () => 0);
+    expect(rig.labelAnchors.map((a) => a.id).sort()).toEqual(
+      ['patella', 'patellarTendon', 'quadTendon', 'rf', 'vl'].sort(),
+    );
+    const shown = (id: string) => {
+      let o: THREE.Object3D | null = rig.labelAnchors.find((a) => a.id === id)?.object ?? null;
+      for (; o; o = o.parent) if (!o.visible) return false;
+      return true;
+    };
+    rig.showLayers({ bone: true, muscle: false, itb: true, fat: true });
+    expect([shown('patella'), shown('rf'), shown('patellarTendon')]).toEqual([true, false, false]);
+    rig.dispose();
+  });
+
+  it('carries the patella label with the patella as the knee bends', () => {
+    const rig = buildPfRig(fakeGltf(), () => 0);
+    const label = rig.labelAnchors.find((a) => a.id === 'patella')?.object;
+    const at = (knee: number) => {
+      rig.update(knee, 0);
+      rig.root.updateMatrixWorld(true);
+      return label?.getWorldPosition(new THREE.Vector3()) ?? new THREE.Vector3();
+    };
+    const straight = at(0);
+    expect(at(80).distanceTo(straight)).toBeGreaterThan(1);
+    rig.dispose();
+  });
 });
 
 describe('PF_CAMERAS', () => {

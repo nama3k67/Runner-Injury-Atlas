@@ -14,8 +14,11 @@ export interface Rig {
   update(kneeDeg: number, hipDropDeg: number, fibreView?: boolean, loadShown?: boolean): void;
   /** Show or hide whole layers. Cheap enough to call every frame. */
   showLayers(layers: LayerVisibility): void;
-  /** Where each label sits; each anchor follows its bone and its layer. */
-  labelAnchors: readonly { id: string; object: THREE.Object3D }[];
+  /**
+   * Where each label sits; each anchor follows its bone and its layer. `near` overrides the
+   * label's own: a scene may name a structure only up close that another names from afar.
+   */
+  labelAnchors: readonly { id: string; object: THREE.Object3D; near?: boolean }[];
   /** Term of the nearest visible structure under the ray, or null. */
   pick(raycaster: THREE.Raycaster): string | null;
   /** Pulse one structure (a term id), or none. Call every frame after `update`. */

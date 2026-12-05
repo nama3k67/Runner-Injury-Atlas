@@ -1,8 +1,10 @@
+import { bestVertex } from '@atlas/sim';
 import * as THREE from 'three';
 import meta from '../../public/anatomy/leg-right.meta.json';
 import type { Rig } from '../models/types';
 import type { CameraView } from '../simStore';
 import type { CameraPreset } from './itbsRig';
+import { LABELS } from './labels';
 import { buildLeg, HIP, PIVOT, vec } from './leg';
 
 // The patellofemoral rig (ADR 0017), on the leg the ITBS scene stands on too. It tints the
@@ -70,7 +72,7 @@ function stretch(mesh: THREE.Mesh, a: THREE.Vector3, b: THREE.Vector3): void {
  */
 export function buildPfRig(gltfScene: THREE.Object3D, load: (kneeDeg: number) => number): Rig {
   const leg = buildLeg(gltfScene, { parts: PF_PARTS, context: CONTEXT_MUSCLES });
-  const { root, femur, tibia, patella, patellaPivot, byLayer, disposables } = leg;
+  const { root, femur, tibia, patella, patellaPivot, byLayer, disposables, source } = leg;
   if (!patella) throw new Error('leg-right.glb: the patellofemoral scene needs the patella');
   const patellaMat = patella.material;
 
@@ -128,12 +130,53 @@ export function buildPfRig(gltfScene: THREE.Object3D, load: (kneeDeg: number) =>
   const tuberosityAt = carry(tibia, point('tibialTuberosity'), PIVOT);
   const quadTopAt = carry(femur, point('quadTendonTop'), HIP);
 
+  // Label anchors, carried by the bone they name or sit on. The patella and the quadriceps are
+  // labelled on the lateral side, the tendons on the medial side, so the knee is not crowded.
+  const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
+  const surface = (part: string, score: (v: { x: number; y: number; z: number }) => number) => {
+    const p = source[part]?.getAttribute('position');
+    const best = p ? bestVertex(p.array, score) : null;
+    return best ? V(best.x, best.y, best.z) : null;
+  };
+  const near = (y: number, at: number) => Math.abs(y - at) < 1.2;
+  const labelAt: Record<
+    string,
+    { parent: THREE.Object3D; origin: THREE.Vector3; world: THREE.Vector3 }
+  > = {
+    patella: { parent: patella, origin: V(0, 0, 0), world: V(5.4, -1.8, -4.6) },
+    rf: {
+      parent: femur,
+      origin: HIP,
+      world:
+        surface('rf', (v) => (near(v.y, 8) ? -v.z : -Infinity))?.add(V(0, 0, -0.6)) ??
+        V(2.5, 8, -8.5),
+    },
+    vl: {
+      parent: femur,
+      origin: HIP,
+      world:
+        surface('vl', (v) => (near(v.y, 6) ? v.x : -Infinity))?.add(V(0.6, 0, -0.4)) ??
+        V(7.5, 6, -3),
+    },
+    quadTendon: { parent: femur, origin: HIP, world: V(-2.2, 2.8, -5.6) },
+    patellarTendon: { parent: tibia, origin: PIVOT, world: V(-2.2, -5, -4.4) },
+  };
+  const labelAnchors = Object.entries(labelAt).flatMap(([id, at]) => {
+    const spec = LABELS[id];
+    if (!spec) return [];
+    const object = carry(at.parent, at.world, at.origin);
+    object.name = `label-${id}`;
+    byLayer[spec.layer].push(object);
+    // The vastus lateralis is an ITBS overview label; here it is named only at the knee.
+    return [{ id, object, near: id === 'vl' ? true : undefined }];
+  });
+
   const a = new THREE.Vector3();
   const b = new THREE.Vector3();
 
   return {
     root,
-    labelAnchors: [],
+    labelAnchors,
     update(kneeDeg, _hipDropDeg, _fibreView, loadShown = true) {
       leg.pose(kneeDeg, 0);
       root.updateMatrixWorld(true);

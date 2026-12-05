@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { LABELS, labelShown } from './labels';
+import { LABELS, labelShown, labelState } from './labels';
 
 describe('labelShown', () => {
   it('shows detail labels only up close and the big structures only from afar (v0.3)', () => {
@@ -15,13 +15,51 @@ describe('labelShown', () => {
   });
 });
 
+describe('labelState', () => {
+  const base = { near: false, distance: 60, labelsOn: true, focus: null, underCaption: false };
+
+  it('shows every label plainly when nothing is narrated or selected', () => {
+    expect(labelState('vl', base)).toBe('normal');
+  });
+
+  it('lifts the narrated label and dims the rest', () => {
+    expect(labelState('patella', { ...base, focus: 'patella' })).toBe('focus');
+    expect(labelState('rf', { ...base, focus: 'patella' })).toBe('dim');
+  });
+
+  it('shows the narrated label even at a distance its kind would hide it', () => {
+    expect(labelState('kaplan', { ...base, near: true, distance: 200, focus: 'kaplan' })).toBe(
+      'focus',
+    );
+    expect(labelState('gerdy', { ...base, near: true, distance: 200, focus: 'kaplan' })).toBe(
+      'hidden',
+    );
+  });
+
+  it('hides other labels under the tour caption, never the narrated one', () => {
+    expect(labelState('gerdy', { ...base, underCaption: true })).toBe('hidden');
+    expect(labelState('kaplan', { ...base, focus: 'kaplan', underCaption: true })).toBe('focus');
+  });
+
+  it('hides every label, the narrated one too, when labels are off', () => {
+    expect(labelState('kaplan', { ...base, focus: 'kaplan', labelsOn: false })).toBe('hidden');
+  });
+});
+
 describe('LABELS', () => {
-  it('has the nine v0.3 labels, with the four landmarks marked as detail', () => {
-    expect(Object.keys(LABELS)).toHaveLength(9);
+  it('marks the small landmarks and the PFPS knee structures as detail, shown only up close', () => {
     const near = Object.entries(LABELS)
       .filter(([, l]) => l.near)
       .map(([id]) => id)
       .sort();
-    expect(near).toEqual(['fatpad', 'gerdy', 'kaplan', 'lfe']);
+    expect(near).toEqual([
+      'fatpad',
+      'gerdy',
+      'kaplan',
+      'lfe',
+      'patellarTendon',
+      'quadTendon',
+      'rf',
+    ]);
   });
 });
