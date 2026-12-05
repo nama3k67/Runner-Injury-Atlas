@@ -18,13 +18,6 @@ export interface Props {
 export function Simulation({ sim, tour, terms, injury }: Props) {
   // Reset on unmount so the next injury page starts from the neutral pose without a flash.
   useEffect(() => useSimStore.getState().reset, []);
-  // Labels crowd a phone screen, so they start off there (v0.3). After mount: the prerendered
-  // HTML cannot know the screen width.
-  useEffect(() => {
-    if (window.matchMedia('(max-width: 680px)').matches && useSimStore.getState().labels) {
-      useSimStore.getState().toggleLabels();
-    }
-  }, []);
 
   const termById = useMemo(() => new Map(terms.map((t) => [t.id, t])), [terms]);
   const structures = useMemo(() => {

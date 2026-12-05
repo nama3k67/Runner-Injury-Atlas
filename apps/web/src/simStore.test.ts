@@ -94,13 +94,13 @@ describe('useSimStore', () => {
     reset();
   });
 
-  it('starts with labels on, toggles them, and reset turns them back on', () => {
+  it('starts with labels off, toggles them, and reset turns them back off', () => {
     const { toggleLabels, reset } = useSimStore.getState();
-    expect(useSimStore.getState().labels).toBe(true);
-    toggleLabels();
     expect(useSimStore.getState().labels).toBe(false);
-    reset();
+    toggleLabels();
     expect(useSimStore.getState().labels).toBe(true);
+    reset();
+    expect(useSimStore.getState().labels).toBe(false);
   });
 
   describe('run mode', () => {

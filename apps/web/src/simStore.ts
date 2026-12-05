@@ -85,7 +85,8 @@ const neutral = {
   knee: 0,
   hip: 0,
   layers: { bone: true, muscle: true, itb: true, fat: true },
-  labels: true,
+  // Off everywhere: labels hide the parts they name. The tour still shows the one it reads.
+  labels: false,
   tension: false,
   selected: null,
   highlight: null,
