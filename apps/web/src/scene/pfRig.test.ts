@@ -1,8 +1,8 @@
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import meta from '../../public/anatomy/leg-right.meta.json';
-import { buildItbsRig } from './itbsRig';
-import { buildPfRig, PF_LANDMARKS, PF_PARTS } from './pfRig';
+import { buildItbsRig, CAMERA_PRESETS, cameraPose } from './itbsRig';
+import { buildPfRig, PF_CAMERAS, PF_LANDMARKS, PF_PARTS } from './pfRig';
 
 const [px = 0, py = 0, pz = 0] = meta.pivot;
 const [bx = 0, by = 0, bz = 0] = meta.patellaBase;
@@ -162,5 +162,21 @@ describe('patellofemoral rig', () => {
     const straight = at(0);
     expect(at(80).distanceTo(straight)).toBeGreaterThan(1);
     rig.dispose();
+  });
+});
+
+describe('PF_CAMERAS', () => {
+  it('centres the knee close-up on the patella, seen from in front', () => {
+    const mid = PF_LANDMARKS.patellaBase.clone().lerp(PF_LANDMARKS.patellaApex, 0.5);
+    const offCentreDeg = (presets?: typeof CAMERA_PRESETS) => {
+      const { position, target } = cameraPose('knee', 30, 1.3, presets);
+      const look = target.clone().sub(position);
+      return THREE.MathUtils.radToDeg(look.angleTo(mid.clone().sub(position)));
+    };
+    const { position } = cameraPose('knee', 30, 1.3, { ...CAMERA_PRESETS, ...PF_CAMERAS });
+    expect(offCentreDeg({ ...CAMERA_PRESETS, ...PF_CAMERAS })).toBeLessThan(4);
+    expect(position.z).toBeLessThan(mid.z);
+    // The ITBS close-up aims elsewhere, so the override is what moves it.
+    expect(offCentreDeg()).toBeGreaterThan(4);
   });
 });

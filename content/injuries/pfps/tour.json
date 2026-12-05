@@ -27,7 +27,7 @@
       "id": "step-2",
       "title": "Khớp chè đùi",
       "enter": {
-        "camera": "front",
+        "camera": "knee",
         "highlight": "patella"
       },
       "lines": [
@@ -45,7 +45,7 @@
       "id": "step-3",
       "title": "Cơ tứ đầu kéo qua bánh chè",
       "enter": {
-        "camera": "front",
+        "camera": "knee",
         "highlight": "rf"
       },
       "lines": [

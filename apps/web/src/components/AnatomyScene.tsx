@@ -9,7 +9,7 @@ import { CSS2DObject, CSS2DRenderer } from 'three/addons/renderers/CSS2DRenderer
 import { modelFor } from '../models/registry';
 import type { Rig } from '../models/types';
 import { ENVIRONMENT_INTENSITY, roomEnvironment } from '../scene/environment';
-import { cameraPose, FOOT_Y } from '../scene/itbsRig';
+import { CAMERA_PRESETS, cameraPose, FOOT_Y } from '../scene/itbsRig';
 import { LABELS, labelState } from '../scene/labels';
 import { isClick } from '../scene/picking';
 import { useSimStore } from '../simStore';
@@ -49,7 +49,7 @@ export default function AnatomyScene(props: Props) {
         minDistance={8}
         maxDistance={420}
       />
-      <CameraRig />
+      <CameraRig sim={props.sim} />
     </Canvas>
   );
 }
@@ -280,7 +280,9 @@ interface CameraMove {
  * Moves the camera to the preset in the store. Glides on a request, snaps on resize, and stops
  * refitting once the reader orbits (v0.3), until the next preset request.
  */
-function CameraRig() {
+function CameraRig({ sim }: { sim: Simulation }) {
+  const cameras = modelFor(sim).cameras;
+  const presets = useMemo(() => ({ ...CAMERA_PRESETS, ...cameras }), [cameras]);
   const camera = useThree((s) => s.camera);
   const controls = useThree((s) => s.controls) as OrbitControlsImpl | null;
   const width = useThree((s) => s.size.width);
@@ -301,11 +303,11 @@ function CameraRig() {
   useEffect(() => {
     if (!controls || orbited.current || move.current) return;
     const aspect = width / Math.max(1, height);
-    const pose = cameraPose(useSimStore.getState().view.name, FOV, aspect);
+    const pose = cameraPose(useSimStore.getState().view.name, FOV, aspect, presets);
     camera.position.copy(pose.position);
     controls.target.copy(pose.target);
     controls.update();
-  }, [camera, controls, width, height]);
+  }, [camera, controls, width, height, presets]);
 
   useEffect(() => {
     if (!controls) return;
@@ -315,7 +317,7 @@ function CameraRig() {
         width,
         height,
       };
-      const pose = cameraPose(state.view.name, FOV, w / Math.max(1, h));
+      const pose = cameraPose(state.view.name, FOV, w / Math.max(1, h), presets);
       orbited.current = false;
       move.current = {
         fromPosition: camera.position.clone(),
@@ -325,7 +327,7 @@ function CameraRig() {
         startMs: performance.now(),
       };
     });
-  }, [camera, controls, width, height]);
+  }, [camera, controls, width, height, presets]);
 
   useFrame(() => {
     const m = move.current;

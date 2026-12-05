@@ -43,7 +43,7 @@ const CREST = vec(meta.crestTop);
 const crestY = CREST.y;
 const SACRUM_MID_X = (vec(bounds.sacrum?.[0]).x + vec(bounds.sacrum?.[1]).x) / 2;
 
-interface CameraPreset {
+export interface CameraPreset {
   target: THREE.Vector3;
   /** From the target towards the camera. */
   direction: THREE.Vector3;
@@ -88,8 +88,9 @@ export function cameraPose(
   view: CameraView,
   fovDeg: number,
   aspect: number,
+  presets: Readonly<Record<CameraView, CameraPreset>> = CAMERA_PRESETS,
 ): { position: THREE.Vector3; target: THREE.Vector3 } {
-  const p = CAMERA_PRESETS[view];
+  const p = presets[view];
   const distance = fitDistance(p.height, p.widthRatio, fovDeg, aspect);
   const position = p.target.clone().addScaledVector(p.direction.clone().normalize(), distance);
   return { position, target: p.target.clone() };

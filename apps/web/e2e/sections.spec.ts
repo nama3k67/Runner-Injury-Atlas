@@ -113,14 +113,44 @@ test.describe('collapsed sections', () => {
   });
 });
 
-test.describe('when to see a doctor (#106, #114, #131)', () => {
+test.describe('page order (#167)', () => {
+  // Symptoms first, the red flags right after them, the reference parts last.
+  const ORDER = [
+    'sim',
+    'trieu-chung',
+    'red-flags',
+    'nguyen-nhan',
+    'test',
+    'co-che',
+    'rehab',
+    'myths',
+    'terms',
+    'feedback',
+    'sources',
+  ];
+
+  for (const slug of ['itbs', 'pfps']) {
+    test(`${slug}: sections and the menu follow the reading order`, async ({ page }) => {
+      await page.goto(`/${slug}`);
+      const headings = await page.locator('main h2[id]').evaluateAll((hs) => hs.map((h) => h.id));
+      expect(headings).toEqual(ORDER);
+      const menu = await page
+        .getByRole('navigation', { name: 'Mục lục' })
+        .getByRole('link')
+        .evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+      expect(menu).toEqual(ORDER.map((id) => `#${id}`));
+    });
+  }
+});
+
+test.describe('when to see a doctor (#106, #114, #131, #167)', () => {
   test.slow();
 
   for (const viewport of [
     { width: 1280, height: 800 },
     { width: 375, height: 812 },
   ]) {
-    test(`sits under the 3D scene, before the long-form sections, at ${viewport.width} px`, async ({
+    test(`sits right after the symptoms, before the causes, at ${viewport.width} px`, async ({
       page,
     }) => {
       await page.setViewportSize(viewport);
@@ -131,8 +161,8 @@ test.describe('when to see a doctor (#106, #114, #131)', () => {
       await expect(fold(page, 'red-flags')).not.toHaveAttribute('open');
       const top = async (selector: string) =>
         (await page.locator(selector).first().boundingBox())?.y ?? Number.NaN;
-      expect(await top('#red-flags')).toBeGreaterThan(await top('[data-testid="sim-stage"]'));
-      expect(await top('#red-flags')).toBeLessThan(await top('#co-che'));
+      expect(await top('#red-flags')).toBeGreaterThan(await top('#trieu-chung'));
+      expect(await top('#red-flags')).toBeLessThan(await top('#nguyen-nhan'));
     });
   }
 
@@ -143,7 +173,7 @@ test.describe('when to see a doctor (#106, #114, #131)', () => {
     await expect(fold(page, 'trieu-chung').locator('#red-flags, .flag')).toHaveCount(0);
   });
 
-  test('the section menu lists it after the 3D scene, and it and #red-flags land on it', async ({
+  test('the section menu lists it after the symptoms, and it and #red-flags land on it', async ({
     page,
   }) => {
     await open(page, '#red-flags');
@@ -153,7 +183,8 @@ test.describe('when to see a doctor (#106, #114, #131)', () => {
     await expect(fold(page, 'red-flags')).not.toHaveAttribute('open');
     const menu = page.getByRole('navigation', { name: 'Mục lục' });
     await expect(menu.getByRole('link').nth(0)).toHaveText('Mô phỏng 3D');
-    await expect(menu.getByRole('link').nth(1)).toHaveText('Đi khám');
+    await expect(menu.getByRole('link').nth(1)).toHaveText('Triệu chứng');
+    await expect(menu.getByRole('link').nth(2)).toHaveText('Đi khám');
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     await menu.getByRole('link', { name: 'Đi khám' }).click();
     await expect(fold(page, 'red-flags')).toHaveAttribute('open');

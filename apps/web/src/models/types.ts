@@ -1,7 +1,8 @@
 import type { Simulation } from '@atlas/content-schema';
 import type { Band, Zone } from '@atlas/sim';
 import type * as THREE from 'three';
-import type { Layer, LayerVisibility } from '../simStore';
+import type { CameraPreset } from '../scene/itbsRig';
+import type { CameraView, Layer, LayerVisibility } from '../simStore';
 
 /** What the scene needs from a model's rig. Every rig builds one from the anatomy GLB. */
 export interface Rig {
@@ -46,6 +47,8 @@ export interface SimModel<S extends Simulation = Simulation> {
   /** Upper end of the hip-drop slider, or null when the model has no hip control. */
   hipMaxDeg(sim: S): number | null;
   insight(sim: S): ModelInsight | undefined;
+  /** Camera presets this model frames its own way, over the shared ones. */
+  cameras?: Partial<Record<CameraView, CameraPreset>>;
   /** The layer toggles this model offers. */
   layers: readonly Layer[];
   /** Whether the "Sợi căng" fibre view exists for this model. */

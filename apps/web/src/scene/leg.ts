@@ -29,7 +29,8 @@ export const FLEX_SIGN = new THREE.Vector3(0, -30, 0).applyAxisAngle(AXIS, 0.3).
 const Y = new THREE.Vector3(0, 1, 0);
 const Z = new THREE.Vector3(0, 0, 1);
 const D = THREE.MathUtils.degToRad;
-const HIGHLIGHT = new THREE.Color(0x1f5f8f);
+// Bright enough to show on cream bone as well as red muscle; a dim blue vanished on the patella.
+const HIGHLIGHT = new THREE.Color(0x4db8ff);
 
 const MUSCLE_COLOUR: Readonly<Record<string, number>> = {
   gmax: 0xa8423d,

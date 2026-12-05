@@ -2,6 +2,8 @@ import { bestVertex } from '@atlas/sim';
 import * as THREE from 'three';
 import meta from '../../public/anatomy/leg-right.meta.json';
 import type { Rig } from '../models/types';
+import type { CameraView } from '../simStore';
+import type { CameraPreset } from './itbsRig';
 import { LABELS } from './labels';
 import { buildLeg, HIP, PIVOT, vec } from './leg';
 
@@ -201,6 +203,22 @@ export function buildPfRig(gltfScene: THREE.Object3D, load: (kneeDeg: number) =>
     dispose: leg.dispose,
   };
 }
+
+/**
+ * Views this scene frames its own way. The knee close-up looks at the patella from half-way
+ * between front and side, so it reads at 0° and stays mid-frame, clear of the tour's caption,
+ * as the knee bends to 90°. The ITBS close-up looks at the lateral epicondyle instead.
+ */
+export const PF_CAMERAS: Partial<Record<CameraView, CameraPreset>> = {
+  knee: {
+    target: point('patellaBase')
+      .lerp(point('patellaApex'), 0.5)
+      .add(new THREE.Vector3(0, -3, 2)),
+    direction: new THREE.Vector3(0.9, 0.12, -0.8),
+    height: 28,
+    widthRatio: 1,
+  },
+};
 
 /** For tests: the landmarks the rig hangs the tendons on, in world space at rest. */
 export const PF_LANDMARKS = {
