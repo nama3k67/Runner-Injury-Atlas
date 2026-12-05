@@ -16,7 +16,14 @@ describe('labelShown', () => {
 });
 
 describe('labelState', () => {
-  const base = { near: false, distance: 60, labelsOn: true, focus: null, underCaption: false };
+  const base = {
+    near: false,
+    distance: 60,
+    labelsOn: true,
+    focus: null,
+    narrated: false,
+    underCaption: false,
+  };
 
   it('shows every label plainly when nothing is narrated or selected', () => {
     expect(labelState('vl', base)).toBe('normal');
@@ -41,8 +48,12 @@ describe('labelState', () => {
     expect(labelState('kaplan', { ...base, focus: 'kaplan', underCaption: true })).toBe('focus');
   });
 
-  it('hides every label, the narrated one too, when labels are off', () => {
-    expect(labelState('kaplan', { ...base, focus: 'kaplan', labelsOn: false })).toBe('hidden');
+  it('with labels off, shows only the label the tour is reading', () => {
+    const off = { ...base, labelsOn: false, focus: 'kaplan' };
+    expect(labelState('kaplan', { ...off, narrated: true })).toBe('focus');
+    expect(labelState('gerdy', { ...off, narrated: true })).toBe('hidden');
+    // A structure the reader selected is not narration: off means off.
+    expect(labelState('kaplan', off)).toBe('hidden');
   });
 });
 

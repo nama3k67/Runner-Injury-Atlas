@@ -132,13 +132,21 @@ function useLabels(rig: Rig, structures: Props['structures']) {
     const { labels: labelsOn, selected, highlight } = useSimStore.getState();
     const term = selected ?? highlight;
     const focus = term === null ? null : (structures[term] ?? null);
+    const narrated = selected === null && highlight !== null;
     const caption = l.renderer.domElement.parentElement
       ?.closest('.stage')
       ?.querySelector('.tour-cap')
       ?.getBoundingClientRect();
     // Draw first, then measure: CSS2DRenderer places the labels as it renders.
     const states = l.items.map((item) =>
-      labelState(item.id, { near: item.near, distance, labelsOn, focus, underCaption: false }),
+      labelState(item.id, {
+        near: item.near,
+        distance,
+        labelsOn,
+        focus,
+        narrated,
+        underCaption: false,
+      }),
     );
     l.items.forEach((item, i) => {
       item.object.visible = states[i] !== 'hidden';
@@ -158,6 +166,7 @@ function useLabels(rig: Rig, structures: Props['structures']) {
           distance,
           labelsOn,
           focus,
+          narrated,
           underCaption: true,
         });
       }

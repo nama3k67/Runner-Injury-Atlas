@@ -342,16 +342,14 @@ test.describe('picking a structure in the 3D scene', () => {
 
   test('labels name the structures, follow the zoom, the layers and the Nhãn toggle', async ({
     page,
-  }, info) => {
+  }) => {
     const toggle = await layerToggle(page, 'Nhãn');
     const label = (text: string) => page.locator('.lbl', { hasText: text });
 
-    // Phones start without labels (v0.3); desktop starts with them.
-    if (info.project.name === 'mobile') {
-      await expect(toggle).toHaveAttribute('aria-pressed', 'false');
-      await expect(label('Dải chậu chày')).toBeHidden();
-      await toggle.click();
-    }
+    // Every screen starts without labels: they hide the parts they name.
+    await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+    await expect(label('Dải chậu chày')).toBeHidden();
+    await toggle.click();
     await expect(toggle).toHaveAttribute('aria-pressed', 'true');
 
     // From afar: big structures only.
