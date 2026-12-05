@@ -47,14 +47,19 @@ test('the patellofemoral page loads its own model and compares in words', async 
   );
 });
 
-test('names the knee structures, and lifts the label the tour is reading', async ({
-  page,
-}, info) => {
-  test.skip(info.project.name === 'mobile', 'Phones start without labels (v0.3).');
+test('names the knee structures, and lifts the label the tour is reading', async ({ page }) => {
   await page.goto('/pfps');
-  await expect(page.getByTestId('sim-stage')).toHaveAttribute('data-state', 'ready', {
-    timeout: 20_000,
-  });
+  const stage = page.getByTestId('sim-stage');
+  await expect(stage).toHaveAttribute('data-state', 'ready', { timeout: 20_000 });
+  // Phones start without labels (v0.3): switch them on, then close the menu again.
+  const menu = stage.getByRole('button', { name: 'Lớp', exact: true });
+  await menu.click();
+  const toggle = page
+    .getByRole('group', { name: 'Lớp hiển thị' })
+    .getByRole('button', { name: 'Nhãn', exact: true });
+  if ((await toggle.getAttribute('aria-pressed')) !== 'true') await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+  await menu.click();
   const patella = page.locator('.lbl', { hasText: 'Xương bánh chè' });
   await expect(patella).toBeVisible();
   await expect(patella).not.toHaveClass(/lbl-focus/);
