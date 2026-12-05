@@ -1,7 +1,7 @@
 import type { Simulation, Term, Tour } from '@atlas/content-schema';
 import { advancePhase, gaitAngle } from '@atlas/sim';
 import { create } from 'zustand';
-import { type Tween, tweenAt } from './tour';
+import { type TourStatus, type Tween, tweenAt } from './tour';
 
 // The scene reads this with getState() in useFrame, so pose changes never re-render the canvas.
 
@@ -30,8 +30,7 @@ const ENTER_MS = 900;
 export interface TourState {
   step: number;
   line: number;
-  /** `userPaused`: the reader took a control, so the caption says why it stopped. */
-  status: 'playing' | 'paused' | 'userPaused' | 'ended';
+  status: TourStatus;
 }
 
 interface SimState {

@@ -5,12 +5,12 @@ import { modelFor } from '../models/registry';
 import { useNarration } from '../narration';
 import { gaitModesOf, RUN_MODE_UI } from '../runModes';
 import { useSimStore } from '../simStore';
-import { tourMinutes } from '../tour';
+import { tourButtonLabel, tourMinutes } from '../tour';
 import { Popover } from './Popover';
 import { Inline } from './RichText';
 import type { Props } from './Simulation';
 import { TermPanel } from './TermPanel';
-import { goToStep, VoiceMenu } from './Tour';
+import { goToStep, toggleTour, VoiceMenu } from './Tour';
 
 const KNEE_MAX_DEG = 90;
 
@@ -63,11 +63,11 @@ export function Side({
 // Only this subtree subscribes to the pose, so dragging a slider never re-renders the stage.
 // It answers one question, what happens at this knee angle; everything else lives elsewhere (#93).
 function Controls({ sim, tour, slug }: { sim: SimulationContent; tour: Tour; slug: string }) {
-  const touring = useSimStore((s) => s.tour !== null);
+  const status = useSimStore((s) => s.tour?.status);
   const knee = useSimStore((s) => Math.round(s.knee));
   const hip = useSimStore((s) => s.hip);
   const mode = useSimStore((s) => s.mode);
-  const { setKnee, setHip, setMode, userPause, stopTour } = useSimStore.getState();
+  const { setKnee, setHip, setMode, userPause } = useSimStore.getState();
   const minutes = useNarration((s) => tourMinutes(tour, s.manifest?.voices[s.voice]?.lines));
 
   const model = modelFor(sim);
@@ -87,14 +87,14 @@ function Controls({ sim, tour, slug }: { sim: SimulationContent; tour: Tour; slu
           type="button"
           className="btn cta"
           onClick={() => {
-            if (touring) return stopTour();
+            if (status) return toggleTour(tour);
             goToStep(tour, 0);
             document
               .querySelector('.stage')
               ?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
           }}
         >
-          {touring ? '■ Dừng thuyết minh' : `▶ Nghe thuyết minh · ${minutes} phút`}
+          {tourButtonLabel(status, minutes)}
         </button>
         <Popover className="voice" label={<span aria-hidden>⚙</span>} title="Cài đặt thuyết minh">
           <VoiceMenu slug={slug} />
