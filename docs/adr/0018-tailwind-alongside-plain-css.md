@@ -1,6 +1,6 @@
 # 18. Tailwind CSS v4 alongside the existing stylesheet
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-05
 
 ## Context
