@@ -1134,9 +1134,10 @@ html {
   display: flex;
 }
 .voice > .btn {
+  display: grid;
+  place-items: center;
   width: 42px;
   padding: 0;
-  font-size: 24px;
 }
 /* Stacked layout on a tall enough screen: the stage stays pinned under the header while the
    reader works the controls below it, and lets go where the viewer ends (#99).

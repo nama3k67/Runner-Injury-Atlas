@@ -96,7 +96,7 @@ function Controls({ sim, tour, slug }: { sim: SimulationContent; tour: Tour; slu
         >
           {tourButtonLabel(status, minutes)}
         </button>
-        <Popover className="voice" label={<span aria-hidden>⚙</span>} title="Cài đặt thuyết minh">
+        <Popover className="voice" label={<GearIcon />} title="Cài đặt thuyết minh">
           <VoiceMenu slug={slug} />
         </Popover>
       </div>
@@ -230,3 +230,22 @@ const Insight = memo(function Insight({ sim }: { sim: SimulationContent }) {
     </div>
   );
 });
+
+/** Drawn, not the ⚙ glyph: the app's font has no ⚙, and a fallback font sat it off-centre. */
+function GearIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="20"
+      height="20"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.4"
+      aria-hidden
+    >
+      <circle cx="12" cy="12" r="3" />
+      <circle cx="12" cy="12" r="6.5" />
+      <path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" />
+    </svg>
+  );
+}

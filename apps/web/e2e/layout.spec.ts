@@ -167,6 +167,19 @@ test.describe('simulation panel at a desktop width', () => {
     expect((gear?.x ?? 0) + (gear?.width ?? 0)).toBeLessThanOrEqual(
       (row?.x ?? 0) + (row?.width ?? 0),
     );
+    // The icon is drawn, not a font glyph, so it sits at the centre on every system.
+    const icon = await page
+      .getByRole('button', { name: 'Cài đặt thuyết minh' })
+      .locator('svg')
+      .boundingBox();
+    const centre = (b: typeof gear) => [
+      (b?.x ?? 0) + (b?.width ?? 0) / 2,
+      (b?.y ?? 0) + (b?.height ?? 0) / 2,
+    ];
+    const [ix = 0, iy = 0] = centre(icon);
+    const [gx = 0, gy = 0] = centre(gear);
+    expect(Math.abs(ix - gx)).toBeLessThan(0.5);
+    expect(Math.abs(iy - gy)).toBeLessThan(0.5);
   });
 });
 
