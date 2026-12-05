@@ -152,6 +152,22 @@ test.describe('simulation panel at a desktop width', () => {
     await cta.focus();
     expect(await cta.evaluate((el) => getComputedStyle(el).outlineStyle)).toBe('solid');
   });
+
+  test('the settings button beside it is square and as tall as it (#171)', async ({ page }) => {
+    await open(page);
+    const [cta, gear, row] = await Promise.all([
+      page.getByRole('button', { name: /Nghe thuyết minh/ }).boundingBox(),
+      page.getByRole('button', { name: 'Cài đặt thuyết minh' }).boundingBox(),
+      page.locator('.tour-row').boundingBox(),
+    ]);
+    expect(Math.round(gear?.y ?? 0)).toBe(Math.round(cta?.y ?? -1));
+    expect(Math.round(gear?.height ?? 0)).toBe(Math.round(cta?.height ?? -1));
+    expect(Math.abs((gear?.width ?? 0) - (gear?.height ?? -9))).toBeLessThan(1);
+    // Inside the row, not spilling past the pane's edge.
+    expect((gear?.x ?? 0) + (gear?.width ?? 0)).toBeLessThanOrEqual(
+      (row?.x ?? 0) + (row?.width ?? 0),
+    );
+  });
 });
 
 test('on a 375 px screen the layer menu opens inside the stage', async ({ page }) => {

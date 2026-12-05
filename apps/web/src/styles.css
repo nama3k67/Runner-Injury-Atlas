@@ -1126,9 +1126,17 @@ html {
   right: auto;
   left: 0;
 }
+/* As tall as the tour button (the row stretches .voice, the button fills it) and square (#171).
+   ponytail: 42px is the tour button's height (2 x 10px padding + 14px text); aspect-ratio would
+   widen the button but not .voice, so it overflowed the pane. Change both if the tour button's
+   padding or font size changes. */
+.voice {
+  display: flex;
+}
 .voice > .btn {
-  padding: 0 12px;
-  font-size: 17px;
+  width: 42px;
+  padding: 0;
+  font-size: 18px;
 }
 /* Stacked layout on a tall enough screen: the stage stays pinned under the header while the
    reader works the controls below it, and lets go where the viewer ends (#99).
