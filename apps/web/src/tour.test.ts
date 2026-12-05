@@ -8,6 +8,7 @@ import {
   previousStep,
   readingMs,
   readLine,
+  tourButtonLabel,
   tourMinutes,
   tweenAt,
 } from './tour';
@@ -26,6 +27,16 @@ describe('afterLine', () => {
     expect(afterLine(tour, { step: 0, line: 0 })).toEqual({ step: 0, line: 1 });
     expect(afterLine(tour, { step: 0, line: 1 })).toEqual({ step: 1, line: 0 });
     expect(afterLine(tour, { step: 1, line: 0 })).toBe('end');
+  });
+});
+
+describe('tourButtonLabel', () => {
+  it('starts the tour, then pauses and resumes it like the tour bar; it never stops it', () => {
+    expect(tourButtonLabel(undefined, 2)).toBe('▶ Nghe thuyết minh · 2 phút');
+    expect(tourButtonLabel('playing', 2)).toBe('⏸ Tạm dừng thuyết minh');
+    for (const status of ['paused', 'userPaused', 'awayPaused'] as const)
+      expect(tourButtonLabel(status, 2)).toBe('▶ Nghe tiếp');
+    expect(tourButtonLabel('ended', 2)).toBe('▶ Nghe lại từ đầu');
   });
 });
 

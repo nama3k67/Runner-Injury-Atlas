@@ -25,6 +25,7 @@ import {
 
 const END_TEXT = 'Hết phần thuyết minh. Bấm ⏮ để nghe lại, hoặc ✕ để tự khám phá.';
 const USER_PAUSE_TEXT = 'Đã tạm dừng vì bạn đang tự điều khiển. Bấm ▶ để nghe tiếp.';
+const AWAY_PAUSE_TEXT = 'Đã tạm dừng khi bạn rời trang. Bấm ▶ để nghe tiếp.';
 const NO_VOICE_TEXT =
   'Thiết bị này chưa có giọng đọc tiếng Việt, nên trang đang chạy phụ đề tự động. Cài giọng "Tiếng Việt" trong phần cài đặt giọng nói của hệ điều hành để nghe được.';
 
@@ -59,6 +60,14 @@ export const goToStep = (tour: Tour, i: number) => {
   if (enter) useSimStore.getState().enterTourStep(step, enter, performance.now());
 };
 
+/** Play or pause, from the tour bar or the side panel; an ended tour starts over. */
+export const toggleTour = (tour: Tour) => {
+  const { tour: state, setTourStatus } = useSimStore.getState();
+  if (!state) return;
+  if (state.status === 'ended') goToStep(tour, 0);
+  else setTourStatus(state.status === 'playing' ? 'paused' : 'playing');
+};
+
 export function TourPlayer({ tour, slug }: { tour: Tour; slug: string }) {
   const state = useSimStore((s) => s.tour);
   const voiceId = useNarration((s) => s.voice);
@@ -81,7 +90,7 @@ export function TourPlayer({ tour, slug }: { tour: Tour; slug: string }) {
     if (!on) return;
     const hide = () => {
       if (document.hidden && useSimStore.getState().tour?.status === 'playing')
-        useSimStore.getState().setTourStatus('paused');
+        useSimStore.getState().setTourStatus('awayPaused');
     };
     document.addEventListener('visibilitychange', hide);
     return () => document.removeEventListener('visibilitychange', hide);
@@ -127,12 +136,10 @@ export function TourPlayer({ tour, slug }: { tour: Tour; slug: string }) {
       ? END_TEXT
       : state.status === 'userPaused'
         ? USER_PAUSE_TEXT
-        : current?.lines[state.line]?.text;
-  const { stopTour, setTourStatus } = useSimStore.getState();
-  const toggle = () => {
-    if (state.status === 'ended') goToStep(tour, 0);
-    else setTourStatus(playing ? 'paused' : 'playing');
-  };
+        : state.status === 'awayPaused'
+          ? AWAY_PAUSE_TEXT
+          : current?.lines[state.line]?.text;
+  const { stopTour } = useSimStore.getState();
 
   return (
     // Escape is a shortcut; every action also has a button.
@@ -163,7 +170,7 @@ export function TourPlayer({ tour, slug }: { tour: Tour; slug: string }) {
           className="btn"
           aria-label={playing ? 'Tạm dừng' : 'Tiếp tục'}
           title={playing ? 'Tạm dừng' : 'Tiếp tục'}
-          onClick={toggle}
+          onClick={() => toggleTour(tour)}
         >
           {playing ? '⏸' : '▶'}
         </button>

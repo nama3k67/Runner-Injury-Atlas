@@ -25,6 +25,24 @@ export const enterAt = (tour: Tour, i: number): StepEnter => {
   return scene;
 };
 
+/**
+ * `userPaused`: the reader took a control; `awayPaused`: the page was hidden. Both captions say
+ * why the tour stopped.
+ */
+export type TourStatus = 'playing' | 'paused' | 'userPaused' | 'awayPaused' | 'ended';
+
+/**
+ * The side panel's tour button: it starts the tour, then pauses and resumes it like the tour
+ * bar's button. Leaving the tour is only the bar's ✕, so the big button never loses the reader's
+ * place.
+ */
+export const tourButtonLabel = (status: TourStatus | undefined, minutes: number): string => {
+  if (status === undefined) return `▶ Nghe thuyết minh · ${minutes} phút`;
+  if (status === 'playing') return '⏸ Tạm dừng thuyết minh';
+  if (status === 'ended') return '▶ Nghe lại từ đầu';
+  return '▶ Nghe tiếp';
+};
+
 /** "Previous" restarts the current step once it has moved past its first line (v0.3). */
 export const previousStep = (c: TourCursor): number =>
   c.line > 0 ? c.step : Math.max(0, c.step - 1);

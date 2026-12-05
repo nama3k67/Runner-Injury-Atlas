@@ -61,8 +61,7 @@ const openStage = async (page: Page) => {
 const openVoiceMenu = (page: Page) =>
   page.getByRole('button', { name: 'Cài đặt thuyết minh' }).click();
 
-const startButton = (page: Page) =>
-  page.getByRole('button', { name: /^(▶ Nghe|■ Dừng) thuyết minh/ });
+const startButton = (page: Page) => page.getByRole('button', { name: /^▶ Nghe thuyết minh/ });
 
 // A Vietnamese voice that never finishes a line, so the tour only moves when told to.
 const stubVietnameseVoice = (page: Page) =>
@@ -186,6 +185,37 @@ test.describe('guided tour', () => {
     await expect(startButton(page)).toHaveText(/Nghe thuyết minh/);
     await knee.fill('25');
     await expect(page.getByTestId('sim-zone')).toHaveText('TRONG VÙNG ÉP');
+  });
+
+  test('the side panel button pauses and resumes, and leaving the page pauses with a note', async ({
+    page,
+  }) => {
+    await stubVietnameseVoice(page);
+    await openStage(page);
+    await startButton(page).click();
+    const tour = page.getByRole('region', { name: 'Thuyết minh' });
+    const caption = page.getByTestId('tour-caption');
+    const firstLine = step(0).lines[0]?.text ?? '';
+    await expect(caption).toHaveText(firstLine);
+
+    // The big button pauses and resumes; only the tour bar's ✕ leaves the tour.
+    await page.getByRole('button', { name: '⏸ Tạm dừng thuyết minh' }).click();
+    await expect(tour.getByRole('button', { name: 'Tiếp tục' })).toBeVisible();
+    await page.getByRole('button', { name: '▶ Nghe tiếp' }).click();
+    await expect(tour.getByRole('button', { name: 'Tạm dừng' })).toBeVisible();
+
+    // Hiding the page pauses the tour and the caption says how to go on.
+    const setHidden = (hidden: boolean) =>
+      page.evaluate((h) => {
+        Object.defineProperty(document, 'hidden', { configurable: true, get: () => h });
+        document.dispatchEvent(new Event('visibilitychange'));
+      }, hidden);
+    await setHidden(true);
+    await setHidden(false);
+    await expect(caption).toContainText('rời trang');
+    await expect(page.getByRole('button', { name: '▶ Nghe tiếp' })).toBeVisible();
+    await tour.getByRole('button', { name: 'Tiếp tục' }).click();
+    await expect(caption).toHaveText(firstLine);
   });
 
   test('without speech synthesis the captions still show and the reader can advance', async ({
