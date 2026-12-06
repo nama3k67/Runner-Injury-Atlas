@@ -16,6 +16,7 @@
     "formatter": { "quoteStyle": "single", "semicolons": "always" },
     "parser": { "unsafeParameterDecoratorsEnabled": true }
   },
+  "css": { "parser": { "tailwindDirectives": true } },
   "linter": {
     "enabled": true,
     "rules": {

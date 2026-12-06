@@ -37,6 +37,20 @@ test('fonts are served by the app, with Vietnamese glyphs, never by Google (#23)
   expect(google).toEqual([]);
 });
 
+test('a Tailwind utility beats a conflicting rule in styles.css (ADR 0018)', async ({ page }) => {
+  await page.goto('/');
+  // `.tag` sets padding 2px 8px in styles.css; `px-3` (12px) is a utility the app already uses.
+  const padding = await page.evaluate(() => {
+    const el = document.createElement('span');
+    el.className = 'tag px-3';
+    document.body.append(el);
+    const { paddingLeft, paddingTop } = getComputedStyle(el);
+    el.remove();
+    return { paddingLeft, paddingTop };
+  });
+  expect(padding).toEqual({ paddingLeft: '12px', paddingTop: '2px' });
+});
+
 test('ITBS page renders content with numbered source links', async ({ page }) => {
   await page.goto('/itbs');
   await expect(page.locator('.phases > li')).toHaveCount(5);

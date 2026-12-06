@@ -45,7 +45,8 @@ docs/deploy.md         How main reaches Pages and Render, secrets, rollback (ADR
 ## Rules that rely on you
 
 Area rules load by path: `.claude/rules/api.md` (API, contracts, NestJS DI),
-`.claude/rules/content.md`, `.claude/rules/e2e-3d.md` (browser tests around the 3D scene).
+`.claude/rules/content.md`, `.claude/rules/e2e-3d.md` (browser tests around the 3D scene),
+`.claude/rules/web.md` (Tailwind next to `styles.css`).
 These apply everywhere:
 
 - **Content honesty.** Do not invent medical facts, numbers, or citations. If a source is
