@@ -1,0 +1,38 @@
+/* Stylesheet entry (ADR 0018). Tailwind utilities sit on top of the hand-written styles.css.
+   Order matters: a later layer wins regardless of specificity, so a utility beats any rule in
+   styles.css; inline style={{…}} still beats both. Preflight (Tailwind's reset) is left out on
+   purpose: styles.css is the base. */
+@layer theme, base, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "./styles.css" layer(components);
+
+/* Only the project's colours compile: Tailwind's palette is cleared. */
+@theme {
+  --color-*: initial;
+  /* The review badge's tints (moved from styles.css with ReviewBadge). */
+  --color-warn-soft: #3a2a05;
+  --color-warn-edge: #7a5a12;
+  --color-ok-soft: #0f2a22;
+  --color-ok-edge: #1f5a47;
+}
+
+/* The tokens on :root in styles.css, under Tailwind names: bg-panel, text-muted, border-line… */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg2: var(--bg2);
+  --color-panel: var(--panel);
+  --color-panel2: var(--panel2);
+  --color-line: var(--line);
+  --color-track: var(--track);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-dim: var(--dim);
+  --color-accent: var(--accent);
+  --color-warn: var(--warn);
+  --color-press: var(--press);
+  --color-fat: var(--fat);
+  --color-ok: var(--ok);
+  --font-mono: var(--mono);
+}

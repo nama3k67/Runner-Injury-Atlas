@@ -28,10 +28,12 @@
   },
   "devDependencies": {
     "@playwright/test": "latest",
+    "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@types/three": "^0.187.0",
     "@vitejs/plugin-react": "latest",
+    "tailwindcss": "^4.3.5",
     "vite": "^8.3.8"
   }
 }

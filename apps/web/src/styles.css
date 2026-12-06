@@ -119,20 +119,6 @@ h2 {
   border-left: 3px solid var(--warn);
   padding-left: 10px;
 }
-.badge {
-  display: inline-block;
-  border-radius: 10px;
-  padding: 8px 12px;
-  font-size: 14px;
-}
-.badge-warn {
-  background: #3a2a05;
-  border: 1px solid #7a5a12;
-}
-.badge-ok {
-  background: #0f2a22;
-  border: 1px solid #1f5a47;
-}
 /* Simulation: layout, colours and sizes follow legacy v0.3. */
 .viewer {
   display: grid;
@@ -423,14 +409,6 @@ h2 {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 4px;
-}
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
 }
 /* The live insight (#89) in one card with the compression meter (#93). */
 .insight-card {
