@@ -19,7 +19,13 @@
         },
         {
           "id": "s1-l2",
-          "text": "Mình sẽ cùng xem những điều đã biết về tải lên khớp chè đùi khi bạn ngồi xổm, lên xuống cầu thang hay chạy."
+          "text": "Mình sẽ cùng xem những điều đã biết về tải lên khớp chè đùi khi bạn ngồi xổm, lên xuống cầu thang hay chạy.",
+          "actions": [
+            {
+              "type": "highlight",
+              "structure": "patella"
+            }
+          ]
         }
       ]
     },
