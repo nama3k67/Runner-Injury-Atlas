@@ -88,7 +88,7 @@ export function GaitChart({ sim }: { sim: Simulation }) {
             y={Y(DEG_MAX)}
             width={X(stanceEnd) - X(0)}
             height={Y(0) - Y(DEG_MAX)}
-            fill="rgba(255, 255, 255, 0.05)"
+            style={{ fill: 'color-mix(in srgb, var(--text) 5%, transparent)' }}
             data-testid="gait-stance"
           />
           <rect
@@ -100,14 +100,21 @@ export function GaitChart({ sim }: { sim: Simulation }) {
             data-testid="gait-zone"
           />
           {GRID.map((d) => (
-            <line key={d} x1={X(0)} x2={X(1)} y1={Y(d)} y2={Y(d)} stroke="#1c2a42" />
+            <line
+              key={d}
+              x1={X(0)}
+              x2={X(1)}
+              y1={Y(d)}
+              y2={Y(d)}
+              style={{ stroke: 'var(--track)' }}
+            />
           ))}
           <line
             x1={X(stanceEnd)}
             x2={X(stanceEnd)}
             y1={Y(DEG_MAX)}
             y2={Y(0)}
-            stroke="#3a4a66"
+            style={{ stroke: 'var(--line-strong)' }}
             strokeDasharray="3 3"
             vectorEffect="non-scaling-stroke"
           />
@@ -120,7 +127,7 @@ export function GaitChart({ sim }: { sim: Simulation }) {
               <g
                 key={m}
                 fill="none"
-                stroke={RUN_MODE_UI[m].colour}
+                style={{ stroke: RUN_MODE_UI[m].colour }}
                 strokeWidth={on ? 3 : 1.2}
                 opacity={on ? 1 : 0.3}
               >
