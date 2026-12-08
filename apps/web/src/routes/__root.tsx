@@ -4,6 +4,7 @@ import {
   HeadContent,
   Link,
   Outlet,
+  ScriptOnce,
   Scripts,
   useMatch,
 } from '@tanstack/react-router';
@@ -43,8 +44,7 @@ function RootDocument({ children }: { children: ReactNode }) {
     // The inline script sets data-theme on <html> before React hydrates (#178).
     <html lang="vi" suppressHydrationWarning>
       <head>
-        {/* biome-ignore lint/security/noDangerouslySetInnerHtml: a constant from theme.ts, no reader input */}
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <ScriptOnce>{themeScript}</ScriptOnce>
         <HeadContent />
       </head>
       <body>
