@@ -3,7 +3,8 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
-// WCAG 2.1 AA for every text token on every surface it is used on, in both themes (#178).
+// WCAG 2.1 AA for every text token on every surface it is used on, in both themes and in the
+// light theme's navy header and stage (#178).
 const here = dirname(fileURLToPath(import.meta.url));
 
 /** The custom properties declared in the first block that opens with `selector {`. */
@@ -49,10 +50,13 @@ describe('theme tokens', async () => {
   const themes = {
     dark: tokens(css, ':root,\n.stage'),
     light: tokens(css, ':root[data-theme="light"]'),
+    navy: tokens(css, ':root[data-theme="light"] .top,\n:root[data-theme="light"] .stage'),
   };
 
-  it('declares the same colour tokens in both themes', () => {
-    expect(Object.keys(themes.light).sort()).toEqual(Object.keys(themes.dark).sort());
+  it('declares the same colour tokens in every set', () => {
+    const names = Object.keys(themes.dark).sort();
+    expect(Object.keys(themes.light).sort()).toEqual(names);
+    expect(Object.keys(themes.navy).sort()).toEqual(names);
   });
 
   for (const [name, t] of Object.entries(themes)) {

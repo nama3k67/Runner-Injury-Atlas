@@ -1,7 +1,7 @@
 import { expect, type Page, test } from '@playwright/test';
 
 // Light and dark theme (#178): follows the system, a switch in the header, the stage stays dark.
-const LIGHT_BG = 'rgb(244, 246, 250)';
+const LIGHT_BG = 'rgb(246, 249, 252)';
 const DARK_BG = 'rgb(10, 15, 26)';
 
 const bodyBg = (page: Page) => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
@@ -56,7 +56,7 @@ test('the switch overrides the system and is remembered', async ({ page }) => {
   await expect.poll(() => bodyBg(page)).toBe(DARK_BG);
 });
 
-test('the 3D stage stays dark in the light theme', async ({ page }) => {
+test('the light theme keeps the header and the 3D stage navy', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('/itbs');
   const stage = page.getByTestId('sim-stage');
@@ -65,6 +65,10 @@ test('the 3D stage stays dark in the light theme', async ({ page }) => {
     const s = getComputedStyle(el);
     return { bg: s.getPropertyValue('--bg').trim(), scheme: s.colorScheme };
   });
-  expect(look).toEqual({ bg: '#0a0f1a', scheme: 'dark' });
+  expect(look).toEqual({ bg: '#0a2540', scheme: 'dark' });
+  const header = await page
+    .locator('header.top')
+    .evaluate((el) => getComputedStyle(el).getPropertyValue('--bg').trim());
+  expect(header).toBe('#0a2540');
   expect(await bodyBg(page)).toBe(LIGHT_BG);
 });
