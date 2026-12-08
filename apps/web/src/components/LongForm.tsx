@@ -159,7 +159,9 @@ export function RehabPhases({ rehab }: { rehab: Rehab }) {
             <h3>
               {phase.label} · {phase.title}
             </h3>
-            <p>{phase.goal}</p>
+            <p>
+              <Inline text={phase.goal} />
+            </p>
             <h4>Nên làm</h4>
             <ul>
               {phase.do.map((item) => (
