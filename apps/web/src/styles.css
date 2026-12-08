@@ -7,7 +7,7 @@
 @import "@fontsource/jetbrains-mono/600.css";
 
 /* Colour tokens (#178). Dark is the default. The light theme ("Ink") overrides them on <html>,
-   and its header and 3D stage take the navy set below, so the scene's colours and labels stay
+   and its header and 3D stage take the navy set (after the .stage rule), so the scene's colours and labels stay
    on a dark backdrop. The inline script in __root.tsx sets data-theme before first paint.
    theme-tokens.test.ts checks text contrast for all three sets. */
 :root,
@@ -73,44 +73,6 @@
   --shadow: rgba(10, 37, 64, 0.15);
   --card-shadow: 0 1px 2px rgba(10, 37, 64, 0.06), 0 6px 20px rgba(10, 37, 64, 0.07);
   color-scheme: light;
-}
-/* Navy: the light theme's header and stage. Same foregrounds as dark, on Ink navy surfaces. */
-:root[data-theme="light"] .top,
-:root[data-theme="light"] .stage {
-  --bg: #0a2540;
-  --bg2: #0d2a48;
-  --panel: #12345a;
-  --panel2: #163a5f;
-  --line: #1e4166;
-  --line-strong: #2f5780;
-  --track: #173b61;
-  --text: #e6ecf5;
-  --text2: #cfd9e8;
-  --muted: #a9bcd3;
-  --dim: #a3b5cc;
-  --accent: #7cc4f5;
-  --on-accent: #06121f;
-  --warn: #f5a524;
-  --warn-soft: #3a2a05;
-  --warn-edge: #7a5a12;
-  --press: #ef4444;
-  --danger: #fca5a5;
-  --bad: #f3a2a2;
-  --bad-soft: #3a1f22;
-  --bad-edge: #3a2a2a;
-  --fat: #f2cf63;
-  --ok: #34d399;
-  --ok-soft: #0f2a22;
-  --ok-edge: #1f5a47;
-  --good-soft: #11352b;
-  --shadow: rgba(0, 0, 0, 0.4);
-  --card-shadow: none;
-  --stage-bg: radial-gradient(120% 90% at 50% 20%, #1d4570 0%, #0f2c4c 55%, #0a2540 100%);
-  color-scheme: dark;
-}
-/* Nearly opaque: at 88% the light page behind greys the navy out. */
-:root[data-theme="light"] .top {
-  background: color-mix(in srgb, var(--bg) 96%, transparent);
 }
 :root {
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -229,6 +191,44 @@ h2 {
   background: var(--stage-bg);
   /* Its own (dark) tokens, so inherited text is dark-theme text too. */
   color: var(--text);
+}
+/* Navy: the light theme's header and stage. Same foregrounds as dark, on Ink navy surfaces. */
+:root[data-theme="light"] .top,
+:root[data-theme="light"] .stage {
+  --bg: #0a2540;
+  --bg2: #0d2a48;
+  --panel: #12345a;
+  --panel2: #163a5f;
+  --line: #1e4166;
+  --line-strong: #2f5780;
+  --track: #173b61;
+  --text: #e6ecf5;
+  --text2: #cfd9e8;
+  --muted: #a9bcd3;
+  --dim: #a3b5cc;
+  --accent: #7cc4f5;
+  --on-accent: #06121f;
+  --warn: #f5a524;
+  --warn-soft: #3a2a05;
+  --warn-edge: #7a5a12;
+  --press: #ef4444;
+  --danger: #fca5a5;
+  --bad: #f3a2a2;
+  --bad-soft: #3a1f22;
+  --bad-edge: #3a2a2a;
+  --fat: #f2cf63;
+  --ok: #34d399;
+  --ok-soft: #0f2a22;
+  --ok-edge: #1f5a47;
+  --good-soft: #11352b;
+  --shadow: rgba(0, 0, 0, 0.4);
+  --card-shadow: none;
+  --stage-bg: radial-gradient(120% 90% at 50% 20%, #1d4570 0%, #0f2c4c 55%, #0a2540 100%);
+  color-scheme: dark;
+}
+/* Nearly opaque: at 88% the light page behind greys the navy out. */
+:root[data-theme="light"] .top {
+  background: color-mix(in srgb, var(--bg) 96%, transparent);
 }
 .stage-msg {
   position: absolute;
