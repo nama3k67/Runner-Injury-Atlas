@@ -22,7 +22,7 @@ interface GaitModeUi {
  * of the content schema: a mode added there without a label, name and colour fails the typecheck.
  */
 export const RUN_MODE_UI: { readonly [M in GaitMode]: GaitModeUi } = {
-  flat: { label: 'Đường phẳng', name: 'đường phẳng, pace dễ', colour: '#7cc4f5' },
-  down: { label: 'Xuống dốc', name: 'xuống dốc', colour: '#f5a524' },
-  fast: { label: 'Chạy nhanh', name: 'chạy nhanh', colour: '#34d399' },
+  flat: { label: 'Đường phẳng', name: 'đường phẳng, pace dễ', colour: 'var(--accent)' },
+  down: { label: 'Xuống dốc', name: 'xuống dốc', colour: 'var(--warn)' },
+  fast: { label: 'Chạy nhanh', name: 'chạy nhanh', colour: 'var(--ok)' },
 };

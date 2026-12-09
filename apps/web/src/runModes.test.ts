@@ -7,11 +7,11 @@ describe('run modes (#97, #147)', () => {
     expect(GAIT_MODES).toEqual(runModeSchema.options.filter((m) => m !== 'manual'));
   });
 
-  it('keeps the v0.3 labels, names and chart colours', () => {
+  it('keeps the v0.3 labels and names; chart colours are theme tokens, v0.3 values in dark (#178)', () => {
     expect(RUN_MODE_UI).toEqual({
-      flat: { label: 'Đường phẳng', name: 'đường phẳng, pace dễ', colour: '#7cc4f5' },
-      down: { label: 'Xuống dốc', name: 'xuống dốc', colour: '#f5a524' },
-      fast: { label: 'Chạy nhanh', name: 'chạy nhanh', colour: '#34d399' },
+      flat: { label: 'Đường phẳng', name: 'đường phẳng, pace dễ', colour: 'var(--accent)' },
+      down: { label: 'Xuống dốc', name: 'xuống dốc', colour: 'var(--warn)' },
+      fast: { label: 'Chạy nhanh', name: 'chạy nhanh', colour: 'var(--ok)' },
     });
   });
 

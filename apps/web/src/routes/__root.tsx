@@ -4,12 +4,15 @@ import {
   HeadContent,
   Link,
   Outlet,
+  ScriptOnce,
   Scripts,
   useMatch,
 } from '@tanstack/react-router';
 import type { ReactNode } from 'react';
 import appCss from '../app.css?url';
 import { SectionMenu } from '../components/SectionMenu';
+import { ThemeSwitch } from '../components/ThemeSwitch';
+import { themeScript } from '../theme';
 
 export const Route = createRootRoute({
   head: () => ({
@@ -38,8 +41,10 @@ function RootDocument({ children }: { children: ReactNode }) {
   // An injury page puts its section menu in the sticky header, next to the brand (#86).
   const injury = useMatch({ from: '/$injury', shouldThrow: false });
   return (
-    <html lang="vi">
+    // The inline script sets data-theme on <html> before React hydrates (#178).
+    <html lang="vi" suppressHydrationWarning>
       <head>
+        <ScriptOnce>{themeScript}</ScriptOnce>
         <HeadContent />
       </head>
       <body>
@@ -49,6 +54,7 @@ function RootDocument({ children }: { children: ReactNode }) {
               Atlas Chấn thương Runner
             </Link>
             {injury && <SectionMenu />}
+            <ThemeSwitch />
           </div>
         </header>
         {children}

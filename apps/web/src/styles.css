@@ -6,21 +6,75 @@
 @import "@fontsource/jetbrains-mono/400.css";
 @import "@fontsource/jetbrains-mono/600.css";
 
-:root {
+/* Colour tokens (#178). Dark is the default. The light theme ("Ink") overrides them on <html>,
+   and its header and 3D stage take the navy set (after the .stage rule), so the scene's colours and labels stay
+   on a dark backdrop. The inline script in __root.tsx sets data-theme before first paint.
+   theme-tokens.test.ts checks text contrast for all three sets. */
+:root,
+.stage {
   --bg: #0a0f1a;
   --bg2: #0f1726;
   --panel: #131d30;
   --panel2: #18243a;
   --line: #24334d;
+  --line-strong: #3a5070;
   --track: #1b2a44;
   --text: #e6ecf5;
+  --text2: #cfd9e8;
   --muted: #93a3bd;
-  --dim: #6b7c98;
+  --dim: #7c8ca6;
   --accent: #7cc4f5;
+  --on-accent: #06121f;
   --warn: #f5a524;
+  --warn-soft: #3a2a05;
+  --warn-edge: #7a5a12;
   --press: #ef4444;
+  --danger: #f87171;
+  --bad: #f3a2a2;
+  --bad-soft: #3a1f22;
+  --bad-edge: #3a2a2a;
   --fat: #f2cf63;
   --ok: #34d399;
+  --ok-soft: #0f2a22;
+  --ok-edge: #1f5a47;
+  --good-soft: #11352b;
+  --shadow: rgba(0, 0, 0, 0.4);
+  --card-shadow: none;
+  --stage-bg: radial-gradient(120% 90% at 50% 20%, #14223a 0%, #0b1220 60%, #080d17 100%);
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg: #f6f9fc;
+  --bg2: #edf2f8;
+  --panel: #ffffff;
+  --panel2: #f2f6fb;
+  --line: #dbe4ef;
+  --line-strong: #a9b9cf;
+  --track: #e3eaf3;
+  --text: #0a2540;
+  --text2: #1f3a5c;
+  --muted: #425466;
+  --dim: #5b6f86;
+  --accent: #0a63cf;
+  --on-accent: #ffffff;
+  --warn: #9c4f00;
+  --warn-soft: #fff3e0;
+  --warn-edge: #e0b366;
+  --press: #c4161c;
+  --danger: #b4141a;
+  --bad: #a1121a;
+  --bad-soft: #fdecec;
+  --bad-edge: #e6b8b8;
+  --fat: #e9b949;
+  --ok: #00775a;
+  --ok-soft: #e3f6ef;
+  --ok-edge: #86c9ad;
+  --good-soft: #e3f6ef;
+  --shadow: rgba(10, 37, 64, 0.15);
+  --card-shadow: 0 1px 2px rgba(10, 37, 64, 0.06), 0 6px 20px rgba(10, 37, 64, 0.07);
+  color-scheme: light;
+}
+:root {
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 * {
@@ -47,8 +101,10 @@ a {
   top: 0;
   z-index: 10;
   border-bottom: 1px solid var(--line);
-  background: rgba(10, 15, 26, 0.88);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
   backdrop-filter: blur(10px);
+  /* Navy in the light theme: its own tokens, so inherited text follows them. */
+  color: var(--text);
 }
 .top .wrap {
   display: flex;
@@ -99,6 +155,7 @@ h2 {
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 14px;
+  box-shadow: var(--card-shadow);
   padding: 16px;
 }
 .card h2,
@@ -131,7 +188,47 @@ h2 {
   border: 1px solid var(--line);
   border-radius: 14px;
   overflow: hidden;
-  background: radial-gradient(120% 90% at 50% 20%, #14223a 0%, #0b1220 60%, #080d17 100%);
+  background: var(--stage-bg);
+  /* Its own (dark) tokens, so inherited text is dark-theme text too. */
+  color: var(--text);
+}
+/* Navy: the light theme's header and stage. Same foregrounds as dark, on Ink navy surfaces. */
+:root[data-theme="light"] .top,
+:root[data-theme="light"] .stage {
+  --bg: #0a2540;
+  --bg2: #0d2a48;
+  --panel: #12345a;
+  --panel2: #163a5f;
+  --line: #1e4166;
+  --line-strong: #2f5780;
+  --track: #173b61;
+  --text: #e6ecf5;
+  --text2: #cfd9e8;
+  --muted: #a9bcd3;
+  --dim: #a3b5cc;
+  --accent: #7cc4f5;
+  --on-accent: #06121f;
+  --warn: #f5a524;
+  --warn-soft: #3a2a05;
+  --warn-edge: #7a5a12;
+  --press: #ef4444;
+  --danger: #fca5a5;
+  --bad: #f3a2a2;
+  --bad-soft: #3a1f22;
+  --bad-edge: #3a2a2a;
+  --fat: #f2cf63;
+  --ok: #34d399;
+  --ok-soft: #0f2a22;
+  --ok-edge: #1f5a47;
+  --good-soft: #11352b;
+  --shadow: rgba(0, 0, 0, 0.4);
+  --card-shadow: none;
+  --stage-bg: radial-gradient(120% 90% at 50% 20%, #1d4570 0%, #0f2c4c 55%, #0a2540 100%);
+  color-scheme: dark;
+}
+/* Nearly opaque: at 88% the light page behind greys the navy out. */
+:root[data-theme="light"] .top {
+  background: color-mix(in srgb, var(--bg) 96%, transparent);
 }
 .stage-msg {
   position: absolute;
@@ -181,7 +278,7 @@ h2 {
   border: 1px solid var(--line);
   border-radius: 10px;
   background: var(--panel);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 8px 24px var(--shadow);
 }
 .popover-panel[hidden] {
   display: none;
@@ -195,7 +292,7 @@ h2 {
 .hud .btn[aria-pressed="true"] {
   border-color: var(--accent);
   background: var(--accent);
-  color: #06121f;
+  color: var(--on-accent);
   font-weight: 600;
 }
 .readout {
@@ -291,6 +388,7 @@ h2 {
   border: 1px solid var(--line);
   border-radius: 14px;
   background: var(--panel);
+  box-shadow: var(--card-shadow);
   overflow: hidden;
 }
 .tabs {
@@ -325,14 +423,14 @@ h2 {
   padding: 6px 11px;
   border: 1px solid var(--line);
   border-radius: 9px;
-  background: rgba(19, 29, 48, 0.85);
+  background: color-mix(in srgb, var(--panel) 85%, transparent);
   color: var(--text);
   font: inherit;
   font-size: 13px;
   cursor: pointer;
 }
 .btn:hover {
-  border-color: #3a5070;
+  border-color: var(--line-strong);
   background: var(--panel2);
 }
 .ctl {
@@ -461,7 +559,7 @@ h2 {
 .layers .btn[aria-pressed="true"] {
   border-color: var(--accent);
   background: var(--accent);
-  color: #06121f;
+  color: var(--on-accent);
   font-weight: 600;
 }
 .modes {
@@ -524,7 +622,7 @@ h2 {
 .entry p {
   margin: 0 0 10px;
   font-size: 14px;
-  color: #cfd9e8;
+  color: var(--text2);
 }
 .entry-cat {
   display: inline-block;
@@ -588,6 +686,7 @@ h2 {
   padding: 14px 16px;
   border: 1px solid var(--line);
   border-radius: 14px;
+  box-shadow: var(--card-shadow);
   background: var(--panel);
 }
 .gait-head {
@@ -611,7 +710,7 @@ h2 {
   color: var(--muted);
 }
 .gait-verdict.in {
-  color: #f87171;
+  color: var(--danger);
 }
 .gait-legend {
   display: flex;
@@ -642,7 +741,7 @@ h2 {
   cursor: pointer;
 }
 .gait-legend button:hover {
-  border-color: #3a5070;
+  border-color: var(--line-strong);
 }
 .gait-legend button.on {
   color: var(--text);
@@ -727,12 +826,12 @@ h2 {
   width: 12px;
   height: 12px;
   border: 2px solid var(--bg);
-  background: #fff;
+  background: var(--text);
 }
 .gait-msg {
   margin: 4px 0 0;
   font-size: 14px;
-  color: #cfd9e8;
+  color: var(--text2);
 }
 /* Guided tour (v0.3 layout). */
 .cta {
@@ -740,13 +839,14 @@ h2 {
   margin: 0;
   padding: 10px 14px;
   border: 0;
-  background: linear-gradient(135deg, var(--warn), #ff7a45);
+  /* The same in both themes: dark text on a bright gradient reads on any background. */
+  background: linear-gradient(135deg, #f5a524, #ff7a45);
   color: #1a0f00;
   font-size: 14px;
   font-weight: 700;
 }
 .cta:hover {
-  background: linear-gradient(135deg, var(--warn), #ff7a45);
+  background: linear-gradient(135deg, #f5a524, #ff7a45);
   filter: brightness(1.08);
 }
 .cta:focus-visible {
@@ -902,7 +1002,7 @@ h2 {
 .feedback button {
   justify-self: start;
   background: var(--accent);
-  color: #06121f;
+  color: var(--on-accent);
   border: 0;
   border-radius: 10px;
   padding: 10px 16px;
@@ -911,7 +1011,7 @@ h2 {
   cursor: pointer;
 }
 .sources li:target {
-  background: #1b2a44;
+  background: var(--track);
 }
 .foot {
   color: var(--muted);
@@ -933,11 +1033,11 @@ h2 {
   margin-bottom: 14px;
 }
 .vs .card.old {
-  border-color: #3a2a2a;
+  border-color: var(--bad-edge);
   opacity: 0.92;
 }
 .vs .card.old h3 {
-  color: #f3a2a2;
+  color: var(--bad);
 }
 .vs .card.new h3 {
   color: var(--ok);
@@ -951,11 +1051,11 @@ h2 {
   font-weight: 600;
 }
 .tag.old {
-  background: #3a1f22;
-  color: #f3a2a2;
+  background: var(--bad-soft);
+  color: var(--bad);
 }
 .tag.new {
-  background: #11352b;
+  background: var(--good-soft);
   color: var(--ok);
 }
 .flag {
@@ -1012,9 +1112,54 @@ html {
   }
   .toc {
     flex-basis: 100%;
+    order: 1;
     margin: 4px -20px 0;
     padding: 0 14px 6px;
   }
+  /* The theme switch stays on the brand's row, at its right end, and does not make the row
+     taller than the brand: the pinned stage below assumes an 80 px header. */
+  .top .wrap > .theme.popover {
+    margin: -4px 0 -4px auto;
+  }
+}
+.top .theme {
+  margin-left: auto;
+}
+/* After the section menu, which already takes the free space. */
+.top .toc + .theme {
+  margin-left: 0;
+}
+.theme > .btn {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 32px;
+  padding: 0;
+}
+.theme .popover-panel {
+  width: auto;
+}
+.theme-choices {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.theme-choices legend {
+  margin-bottom: 8px;
+  padding: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.theme-choices .btn {
+  white-space: nowrap;
+}
+.theme-choices .btn[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
 }
 .toc::-webkit-scrollbar {
   display: none;
