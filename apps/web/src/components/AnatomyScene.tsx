@@ -38,7 +38,14 @@ export default function AnatomyScene(props: Props) {
       <directionalLight color={0xfff4e6} intensity={1.5} position={[80, 60, -50]} />
       <directionalLight color={0x8ccaf5} intensity={0.9} position={[-60, 30, 70]} />
       <directionalLight color={0xffffff} intensity={0.35} position={[20, -40, -80]} />
-      <gridHelper args={[120, 24, 0x22324d, 0x16233a]} position={[0, FOOT_Y - 0.3, 0]} />
+      {/* Pale lines at low opacity: lighter than whatever backdrop is behind the transparent
+          canvas (dark, or navy in the light theme, #178). On dark they give the v0.3 colours. */}
+      <gridHelper
+        args={[120, 24, 0x7eb2ff, 0x4267a2]}
+        position={[0, FOOT_Y - 0.3, 0]}
+        material-transparent
+        material-opacity={0.2}
+      />
       <Suspense fallback={null}>
         <Leg {...props} />
       </Suspense>
