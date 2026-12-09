@@ -62,3 +62,32 @@ test('a clinical test opens its term in the 3D scene at its knee angle', async (
   await expect(page.getByTestId('sim-knee')).toHaveText(`${test3d.scene.kneeAngle}°`);
   await expect(page.getByTestId('term-panel')).toBeVisible();
 });
+
+for (const slug of ['itbs', 'pfps']) {
+  test(`no raw citation marker is left in the ${slug} page text`, async ({ page }) => {
+    await page.goto(`/${slug}`);
+    // All text in the page, collapsed sections included; scripts carry the raw content on purpose.
+    const raw = await page.evaluate(() => {
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+        acceptNode: (n) =>
+          n.parentElement?.closest('script, style')
+            ? NodeFilter.FILTER_REJECT
+            : NodeFilter.FILTER_ACCEPT,
+      });
+      const found: string[] = [];
+      while (walker.nextNode()) {
+        const text = walker.currentNode.textContent ?? '';
+        if (text.includes('[^')) found.push(text.trim().slice(-60));
+      }
+      return found;
+    });
+    expect(raw).toEqual([]);
+  });
+}
+
+test('a rehab phase goal cites its sources as links', async ({ page }) => {
+  await page.goto('/pfps');
+  await page.getByRole('heading', { level: 2, name: 'Phục hồi theo giai đoạn' }).click();
+  const goal = page.locator('ol.phases > li').first().locator('h3 + p');
+  await expect(goal.locator('sup a[href="#r29"]')).toBeVisible();
+});
