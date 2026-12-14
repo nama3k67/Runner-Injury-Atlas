@@ -1,4 +1,6 @@
 /// <reference types="vite/client" />
+
+import { PostHogErrorBoundary, PostHogProvider } from '@posthog/react';
 import {
   createRootRoute,
   HeadContent,
@@ -8,7 +10,6 @@ import {
   Scripts,
   useMatch,
 } from '@tanstack/react-router';
-import { PostHogErrorBoundary, PostHogProvider } from '@posthog/react';
 import type { ReactNode } from 'react';
 import appCss from '../app.css?url';
 import { SectionMenu } from '../components/SectionMenu';
@@ -40,7 +41,9 @@ export const Route = createRootRoute({
 
 const rawPosthogToken = import.meta.env.VITE_PUBLIC_POSTHOG_PROJECT_TOKEN;
 const posthogToken =
-  typeof rawPosthogToken === 'string' && rawPosthogToken.trim() ? rawPosthogToken.trim() : undefined;
+  typeof rawPosthogToken === 'string' && rawPosthogToken.trim()
+    ? rawPosthogToken.trim()
+    : undefined;
 
 // Only the browser raises this, and only in development; production stays a silent no-op.
 if (typeof window !== 'undefined' && !posthogToken && import.meta.env.DEV) {

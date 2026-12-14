@@ -1,5 +1,5 @@
-import { ErrorComponent, type ErrorComponentProps } from '@tanstack/react-router';
 import { usePostHog } from '@posthog/react';
+import { ErrorComponent, type ErrorComponentProps } from '@tanstack/react-router';
 import { useEffect } from 'react';
 
 // Router default error component: TanStack Router catches route render/loader errors itself,

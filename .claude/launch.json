@@ -1,0 +1,44 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "api",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["dev:api:pglite"],
+      "port": 3001
+    },
+    {
+      "name": "web",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["dev:web"],
+      "port": 3000
+    },
+    {
+      "name": "e2e-videos",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4400",
+        "-d",
+        "/private/tmp/claude-501/-Users-nama3k67--claude-spares-spare-G40PO2/7be5dc23-a731-4393-9ac3-973f9be5b9b3/scratchpad/e2e-videos"
+      ],
+      "port": 4400
+    },
+    {
+      "name": "web-3010",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "--filter",
+        "@atlas/web",
+        "exec",
+        "vite",
+        "dev",
+        "--port",
+        "3010",
+        "--strictPort"
+      ],
+      "port": 3010
+    }
+  ]
+}
