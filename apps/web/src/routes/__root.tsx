@@ -8,6 +8,7 @@ import {
   Scripts,
   useMatch,
 } from '@tanstack/react-router';
+import { PostHogErrorBoundary, PostHogProvider } from '@posthog/react';
 import type { ReactNode } from 'react';
 import appCss from '../app.css?url';
 import { SectionMenu } from '../components/SectionMenu';
@@ -37,9 +38,38 @@ export const Route = createRootRoute({
   ),
 });
 
+const rawPosthogToken = import.meta.env.VITE_PUBLIC_POSTHOG_PROJECT_TOKEN;
+const posthogToken =
+  typeof rawPosthogToken === 'string' && rawPosthogToken.trim() ? rawPosthogToken.trim() : undefined;
+
+// Only the browser raises this, and only in development; production stays a silent no-op.
+if (typeof window !== 'undefined' && !posthogToken && import.meta.env.DEV) {
+  console.error(
+    'VITE_PUBLIC_POSTHOG_PROJECT_TOKEN variable required by PostHog is missing or un-configured, this causes events to be silently missed. This error stops appearing once VITE_PUBLIC_POSTHOG_PROJECT_TOKEN is configured',
+  );
+}
+
 function RootDocument({ children }: { children: ReactNode }) {
   // An injury page puts its section menu in the sticky header, next to the brand (#86).
   const injury = useMatch({ from: '/$injury', shouldThrow: false });
+  const app = (
+    <>
+      <header className="top">
+        <div className="wrap">
+          <Link to="/" className="brand">
+            Atlas Chấn thương Runner
+          </Link>
+          {injury && <SectionMenu />}
+          <ThemeSwitch />
+        </div>
+      </header>
+      {children}
+      <footer className="wrap foot">
+        Nội dung để tìm hiểu, không thay thế chẩn đoán hay điều trị. Mô hình 3D: BodyParts3D ©
+        DBCLS, CC BY-SA 2.1 JP.
+      </footer>
+    </>
+  );
   return (
     // The inline script sets data-theme on <html> before React hydrates (#178).
     <html lang="vi" suppressHydrationWarning>
@@ -48,20 +78,26 @@ function RootDocument({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body>
-        <header className="top">
-          <div className="wrap">
-            <Link to="/" className="brand">
-              Atlas Chấn thương Runner
-            </Link>
-            {injury && <SectionMenu />}
-            <ThemeSwitch />
-          </div>
-        </header>
-        {children}
-        <footer className="wrap foot">
-          Nội dung để tìm hiểu, không thay thế chẩn đoán hay điều trị. Mô hình 3D: BodyParts3D ©
-          DBCLS, CC BY-SA 2.1 JP.
-        </footer>
+        {/* Skip PostHogProvider when the token is missing instead of passing an empty apiKey. */}
+        {posthogToken ? (
+          <PostHogProvider
+            apiKey={posthogToken}
+            options={{
+              api_host: import.meta.env.VITE_PUBLIC_POSTHOG_HOST,
+              defaults: '2026-01-30',
+              capture_exceptions: true,
+              logs: {
+                serviceName: 'runner-injury-atlas-web',
+                environment: import.meta.env.MODE,
+              },
+              debug: import.meta.env.DEV,
+            }}
+          >
+            <PostHogErrorBoundary>{app}</PostHogErrorBoundary>
+          </PostHogProvider>
+        ) : (
+          app
+        )}
         <Scripts />
       </body>
     </html>

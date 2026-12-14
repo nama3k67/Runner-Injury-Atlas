@@ -1,6 +1,7 @@
 import type { Simulation as SimulationContent, Term, Tour } from '@atlas/content-schema';
 import { bandIndex } from '@atlas/sim';
 import { type CSSProperties, memo, type ReactNode, useEffect, useState } from 'react';
+import { useCapture, useLog } from '../analytics';
 import { modelFor } from '../models/registry';
 import { useNarration } from '../narration';
 import { gaitModesOf, RUN_MODE_UI } from '../runModes';
@@ -68,6 +69,8 @@ function Controls({ sim, tour, slug }: { sim: SimulationContent; tour: Tour; slu
   const hip = useSimStore((s) => s.hip);
   const mode = useSimStore((s) => s.mode);
   const { setKnee, setHip, setMode, userPause } = useSimStore.getState();
+  const capture = useCapture();
+  const log = useLog();
   const minutes = useNarration((s) => tourMinutes(tour, s.manifest?.voices[s.voice]?.lines));
 
   const model = modelFor(sim);
@@ -88,6 +91,8 @@ function Controls({ sim, tour, slug }: { sim: SimulationContent; tour: Tour; slu
           className="btn cta"
           onClick={() => {
             if (status) return toggleTour(tour);
+            capture('tour_started', { injury_slug: slug, total_steps: tour.steps.length });
+            log('info', 'tour started', { injury_slug: slug, total_steps: tour.steps.length });
             goToStep(tour, 0);
             document
               .querySelector('.stage')
@@ -136,6 +141,7 @@ function Controls({ sim, tour, slug }: { sim: SimulationContent; tour: Tour; slu
               userPause('knee');
               // The slider is the manual control: pressing the playing mode hands it back.
               setMode(mode === m ? 'manual' : m);
+              if (mode !== m) capture('run_mode_selected', { injury_slug: slug, run_mode: m });
             }}
           >
             {RUN_MODE_UI[m].label}

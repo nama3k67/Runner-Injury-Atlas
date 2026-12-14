@@ -1,5 +1,6 @@
 import type { Tour } from '@atlas/content-schema';
 import { useEffect, useState } from 'react';
+import { useCapture } from '../analytics';
 import {
   audioPlayer,
   audioUrl,
@@ -77,6 +78,7 @@ export function TourPlayer({ tour, slug }: { tour: Tour; slug: string }) {
   const line = state?.line;
   const status = state?.status;
   const [noVoiceNote, setNoVoiceNote] = useState(false);
+  const capture = useCapture();
 
   useEffect(() => {
     const { voice, manifest } = useNarration.getState();
@@ -139,7 +141,16 @@ export function TourPlayer({ tour, slug }: { tour: Tour; slug: string }) {
         : state.status === 'awayPaused'
           ? AWAY_PAUSE_TEXT
           : current?.lines[state.line]?.text;
-  const { stopTour } = useSimStore.getState();
+  const { stopTour: stop } = useSimStore.getState();
+  const stopTour = () => {
+    capture('tour_exited', {
+      injury_slug: slug,
+      step: state.step + 1,
+      total_steps: tour.steps.length,
+      completed: state.status === 'ended',
+    });
+    stop();
+  };
 
   return (
     // Escape is a shortcut; every action also has a button.

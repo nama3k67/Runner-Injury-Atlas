@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useCapture } from '../analytics';
 import {
   applyTheme,
   onSystemChange,
@@ -21,6 +22,7 @@ const CHOICES: readonly { value: ThemeChoice; label: string }[] = [
  * and the first client render agree. */
 export function ThemeSwitch() {
   const [choice, setChoice] = useState<ThemeChoice | null>(null);
+  const capture = useCapture();
 
   useEffect(() => setChoice(readChoice()), []);
 
@@ -43,6 +45,7 @@ export function ThemeSwitch() {
             aria-pressed={choice === value}
             onClick={() => {
               saveChoice(value);
+              capture('theme_changed', { theme: value });
               setChoice(value);
             }}
           >
