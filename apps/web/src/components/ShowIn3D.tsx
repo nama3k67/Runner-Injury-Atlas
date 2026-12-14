@@ -1,3 +1,4 @@
+import { useCapture } from '../analytics';
 import { SECTION } from '../sections';
 import { type SceneHint, useSimStore } from '../simStore';
 
@@ -11,7 +12,9 @@ export function ShowIn3D({
   hint: SceneHint | undefined;
   label?: string;
 }) {
+  const capture = useCapture();
   const open = () => {
+    capture('term_shown_in_3d', { term_id: term });
     // Jump, do not smooth-scroll: the simulation is several screens of text away, and a smooth
     // scroll has to paint every one of them. On CI's software rendering that stalled the page
     // for ~5 s (PR #62); weak phones pay the same cost.

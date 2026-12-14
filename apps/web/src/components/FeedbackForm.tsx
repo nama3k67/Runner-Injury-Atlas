@@ -1,5 +1,6 @@
 import { createFeedbackSchema, type FeedbackKind } from '@atlas/contracts';
 import { type FormEvent, useState } from 'react';
+import { useCapture, useLog } from '../analytics';
 import { sendFeedback } from '../api';
 
 type State =
@@ -19,6 +20,8 @@ export function FeedbackForm({ injurySlug }: { injurySlug: string }) {
   const [kind, setKind] = useState<FeedbackKind>('unclear');
   const [message, setMessage] = useState('');
   const [state, setState] = useState<State>({ kind: 'idle' });
+  const capture = useCapture();
+  const log = useLog();
 
   async function submit(event: FormEvent) {
     event.preventDefault();
@@ -30,9 +33,12 @@ export function FeedbackForm({ injurySlug }: { injurySlug: string }) {
     setState({ kind: 'sending' });
     try {
       await sendFeedback(parsed.data);
+      capture('feedback_submitted', { injury_slug: injurySlug, feedback_kind: kind });
+      log('info', 'feedback submitted', { injury_slug: injurySlug, feedback_kind: kind });
       setMessage('');
       setState({ kind: 'sent' });
     } catch {
+      log('error', 'feedback submit failed', { injury_slug: injurySlug, feedback_kind: kind });
       setState({ kind: 'error', message: 'Chưa gửi được. Hãy thử lại sau.' });
     }
   }
