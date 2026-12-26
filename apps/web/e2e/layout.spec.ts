@@ -148,7 +148,9 @@ test.describe('simulation panel at a desktop width', () => {
   test('the tour button is the filled call to action, with a focus ring', async ({ page }) => {
     await open(page);
     const cta = page.getByRole('button', { name: /Nghe thuyết minh/ });
-    expect(await cta.evaluate((el) => getComputedStyle(el).backgroundImage)).toContain('gradient');
+    expect(await cta.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(
+      'rgb(255, 185, 0)',
+    );
     await cta.focus();
     expect(await cta.evaluate((el) => getComputedStyle(el).outlineStyle)).toBe('solid');
   });

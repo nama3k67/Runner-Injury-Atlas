@@ -36,5 +36,5 @@ The same system is an artifact in Claude, "Atlas Chấn thương Runner", where 
 3. Never change a colour or a size only in the app. If the design does not work in code, say so
    in the PR and ask for the token to change.
 
-A test in `apps/web` must compare `styles.css` with `tokens.json` and fail when they differ. It
-comes with the first v0.5 UI change; until then the app still has the v0.4 colours.
+`apps/web/src/design-tokens.test.ts` compares `styles.css` with `tokens.json` and fails when they
+differ. The `scene-` colours are left out until the home page uses them.

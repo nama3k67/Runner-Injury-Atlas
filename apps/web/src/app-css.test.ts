@@ -37,6 +37,10 @@ describe('app.css', () => {
     expect(css).not.toContain('.text-white');
   });
 
+  it('keeps rounded-lg at 8 px, whatever --radius-lg is in styles.css', async () => {
+    expect(await build(['rounded-lg'])).toMatch(/\.rounded-lg\s*\{\s*border-radius:\s*0\.5rem/);
+  });
+
   it('puts styles.css below the utilities', async () => {
     const css = await build(['p-2']);
     // The order statement comes first and decides precedence, whatever order the blocks print in.

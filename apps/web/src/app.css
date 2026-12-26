@@ -17,30 +17,32 @@
    with the theme (#178), so no colour here is a literal. */
 @theme inline {
   --color-bg: var(--bg);
-  --color-bg2: var(--bg2);
   --color-panel: var(--panel);
   --color-panel2: var(--panel2);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
-  --color-track: var(--track);
-  --color-text: var(--text);
-  --color-text2: var(--text2);
-  --color-muted: var(--muted);
-  --color-dim: var(--dim);
   --color-accent: var(--accent);
-  --color-on-accent: var(--on-accent);
+  --color-action: var(--action);
+  --color-action-hover: var(--action-hover);
+  --color-on-action: var(--on-action);
+  --color-solid: var(--solid);
+  --color-on-solid: var(--on-solid);
+  --color-control: var(--control);
   --color-warn: var(--warn);
-  --color-warn-soft: var(--warn-soft);
-  --color-warn-edge: var(--warn-edge);
-  --color-press: var(--press);
   --color-danger: var(--danger);
-  --color-bad: var(--bad);
-  --color-bad-soft: var(--bad-soft);
-  --color-bad-edge: var(--bad-edge);
-  --color-fat: var(--fat);
   --color-ok: var(--ok);
-  --color-ok-soft: var(--ok-soft);
-  --color-ok-edge: var(--ok-edge);
-  --color-good-soft: var(--good-soft);
+  --color-press: var(--press);
+  --color-press-soft: var(--press-soft);
+  --color-chart-line: var(--chart-line);
+  --color-stage-bg: var(--stage-bg);
+  --color-stage-text: var(--stage-text);
+  --color-stage-hot: var(--stage-hot);
+  /* Tailwind's own values, inlined: styles.css has --radius-sm, -md and -lg with other values, and
+     they would change these utilities. tokens.json counts on rounded-lg being 8 px (radius-sm). */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
   --font-mono: var(--mono);
 }

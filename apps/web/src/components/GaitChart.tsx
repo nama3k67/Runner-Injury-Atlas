@@ -96,7 +96,7 @@ export function GaitChart({ sim }: { sim: Simulation }) {
             y={Y(zone.maxDeg)}
             width={X(stanceEnd) - X(0)}
             height={Y(zone.minDeg) - Y(zone.maxDeg)}
-            fill="rgba(239, 68, 68, 0.22)"
+            style={{ fill: 'var(--press-soft)' }}
             data-testid="gait-zone"
           />
           {GRID.map((d) => (
@@ -106,7 +106,7 @@ export function GaitChart({ sim }: { sim: Simulation }) {
               x2={X(1)}
               y1={Y(d)}
               y2={Y(d)}
-              style={{ stroke: 'var(--track)' }}
+              style={{ stroke: 'var(--line)' }}
             />
           ))}
           <line
