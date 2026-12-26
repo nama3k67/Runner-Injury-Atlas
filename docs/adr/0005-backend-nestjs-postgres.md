@@ -1,6 +1,6 @@
 # 5. A NestJS + Postgres backend from the start, scoped to feedback and review workflow
 
-- Status: Accepted (supersedes the plan note "no backend until phase 4")
+- Status: Accepted (supersedes the plan note "no backend until phase 4"), amended by ADR 0019 (no review workflow)
 - Date: 2026-11-13
 
 ## Context

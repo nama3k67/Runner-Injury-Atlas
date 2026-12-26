@@ -1,6 +1,6 @@
 # 17. A content model for more than one injury
 
-- Status: Accepted
+- Status: Accepted, amended by ADR 0019 (which claims need a checked source)
 - Date: 2026-12-02
 
 ## Context

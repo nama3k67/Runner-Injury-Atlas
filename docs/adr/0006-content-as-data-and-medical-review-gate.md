@@ -1,6 +1,6 @@
 # 6. Content as data, with a medical review gate bound to a content hash
 
-- Status: Accepted
+- Status: Accepted, superseded in part by ADR 0019 (no clinical review; the maintainer publishes)
 - Date: 2026-11-13
 
 ## Context
