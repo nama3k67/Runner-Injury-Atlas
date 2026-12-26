@@ -1,61 +1,34 @@
 # Atlas design guide
 
-Hiểu vì sao đau, bằng hình và lời thường. Người đọc là runner, không phải người học y, nên mọi màn hình ưu tiên **dễ hiểu và đơn giản trước, thú vị sau**.
+Trang viết cho runner, không phải cho bác sĩ. Dễ hiểu là ưu tiên số một.
 
-## Nguyên tắc
+## Năm điều cần nhớ
 
-- Một màn hình trả lời một câu hỏi. Không thêm khối, nhãn hay hiệu ứng nếu bỏ đi mà người đọc không mất gì.
-- Hình đi trước chữ. Khung 3D (`stage-bg`) là điểm nhấn duy nhất của trang chấn thương; phần còn lại yên tĩnh.
-- Mỗi khu vực chỉ có **một** nút màu `action`.
-- Màu luôn đi kèm chữ. Không để người đọc phải đoán nghĩa của một màu.
+1. **Mỗi khu vực một nút vàng.** Các nút khác để nền trắng.
+2. **Đỏ là cảnh báo.** Chỉ dùng cho chữ và biểu tượng, không tô nền.
+3. **Nói bằng lời thường.** Tiêu đề là chỗ đau: “Đau mặt ngoài gối”. Tên y khoa viết nhỏ phía trên.
+4. **Nêu khả năng, không kết luận.** Viết “Có thể do…”, không viết “bạn bị…”.
+5. **Giao diện sáng là mặc định.** Giao diện đêm do người đọc tự bật.
 
-## Cách viết
+## Màu
 
-- Xưng hô “bạn”. Trợ lý tự gọi là “mình”.
-- Tiêu đề trang là chỗ đau bằng lời thường: “Đau mặt ngoài gối”. Tên y khoa đứng phía trên, cỡ nhỏ.
-- Câu ngắn, mỗi câu một ý. Ví dụ: “Ép nhiều quá thì đau.”
-- Nêu khả năng, không kết luận: “Có thể do…”, “Giống nhất với…”. Không viết “bạn bị…”.
-- Mỗi ý y khoa kết thúc bằng số nguồn. Không dùng biểu tượng cảm xúc, không viết hoa cả cụm.
-- Không ghi “Bản nháp” hay “đã duyệt”. Chân trang ghi: “Thông tin được tổng hợp từ các nghiên cứu, mang tính chất tham khảo. Người viết là runner tự học.”
+Tất cả lấy từ bảng màu Tailwind:
 
-## Màu và hai giao diện
+- `olive` và `mist`: nền, viền, chữ phụ
+- `teal`: màu chính
+- `amber`: nút và điểm nhấn
+- `red`: cảnh báo và vùng bị ép
 
-- Giao diện **Sáng** là mặc định. Giao diện **Đêm** do người đọc tự bật. Mọi token màu có đủ hai giá trị.
-- Trang dùng nền `bg`, thẻ dùng `panel` với viền `line`, phần chìm trong thẻ dùng `panel2`.
-- Chữ chính `text`, chữ phụ `muted`, link `accent`. Tất cả đạt 4,5:1 trên cả ba nền.
-- `danger` chỉ dùng cho chữ và biểu tượng. Không tô nền đỏ hay hồng cho nội dung.
-- `press` nghĩa là “vùng bị ép”, dùng giống nhau trên thanh trượt, mô hình và biểu đồ.
-- Nhóm `scene-*` chỉ dành cho cảnh núi rừng ở trang chủ.
+Riêng cảnh núi rừng ở trang chủ có màu vẽ riêng, tên bắt đầu bằng `scene-`.
 
-## Chữ
+## Chi tiết khi dựng trang
 
-- Be Vietnam Pro cho toàn bộ trang. Baloo 2 chỉ cho tiêu đề ở giao diện Đêm. Cả hai tự lưu trên trang, không gọi tới Google.
-- Đoạn chữ rộng tối đa `text-max`. Không dùng cỡ nhỏ hơn 14px cho một câu; `tick` 13px chỉ dành cho vạch đo và số nguồn.
-
-## Bố cục
-
-- Rộng tối đa `page-max`, lề hai bên `space-6`. Từ `phone-max` trở xuống thì xếp một cột, không cuộn ngang ở 375px.
-- Trang chấn thương theo đúng thứ tự: mở đầu, khung 3D cạnh bảng điều khiển, biểu đồ, Triệu chứng cạnh Khi nào cần đi khám, Dễ nhầm với, Vì sao runner bị, Phục hồi, Hiểu lầm phổ biến, Nguồn.
-- Vùng bấm tối thiểu 44px.
-- Khung tiêu điểm: viền `warn` 3px, cách 2px.
-
-## Bóng và chuyển động
-
-- Thẻ không có bóng. `shadow-float` và `shadow-dialog` chỉ cho thứ thật sự nổi trên trang.
-- Chuyển động chỉ để giải thích, như gối gập khi chạy. Tắt khi máy của người đọc yêu cầu giảm chuyển động.
-
-## Hình và biểu tượng
-
-- Hình chân và con dê nằm trong Illustrations. Dùng đúng file, không vẽ lại.
-- Con dê là người dẫn đường: xuất hiện ở trang chủ, nút trợ lý và game. Không đưa vào phần nội dung y khoa.
-- Biểu tượng là nét đơn 2 đến 2,6px, dùng màu của chữ bên cạnh. Trang chưa có logo; tên trang viết bằng chữ thường.
-- Mô hình 3D lấy từ BodyParts3D © DBCLS, CC BY-SA 2.1 JP, đã chỉnh sửa. Trang nào có hình mô hình phải ghi dòng này.
-
-## Đưa vào code
-
-- Tên token giữ theo `apps/web/src/styles.css`. Token màu là biến CSS cùng tên: `var(--panel)`, và trong Tailwind là `bg-panel`.
-- `data-theme="light"` hoặc `data-theme="dark"` trên thẻ `html` chọn giao diện.
-- Đổi màu, cỡ chữ, khoảng cách thì đổi ở `tokens.json` trước, rồi mới đổi trong code.
+- Trang rộng tối đa `page-max`, đoạn chữ rộng tối đa `text-max`. Từ `phone-max` trở xuống xếp một cột, không cuộn ngang ở 375px.
+- Thứ tự trang chấn thương: mở đầu, khung 3D cạnh bảng điều khiển, biểu đồ, Triệu chứng cạnh Khi nào cần đi khám, Dễ nhầm với, Vì sao runner bị, Phục hồi, Hiểu lầm phổ biến, Nguồn.
+- Be Vietnam Pro cho toàn trang; Baloo 2 chỉ cho tiêu đề ở giao diện đêm. Câu đầy đủ không nhỏ hơn 14px.
+- Thẻ không có bóng. Bóng chỉ dành cho thứ nổi trên trang.
+- Chuyển động chỉ để giải thích, và tắt khi máy yêu cầu giảm chuyển động.
+- Trang nào có hình mô hình 3D phải ghi: BodyParts3D © DBCLS, CC BY-SA 2.1 JP, đã chỉnh sửa.
 
 ## Thành phần
 

@@ -76,13 +76,13 @@
 .at-btn--stage,
 .at-btn--stage:hover {
   border: 1px solid rgba(255, 255, 255, 0.22);
-  background: var(--stage-chip);
+  background: var(--stage-bg);
   color: var(--stage-text);
 }
 .at-btn--stage[aria-pressed="true"] {
   border-color: #ffffff;
   background: #ffffff;
-  color: #17302f;
+  color: var(--on-action);
 }
 .at-btn--wide {
   width: 100%;
@@ -173,7 +173,7 @@
   font-size: 15px;
   line-height: 1.4;
   font-weight: 700;
-  color: var(--region);
+  color: var(--warn);
 }
 .at-regions a {
   display: block;
@@ -211,12 +211,9 @@
   width: 22px;
   height: 22px;
   margin-top: 40px;
-  border: 4px solid #17302f;
+  border: 4px solid var(--on-action);
   border-radius: 50%;
   background: var(--action);
-}
-[data-theme="dark"] .at-spot__dot {
-  border-color: #071a1d;
 }
 .at-spot__line {
   position: absolute;
@@ -315,7 +312,7 @@
   top: 14px;
   padding: 8px 12px;
   border-radius: var(--radius-sm);
-  background: var(--stage-chip);
+  background: var(--stage-bg);
   font-size: 14px;
   line-height: 20px;
   font-weight: 600;

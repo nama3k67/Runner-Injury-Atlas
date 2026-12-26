@@ -16,6 +16,9 @@ The exact look of the site: read this before writing or changing any UI. The pic
 
 - Token names follow `apps/web/src/styles.css`. A colour token is the CSS variable of the same
   name there, and a Tailwind colour through `apps/web/src/app.css`.
+- Every colour except the `scene-` ones is a Tailwind v4 colour; its name is in the token's usage
+  note. In markup write the token (`bg-panel`), not the colour (`bg-white`): the token is what
+  switches between the light and the night look.
 - `components.css` is a reference. The app writes its own markup (ADR 0018); it copies the
   measurements, not the `at-` class names.
 - Fonts come from `@fontsource`, as today. `@fontsource/baloo-2` is new, for night headings.
