@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 
 // The first page on the pf-compression model (ADR 0017, #121, #124).
 test('the patellofemoral page loads its own model and compares in words', async ({ page }) => {
+  test.slow(); // More scene actions than the 30 s budget fits on CI (docs/lessons.md, L2).
   await page.goto('/pfps');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Đau khớp chè đùi');
   await expect(page.getByTestId('sim-stage')).toHaveAttribute('data-state', 'ready', {
