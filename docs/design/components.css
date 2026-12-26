@@ -54,42 +54,92 @@
 .at-btn:hover {
   background: var(--panel2);
 }
-.at-btn--action,
-.at-btn--action:hover {
+.at-btn--primary {
   border-color: var(--action);
   background: var(--action);
   color: var(--on-action);
 }
-.at-btn--small {
+.at-btn--primary:hover {
+  border-color: var(--action-hover);
+  background: var(--action-hover);
+}
+.at-btn--lg {
+  min-height: 48px;
+}
+.at-btn--full {
+  width: 100%;
+}
+.at-btn:disabled,
+.at-btn:disabled:hover {
+  border-color: var(--line);
+  background: var(--panel2);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+.at-btn[aria-busy="true"] {
+  cursor: progress;
+}
+.at-btn[aria-busy="true"]::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  border: 2.5px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: at-spin 0.8s linear infinite;
+}
+@keyframes at-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .at-btn[aria-busy="true"]::before {
+    animation: none;
+  }
+}
+.at-toggle {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.at-toggle button {
   min-height: 36px;
   padding: 0 var(--space-3);
-  border-color: var(--line);
+  border: 1.5px solid var(--line);
   border-radius: var(--radius-sm);
-  font-size: 14px;
-  font-weight: 600;
+  background: var(--panel);
+  color: var(--text);
+  font: 600 14px / 1.2 var(--font-sans);
+  cursor: pointer;
 }
-.at-btn--small[aria-pressed="true"] {
+.at-toggle button:hover {
+  background: var(--panel2);
+}
+.at-toggle button[aria-pressed="true"] {
   border-color: var(--solid);
   background: var(--solid);
   color: var(--on-solid);
 }
-.at-btn--stage,
-.at-btn--stage:hover {
+.at-toggle--stage button {
   border: 1px solid rgba(255, 255, 255, 0.22);
   background: var(--stage-bg);
   color: var(--stage-text);
 }
-.at-btn--stage[aria-pressed="true"] {
+.at-toggle--stage button:hover {
+  border-color: var(--stage-text);
+  background: var(--stage-bg);
+}
+.at-toggle--stage button[aria-pressed="true"] {
   border-color: #ffffff;
   background: #ffffff;
   color: var(--on-action);
 }
-.at-btn--wide {
-  width: 100%;
-  min-height: 48px;
-}
 @media (max-width: 900px) {
-  .at-btn--small {
+  .at-toggle button {
     min-height: 44px;
   }
 }
@@ -295,16 +345,10 @@
   display: block;
 }
 .at-stage__views {
-  margin: 0;
-  padding: 0;
-  border: 0;
   position: absolute;
   left: 14px;
   top: 14px;
   right: 150px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
 }
 .at-stage__read {
   position: absolute;
@@ -745,4 +789,34 @@
 .at-input::placeholder {
   color: var(--muted);
   opacity: 1;
+}
+.at-input[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+.at-input:disabled {
+  border-color: var(--line);
+  background: var(--panel2);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+.at-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.at-field label {
+  font-weight: 600;
+}
+.at-field .at-input {
+  flex: none;
+  width: 100%;
+}
+.at-field small {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.at-field .at-field__error {
+  color: var(--danger);
+  font-weight: 600;
 }

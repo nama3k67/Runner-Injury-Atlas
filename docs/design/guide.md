@@ -5,7 +5,7 @@ Trang viết cho runner, không phải cho bác sĩ. Dễ hiểu là ưu tiên s
 ## Năm điều cần nhớ
 
 1. **Mỗi khu vực một nút vàng.** Các nút khác để nền trắng.
-2. **Đỏ là cảnh báo.** Chỉ dùng cho chữ và biểu tượng, không tô nền.
+2. **Đỏ là cảnh báo.** Chỉ dùng cho chữ, viền và biểu tượng, không tô nền.
 3. **Nói bằng lời thường.** Tiêu đề là chỗ đau: “Đau mặt ngoài gối”. Tên y khoa viết nhỏ phía trên.
 4. **Nêu khả năng, không kết luận.** Viết “Có thể do…”, không viết “bạn bị…”.
 5. **Giao diện sáng là mặc định.** Giao diện đêm do người đọc tự bật.
@@ -34,17 +34,31 @@ Riêng cảnh núi rừng ở trang chủ có màu vẽ riêng, tên bắt đầ
 
 ### Button
 
-Nút bấm, bốn kiểu. **Chính** (`at-btn--action`) cho việc quan trọng nhất của một khu vực, mỗi khu vực một nút. **Thường** cho mọi việc khác. **Nhỏ** (`at-btn--small`) để chọn một trong vài lựa chọn, trạng thái chọn nằm ở `aria-pressed`. **Trên khung 3D** (`at-btn--stage`) giữ nguyên màu ở cả hai giao diện.
+Nút bấm.
 
-- Chữ trên nút là một động từ hoặc tên lựa chọn, không viết hoa cả cụm.
-- Vùng bấm tối thiểu 44px; nút nhỏ 36px chỉ dùng trên máy tính, điện thoại tự lên 44px.
-- Không đặt hai nút chính cạnh nhau.
+- `variant`: `primary` cho việc quan trọng nhất, mỗi khu vực một nút. `secondary` (mặc định) cho mọi việc khác.
+- `size`: `md` cao 44px (mặc định). `lg` cao 48px, khi đứng cạnh ô nhập hoặc chiếm cả chiều ngang.
+- `fullWidth`: nút dài hết chiều ngang của khung chứa.
+- `disabled`: không bấm được. Nên có chữ gần đó nói lý do.
+- `loading`: hiện vòng xoay, đổi chữ thành “Đang gửi”, và bỏ qua lần bấm tiếp theo.
+
+Chữ trên nút là một động từ, không viết hoa cả cụm.
+
+### ToggleGroup
+
+Vài nút nhỏ để chọn một trong số đó, như kiểu chạy hoặc góc nhìn. Nút đang chọn có `aria-pressed="true"`.
+
+- `variant`: `default` trên thẻ. `stage` trên khung 3D, giữ nguyên màu ở cả hai giao diện.
+- Cao 36px trên máy tính, tự lên 44px trên điện thoại.
+- Dùng khi có từ 2 đến 5 lựa chọn ngắn.
 
 ### Input
 
-Ô nhập một dòng. Cao 48px, viền `line-strong`.
+Ô nhập một dòng, cao 48px. Ô nhiều dòng (Textarea) dùng chung kiểu này.
 
-- Luôn có tên cho trình đọc màn hình, kể cả khi chỉ có chữ gợi ý.
+- `label`: luôn có. Khung chat có thể giấu nhãn, nhưng vẫn phải có tên cho trình đọc màn hình.
+- `error`: một câu nói rõ cần sửa gì, nằm ngay dưới ô. Viền chuyển sang `danger`.
+- `disabled`: không nhập được.
 - Chữ 16px để điện thoại không tự phóng to khi bấm vào.
 
 ### Slider
@@ -128,7 +142,7 @@ Khung mô hình 3D. Yêu cầu INJ-5, INJ-6.
 - Nhãn chuyển sang `stage-hot` khi gối nằm trong vùng ép, và luôn có chữ đi kèm màu.
 - 3D lỗi: giữ nguyên khung, thay bằng ảnh tĩnh (`Stage/stage-*.webp`), ẩn các nút chỉ dùng cho 3D.
 - Hình ở đây là ảnh tĩnh; mô hình thật chạy bằng three.js.
-- Ghép từ: Button.
+- Ghép từ: ToggleGroup.
 
 ### ControlPanel
 
@@ -137,7 +151,7 @@ Bảng điều khiển bên cạnh khung 3D: thuyết minh, góc gối, kiểu c
 - Rộng 380px, cao bằng khung 3D; trên điện thoại nằm dưới khung.
 - Vùng ép vẽ thẳng lên thanh trượt bằng `press`, và có nhãn chữ bên dưới.
 - Đoạn giải thích (`at-inset`) đổi theo góc và kiểu chạy, lấy từ dữ liệu mô phỏng, luôn kèm số nguồn.
-- Ghép từ: Card, Button, Slider.
+- Ghép từ: Card, Button, Slider, ToggleGroup.
 
 ### GaitChart
 
