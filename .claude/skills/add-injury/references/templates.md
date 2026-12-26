@@ -4,7 +4,10 @@ These are shapes, not content. Every item still needs its own source.
 
 ## Red flags (`sections.json`, `symptoms.redFlags` and `symptoms.seeExpert`)
 
-Each item names a sign the reader can notice and what to do, most urgent first:
+The page shows two lists: "Nên đi khám nếu" (`seeExpert`) first, then "Đi khám ngay nếu"
+(`redFlags`). Each keeps its own heading, so the urgent one is never lost in the other.
+
+Each item names a sign the reader can notice and what to do. Sort them into the lists like this:
 
 - signs that need care the same day (cannot bear weight, the joint locks, rapid swelling
   after an injury, a hot red joint with fever);

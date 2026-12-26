@@ -1,0 +1,29 @@
+# The short page
+
+For an injury without a simulation (INJ-7 in `docs/product.md`). It answers four questions, in this
+order, and nothing else:
+
+1. **Đau ở đâu, lúc nào.** Where the part is, then two to four signs, each tied to a moment.
+2. **Dễ nhầm với.** Two or three conditions. Each has one sentence saying what it is, how it feels
+   different, and a "Đọc thêm" link. One that is urgent says so here as well.
+3. **Khi nào cần đi khám.** "Nên đi khám nếu", then "Đi khám ngay nếu". Never shorten these lists
+   by dropping a condition the source states.
+4. **Nên làm gì, tránh gì.** At most three things to do and three to avoid, then one honest sentence
+   on how long it takes and that some people still have pain, when the source says so.
+
+Then the sources. If a part grows past this, cut the weakest item instead of adding a heading.
+
+## Check table for the PR
+
+The maintainer checks sentences, not whole papers. Put one row per claim in the PR description, the
+"see a doctor" rows first:
+
+| Câu trong bài | Nguồn | Mục trong nguồn | Link |
+| ------------- | ----- | --------------- | ---- |
+
+The link opens the exact place when the site allows it (`#:~:text=`); for a PDF give the page. Below
+the table, list what the sources disagree on or do not say, and what the page chose.
+
+## Example
+
+`example-achilles.md` is the page the maintainer approved for its voice and shape.
