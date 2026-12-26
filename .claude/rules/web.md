@@ -8,6 +8,9 @@ paths:
 
 # Web styling (ADR 0018)
 
+- **Values come from `docs/design/tokens.json`**, usage from `docs/design/guide.md`. Do not pick a
+  colour, size or radius that is not there, and never read one off a picture.
+
 - **Utilities for new and edited markup.** Tailwind v4 sits next to `apps/web/src/styles.css`.
   Leave untouched markup as it is. When a component moves to utilities, delete its rules from
   `styles.css` in the same PR.

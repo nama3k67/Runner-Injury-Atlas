@@ -103,8 +103,9 @@ at least 4.5:1 in both looks, and everything usable by keyboard.
 
 ## Look
 
-Approved in a trial on 2026-12-26. The pictures show layout and tone, not final code. The other
-nine injuries follow the ITBS page.
+Approved in a trial on 2026-12-26. The pictures show how the parts sit together. **Colours, sizes,
+components and drawings are in `docs/design/`**; take values from there, never from a picture. The
+other nine injuries follow the ITBS page.
 
 | Screen           | Picture                                              |
 | ---------------- | ---------------------------------------------------- |
@@ -115,7 +116,8 @@ nine injuries follow the ITBS page.
 
 ## Order of work for v0.5 content
 
-1. The injury page template for ITBS and patellofemoral pain, without the review badge
+1. The design tokens in `styles.css`, with a test that compares them to `docs/design/tokens.json`.
+   Then the injury page template for ITBS and patellofemoral pain, without the review badge
    (INJ-1 to INJ-6, INJ-8).
 2. The home page and both looks (HOME-1 to HOME-5).
 3. The assistant (AST-1 to AST-5).
