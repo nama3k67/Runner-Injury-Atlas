@@ -1,7 +1,7 @@
 /**
  * pnpm validate:content
- * Exit code 1 on any error. Prints each injury's content hash, which is what a
- * reviewer signs off on (see docs/process.md, "Medical review gate").
+ * Exit code 1 on any error. Prints each injury's content hash, which identifies one
+ * exact version of its text.
  */
 import { join, resolve } from 'node:path';
 import { loadContent, readNarration } from './load';
