@@ -6,75 +6,85 @@
 @import "@fontsource/jetbrains-mono/400.css";
 @import "@fontsource/jetbrains-mono/600.css";
 
-/* Colour tokens (#178). Dark is the default. The light theme ("Ink") overrides them on <html>,
-   and its header and 3D stage take the navy set (after the .stage rule), so the scene's colours and labels stay
-   on a dark backdrop. The inline script in __root.tsx sets data-theme before first paint.
-   theme-tokens.test.ts checks text contrast for all three sets. */
+/* Design tokens (#194). The values come from docs/design/tokens.json and design-tokens.test.ts
+   keeps the two equal: change them there first. Dark is the default; the light look overrides it
+   on <html>. The 3D stage is dark in both looks, so it always takes the dark set. The inline script
+   in __root.tsx sets data-theme before first paint. */
 :root,
 .stage {
-  --bg: #0a0f1a;
-  --bg2: #0f1726;
-  --panel: #131d30;
-  --panel2: #18243a;
-  --line: #24334d;
-  --line-strong: #3a5070;
-  --track: #1b2a44;
-  --text: #e6ecf5;
-  --text2: #cfd9e8;
-  --muted: #93a3bd;
-  --dim: #7c8ca6;
-  --accent: #7cc4f5;
-  --on-accent: #06121f;
-  --warn: #f5a524;
-  --warn-soft: #3a2a05;
-  --warn-edge: #7a5a12;
-  --press: #ef4444;
-  --danger: #f87171;
-  --bad: #f3a2a2;
-  --bad-soft: #3a1f22;
-  --bad-edge: #3a2a2a;
-  --fat: #f2cf63;
-  --ok: #34d399;
-  --ok-soft: #0f2a22;
-  --ok-edge: #1f5a47;
-  --good-soft: #11352b;
-  --shadow: rgba(0, 0, 0, 0.4);
-  --card-shadow: none;
-  --stage-bg: radial-gradient(120% 90% at 50% 20%, #14223a 0%, #0b1220 60%, #080d17 100%);
+  --bg: #161b1d;
+  --panel: #022f2e;
+  --panel2: #0b4f4a;
+  --text: #fffbeb;
+  --muted: #d0d6d8;
+  --line: #005f5a;
+  --line-strong: #00bba7;
+  --accent: #fee685;
+  --action: #ffb900;
+  --action-hover: #fe9a00;
+  --on-action: #022f2e;
+  --solid: #fef3c6;
+  --on-solid: #022f2e;
+  --control: #ffb900;
+  --warn: #ffb900;
+  --danger: #ffa2a2;
+  --ok: #5ee9b5;
+  --press: #fb2c36;
+  --press-soft: #82181a;
+  --chart-line: #74d4ff;
+  --stage-bg: #022f2e;
+  --stage-text: #f1f3f3;
+  --stage-hot: #c10007;
+  --shadow-float: 0 4px 16px rgba(0, 0, 0, 0.45);
+  --shadow-dialog: 0 8px 34px rgba(0, 0, 0, 0.6);
   color-scheme: dark;
 }
 :root[data-theme="light"] {
-  --bg: #f6f9fc;
-  --bg2: #edf2f8;
+  --bg: #e8e8e3;
   --panel: #ffffff;
-  --panel2: #f2f6fb;
-  --line: #dbe4ef;
-  --line-strong: #a9b9cf;
-  --track: #e3eaf3;
-  --text: #0a2540;
-  --text2: #1f3a5c;
-  --muted: #425466;
-  --dim: #5b6f86;
-  --accent: #0a63cf;
-  --on-accent: #ffffff;
-  --warn: #9c4f00;
-  --warn-soft: #fff3e0;
-  --warn-edge: #e0b366;
-  --press: #c4161c;
-  --danger: #b4141a;
-  --bad: #a1121a;
-  --bad-soft: #fdecec;
-  --bad-edge: #e6b8b8;
-  --fat: #e9b949;
-  --ok: #00775a;
-  --ok-soft: #e3f6ef;
-  --ok-edge: #86c9ad;
-  --good-soft: #e3f6ef;
-  --shadow: rgba(10, 37, 64, 0.15);
-  --card-shadow: 0 1px 2px rgba(10, 37, 64, 0.06), 0 6px 20px rgba(10, 37, 64, 0.07);
+  --panel2: #f4f4f0;
+  --text: #022f2e;
+  --muted: #4b585b;
+  --line: #d0d6d8;
+  --line-strong: #67787c;
+  --accent: #005f5a;
+  --action: #ffb900;
+  --action-hover: #fe9a00;
+  --on-action: #022f2e;
+  --solid: #0b4f4a;
+  --on-solid: #ffffff;
+  --control: #00786f;
+  --warn: #973c00;
+  --danger: #c10007;
+  --ok: #006045;
+  --press: #fb2c36;
+  --press-soft: #ffc9c9;
+  --chart-line: #0069a8;
+  --stage-bg: #022f2e;
+  --stage-text: #f1f3f3;
+  --stage-hot: #c10007;
+  --shadow-float: 0 4px 16px rgba(23, 48, 47, 0.18);
+  --shadow-dialog: 0 8px 34px rgba(10, 30, 30, 0.32);
   color-scheme: light;
 }
 :root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-11: 44px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+  --page-max: 1276px;
+  --text-max: 800px;
+  --side-width: 380px;
+  --stage-height: 600px;
+  --phone-max: 900px;
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 * {
@@ -103,8 +113,6 @@ a {
   border-bottom: 1px solid var(--line);
   background: color-mix(in srgb, var(--bg) 88%, transparent);
   backdrop-filter: blur(10px);
-  /* Navy in the light theme: its own tokens, so inherited text follows them. */
-  color: var(--text);
 }
 .top .wrap {
   display: flex;
@@ -155,7 +163,6 @@ h2 {
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 14px;
-  box-shadow: var(--card-shadow);
   padding: 16px;
 }
 .card h2,
@@ -189,46 +196,7 @@ h2 {
   border-radius: 14px;
   overflow: hidden;
   background: var(--stage-bg);
-  /* Its own (dark) tokens, so inherited text is dark-theme text too. */
-  color: var(--text);
-}
-/* Navy: the light theme's header and stage. Same foregrounds as dark, on Ink navy surfaces. */
-:root[data-theme="light"] .top,
-:root[data-theme="light"] .stage {
-  --bg: #0a2540;
-  --bg2: #0d2a48;
-  --panel: #12345a;
-  --panel2: #163a5f;
-  --line: #1e4166;
-  --line-strong: #2f5780;
-  --track: #173b61;
-  --text: #e6ecf5;
-  --text2: #cfd9e8;
-  --muted: #a9bcd3;
-  --dim: #a3b5cc;
-  --accent: #7cc4f5;
-  --on-accent: #06121f;
-  --warn: #f5a524;
-  --warn-soft: #3a2a05;
-  --warn-edge: #7a5a12;
-  --press: #ef4444;
-  --danger: #fca5a5;
-  --bad: #f3a2a2;
-  --bad-soft: #3a1f22;
-  --bad-edge: #3a2a2a;
-  --fat: #f2cf63;
-  --ok: #34d399;
-  --ok-soft: #0f2a22;
-  --ok-edge: #1f5a47;
-  --good-soft: #11352b;
-  --shadow: rgba(0, 0, 0, 0.4);
-  --card-shadow: none;
-  --stage-bg: radial-gradient(120% 90% at 50% 20%, #1d4570 0%, #0f2c4c 55%, #0a2540 100%);
-  color-scheme: dark;
-}
-/* Nearly opaque: at 88% the light page behind greys the navy out. */
-:root[data-theme="light"] .top {
-  background: color-mix(in srgb, var(--bg) 96%, transparent);
+  color: var(--stage-text);
 }
 .stage-msg {
   position: absolute;
@@ -278,7 +246,7 @@ h2 {
   border: 1px solid var(--line);
   border-radius: 10px;
   background: var(--panel);
-  box-shadow: 0 8px 24px var(--shadow);
+  box-shadow: var(--shadow-float);
 }
 .popover-panel[hidden] {
   display: none;
@@ -290,9 +258,9 @@ h2 {
 }
 
 .hud .btn[aria-pressed="true"] {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: var(--on-accent);
+  border-color: var(--solid);
+  background: var(--solid);
+  color: var(--on-solid);
   font-weight: 600;
 }
 .readout {
@@ -314,11 +282,11 @@ h2 {
   padding: 3px 8px;
   border-radius: 6px;
   font-size: 11px;
-  background: var(--track);
-  color: var(--muted);
+  background: var(--stage-bg);
+  color: var(--stage-text);
 }
 .readout-zone.hot {
-  background: var(--press);
+  background: var(--stage-hot);
   color: #fff;
 }
 .stage-hint {
@@ -327,7 +295,7 @@ h2 {
   bottom: 12px;
   margin: 0;
   font-size: 12px;
-  color: var(--dim);
+  color: var(--muted);
   pointer-events: none;
 }
 .labels {
@@ -337,10 +305,10 @@ h2 {
 }
 .lbl {
   padding: 2px 7px;
-  border: 1px solid rgba(124, 196, 245, 0.35);
+  border: 1px solid var(--line);
   border-radius: 6px;
-  background: rgba(9, 15, 27, 0.72);
-  color: #dbe7f7;
+  background: color-mix(in srgb, var(--stage-bg) 80%, transparent);
+  color: var(--stage-text);
   font-size: 11px;
   white-space: nowrap;
   pointer-events: none;
@@ -354,7 +322,7 @@ h2 {
 /* The structure being narrated or selected: the highlight's blue, brighter text. */
 .lbl.lbl-focus {
   border-color: #4db8ff;
-  background: rgba(14, 52, 88, 0.92);
+  background: var(--stage-bg);
   color: #fff;
   font-size: 13px;
   font-weight: 600;
@@ -373,7 +341,7 @@ h2 {
   padding: 5px 9px;
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: #0b1424;
+  background: var(--stage-bg);
   font-size: 12px;
   white-space: nowrap;
   pointer-events: none;
@@ -388,7 +356,6 @@ h2 {
   border: 1px solid var(--line);
   border-radius: 14px;
   background: var(--panel);
-  box-shadow: var(--card-shadow);
   overflow: hidden;
 }
 .tabs {
@@ -465,9 +432,9 @@ h2 {
   --zone-to: 0%;
   --zone-track: linear-gradient(
     to right,
-    var(--track) var(--zone-from),
-    rgba(239, 68, 68, 0.75) var(--zone-from) var(--zone-to),
-    var(--track) var(--zone-to)
+    var(--line) var(--zone-from),
+    var(--press) var(--zone-from) var(--zone-to),
+    var(--line) var(--zone-to)
   );
   width: 100%;
   height: 22px;
@@ -493,7 +460,7 @@ h2 {
   margin-top: -4px;
   border: 2px solid var(--bg);
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--control);
   appearance: none;
 }
 .ctl input[type="range"]::-moz-range-thumb {
@@ -501,7 +468,7 @@ h2 {
   height: 12px;
   border: 2px solid var(--bg);
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--control);
 }
 .ctl input[type="range"]:focus-visible {
   outline: 2px solid var(--accent);
@@ -518,7 +485,7 @@ h2 {
   border: 1px solid var(--line);
   border-left: 3px solid var(--warn);
   border-radius: 10px;
-  background: var(--bg2);
+  background: var(--panel2);
 }
 .insight {
   display: flex;
@@ -536,7 +503,7 @@ h2 {
 .ctl-sub {
   margin: 4px 0 0;
   font-size: 12px;
-  color: var(--dim);
+  color: var(--muted);
 }
 .layers {
   display: grid;
@@ -557,9 +524,9 @@ h2 {
   text-align: left;
 }
 .layers .btn[aria-pressed="true"] {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: var(--on-accent);
+  border-color: var(--solid);
+  background: var(--solid);
+  color: var(--on-solid);
   font-weight: 600;
 }
 .modes {
@@ -589,22 +556,22 @@ h2 {
   height: 8px;
   border: 0;
   border-radius: 4px;
-  background: var(--track);
+  background: var(--line);
   appearance: none;
 }
 .meter meter::-webkit-meter-bar {
   height: 8px;
   border: 0;
   border-radius: 4px;
-  background: var(--track);
+  background: var(--line);
 }
 .meter meter::-webkit-meter-optimum-value {
   border-radius: 4px;
-  background: linear-gradient(90deg, var(--fat), var(--press));
+  background: linear-gradient(90deg, var(--action), var(--press));
 }
 .meter meter::-moz-meter-bar {
   border-radius: 4px;
-  background: linear-gradient(90deg, var(--fat), var(--press));
+  background: linear-gradient(90deg, var(--action), var(--press));
 }
 .meter strong {
   font-family: var(--mono);
@@ -622,7 +589,7 @@ h2 {
 .entry p {
   margin: 0 0 10px;
   font-size: 14px;
-  color: var(--text2);
+  color: var(--text);
 }
 .entry-cat {
   display: inline-block;
@@ -643,7 +610,7 @@ h2 {
   padding: 10px 12px;
   border-left: 3px solid var(--warn);
   border-radius: 8px;
-  background: var(--bg2);
+  background: var(--panel2);
   font-size: 14px;
 }
 .entry-role strong {
@@ -678,7 +645,7 @@ h2 {
 .empty {
   margin: 0;
   font-size: 14px;
-  color: var(--dim);
+  color: var(--muted);
 }
 /* Gait chart (v0.3 layout). Text and dots are HTML over a stretched SVG. */
 .gait {
@@ -686,7 +653,6 @@ h2 {
   padding: 14px 16px;
   border: 1px solid var(--line);
   border-radius: 14px;
-  box-shadow: var(--card-shadow);
   background: var(--panel);
 }
 .gait-head {
@@ -759,7 +725,7 @@ h2 {
 }
 .gait-zone-key i {
   border-radius: 2px;
-  background: rgba(239, 68, 68, 0.45);
+  background: color-mix(in srgb, var(--press) 45%, transparent);
 }
 .gait-plot {
   position: relative;
@@ -783,7 +749,7 @@ h2 {
 .gait-tick {
   left: 0;
   transform: translateY(-50%);
-  color: var(--dim);
+  color: var(--muted);
 }
 /* Phase names sit in the top strip, above the 120° tick, so they never cover it. */
 .gait-phase {
@@ -794,7 +760,7 @@ h2 {
 .gait-phase.dim {
   padding: 0;
   transform: translateX(-50%);
-  color: var(--dim);
+  color: var(--muted);
 }
 .gait-axis {
   position: relative;
@@ -831,7 +797,7 @@ h2 {
 .gait-msg {
   margin: 4px 0 0;
   font-size: 14px;
-  color: var(--text2);
+  color: var(--text);
 }
 /* Guided tour (v0.3 layout). */
 .cta {
@@ -839,15 +805,13 @@ h2 {
   margin: 0;
   padding: 10px 14px;
   border: 0;
-  /* The same in both themes: dark text on a bright gradient reads on any background. */
-  background: linear-gradient(135deg, #f5a524, #ff7a45);
-  color: #1a0f00;
+  background: var(--action);
+  color: var(--on-action);
   font-size: 14px;
   font-weight: 700;
 }
 .cta:hover {
-  background: linear-gradient(135deg, #f5a524, #ff7a45);
-  filter: brightness(1.08);
+  background: var(--action-hover);
 }
 .cta:focus-visible {
   outline: 2px solid var(--text);
@@ -874,7 +838,7 @@ h2 {
   padding: 10px 14px;
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: rgba(6, 10, 18, 0.86);
+  background: color-mix(in srgb, var(--stage-bg) 90%, transparent);
   font-size: 16px;
   line-height: 1.5;
   text-align: center;
@@ -884,8 +848,8 @@ h2 {
   margin: 0;
   padding: 4px 10px;
   border-radius: 8px;
-  background: rgba(60, 40, 0, 0.75);
-  color: #fbd38d;
+  background: color-mix(in srgb, var(--stage-bg) 90%, transparent);
+  color: var(--warn);
   font-size: 12px;
 }
 .tour-bar {
@@ -895,7 +859,7 @@ h2 {
   padding: 6px 8px;
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: rgba(9, 15, 27, 0.9);
+  background: color-mix(in srgb, var(--stage-bg) 90%, transparent);
 }
 .tour-bar .btn {
   min-width: 36px;
@@ -920,7 +884,7 @@ h2 {
   padding: 9.5px 3px;
   border: 0;
   border-radius: 3px;
-  background: #2a3b58;
+  background: var(--line);
   background-clip: content-box;
   cursor: pointer;
 }
@@ -929,7 +893,7 @@ h2 {
   outline-offset: -2px;
 }
 .tour-dots .done {
-  background-color: #4f7aa8;
+  background-color: var(--ok);
 }
 .tour-dots .cur {
   background-color: var(--warn);
@@ -1001,8 +965,8 @@ h2 {
 }
 .feedback button {
   justify-self: start;
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--action);
+  color: var(--on-action);
   border: 0;
   border-radius: 10px;
   padding: 10px 16px;
@@ -1011,7 +975,7 @@ h2 {
   cursor: pointer;
 }
 .sources li:target {
-  background: var(--track);
+  background: var(--panel2);
 }
 .foot {
   color: var(--muted);
@@ -1032,12 +996,8 @@ h2 {
   gap: 14px;
   margin-bottom: 14px;
 }
-.vs .card.old {
-  border-color: var(--bad-edge);
-  opacity: 0.92;
-}
 .vs .card.old h3 {
-  color: var(--bad);
+  color: var(--muted);
 }
 .vs .card.new h3 {
   color: var(--ok);
@@ -1051,11 +1011,11 @@ h2 {
   font-weight: 600;
 }
 .tag.old {
-  background: var(--bad-soft);
-  color: var(--bad);
+  background: var(--panel2);
+  color: var(--muted);
 }
 .tag.new {
-  background: var(--good-soft);
+  background: var(--panel2);
   color: var(--ok);
 }
 .flag {
@@ -1156,9 +1116,9 @@ html {
   white-space: nowrap;
 }
 .theme-choices .btn[aria-pressed="true"] {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: var(--on-accent);
+  border-color: var(--solid);
+  background: var(--solid);
+  color: var(--on-solid);
   font-weight: 600;
 }
 .toc::-webkit-scrollbar {
@@ -1224,7 +1184,7 @@ html {
 .sim-note {
   margin: 8px 0 0;
   font-size: 12px;
-  color: var(--dim);
+  color: var(--muted);
 }
 /* Overrides for the simulation pane (#93), after the rules they refine. */
 .voice .ctl {

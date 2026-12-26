@@ -30,14 +30,14 @@ export function ReviewBadge({
 
   if (badge?.reviewed) {
     return (
-      <p className={`${base} border-ok-edge bg-ok-soft`} data-testid="review-badge">
+      <p className={`${base} border-ok bg-panel`} data-testid="review-badge">
         Đã được duyệt chuyên môn bởi {badge.reviewerName}, {badge.reviewerTitle}
         {badge.decidedAt ? ` (${badge.decidedAt.slice(0, 10)})` : ''}
       </p>
     );
   }
   return (
-    <p className={`${base} border-warn-edge bg-warn-soft`} data-testid="review-badge">
+    <p className={`${base} border-warn bg-panel`} data-testid="review-badge">
       Bản nháp: nội dung chưa được chuyên gia y khoa duyệt. Không dùng thay cho việc đi khám.
     </p>
   );

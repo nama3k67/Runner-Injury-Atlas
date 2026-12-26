@@ -3,8 +3,8 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
-// WCAG 2.1 AA for every text token on every surface it is used on, in both themes and in the
-// light theme's navy header and stage (#178).
+// WCAG 2.1 AA for every text token on every surface it is used on, in both looks (#178, #194).
+// The 3D stage takes the dark set in both.
 const here = dirname(fileURLToPath(import.meta.url));
 
 /** The custom properties declared in the first block that opens with `selector {`. */
@@ -30,19 +30,18 @@ const contrast = (a: string, b: string) => {
   return ((hi ?? 0) + 0.05) / ((lo ?? 0) + 0.05);
 };
 
-// Text token -> the surfaces it sits on.
-const SURFACES = ['bg', 'bg2', 'panel', 'panel2'];
+// Text token -> the surfaces it sits on, from the usage notes in docs/design/tokens.json.
+const SURFACES = ['bg', 'panel', 'panel2'];
 const PAIRS: [string, string[]][] = [
   ['text', SURFACES],
-  ['text2', ['panel', 'panel2']],
   ['muted', SURFACES],
-  ['dim', SURFACES],
   ['accent', SURFACES],
-  ['warn', ['bg', 'panel', 'warn-soft']],
-  ['ok', ['bg', 'panel', 'ok-soft', 'good-soft']],
-  ['danger', ['panel']],
-  ['bad', ['bg', 'panel', 'bad-soft']],
-  ['on-accent', ['accent']],
+  ['warn', SURFACES],
+  ['danger', SURFACES],
+  ['ok', SURFACES],
+  ['on-action', ['action', 'action-hover']],
+  ['on-solid', ['solid']],
+  ['stage-text', ['stage-bg', 'stage-hot']],
 ];
 
 describe('theme tokens', async () => {
@@ -50,13 +49,11 @@ describe('theme tokens', async () => {
   const themes = {
     dark: tokens(css, ':root,\n.stage'),
     light: tokens(css, ':root[data-theme="light"]'),
-    navy: tokens(css, ':root[data-theme="light"] .top,\n:root[data-theme="light"] .stage'),
   };
 
   it('declares the same colour tokens in every set', () => {
     const names = Object.keys(themes.dark).sort();
     expect(Object.keys(themes.light).sort()).toEqual(names);
-    expect(Object.keys(themes.navy).sort()).toEqual(names);
   });
 
   for (const [name, t] of Object.entries(themes)) {
