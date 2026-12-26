@@ -92,8 +92,9 @@ export const injurySchema = z
     slug: id,
     title: z.object({ vi: z.string().min(2), en: z.string().min(2) }).strict(),
     regions: z.array(regionSchema).min(1),
-    /** draft: private work. published: publicly visible, requires `review`. */
+    /** published: the maintainer has read the page and checked its safety-critical sources. */
     status: z.enum(['draft', 'published']),
+    /** Always null (ADR 0019). The field goes when the reviews feature is removed. */
     review: reviewStampSchema.nullable(),
     summary: z.string().min(20),
     summarySources: z.array(sourceId).min(1),

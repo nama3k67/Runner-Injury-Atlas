@@ -31,4 +31,4 @@
 - [ ] No test, schema or guard rule was weakened to make this pass
 - [ ] No personal or health data about readers is collected (ADR 0008)
 - [ ] Docs updated if behaviour, commands or decisions changed
-- [ ] Content: status stays "draft" unless a clinician approved this exact content hash
+- [ ] Content: status stays "draft"; the maintainer publishes after checking the safety-critical sources

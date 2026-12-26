@@ -1,24 +1,25 @@
 # Architecture decision records
 
-| #                                                      | Decision                                                          | Status   |
-| ------------------------------------------------------ | ----------------------------------------------------------------- | -------- |
-| [1](0001-record-architecture-decisions.md)             | Record architecture decisions                                     | Accepted |
-| [2](0002-typed-monorepo-and-stack.md)                  | One typed pnpm monorepo: TanStack Start, NestJS, shared packages  | Accepted |
-| [3](0003-real-anatomy-from-bodyparts3d.md)             | Real anatomy from BodyParts3D, with labelled synthetic additions  | Accepted |
-| [4](0004-static-first-web.md)                          | Static-first web: prerender every page                            | Accepted |
-| [5](0005-backend-nestjs-postgres.md)                   | NestJS + Postgres backend, scoped to feedback and review workflow | Accepted |
-| [6](0006-content-as-data-and-medical-review-gate.md)   | Content as data, medical review gate bound to a content hash      | Accepted |
-| [7](0007-agentic-development-lifecycle-and-harness.md) | Agentic development lifecycle with an engineered harness          | Accepted |
-| [8](0008-no-reader-health-data.md)                     | Store no health data or contact details about readers             | Accepted |
-| [9](0009-stacked-prs-with-gh-stack.md)                 | Stacked pull requests with `gh stack`                             | Proposed |
-| [10](0010-github-issues-for-open-work.md)              | GitHub Issues as the record of open work                          | Accepted |
-| [11](0011-kanban-board-over-issues.md)                 | A Kanban board over the issues                                    | Accepted |
-| [12](0012-layered-context-with-docs-sensors.md)        | Layered agent context, checked by sensors                         | Accepted |
-| [13](0013-leaner-gates-for-a-solo-maintainer.md)       | Leaner gates for a solo maintainer                                | Accepted |
-| [14](0014-tour-narration-with-vieneu-tts.md)           | Tour narration pre-generated with VieNeu-TTS, several voices      | Accepted |
-| [15](0015-hosting-cloudflare-pages-render-neon.md)     | Hosting: Cloudflare Pages, Render and Neon in Singapore           | Accepted |
-| [16](0016-agents-label-intended-weakening.md)          | Agents label an intended weakening themselves                     | Accepted |
-| [17](0017-content-model-for-more-than-one-injury.md)   | A content model for more than one injury                          | Accepted |
-| [18](0018-tailwind-alongside-plain-css.md)             | Tailwind CSS v4 alongside the existing stylesheet                 | Accepted |
+| #                                                          | Decision                                                          | Status   |
+| ---------------------------------------------------------- | ----------------------------------------------------------------- | -------- |
+| [1](0001-record-architecture-decisions.md)                 | Record architecture decisions                                     | Accepted |
+| [2](0002-typed-monorepo-and-stack.md)                      | One typed pnpm monorepo: TanStack Start, NestJS, shared packages  | Accepted |
+| [3](0003-real-anatomy-from-bodyparts3d.md)                 | Real anatomy from BodyParts3D, with labelled synthetic additions  | Accepted |
+| [4](0004-static-first-web.md)                              | Static-first web: prerender every page                            | Accepted |
+| [5](0005-backend-nestjs-postgres.md)                       | NestJS + Postgres backend, scoped to feedback and review workflow | Accepted |
+| [6](0006-content-as-data-and-medical-review-gate.md)       | Content as data, medical review gate bound to a content hash      | Accepted |
+| [7](0007-agentic-development-lifecycle-and-harness.md)     | Agentic development lifecycle with an engineered harness          | Accepted |
+| [8](0008-no-reader-health-data.md)                         | Store no health data or contact details about readers             | Accepted |
+| [9](0009-stacked-prs-with-gh-stack.md)                     | Stacked pull requests with `gh stack`                             | Proposed |
+| [10](0010-github-issues-for-open-work.md)                  | GitHub Issues as the record of open work                          | Accepted |
+| [11](0011-kanban-board-over-issues.md)                     | A Kanban board over the issues                                    | Accepted |
+| [12](0012-layered-context-with-docs-sensors.md)            | Layered agent context, checked by sensors                         | Accepted |
+| [13](0013-leaner-gates-for-a-solo-maintainer.md)           | Leaner gates for a solo maintainer                                | Accepted |
+| [14](0014-tour-narration-with-vieneu-tts.md)               | Tour narration pre-generated with VieNeu-TTS, several voices      | Accepted |
+| [15](0015-hosting-cloudflare-pages-render-neon.md)         | Hosting: Cloudflare Pages, Render and Neon in Singapore           | Accepted |
+| [16](0016-agents-label-intended-weakening.md)              | Agents label an intended weakening themselves                     | Accepted |
+| [17](0017-content-model-for-more-than-one-injury.md)       | A content model for more than one injury                          | Accepted |
+| [18](0018-tailwind-alongside-plain-css.md)                 | Tailwind CSS v4 alongside the existing stylesheet                 | Accepted |
+| [19](0019-maintainer-publishes-without-clinical-review.md) | The maintainer publishes; no clinical review gate                 | Accepted |
 
 New ADR: copy the shape of an existing one, next number, status "Proposed" until the maintainer accepts it.

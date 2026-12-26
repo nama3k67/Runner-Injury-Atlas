@@ -24,31 +24,31 @@ Two ideas carry it:
 | 7. Release | `main`                                                    | CI                          | Deployed build                               | CI green on `main`                                  |
 | 8. Operate | Feedback inbox, errors                                    | Human + agent               | New issues                                   | —                                                   |
 
-Content has one extra stage, between 6 and 7: the **medical review gate** below.
+Content has one extra stage, between 6 and 7: **publishing**, below.
 
 ## The harness
 
 What the agent works inside. Each layer exists because the previous one is not enough.
 
-| Layer               | Where                                         | What it does                                                                                       | Enforced?           |
-| ------------------- | --------------------------------------------- | -------------------------------------------------------------------------------------------------- | ------------------- |
-| Context             | `CLAUDE.md`, `docs/adr/`                      | Tells the agent the map, the commands, the rules and why                                           | No — advice         |
-| Area rules          | `.claude/rules/*.md`                          | Rules for one area, loaded only when the agent touches a matching path (ADR 0012)                  | No — advice         |
-| Workflows           | `.claude/commands/`, `.claude/skills/`        | `/feature`, `/verify`, `/adr` and the `/add-injury` skill turn the lifecycle into repeatable steps | No — convenience    |
-| Specialist          | `.claude/agents/content-auditor.md`           | Independent read of content claims against sources                                                 | No — second opinion |
-| Evidence scout      | `.claude/agents/evidence-scout.md`            | Reads each source and drafts its evidence note; only the maintainer checks it (ADR 0017)           | Partly — guard hook |
-| Permissions         | `.claude/settings.json`                       | Allow-list of routine commands; deny secrets, force-push, `rm -rf`                                 | Yes                 |
-| Guard hook          | `tools/harness/guard.mjs` (PreToolUse)        | Blocks edits to frozen files and blocks an agent from publishing content or writing a review stamp | Yes, unit-tested    |
-| Format hook         | `tools/harness/hook-format.mjs` (PostToolUse) | Formats every file the agent writes                                                                | Yes                 |
-| Stop hook           | `tools/harness/hook-stop.mjs` (Stop)          | Runs the gate when the tree changed; a red gate sends the failure back instead of ending the turn  | Yes, unit-tested    |
-| Docs sensors        | `tools/harness/docs-lint.mjs`                 | Fails `pnpm check` when the docs the agent reads drift from the repo (ADR 0012)                    | Yes, unit-tested    |
-| Feedback loop       | `pnpm check`                                  | One command, under a minute, same locally and in CI                                                | Yes                 |
-| Types and contracts | `packages/contracts`, strict TS               | API drift fails at compile time or at the parse boundary                                           | Yes                 |
-| Content rules       | `packages/content-schema`                     | Unknown sources, broken references, unreviewed "published" content fail the build                  | Yes                 |
-| Real-stack tests    | PGlite + Playwright                           | Real Postgres semantics and a real browser with no Docker, so the agent can run them itself        | Yes                 |
-| Git hooks           | `.githooks/`                                  | pre-commit lint, commit-msg convention, pre-push full check                                        | Yes (local)         |
-| Weakening sensor    | `tools/harness/weakening.mjs` (CI)            | Flags a PR that switches a test or rule off or edits a check; passes only with `weakens-checks`    | Yes, unit-tested    |
-| CI                  | `.github/workflows/ci.yml`                    | Same gate on every PR, plus build and e2e                                                          | Yes                 |
+| Layer               | Where                                         | What it does                                                                                               | Enforced?           |
+| ------------------- | --------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ------------------- |
+| Context             | `CLAUDE.md`, `docs/product.md`, `docs/adr/`   | Tells the agent the map, the goal, the rules and why                                                       | No — advice         |
+| Area rules          | `.claude/rules/*.md`                          | Rules for one area, loaded only when the agent touches a matching path (ADR 0012)                          | No — advice         |
+| Workflows           | `.claude/commands/`, `.claude/skills/`        | `/feature`, `/verify`, `/adr` and the `/add-injury` skill turn the lifecycle into repeatable steps         | No — convenience    |
+| Specialist          | `.claude/agents/content-auditor.md`           | Independent read of content claims against sources                                                         | No — second opinion |
+| Evidence scout      | `.claude/agents/evidence-scout.md`            | Reads each source and drafts its evidence note; only the maintainer checks it (ADR 0017)                   | Partly — guard hook |
+| Permissions         | `.claude/settings.json`                       | Allow-list of routine commands; deny secrets, force-push, `rm -rf`                                         | Yes                 |
+| Guard hook          | `tools/harness/guard.mjs` (PreToolUse)        | Blocks edits to frozen files and blocks an agent from publishing content or claiming a professional review | Yes, unit-tested    |
+| Format hook         | `tools/harness/hook-format.mjs` (PostToolUse) | Formats every file the agent writes                                                                        | Yes                 |
+| Stop hook           | `tools/harness/hook-stop.mjs` (Stop)          | Runs the gate when the tree changed; a red gate sends the failure back instead of ending the turn          | Yes, unit-tested    |
+| Docs sensors        | `tools/harness/docs-lint.mjs`                 | Fails `pnpm check` when the docs the agent reads drift from the repo (ADR 0012)                            | Yes, unit-tested    |
+| Feedback loop       | `pnpm check`                                  | One command, under a minute, same locally and in CI                                                        | Yes                 |
+| Types and contracts | `packages/contracts`, strict TS               | API drift fails at compile time or at the parse boundary                                                   | Yes                 |
+| Content rules       | `packages/content-schema`                     | Unknown sources, broken references, published safety claims on unchecked sources fail the build            | Yes                 |
+| Real-stack tests    | PGlite + Playwright                           | Real Postgres semantics and a real browser with no Docker, so the agent can run them itself                | Yes                 |
+| Git hooks           | `.githooks/`                                  | pre-commit lint, commit-msg convention, pre-push full check                                                | Yes (local)         |
+| Weakening sensor    | `tools/harness/weakening.mjs` (CI)            | Flags a PR that switches a test or rule off or edits a check; passes only with `weakens-checks`            | Yes, unit-tested    |
+| CI                  | `.github/workflows/ci.yml`                    | Same gate on every PR, plus build and e2e                                                                  | Yes                 |
 
 Design rules for the harness itself:
 
@@ -62,27 +62,24 @@ Design rules for the harness itself:
    green needs its own PR and a reason. CI flags such a PR until the maintainer adds the `weakens-checks`
    label (ADR 0012).
 
-## Medical review gate
+## Publishing content
 
-The product makes health claims, so content has a stricter path than code.
+The product talks about people's pain, so content has one more step than code (ADR 0019).
 
 ```
-draft ──► PR (agent or human) ──► pnpm check ──► clinician review ──► human stamps + publishes
-            sources cited           unknown source = fail      bound to content hash
+draft ──► PR (agent or human) ──► pnpm check ──► content-auditor ──► maintainer reads + publishes
+            sources cited           unknown source = fail              checked sources only
 ```
 
 - Every claim cites `[^rN]`; the validator rejects citations of sources that do not exist.
-- A published injury cites only sources whose evidence note the maintainer has checked. The
-  validator warns about the rest while the injury is a draft (ADR 0017).
-- Each injury has a **content hash** (sha256 of everything a reviewer signs off).
-  `pnpm validate:content` prints it.
-- A clinician's decision is recorded through the API (`POST /api/reviews`, then
-  `/api/reviews/:id/decision`) against that hash. The page shows "reviewed" only when
-  **this exact content** was approved; editing a sentence changes the hash and the badge
-  falls back to "draft".
-- Marking content `published` requires a review stamp with the matching hash, and only a
-  human can write it: the guard hook blocks an agent from doing so.
-- AI may draft content. AI never certifies content.
+- **Safety-critical claims** are the red flags, the advice on when to see someone, and all of
+  `rehab.json`. On a published page they cite only sources whose evidence note the maintainer
+  has checked. The validator fails otherwise; for a draft, and for every other claim, it warns.
+- To publish: read the page, open the sources behind the safety-critical claims, set
+  `"checked": true` on their notes, then set `status` to `published`. An agent can do neither;
+  the guard hook blocks it.
+- `review` stays `null`. The site never says or suggests that a professional checked it.
+- AI may draft content. AI never publishes it.
 
 ## Definition of done
 
@@ -96,14 +93,14 @@ draft ──► PR (agent or human) ──► pnpm check ──► clinician rev
 
 ## Roles
 
-|                                            | Human (maintainer) | Agent          |
-| ------------------------------------------ | ------------------ | -------------- |
-| Decides scope, architecture, privacy       | Yes                | Drafts options |
-| Writes code and tests                      | Sometimes          | Usually        |
-| Runs verification                          | Spot-checks        | Always         |
-| Approves and merges PRs                    | Yes                | Never          |
-| Publishes content, records clinical review | Yes                | Blocked        |
-| Handles secrets and production             | Yes                | Never          |
+|                                          | Human (maintainer) | Agent          |
+| ---------------------------------------- | ------------------ | -------------- |
+| Decides scope, architecture, privacy     | Yes                | Drafts options |
+| Writes code and tests                    | Sometimes          | Usually        |
+| Runs verification                        | Spot-checks        | Always         |
+| Approves and merges PRs                  | Yes                | Never          |
+| Checks evidence notes, publishes content | Yes                | Blocked        |
+| Handles secrets and production           | Yes                | Never          |
 
 ## Dependent changes: stacked PRs
 
@@ -140,12 +137,11 @@ Open work lives in GitHub issues (ADR 0010).
 | Approve criteria   | An agent's issue starts with the `draft` label; the maintainer removes it to approve            |
 | Work under an ADR  | A parent issue for the ADR carries `draft`; its sub-issues do not. One approval (ADR 0013)      |
 | Needs an issue?    | Planned work always does, whatever its commit type. Not a small fix found during other work     |
-| Phase              | One milestone per phase: `Phase 1`, `Phase 2`, `Phase 3`                                        |
+| Phase              | One milestone per phase, named as in `docs/backlog.md`: `v0.5 content`, `v0.5 comments`…        |
 | Area               | `area:web`, `area:api`, `area:content`, `area:sim`, `area:harness`, `area:pipeline`             |
-| Waiting on someone | `needs-clinician`                                                                               |
 | Too big for one PR | A parent issue with sub-issues                                                                  |
 | Close              | The PR says `Closes #N`; merging closes it                                                      |
-| Find work          | `gh issue list --milestone "Phase 1"`, then `gh issue view <n>`                                 |
+| Find work          | `gh issue list --milestone "v0.5 content"`, then `gh issue view <n>`                            |
 | See progress       | The [board](https://github.com/users/nama3k67/projects/2): Todo, In Progress, Done (ADR 0011)   |
 | Start work         | GitHub moves the card to In Progress when a PR links the issue; open a draft PR early if needed |
 | Jot down an idea   | A draft item on the board; convert it to an issue to work on it. Agents never build from one    |

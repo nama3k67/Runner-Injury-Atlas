@@ -19,9 +19,9 @@ export function sourceRefs(text: string): string[] {
  * Cross-file rules that a schema cannot express. Errors block CI; warnings are
  * printed for the human reviewer.
  *
- * These rules are the automated half of the medical-content gate (ADR 0006):
- * a claim cannot cite a source that does not exist, and nothing can be marked
- * published without a review stamp for exactly the current content.
+ * These rules are the automated half of publishing (ADR 0019): a claim cannot
+ * cite a source that does not exist, and on a published page the claims that can
+ * hurt someone rest only on sources the maintainer has checked.
  */
 export function validateContent(content: Content): ValidationReport {
   const errors: Issue[] = [];
@@ -108,19 +108,11 @@ export function validateContent(content: Content): ValidationReport {
           message: `featuredTerms: term "${t}" has no role for this injury`,
         });
     }
-    if (injury.status === 'published') {
-      if (!injury.review) {
-        errors.push({
-          file: `${dir}/injury.json`,
-          message: 'status "published" requires a review stamp (medical review gate)',
-        });
-      } else if (injury.review.contentHash !== bundle.contentHash) {
-        errors.push({
-          file: `${dir}/injury.json`,
-          message: `content changed after review: stamp covers ${injury.review.contentHash.slice(0, 12)}…, current content is ${bundle.contentHash.slice(0, 12)}…`,
-        });
-      }
-    }
+    if (injury.review)
+      errors.push({
+        file: `${dir}/injury.json`,
+        message: '"review" must stay null: the site never claims a professional review (ADR 0019)',
+      });
 
     checkSourceId(`${dir}/rehab.json`, 'painRule.source', rehab.painRule.source);
     for (const phase of rehab.phases) {
@@ -250,8 +242,8 @@ export function validateContent(content: Content): ValidationReport {
       warnings.push({ file: 'sources.json', message: `${s.id} has no evidence note` });
   }
 
-  // A published claim cites only sources whose evidence note the maintainer has
-  // checked (ADR 0017, decision 7). Drafts get a warning; published injuries fail.
+  // On a published page, a safety-critical claim cites only sources whose evidence
+  // note the maintainer has checked (ADR 0019). Anything else is a warning.
   const checked = new Set(content.evidence.filter((n) => n.checked).map((n) => n.source));
   for (const bundle of content.injuries) {
     const { slug, status } = bundle.injury;
@@ -263,25 +255,33 @@ export function validateContent(content: Content): ValidationReport {
       ...injuryCitations(bundle),
       ...termRoles.flatMap(([w, text]) => sourceRefs(text).map((r) => [w, r] as const)),
     ];
-    const firstAt = new Map<string, { where: string; count: number }>();
+    const firstAt = new Map<string, { where: string; count: number; critical: boolean }>();
     for (const [where, ref] of found) {
+      const critical = SAFETY_CRITICAL.test(where);
       const seen = firstAt.get(ref);
-      if (seen) seen.count++;
-      else firstAt.set(ref, { where, count: 1 });
+      if (!seen) firstAt.set(ref, { where, count: 1, critical });
+      else {
+        seen.count++;
+        // Name the place that matters most: the first safety-critical one, if any.
+        if (critical && !seen.critical) Object.assign(seen, { where, critical });
+      }
     }
-    for (const [ref, { where, count }] of firstAt) {
+    for (const [ref, { where, count, critical }] of firstAt) {
       if (checked.has(ref)) continue;
       const times = count === 1 ? 'once' : `${count} times`;
       const issue = {
         file: `injuries/${slug}`,
         message: `cites ${ref} (${times}, first at ${where}), which has no checked evidence note`,
       };
-      if (status === 'published') errors.push(issue);
+      if (status === 'published' && critical) errors.push(issue);
       else warnings.push(issue);
     }
   }
   return { errors, warnings };
 }
+
+/** Where a mistake can hurt someone: red flags, when to see someone, and rehab (ADR 0019). */
+const SAFETY_CRITICAL = /^(rehab\.json |sections\.json symptoms\.(redFlags|seeExpert)\b)/;
 
 const SOURCE_FIELD = /^(source|sources|summarySources)$/;
 

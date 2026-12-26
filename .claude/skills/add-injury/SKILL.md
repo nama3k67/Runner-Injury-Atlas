@@ -15,8 +15,8 @@ Read the reference files when the step names them; they are not needed before.
    labelled synthetic shape (ADR 0003). Stop for confirmation.
 2. **Sources.** Choose sources by `references/evidence-order.md`. Add them to
    `content/sources.json` with the next free ids. Then run the `evidence-scout` subagent on
-   them, so each source has a draft note. The maintainer checks the notes; a published page
-   may cite only checked sources (ADR 0017).
+   them, so each source has a draft note. The maintainer checks the notes behind the red
+   flags and the rehab before publishing (ADR 0019).
 3. **Draft.** Create `content/injuries/<slug>/` as `references/page-anatomy.md` describes,
    with ITBS as the example. `injury.json` lists `regions` from the fixed list in the content
    schema; `simulation.json` names its `model` (ADR 0017). Write by `references/style-vi.md`.
@@ -28,7 +28,8 @@ Read the reference files when the step names them; they are not needed before.
 5. **Validate.** `pnpm check`, then run the `content-auditor` subagent and address findings.
    `pnpm validate:content` lists the cited sources whose notes are not checked yet; put that
    list in the PR for the maintainer.
-6. **Hand over.** Print the content hash from `pnpm validate:content` and stop.
+6. **Hand over.** List the sources the maintainer must check before publishing: those behind
+   the red flags, `seeExpert` and the rehab. Then stop.
 
-You never set status "published", never write a review stamp, and never mark an evidence note
-checked. A human does those, after a clinician approves this exact content hash.
+You never set status "published", never write anything but `null` in `review`, and never mark an
+evidence note checked. The first and the last are the maintainer's (ADR 0019).

@@ -57,20 +57,10 @@ describe('medical content gate', () => {
     expect(errors.some((e) => e.message.includes('[^r999]'))).toBe(true);
   });
 
-  it('refuses "published" without a review stamp', () => {
+  it('refuses a professional review stamp on any page (ADR 0019)', () => {
     const files = clone(readContentFiles(ROOT)) as Record<string, Record<string, unknown>>;
     const injury = files['injuries/itbs/injury.json'];
     if (!injury) throw new Error('fixture missing');
-    injury.status = 'published';
-    const { errors } = validateContent(parseContent(files));
-    expect(errors.some((e) => e.message.includes('review stamp'))).toBe(true);
-  });
-
-  it('refuses a review stamp that covers older content', () => {
-    const files = clone(readContentFiles(ROOT)) as Record<string, Record<string, unknown>>;
-    const injury = files['injuries/itbs/injury.json'];
-    if (!injury) throw new Error('fixture missing');
-    injury.status = 'published';
     injury.review = {
       reviewerName: 'Nguyễn Văn A',
       reviewerTitle: 'Chuyên viên vật lý trị liệu',
@@ -78,32 +68,7 @@ describe('medical content gate', () => {
       contentHash: 'a'.repeat(64),
     };
     const { errors } = validateContent(parseContent(files));
-    expect(errors.some((e) => e.message.includes('content changed after review'))).toBe(true);
-  });
-
-  it('accepts "published" when the stamp matches the current content', () => {
-    const files = clone(readContentFiles(ROOT)) as Record<string, Record<string, unknown>>;
-    const injury = files['injuries/itbs/injury.json'];
-    const hash = parseContent(files).injuries[0]?.contentHash;
-    if (!injury || !hash) throw new Error('fixture missing');
-    injury.status = 'published';
-    injury.review = {
-      reviewerName: 'Nguyễn Văn A',
-      reviewerTitle: 'Chuyên viên vật lý trị liệu',
-      reviewedAt: '2026-12-01',
-      contentHash: hash,
-    };
-    // Every source it cites needs a checked evidence note (ADR 0017, decision 7).
-    for (const s of parseContent(files).sources)
-      files[`evidence/${s.id}.json`] = {
-        source: s.id,
-        studyType: 'Tổng quan hệ thống',
-        supports: ['Nhận định được trích trong trang.'],
-        doesNotSupport: [],
-        limits: ['Không có.'],
-        checked: true,
-      };
-    expect(validateContent(parseContent(files)).errors).toEqual([]);
+    expect(errors.some((e) => e.message.includes('"review" must stay null'))).toBe(true);
   });
 
   it('requires every myth "fact" to cite a source', () => {
@@ -283,18 +248,12 @@ describe('evidence notes', () => {
     expect(() => parseContent(files)).toThrow(/must match the file name/);
   });
 
-  describe('a published claim cites only checked sources (ADR 0017)', () => {
+  describe('a published safety claim cites only checked sources (ADR 0019)', () => {
     const findings = (issues: { file: string; message: string }[], ref: string) =>
       issues.filter((i) => i.file === 'injuries/itbs' && i.message.startsWith(`cites ${ref} `));
     const publish = (files: Record<string, unknown>) => {
       const injury = files['injuries/itbs/injury.json'] as Record<string, unknown>;
       injury.status = 'published';
-      injury.review = {
-        reviewerName: 'Nguyễn Văn A',
-        reviewerTitle: 'Chuyên viên vật lý trị liệu',
-        reviewedAt: '2026-12-01',
-        contentHash: parseContent(files).injuries[0]?.contentHash,
-      };
     };
 
     it('warns on a draft that cites a source with no note, naming where', () => {
@@ -318,12 +277,33 @@ describe('evidence notes', () => {
       expect(findings([...errors, ...warnings], 'r1')).toEqual([]);
     });
 
-    it('fails a published injury that cites an unchecked source', () => {
+    // Red flags and seeExpert cite r8, r16 and r17; rehab cites r3, r9 and r12.
+    const SAFETY = ['r3', 'r8', 'r9', 'r12', 'r16', 'r17'];
+
+    it('fails when a red flag or a rehab step cites an unchecked source', () => {
       const files = clone(readContentFiles(ROOT)) as Record<string, unknown>;
       publish(files);
       const { errors } = validateContent(parseContent(files));
-      expect(findings(errors, 'r1')).toHaveLength(1);
-      expect(errors.every((e) => !e.message.includes('review stamp'))).toBe(true);
+      for (const ref of SAFETY) expect(findings(errors, ref)).toHaveLength(1);
+      expect(findings(errors, 'r16')[0]?.message).toMatch(
+        /first at sections\.json symptoms\.redFlags/,
+      );
+      expect(findings(errors, 'r12')[0]?.message).toMatch(/first at rehab\.json/);
+    });
+
+    it('only warns when the unchecked source is cited elsewhere', () => {
+      const files = clone(readContentFiles(ROOT)) as Record<string, unknown>;
+      publish(files);
+      const { errors, warnings } = validateContent(parseContent(files));
+      expect(findings(errors, 'r1')).toEqual([]);
+      expect(findings(warnings, 'r1')).toHaveLength(1);
+    });
+
+    it('publishes once the safety-critical sources are checked', () => {
+      const files = clone(readContentFiles(ROOT)) as Record<string, unknown>;
+      publish(files);
+      for (const ref of SAFETY) files[`evidence/${ref}.json`] = { ...note(ref), checked: true };
+      expect(validateContent(parseContent(files)).errors).toEqual([]);
     });
 
     it('finds citations in every file of the bundle, including source fields', () => {
