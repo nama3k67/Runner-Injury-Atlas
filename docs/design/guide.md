@@ -30,7 +30,7 @@ Riêng cảnh núi rừng ở trang chủ có màu vẽ riêng, tên bắt đầ
 - Chuyển động chỉ để giải thích, và tắt khi máy yêu cầu giảm chuyển động.
 - Trang nào có hình mô hình 3D phải ghi: BodyParts3D © DBCLS, CC BY-SA 2.1 JP, đã chỉnh sửa.
 
-## Thành phần
+## Component nền tảng
 
 ### Button
 
@@ -40,6 +40,50 @@ Nút bấm, bốn kiểu. **Chính** (`at-btn--action`) cho việc quan trọng 
 - Vùng bấm tối thiểu 44px; nút nhỏ 36px chỉ dùng trên máy tính, điện thoại tự lên 44px.
 - Không đặt hai nút chính cạnh nhau.
 
+### Input
+
+Ô nhập một dòng. Cao 48px, viền `line-strong`.
+
+- Luôn có tên cho trình đọc màn hình, kể cả khi chỉ có chữ gợi ý.
+- Chữ 16px để điện thoại không tự phóng to khi bấm vào.
+
+### Slider
+
+Thanh trượt, dùng thẻ `<input type="range">` có sẵn của trình duyệt.
+
+- Bên trên luôn có tên và số đang chọn, màu `warn`.
+- Vùng bấm cao 44px dù thanh nhìn mảnh.
+
+### Card
+
+Thẻ nội dung: nền `panel`, viền `line`, bo `radius-lg`, không có bóng.
+
+- Phần chìm bên trong (`at-inset`) dùng `panel2`.
+- Không đặt thẻ trong thẻ.
+
+### Accordion
+
+Mục gập mở, dùng thẻ `<details>` có sẵn của trình duyệt nên chạy được cả khi thiếu JavaScript.
+
+- Bấm được cả dòng, không chỉ mũi tên.
+- Mở mục này không tự đóng mục khác.
+
+### Dialog
+
+Hộp nổi trên trang, dùng thẻ `<dialog>` có sẵn của trình duyệt. Có `shadow-dialog`.
+
+- Đóng bằng nút, phím Esc, hoặc bấm ra ngoài.
+- Đóng xong thì tiêu điểm trở về nút đã mở nó.
+
+### Table
+
+Bảng hai cột trở lên, nằm trong thẻ. Trên điện thoại mỗi hàng xếp thành một khối.
+
+- Cột đầu là tên hàng, chữ đậm vừa.
+- Chỉ kẻ đường ngang.
+
+## Component của Atlas
+
 ### SiteHeader
 
 Đầu trang: tên trang, menu hai mục và nút đổi giao diện. Yêu cầu HOME-4, HOME-6.
@@ -47,6 +91,7 @@ Nút bấm, bốn kiểu. **Chính** (`at-btn--action`) cho việc quan trọng 
 - Menu chỉ có **Chấn thương** và **Game**.
 - Nút ghi giao diện _sẽ chuyển tới_, không ghi giao diện đang dùng. Trên điện thoại chỉ còn biểu tượng, nhưng vẫn có tên cho trình đọc màn hình.
 - Lựa chọn được nhớ trên máy của người đọc. Mặc định là giao diện sáng.
+- Ghép từ: Button.
 
 ### InjuryList
 
@@ -64,6 +109,7 @@ Chú thích hiện ra khi chọn một điểm trên hình chân. Yêu cầu HOM
 - Nêu _mọi_ chấn thương có thể gặp ở vị trí đó, bằng link chữ. Viết “Có thể do…”, không kết luận.
 - Chỉ một nút: “Hỏi trợ lý”, mở khung chat với câu “Tôi đau ở…” điền sẵn.
 - Trên điện thoại, chú thích nằm dưới hình và bỏ nét nối.
+- Ghép từ: Button.
 
 ### PageIntro
 
@@ -71,6 +117,7 @@ Phần mở đầu của trang chấn thương, kèm nút Mục lục. Yêu cầ
 
 - Thứ tự: tên y khoa (`warn`), tiêu đề là chỗ đau bằng lời thường, rồi đoạn dẫn tối đa ba câu.
 - Nút Mục lục bám theo khi cuộn, lúc đó có `shadow-float`.
+- Ghép từ: Button.
 
 ### Stage
 
@@ -81,6 +128,7 @@ Khung mô hình 3D. Yêu cầu INJ-5, INJ-6.
 - Nhãn chuyển sang `stage-hot` khi gối nằm trong vùng ép, và luôn có chữ đi kèm màu.
 - 3D lỗi: giữ nguyên khung, thay bằng ảnh tĩnh (`Stage/stage-*.webp`), ẩn các nút chỉ dùng cho 3D.
 - Hình ở đây là ảnh tĩnh; mô hình thật chạy bằng three.js.
+- Ghép từ: Button.
 
 ### ControlPanel
 
@@ -89,6 +137,7 @@ Bảng điều khiển bên cạnh khung 3D: thuyết minh, góc gối, kiểu c
 - Rộng 380px, cao bằng khung 3D; trên điện thoại nằm dưới khung.
 - Vùng ép vẽ thẳng lên thanh trượt bằng `press`, và có nhãn chữ bên dưới.
 - Đoạn giải thích (`at-inset`) đổi theo góc và kiểu chạy, lấy từ dữ liệu mô phỏng, luôn kèm số nguồn.
+- Ghép từ: Card, Button, Slider.
 
 ### GaitChart
 
@@ -98,6 +147,7 @@ Biểu đồ góc gối trong một bước chạy. Yêu cầu INJ-1.
 - Phụ đề phải nói dải màu nghĩa là gì, vì không có chú giải riêng.
 - Vẽ lại theo bề rộng thật của khung, không phóng to thu nhỏ cả hình; chữ trong biểu đồ luôn 13px.
 - Có `aria-label` mô tả điều chính của biểu đồ.
+- Ghép từ: Card.
 
 ### SectionCard
 
@@ -106,6 +156,7 @@ Thẻ nội dung, và biến thể “Khi nào cần đi khám”. Yêu cầu IN
 - Hai thẻ này luôn mở, đặt ngay sau mô phỏng.
 - Thẻ đi khám dùng **nền trắng như thẻ thường**; chỉ tiêu đề và biểu tượng có màu `danger`. Không tô nền hồng.
 - Mỗi gạch đầu dòng là một ý, in đậm đúng dấu hiệu, kết thúc bằng số nguồn.
+- Ghép từ: Card.
 
 ### CompareTable
 
@@ -113,6 +164,7 @@ Bảng “Dễ nhầm với”.
 
 - Hai cột: tình trạng, và điểm khác. Trên điện thoại mỗi hàng xếp thành một khối.
 - Chỉ nêu điểm giúp phân biệt, không mô tả lại cả bệnh.
+- Ghép từ: Table.
 
 ### PhaseList
 
@@ -122,6 +174,7 @@ Danh sách mục gập, dùng cho giai đoạn phục hồi, hiểu lầm phổ 
 - Giai đoạn 1 mở sẵn. Mỗi giai đoạn có “Nên làm”, “Tránh”, và tiêu chí để đi tiếp trên nền `panel2`.
 - Tiêu chí là một việc người đọc tự thử được, không phải số tuần.
 - Dùng `<details>` để gập mở được cả khi thiếu JavaScript.
+- Ghép từ: Accordion.
 
 ### IndexDialog
 
@@ -129,6 +182,7 @@ Hộp Mục lục, mở từ nút ở đầu trang. Yêu cầu INJ-3.
 
 - Chọn một mục thì đóng hộp, cuộn tới mục đó và mở nó nếu đang gập.
 - Đóng được bằng phím Esc và bằng cách bấm ra ngoài; tiêu điểm trở về nút Mục lục.
+- Ghép từ: Dialog.
 
 ### AssistantLauncher
 
@@ -145,3 +199,4 @@ Khung chat của trợ lý. Yêu cầu AST-2 đến AST-5.
 - Hỏi dấu hiệu nguy hiểm trước. Có ít nhất một thì dừng và khuyên gặp bác sĩ, nhãn dùng `danger`, nền vẫn là `panel2`.
 - Kết quả viết “Giống nhất với” hoặc “Có thể giống với”, kèm lý do. Không bao giờ viết “bạn bị…”.
 - Dòng cuối nói rõ câu trả lời chỉ nằm trên máy người đọc.
+- Ghép từ: Button, Input.
