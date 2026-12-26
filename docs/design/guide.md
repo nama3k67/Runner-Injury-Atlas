@@ -1,0 +1,216 @@
+# Atlas design guide
+
+Trang viết cho runner, không phải cho bác sĩ. Dễ hiểu là ưu tiên số một.
+
+## Năm điều cần nhớ
+
+1. **Mỗi khu vực một nút vàng.** Các nút khác để nền trắng.
+2. **Đỏ là cảnh báo.** Chỉ dùng cho chữ, viền và biểu tượng, không tô nền.
+3. **Nói bằng lời thường.** Tiêu đề là chỗ đau: “Đau mặt ngoài gối”. Tên y khoa viết nhỏ phía trên.
+4. **Nêu khả năng, không kết luận.** Viết “Có thể do…”, không viết “bạn bị…”.
+5. **Giao diện sáng là mặc định.** Giao diện đêm do người đọc tự bật.
+
+## Màu
+
+Tất cả lấy từ bảng màu Tailwind:
+
+- `olive` và `mist`: nền, viền, chữ phụ
+- `teal`: màu chính
+- `amber`: nút và điểm nhấn
+- `red`: cảnh báo và vùng bị ép
+
+Riêng cảnh núi rừng ở trang chủ có màu vẽ riêng, tên bắt đầu bằng `scene-`.
+
+## Chi tiết khi dựng trang
+
+- Trang rộng tối đa `page-max`, đoạn chữ rộng tối đa `text-max`. Từ `phone-max` trở xuống xếp một cột, không cuộn ngang ở 375px.
+- Thứ tự trang chấn thương: mở đầu, khung 3D cạnh bảng điều khiển, biểu đồ, Triệu chứng cạnh Khi nào cần đi khám, Dễ nhầm với, Vì sao runner bị, Phục hồi, Hiểu lầm phổ biến, Nguồn.
+- Be Vietnam Pro cho toàn trang; Baloo 2 chỉ cho tiêu đề ở giao diện đêm. Câu đầy đủ không nhỏ hơn 14px.
+- Thẻ không có bóng. Bóng chỉ dành cho thứ nổi trên trang.
+- Chuyển động chỉ để giải thích, và tắt khi máy yêu cầu giảm chuyển động.
+- Trang nào có hình mô hình 3D phải ghi: BodyParts3D © DBCLS, CC BY-SA 2.1 JP, đã chỉnh sửa.
+
+## Component nền tảng
+
+### Button
+
+Nút bấm.
+
+- `variant`: `primary` cho việc quan trọng nhất, mỗi khu vực một nút. `secondary` (mặc định) cho mọi việc khác.
+- `size`: `md` cao 44px (mặc định). `lg` cao 48px, khi đứng cạnh ô nhập hoặc chiếm cả chiều ngang.
+- `fullWidth`: nút dài hết chiều ngang của khung chứa.
+- `disabled`: không bấm được. Nên có chữ gần đó nói lý do.
+- `loading`: hiện vòng xoay, đổi chữ thành “Đang gửi”, và bỏ qua lần bấm tiếp theo.
+
+Chữ trên nút là một động từ, không viết hoa cả cụm.
+
+### ToggleGroup
+
+Vài nút nhỏ để chọn một trong số đó, như kiểu chạy hoặc góc nhìn. Nút đang chọn có `aria-pressed="true"`.
+
+- `variant`: `default` trên thẻ. `stage` trên khung 3D, giữ nguyên màu ở cả hai giao diện.
+- Cao 36px trên máy tính, tự lên 44px trên điện thoại.
+- Dùng khi có từ 2 đến 5 lựa chọn ngắn.
+
+### Input
+
+Ô nhập một dòng, cao 48px. Ô nhiều dòng (Textarea) dùng chung kiểu này.
+
+- `label`: luôn có. Khung chat có thể giấu nhãn, nhưng vẫn phải có tên cho trình đọc màn hình.
+- `error`: một câu nói rõ cần sửa gì, nằm ngay dưới ô. Viền chuyển sang `danger`.
+- `disabled`: không nhập được.
+- Chữ 16px để điện thoại không tự phóng to khi bấm vào.
+
+### Slider
+
+Thanh trượt, dùng thẻ `<input type="range">` có sẵn của trình duyệt.
+
+- Bên trên luôn có tên và số đang chọn, màu `warn`.
+- Vùng bấm cao 44px dù thanh nhìn mảnh.
+
+### Card
+
+Thẻ nội dung: nền `panel`, viền `line`, bo `radius-lg`, không có bóng.
+
+- Phần chìm bên trong (`at-inset`) dùng `panel2`.
+- Không đặt thẻ trong thẻ.
+
+### Accordion
+
+Mục gập mở, dùng thẻ `<details>` có sẵn của trình duyệt nên chạy được cả khi thiếu JavaScript.
+
+- Bấm được cả dòng, không chỉ mũi tên.
+- Mở mục này không tự đóng mục khác.
+
+### Dialog
+
+Hộp nổi trên trang, dùng thẻ `<dialog>` có sẵn của trình duyệt. Có `shadow-dialog`.
+
+- Đóng bằng nút, phím Esc, hoặc bấm ra ngoài.
+- Đóng xong thì tiêu điểm trở về nút đã mở nó.
+
+### Table
+
+Bảng hai cột trở lên, nằm trong thẻ. Trên điện thoại mỗi hàng xếp thành một khối.
+
+- Cột đầu là tên hàng, chữ đậm vừa.
+- Chỉ kẻ đường ngang.
+
+## Component của Atlas
+
+### SiteHeader
+
+Đầu trang: tên trang, menu hai mục và nút đổi giao diện. Yêu cầu HOME-4, HOME-6.
+
+- Menu chỉ có **Chấn thương** và **Game**.
+- Nút ghi giao diện _sẽ chuyển tới_, không ghi giao diện đang dùng. Trên điện thoại chỉ còn biểu tượng, nhưng vẫn có tên cho trình đọc màn hình.
+- Lựa chọn được nhớ trên máy của người đọc. Mặc định là giao diện sáng.
+- Ghép từ: Button.
+
+### InjuryList
+
+Danh sách chấn thương chia theo bốn vùng. Yêu cầu HOME-2.
+
+- Mỗi dòng là một link chữ. Không có nhãn trạng thái, không có mô tả.
+- Hình tròn cắt từ chính hình chân trên trang chủ (`region-*` trong Illustrations), mỗi giao diện một bản.
+- Dữ liệu cần: tên vùng, danh sách `{slug, tên tiếng Việt}`.
+
+### SpotNote
+
+Chú thích hiện ra khi chọn một điểm trên hình chân. Yêu cầu HOME-1, HOME-3.
+
+- Là chữ đặt thẳng lên cảnh với một nét nối tới điểm đã chọn, **không phải thẻ có nền**.
+- Nêu _mọi_ chấn thương có thể gặp ở vị trí đó, bằng link chữ. Viết “Có thể do…”, không kết luận.
+- Chỉ một nút: “Hỏi trợ lý”, mở khung chat với câu “Tôi đau ở…” điền sẵn.
+- Trên điện thoại, chú thích nằm dưới hình và bỏ nét nối.
+- Ghép từ: Button.
+
+### PageIntro
+
+Phần mở đầu của trang chấn thương, kèm nút Mục lục. Yêu cầu INJ-1, INJ-3.
+
+- Thứ tự: tên y khoa (`warn`), tiêu đề là chỗ đau bằng lời thường, rồi đoạn dẫn tối đa ba câu.
+- Nút Mục lục bám theo khi cuộn, lúc đó có `shadow-float`.
+- Ghép từ: Button.
+
+### Stage
+
+Khung mô hình 3D. Yêu cầu INJ-5, INJ-6.
+
+- Nền luôn tối (`stage-bg`) ở cả hai giao diện.
+- Nút góc nhìn ở trên bên trái, nhãn đọc trạng thái ở trên bên phải. Các tùy chọn khác gộp trong nút “Tùy chọn”.
+- Nhãn chuyển sang `stage-hot` khi gối nằm trong vùng ép, và luôn có chữ đi kèm màu.
+- 3D lỗi: giữ nguyên khung, thay bằng ảnh tĩnh (`Stage/stage-*.webp`), ẩn các nút chỉ dùng cho 3D.
+- Hình ở đây là ảnh tĩnh; mô hình thật chạy bằng three.js.
+- Ghép từ: ToggleGroup.
+
+### ControlPanel
+
+Bảng điều khiển bên cạnh khung 3D: thuyết minh, góc gối, kiểu chạy và đoạn giải thích. Yêu cầu INJ-4, INJ-5.
+
+- Rộng 380px, cao bằng khung 3D; trên điện thoại nằm dưới khung.
+- Vùng ép vẽ thẳng lên thanh trượt bằng `press`, và có nhãn chữ bên dưới.
+- Đoạn giải thích (`at-inset`) đổi theo góc và kiểu chạy, lấy từ dữ liệu mô phỏng, luôn kèm số nguồn.
+- Ghép từ: Card, Button, Slider, ToggleGroup.
+
+### GaitChart
+
+Biểu đồ góc gối trong một bước chạy. Yêu cầu INJ-1.
+
+- Một đường duy nhất cho kiểu chạy đang chọn (`chart-line`), dải vùng ép (`press-soft`), và nền cho lúc chân chạm đất (`panel2`).
+- Phụ đề phải nói dải màu nghĩa là gì, vì không có chú giải riêng.
+- Vẽ lại theo bề rộng thật của khung, không phóng to thu nhỏ cả hình; chữ trong biểu đồ luôn 13px.
+- Có `aria-label` mô tả điều chính của biểu đồ.
+- Ghép từ: Card.
+
+### SectionCard
+
+Thẻ nội dung, và biến thể “Khi nào cần đi khám”. Yêu cầu INJ-2.
+
+- Hai thẻ này luôn mở, đặt ngay sau mô phỏng.
+- Thẻ đi khám dùng **nền trắng như thẻ thường**; chỉ tiêu đề và biểu tượng có màu `danger`. Không tô nền hồng.
+- Mỗi gạch đầu dòng là một ý, in đậm đúng dấu hiệu, kết thúc bằng số nguồn.
+- Ghép từ: Card.
+
+### CompareTable
+
+Bảng “Dễ nhầm với”.
+
+- Hai cột: tình trạng, và điểm khác. Trên điện thoại mỗi hàng xếp thành một khối.
+- Chỉ nêu điểm giúp phân biệt, không mô tả lại cả bệnh.
+- Ghép từ: Table.
+
+### PhaseList
+
+Danh sách mục gập, dùng cho giai đoạn phục hồi, hiểu lầm phổ biến và nguồn.
+
+- Giai đoạn có số thứ tự trên nền `solid`; hiểu lầm và nguồn thì không.
+- Giai đoạn 1 mở sẵn. Mỗi giai đoạn có “Nên làm”, “Tránh”, và tiêu chí để đi tiếp trên nền `panel2`.
+- Tiêu chí là một việc người đọc tự thử được, không phải số tuần.
+- Dùng `<details>` để gập mở được cả khi thiếu JavaScript.
+- Ghép từ: Accordion.
+
+### IndexDialog
+
+Hộp Mục lục, mở từ nút ở đầu trang. Yêu cầu INJ-3.
+
+- Chọn một mục thì đóng hộp, cuộn tới mục đó và mở nó nếu đang gập.
+- Đóng được bằng phím Esc và bằng cách bấm ra ngoài; tiêu điểm trở về nút Mục lục.
+- Ghép từ: Dialog.
+
+### AssistantLauncher
+
+Nút mở trợ lý, luôn ở góc dưới bên phải của màn hình. Yêu cầu AST-1.
+
+- Cách mép 20px, trên điện thoại 14px. Ẩn khi khung chat đang mở.
+- Là phần tử duy nhất dùng `radius-pill`.
+
+### AssistantPanel
+
+Khung chat của trợ lý. Yêu cầu AST-2 đến AST-5.
+
+- Rộng 400px ở góc dưới bên phải; trên điện thoại là tấm trượt lên từ đáy, chiếm khoảng nửa màn hình.
+- Hỏi dấu hiệu nguy hiểm trước. Có ít nhất một thì dừng và khuyên gặp bác sĩ, nhãn dùng `danger`, nền vẫn là `panel2`.
+- Kết quả viết “Giống nhất với” hoặc “Có thể giống với”, kèm lý do. Không bao giờ viết “bạn bị…”.
+- Dòng cuối nói rõ câu trả lời chỉ nằm trên máy người đọc.
+- Ghép từ: Button, Input.
