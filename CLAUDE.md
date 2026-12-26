@@ -1,7 +1,8 @@
 # Runner Injury Atlas — agent guide
 
 Interactive, source-cited dictionary of running injuries (Vietnamese content) built
-around real-anatomy 3D simulations. First injury: ITBS. Solo maintainer (Nam) working
+around real-anatomy 3D simulations. ITBS and patellofemoral pain have pages; v0.5 brings the
+rest. **What to build now is in `docs/product.md`.** Read it before any product work. Solo maintainer (Nam) working
 with AI agents; the process in `docs/process.md` is part of the product.
 
 ## Commands
@@ -19,14 +20,15 @@ with AI agents; the process in `docs/process.md` is part of the product.
 
 ```
 apps/web/              TanStack Start (React 19, Vite), prerendered. Routes in src/routes.
-apps/api/              NestJS 12 + Drizzle + Postgres. Feedback inbox, medical review workflow.
+apps/api/              NestJS 12 + Drizzle + Postgres. Feedback inbox. The review workflow is being removed (ADR 0019).
 packages/contracts/    zod schemas for every API request/response. Both apps import them.
 packages/content-schema/  zod schemas, loader and cross-file rules for content/.
 packages/sim/          Pure simulation maths (compression, gait curves, skin weights).
-content/               The product's content as JSON. Source of truth, reviewed by humans.
+content/               The product's content as JSON. Source of truth, published by the maintainer.
 tools/harness/         Agent guard hooks, commit-msg check (unit-tested).
 tools/anatomy-pipeline/  BodyParts3D STL -> GLB + landmark metadata (Python, run by hand).
 apps/web/public/legacy/v0.3/  Frozen single-file prototype. The app does not link to it; deleting it is a separate decision.
+docs/product.md        What is being built now: phases, requirements with codes, approved look.
 docs/adr/              Why things are the way they are. Read the relevant ADR before changing a decision.
 docs/lessons.md        Incidents and the rules they taught. Read before debugging a flaky or CI-only failure.
 docs/deploy.md         How main reaches Pages and Render, secrets, rollback (ADR 0015).
@@ -34,8 +36,9 @@ docs/deploy.md         How main reaches Pages and Render, secrets, rollback (ADR
 
 ## Rules that are enforced (hooks/CI will stop you)
 
-- **Never publish content or write a review stamp.** `status: "published"` and `review: {…}`
-  in `content/injuries/*/injury.json` are human-only (ADR 0006). The PreToolUse hook blocks it.
+- **Never publish content.** `status: "published"` in `content/injuries/*/injury.json` is the
+  maintainer's, and `review` stays `null`: the site never claims a professional review
+  (ADR 0019). The PreToolUse hook blocks both.
 - **Never edit** `apps/web/public/legacy/`, committed migrations in `apps/api/drizzle/`,
   `pnpm-lock.yaml`, or any `.env` file. Use the proper command instead.
 - Every medical claim in `content/` cites a source as `[^rN]` that exists in
@@ -81,9 +84,10 @@ Subagents: `evidence-scout` (drafts evidence notes), `content-auditor` (audits c
 
 ## Known gaps (do not paper over them)
 
-Open work is in GitHub issues, one milestone per phase: `gh issue list --milestone "Phase 1"`.
+Open work is in GitHub issues, one milestone per phase: `gh issue list --milestone "v0.5 content"`.
 `docs/backlog.md` is the roadmap. The gaps that change how you work:
 
-- Nothing has been reviewed by a clinician (#32).
+- No evidence note is checked by the maintainer yet, so no page can be published (ADR 0019).
+- The app still shows the v0.4 home page and the review badge; `docs/product.md` replaces both.
 
 Edit this list only when a gap appears or disappears, not on every PR.

@@ -14,17 +14,17 @@ First injury: iliotibial band syndrome (ITBS).
 _The ITBS page with the knee at 30°, inside the compression zone. The compression level is an
 illustration, not a measurement._
 
-**Status: v0.4, public preview.** No content has been reviewed by a clinician yet. This is
-educational material, not medical advice.
+**Status: v0.4, public preview.** Written by a self-taught runner from published research;
+no clinician has reviewed it. This is educational material, not medical advice.
 
 ## Why this repository might interest you
 
 - **Agent-first engineering.** Most code is written by AI agents inside an engineered
   harness: guard hooks, contracts, content rules and real-stack tests the agent can run
   itself. See [docs/process.md](docs/process.md).
-- **A hard gate for AI-drafted health content.** Claims must cite real sources, reviews are
-  bound to a content hash, and an agent is technically blocked from publishing or
-  certifying content. See [ADR 0006](docs/adr/0006-content-as-data-and-medical-review-gate.md).
+- **A hard gate for AI-drafted health content.** Claims must cite real sources, the claims that
+  could hurt someone may rest only on sources a human has read, and an agent is technically
+  blocked from publishing. See [ADR 0019](docs/adr/0019-maintainer-publishes-without-clinical-review.md).
 - **Full stack in one typed monorepo.** TanStack Start + React, NestJS + Drizzle + Postgres,
   shared zod contracts, real anatomy data from BodyParts3D.
 
@@ -48,7 +48,7 @@ set `TEST_DATABASE_URL` to the same URL before `pnpm --filter @atlas/api test`.
 ## Architecture
 
 ```
-content/ (JSON, human-reviewed) ──► packages/content-schema ──► apps/web (prerendered pages)
+content/ (JSON, human-published) ─► packages/content-schema ──► apps/web (prerendered pages)
                                           │ content hash              │  fetch
 tools/anatomy-pipeline ──► GLB + landmarks                            ▼
                                                     packages/contracts ◄──► apps/api (NestJS)
@@ -60,7 +60,7 @@ packages/sim (pure maths) ──► 3D scene                                    
 | Path                      | Role                                                                               |
 | ------------------------- | ---------------------------------------------------------------------------------- |
 | `apps/web`                | TanStack Start, React 19, prerendered static pages                                 |
-| `apps/api`                | NestJS 12, Drizzle, Postgres: anonymous content feedback, medical review workflow  |
+| `apps/api`                | NestJS 12, Drizzle, Postgres: anonymous content feedback                           |
 | `packages/contracts`      | zod request/response schemas shared by both apps                                   |
 | `packages/content-schema` | Content schemas, loader, cross-file rules, content hashing                         |
 | `packages/sim`            | Deterministic simulation maths with tests                                          |
@@ -77,7 +77,7 @@ ITBS 3D rig in React Three Fiber (knee and hip-drop sliders, compression shown o
 fat pad, layers, picking, labels, camera presets, run modes and the gait chart) and the guided
 tour read by the browser's voice, and the long-form ITBS sections as data.
 
-Not yet: recorded narration audio, clinician review, real authentication for reviewers.
+Next: the [v0.5 requirements](docs/product.md).
 Open work is tracked in [issues](https://github.com/nama3k67/runner-injury-atlas/issues), one
 milestone per phase of the [roadmap](docs/backlog.md).
 
