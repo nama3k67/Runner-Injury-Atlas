@@ -58,16 +58,16 @@ The 11 injuries, by region:
 
 ### Injury page
 
-| Code  | Requirement                                                                                                                                           |
-| ----- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| INJ-1 | One template: introduction, simulation, chart, then the sections. A new injury is new data, not a new page                                            |
-| INJ-2 | "Triệu chứng" and "Khi nào cần đi khám" are always open, right after the simulation. The second has a red heading on a plain card, no pink background |
-| INJ-3 | A "Mục lục" button near the top stays in view and opens a dialog. Choosing an item scrolls to it and opens it if folded. Works by keyboard            |
-| INJ-4 | Narration with its text beside it: pause, back, next. Moving the model by hand pauses it                                                              |
-| INJ-5 | Moving the knee angle or choosing a run mode changes the explanation, from the simulation data                                                        |
-| INJ-6 | Without WebGL: a still picture and a message, the 3D controls hidden, all text readable                                                               |
-| INJ-7 | An injury without a simulation is a short page with four parts: signs, when to see a doctor, what to do, sources. No empty 3D frame                   |
-| INJ-8 | A note says the text is compiled from research, is for reference, and is written by a self-taught runner. No "Bản nháp", no "đã duyệt"                |
+| Code  | Requirement                                                                                                                                                                                                  |
+| ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| INJ-1 | One template: introduction, simulation, chart, then the sections. A new injury is new data, not a new page                                                                                                   |
+| INJ-2 | "Triệu chứng" and "Khi nào cần đi khám" are always open, right after the simulation. The second has a red heading on a plain card, no pink background, and lists "Nên đi khám nếu" before "Đi khám ngay nếu" |
+| INJ-3 | A "Mục lục" button near the top stays in view and opens a dialog. Choosing an item scrolls to it and opens it if folded. Works by keyboard                                                                   |
+| INJ-4 | Narration with its text beside it: pause, back, next. Moving the model by hand pauses it                                                                                                                     |
+| INJ-5 | Moving the knee angle or choosing a run mode changes the explanation, from the simulation data                                                                                                               |
+| INJ-6 | Without WebGL: a still picture and a message, the 3D controls hidden, all text readable                                                                                                                      |
+| INJ-7 | An injury without a simulation is a short page with four parts and its sources: signs, what it is confused with, when to see a doctor, what to do and avoid. No empty 3D frame                               |
+| INJ-8 | A note says the text is compiled from research, is for reference, and is written by a self-taught runner. No "Bản nháp", no "đã duyệt"                                                                       |
 
 ### Assistant (rules in the browser, no AI yet)
 
@@ -119,7 +119,8 @@ nine injuries follow the ITBS page.
    (INJ-1 to INJ-6, INJ-8).
 2. The home page and both looks (HOME-1 to HOME-5).
 3. The assistant (AST-1 to AST-5).
-4. Short pages for the other nine injuries, one PR each (INJ-7).
+4. Short pages for the other nine injuries, one PR each (INJ-7), written by the
+   `add-injury` skill. Achilles comes first: its text is in the skill's `example-achilles.md`.
 5. The game: rules first, then the screen (GAME-1 to GAME-6, HOME-6). It depends on nothing
    above and can be done at any time.
 6. Titles, share pictures and the sitemap (SEO-1 to SEO-3).

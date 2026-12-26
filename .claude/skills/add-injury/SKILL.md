@@ -9,6 +9,9 @@ Add the injury: $ARGUMENTS
 
 Read the reference files when the step names them; they are not needed before.
 
+**No simulation planned?** Then it is a short page: skip steps 1 and 4, and in step 3 follow
+`references/short-page.md` instead of `page-anatomy.md`. Its check table goes in the PR.
+
 1. **Scope.** Propose the main simulation (what the reader should understand by moving one
    control), its model name, and the structures it needs. Check them against the anatomy
    (`tools/anatomy-pipeline/process.py` and BodyParts3D); a structure the dataset lacks is a
