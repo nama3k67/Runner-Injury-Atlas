@@ -330,9 +330,10 @@ export const sectionsSchema = z
       .object({
         title: heading,
         typical: z.array(claim).min(1),
-        /** May be empty while its claims wait for a source. */
+        /** "Nên đi khám nếu": signs that can wait for an appointment. */
+        seeExpert: z.array(claim),
+        /** "Đi khám ngay nếu". Each list may be empty while its claims wait for a source. */
         redFlags: z.array(claim),
-        seeExpert: claim,
         differential: z.array(z.object({ condition: heading, difference: claim }).strict()),
       })
       .strict(),
@@ -377,8 +378,8 @@ export const sectionClaims = (s: Sections): [where: string, text: string][] => [
   ['causes.intro', s.causes.intro],
   ...s.causes.items.map((c, i): [string, string] => [`causes.items.${i}.text`, c.text]),
   ...s.symptoms.typical.map((t, i): [string, string] => [`symptoms.typical.${i}`, t]),
+  ...s.symptoms.seeExpert.map((t, i): [string, string] => [`symptoms.seeExpert.${i}`, t]),
   ...s.symptoms.redFlags.map((t, i): [string, string] => [`symptoms.redFlags.${i}`, t]),
-  ['symptoms.seeExpert', s.symptoms.seeExpert],
   ...s.symptoms.differential.map((d, i): [string, string] => [
     `symptoms.differential.${i}.difference`,
     d.difference,

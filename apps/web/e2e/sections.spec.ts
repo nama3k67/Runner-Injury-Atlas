@@ -7,16 +7,18 @@ import { expect, type Page, test } from '@playwright/test';
 
 interface SectionsFile {
   mechanism: { title: string };
-  symptoms: { redFlags: string[] };
+  symptoms: { typical: string[]; seeExpert: string[]; redFlags: string[] };
 }
-const sections = JSON.parse(
-  readFileSync(join(process.cwd(), '../../content/injuries/itbs/sections.json'), 'utf8'),
-) as SectionsFile;
+const load = (slug: string) =>
+  JSON.parse(
+    readFileSync(join(process.cwd(), `../../content/injuries/${slug}/sections.json`), 'utf8'),
+  ) as SectionsFile;
+const sections = load('itbs');
 
 const RED_FLAGS = 'Khi nào cần đi khám';
 
 /** Every collapsible section, by the id of its heading. */
-const FOLDED = ['red-flags', 'co-che', 'nguyen-nhan', 'trieu-chung', 'rehab', 'myths', 'sources'];
+const FOLDED = ['co-che', 'nguyen-nhan', 'rehab', 'myths', 'sources'];
 const fold = (page: Page, id: string) => page.locator(`section[aria-labelledby="${id}"] > details`);
 
 const open = async (page: Page, hash = '') => {
@@ -154,51 +156,105 @@ test.describe('what it is confused with (#196)', () => {
   }
 });
 
-test.describe('when to see a doctor (#106, #114, #131, #167)', () => {
-  test.slow();
+/** Both open sections of a page: no click needed, not foldable, complete, in the right order. */
+async function expectSymptomsAndCare(page: Page, slug: string) {
+  const { symptoms } = load(slug);
+  const typical = page.getByRole('region', { name: 'Triệu chứng', exact: true });
+  const care = page.getByRole('region', { name: RED_FLAGS });
+  for (const region of [typical, care]) {
+    await expect(region).toBeVisible();
+    await expect(region.locator('details, summary')).toHaveCount(0);
+    await expect(region.locator('xpath=ancestor::details')).toHaveCount(0);
+  }
+  await expect(typical.getByRole('listitem')).toHaveCount(symptoms.typical.length);
+  await expect(care.getByRole('heading', { level: 3 })).toHaveText([
+    'Nên đi khám nếu',
+    'Đi khám ngay nếu',
+  ]);
+  const lists = care.getByRole('list');
+  await expect(lists.nth(0).getByRole('listitem')).toHaveCount(symptoms.seeExpert.length);
+  await expect(lists.nth(1).getByRole('listitem')).toHaveCount(symptoms.redFlags.length);
+  await expect(care.getByRole('listitem').last()).toBeVisible();
 
-  for (const viewport of [
-    { width: 1280, height: 800 },
-    { width: 375, height: 812 },
-  ]) {
-    test(`sits right after the symptoms, before the causes, at ${viewport.width} px`, async ({
-      page,
-    }) => {
-      await page.setViewportSize(viewport);
-      await open(page);
-      const region = page.getByRole('region', { name: RED_FLAGS });
-      // Closed by default: its items are in the DOM but hidden from the accessibility tree.
-      await expect(region.locator('li')).toHaveCount(sections.symptoms.redFlags.length);
-      await expect(fold(page, 'red-flags')).not.toHaveAttribute('open');
-      const top = async (selector: string) =>
-        (await page.locator(selector).first().boundingBox())?.y ?? Number.NaN;
-      expect(await top('#red-flags')).toBeGreaterThan(await top('#trieu-chung'));
-      expect(await top('#red-flags')).toBeLessThan(await top('#nguyen-nhan'));
+  // Right after the simulation and its chart: nothing else sits between.
+  const between = await page.evaluate(() => {
+    const row = document.getElementById('trieu-chung')?.closest('section')?.parentElement;
+    return row?.previousElementSibling?.id;
+  });
+  expect(between).toBe('sim');
+}
+
+test.describe('symptoms and when to see a doctor (#106, #167, #197)', () => {
+  for (const slug of ['itbs', 'pfps']) {
+    test(`${slug}: both are open, right after the simulation`, async ({ page }) => {
+      await page.goto(`/${slug}`);
+      await expectSymptomsAndCare(page, slug);
+    });
+
+    test(`${slug}: side by side at 1280 px, stacked at 375 px`, async ({ page }) => {
+      await page.setViewportSize({ width: 1280, height: 800 });
+      await page.goto(`/${slug}`);
+      const place = async () => {
+        const [a, b] = await Promise.all(
+          ['Triệu chứng', RED_FLAGS].map((name) =>
+            page.getByRole('region', { name, exact: true }).boundingBox(),
+          ),
+        );
+        if (!a || !b) throw new Error('a section is not visible');
+        return { a, b };
+      };
+      const wide = await place();
+      expect(wide.b.y).toBe(wide.a.y);
+      expect(wide.b.x).toBeGreaterThan(wide.a.x + wide.a.width);
+      await page.setViewportSize({ width: 375, height: 812 });
+      const narrow = await place();
+      expect(narrow.b.x).toBe(narrow.a.x);
+      expect(narrow.b.y).toBeGreaterThan(narrow.a.y + narrow.a.height);
     });
   }
 
-  test('replaces the at-a-glance list and is not repeated in the symptoms', async ({ page }) => {
-    await open(page);
-    await expect(page.getByRole('region', { name: 'Tóm tắt nhanh' })).toHaveCount(0);
-    await expect(page.locator('#red-flags')).toHaveCount(1);
-    await expect(fold(page, 'trieu-chung').locator('#red-flags, .flag')).toHaveCount(0);
-  });
+  for (const theme of ['light', 'dark'] as const) {
+    test(`only the heading and its icon are red, on the plain card (${theme})`, async ({
+      page,
+    }) => {
+      await page.emulateMedia({ colorScheme: theme });
+      await page.goto('/itbs');
+      const colours = await page.evaluate(() => {
+        const danger = document.createElement('i');
+        danger.style.color = 'var(--danger)';
+        document.body.append(danger);
+        const red = getComputedStyle(danger).color;
+        const care = document.getElementById('red-flags')?.closest('section');
+        const typical = document.getElementById('trieu-chung')?.closest('section');
+        if (!care || !typical) throw new Error('section missing');
+        const isRed = (el: Element) => {
+          const s = getComputedStyle(el);
+          return s.color === red || s.backgroundColor === red || s.borderTopColor === red;
+        };
+        return {
+          background: getComputedStyle(care).backgroundColor,
+          beside: getComputedStyle(typical).backgroundColor,
+          heading: isRed(care.querySelector('h2') as Element),
+          other: [care, ...care.querySelectorAll('*')]
+            .filter((el) => !el.closest('h2') && isRed(el))
+            .map((el) => el.tagName),
+        };
+      });
+      expect(colours.background).toBe(colours.beside);
+      expect(colours.heading).toBe(true);
+      expect(colours.other).toEqual([]);
+    });
+  }
 
-  test('the section menu lists it after the symptoms, and it and #red-flags land on it', async ({
+  test('the menu lists it after the symptoms, and it and #red-flags land on it', async ({
     page,
   }) => {
+    test.slow();
     await open(page, '#red-flags');
-    await expect(fold(page, 'red-flags')).toHaveAttribute('open');
     await expect(page.locator('#red-flags')).toBeInViewport();
-    await page.getByRole('heading', { level: 2, name: RED_FLAGS }).click();
-    await expect(fold(page, 'red-flags')).not.toHaveAttribute('open');
     const menu = page.getByRole('navigation', { name: 'Mục lục' });
-    await expect(menu.getByRole('link').nth(0)).toHaveText('Mô phỏng 3D');
-    await expect(menu.getByRole('link').nth(1)).toHaveText('Triệu chứng');
-    await expect(menu.getByRole('link').nth(2)).toHaveText('Khi nào cần đi khám');
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-    await menu.getByRole('link', { name: 'Khi nào cần đi khám' }).click();
-    await expect(fold(page, 'red-flags')).toHaveAttribute('open');
+    await menu.getByRole('link', { name: RED_FLAGS }).click();
     await expect(page.locator('#red-flags')).toBeInViewport();
   });
 });
@@ -212,11 +268,10 @@ test.describe('without JavaScript', () => {
     await expect(page.locator('.phases > li').first()).toBeVisible();
   });
 
-  test('the red flags are in the prerendered HTML and open by click', async ({ page }) => {
-    await page.goto('/itbs');
-    const items = page.getByRole('region', { name: RED_FLAGS }).locator('li');
-    await expect(items).toHaveCount(sections.symptoms.redFlags.length);
-    await page.getByRole('heading', { level: 2, name: RED_FLAGS }).click();
-    await expect(items.first()).toBeVisible();
-  });
+  for (const slug of ['itbs', 'pfps']) {
+    test(`${slug}: the symptoms and when to see a doctor are open`, async ({ page }) => {
+      await page.goto(`/${slug}`);
+      await expectSymptomsAndCare(page, slug);
+    });
+  }
 });

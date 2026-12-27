@@ -277,8 +277,29 @@ describe('evidence notes', () => {
       expect(findings([...errors, ...warnings], 'r1')).toEqual([]);
     });
 
-    // Red flags and seeExpert cite r8, r16 and r17; rehab cites r3, r9 and r12.
-    const SAFETY = ['r3', 'r8', 'r9', 'r12', 'r16', 'r17'];
+    // seeExpert and the red flags cite r16 and r17; rehab cites r3, r9 and r12.
+    const SAFETY = ['r3', 'r9', 'r12', 'r16', 'r17'];
+
+    it.each(['seeExpert', 'redFlags'] as const)(
+      'every item of symptoms.%s must cite a source, and a checked one once published',
+      (list) => {
+        const files = clone(readContentFiles(ROOT)) as Record<string, unknown>;
+        const { symptoms } = files['injuries/itbs/sections.json'] as {
+          symptoms: Record<typeof list, string[]>;
+        };
+        const last = symptoms[list].push('Một dấu hiệu.') - 1;
+        const file = 'injuries/itbs/sections.json';
+        expect(validateContent(parseContent(files)).errors).toEqual([
+          { file, message: `symptoms.${list}.${last}: must cite a source` },
+        ]);
+
+        // r1 is cited nowhere critical, so only this item can make it an error.
+        symptoms[list][last] = 'Một dấu hiệu[^r1].';
+        publish(files);
+        const [r1] = findings(validateContent(parseContent(files)).errors, 'r1');
+        expect(r1?.message).toContain(`first at sections.json symptoms.${list}.${last}`);
+      },
+    );
 
     it('fails when a red flag or a rehab step cites an unchecked source', () => {
       const files = clone(readContentFiles(ROOT)) as Record<string, unknown>;
@@ -286,7 +307,7 @@ describe('evidence notes', () => {
       const { errors } = validateContent(parseContent(files));
       for (const ref of SAFETY) expect(findings(errors, ref)).toHaveLength(1);
       expect(findings(errors, 'r16')[0]?.message).toMatch(
-        /first at sections\.json symptoms\.redFlags/,
+        /first at sections\.json symptoms\.seeExpert/,
       );
       expect(findings(errors, 'r12')[0]?.message).toMatch(/first at rehab\.json/);
     });
