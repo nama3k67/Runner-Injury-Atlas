@@ -569,6 +569,10 @@ describe('schema errors', () => {
     expect(parseError('injuries/itbs/injury.json', 'regions', ['knee-front'])).toMatch(
       /expected one of "knee-anterior".*"foot"/,
     );
+    // ADR 0020 split the lower leg into the spots a reader can point at.
+    expect(parseError('injuries/itbs/injury.json', 'regions', ['lower-leg'])).toMatch(
+      /expected one of .*"thigh-posterior"\|"shin"\|"calf"\|"achilles"\|"ankle"\|"heel"\|"foot"/,
+    );
     expect(parseError('injuries/itbs/injury.json', 'regions', [])).not.toBe('no error');
     expect(parseError('injuries/itbs/injury.json', 'regions', ['knee-lateral', 'hip'])).toBe(
       'no error',
