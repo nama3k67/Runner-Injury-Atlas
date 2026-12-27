@@ -47,6 +47,9 @@
   --radius-sm: 0.25rem;
   --radius-md: 0.375rem;
   --radius-lg: 0.5rem;
+  /* Only for what floats over the page. The values are the ones in styles.css, a later layer. */
+  --shadow-float: var(--shadow-float);
+  --shadow-dialog: var(--shadow-dialog);
   --font-mono: var(--mono);
   /* Headings in the night look only. */
   --font-night: "Baloo 2", "Be Vietnam Pro", sans-serif;

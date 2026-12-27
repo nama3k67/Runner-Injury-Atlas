@@ -1,6 +1,7 @@
 import type { Myths, Rehab, Sections, Source } from '@atlas/content-schema';
 import type { ReactNode } from 'react';
 import { SECTION } from '../sections';
+import { Accordion } from './Accordion';
 import { Bullets } from './Bullets';
 import { Card } from './Card';
 import { Fold } from './Fold';
@@ -24,6 +25,18 @@ const Text = ({ children }: { children: string }) => (
 const Inset = ({ children }: { children: ReactNode }) => (
   <div className="rounded-xl bg-panel2 px-4 py-3">{children}</div>
 );
+
+/** A section under its own heading, always open. */
+function Section({ id, label, children }: { id: string; label: string; children: ReactNode }) {
+  return (
+    <section aria-labelledby={id}>
+      <h2 id={id} className="mt-0 mb-3 text-[24px] leading-[1.3] font-bold">
+        {label}
+      </h2>
+      {children}
+    </section>
+  );
+}
 
 export function Mechanism({ mechanism }: { mechanism: Sections['mechanism'] }) {
   const { intro, oldHypothesis, evidence, whyItMatters } = mechanism;
@@ -56,19 +69,21 @@ export function Mechanism({ mechanism }: { mechanism: Sections['mechanism'] }) {
 
 export function Causes({ causes }: { causes: Sections['causes'] }) {
   return (
-    <Fold id={SECTION.causes.id} title={SECTION.causes.label}>
-      <div className="flex flex-col gap-5">
-        <Text>{causes.intro}</Text>
-        <ul className={`m-0 list-none p-0 ${TWO_COLUMNS}`}>
-          {causes.items.map((c) => (
-            <li key={c.title}>
-              <h3 className={H3}>{c.title}</h3>
-              <Text>{c.text}</Text>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </Fold>
+    <Section {...SECTION.causes}>
+      <Card>
+        <div className="flex flex-col gap-5">
+          <Text>{causes.intro}</Text>
+          <ul className={`m-0 list-none p-0 ${TWO_COLUMNS}`}>
+            {causes.items.map((c) => (
+              <li key={c.title}>
+                <h3 className={H3}>{c.title}</h3>
+                <Text>{c.text}</Text>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Card>
+    </Section>
   );
 }
 
@@ -87,12 +102,8 @@ export function Symptoms({ symptoms }: { symptoms: Sections['symptoms'] }) {
 
 /** What it is confused with (CompareTable in the guide): only what tells the two apart. */
 export function Differential({ symptoms }: { symptoms: Sections['symptoms'] }) {
-  const { id, label } = SECTION.differential;
   return (
-    <section aria-labelledby={id}>
-      <h2 id={id} className="mt-0 mb-3 text-[24px] leading-[1.3] font-bold">
-        {label}
-      </h2>
+    <Section {...SECTION.differential}>
       <Table
         head={['Tình trạng', 'Điểm khác']}
         rows={symptoms.differential.map((d) => ({
@@ -100,57 +111,70 @@ export function Differential({ symptoms }: { symptoms: Sections['symptoms'] }) {
           cell: <Inline text={d.difference} />,
         }))}
       />
-    </section>
+    </Section>
   );
 }
 
-/** Rehab phases, each with what to do, what to avoid and the gate to the next phase. */
+/**
+ * Rehab phases (PhaseList in the guide), the first one open: what to do, what to avoid, and the
+ * test for moving on.
+ */
 export function RehabPhases({ rehab }: { rehab: Rehab }) {
   return (
-    <Fold id={SECTION.rehab.id} title={SECTION.rehab.label}>
-      <ol className="phases m-0 flex list-none flex-col gap-8 p-0">
-        {rehab.phases.map((phase) => (
-          <li key={phase.id}>
-            <h3 className={H3}>
-              {phase.label} · {phase.title}
-            </h3>
-            <p className="mt-0 mb-3 max-w-(--text-max)">
-              <Inline text={phase.goal} />
-            </p>
-            <div className={TWO_COLUMNS}>
+    <Section {...SECTION.rehab}>
+      <Card flush>
+        {rehab.phases.map((phase, i) => (
+          <Accordion
+            key={phase.id}
+            open={i === 0}
+            title={
+              <>
+                <b className="h-[34px] w-[34px] flex-none rounded-full bg-solid text-center text-[16px] leading-[34px] text-on-solid">
+                  {i + 1}
+                </b>
+                <div>
+                  <h3 className="m-0 text-[17px] leading-[1.35] font-semibold">{phase.title}</h3>
+                  <p className="m-0 max-w-(--text-max) text-[15px] leading-[1.5] text-muted">
+                    <Inline text={phase.goal} />
+                  </p>
+                </div>
+              </>
+            }
+          >
+            <div className={`pl-[50px] max-phone:pl-0 ${TWO_COLUMNS}`}>
               <div>
-                <h4 className="mt-0 mb-1.5">Nên làm</h4>
+                <h4 className={H3}>Nên làm</h4>
                 <Bullets items={phase.do} />
               </div>
               <div>
-                <h4 className="mt-0 mb-1.5">Tránh</h4>
+                <h4 className={H3}>Tránh</h4>
                 <Bullets items={phase.avoid} />
               </div>
+              <p className="col-span-full m-0 rounded-xl bg-panel2 px-4 py-3">
+                <strong>Tiêu chí để đi tiếp:</strong> <Inline text={phase.gate} />
+              </p>
             </div>
-            <p className="mt-3 mb-0 rounded-xl bg-panel2 px-4 py-3">
-              Tiêu chí chuyển giai đoạn: <Inline text={phase.gate} />
-            </p>
-          </li>
+          </Accordion>
         ))}
-      </ol>
-    </Fold>
+      </Card>
+    </Section>
   );
 }
 
 export function MythList({ myths }: { myths: Myths }) {
   return (
-    <Fold id={SECTION.myths.id} title={SECTION.myths.label}>
-      <dl className={`m-0 ${TWO_COLUMNS}`}>
+    <Section {...SECTION.myths}>
+      <Card flush>
         {myths.map((m) => (
-          <div key={m.id}>
-            <dt className={H3}>“{m.myth}”</dt>
-            <dd className="m-0">
-              <Inline text={m.fact} />
-            </dd>
-          </div>
+          <Accordion
+            key={m.id}
+            title={<h3 className="m-0 text-[17px] leading-[1.35] font-semibold">“{m.myth}”</h3>}
+          >
+            <Text>{m.fact}</Text>
+          </Accordion>
         ))}
-      </dl>
-    </Fold>
+      </Card>
+    </Section>
   );
 }
 

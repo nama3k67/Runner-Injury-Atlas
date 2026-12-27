@@ -1,4 +1,5 @@
 import { createFileRoute, notFound } from '@tanstack/react-router';
+import { IndexDialog } from '../components/IndexDialog';
 import {
   Causes,
   Differential,
@@ -37,6 +38,7 @@ function InjuryPage() {
 
   return (
     <main className="wrap">
+      <IndexDialog />
       <PageIntro injury={injury} />
       <div className="flex flex-col gap-11 max-phone:gap-8">
         {/* The order is SECTION's, like the menu (#167); an e2e test compares the two. The id is on

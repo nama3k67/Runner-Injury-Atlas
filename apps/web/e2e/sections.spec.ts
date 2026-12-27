@@ -2,8 +2,8 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, type Page, test } from '@playwright/test';
 
-// Long-form sections start collapsed, links reach inside them, and a section menu is always in
-// reach (#76).
+// Folded sections, links that reach inside them, and the "Mục lục" dialog that is always in reach
+// (#76, #198, #202).
 
 interface SectionsFile {
   mechanism: { title: string };
@@ -17,8 +17,10 @@ const sections = load('itbs');
 
 const RED_FLAGS = 'Khi nào cần đi khám';
 
-/** Every collapsible section, by the id of its heading. */
-const FOLDED = ['co-che', 'nguyen-nhan', 'rehab', 'myths', 'sources'];
+/** Every section that folds as a whole, by the id of its heading. */
+const FOLDED = ['co-che', 'sources'];
+const indexButton = (page: Page) => page.getByRole('button', { name: 'Mục lục' });
+const indexDialog = (page: Page) => page.getByRole('dialog', { name: 'Trong bài này' });
 const fold = (page: Page, id: string) => page.locator(`section[aria-labelledby="${id}"] > details`);
 
 const open = async (page: Page, hash = '') => {
@@ -42,9 +44,9 @@ test.describe('collapsed sections', () => {
     await expect(fold(page, 'co-che')).toHaveAttribute('open');
     await expect(intro).toBeVisible();
 
-    await fold(page, 'nguyen-nhan').locator('summary').focus();
+    await fold(page, 'sources').locator('summary').focus();
     await page.keyboard.press('Enter');
-    await expect(fold(page, 'nguyen-nhan')).toHaveAttribute('open');
+    await expect(fold(page, 'sources')).toHaveAttribute('open');
   });
 
   test('a source link opens the sources and scrolls to the source', async ({ page }) => {
@@ -64,42 +66,98 @@ test.describe('collapsed sections', () => {
     await expect(page.locator('ol.sources li#r1')).toBeInViewport();
   });
 
-  test('the section menu stays in reach on a 375 px screen, scrolls sideways, and opens sections', async ({
-    page,
-  }) => {
+  test('a source number in the text opens the sources on a phone too', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
     await open(page);
-    const menu = page.getByRole('navigation', { name: 'Mục lục' });
-    expect(await menu.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(true);
+    const ref = page.getByRole('region', { name: RED_FLAGS }).locator('sup a').first();
+    const target = await ref.getAttribute('href');
+    await ref.click();
+    await expect(page.locator(`ol.sources li${target}`)).toBeInViewport();
+  });
+});
 
-    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-    await expect(menu).toBeInViewport();
+test.describe('the index dialog (#198)', () => {
+  test.slow();
 
-    await menu.getByRole('link', { name: 'Hiểu lầm phổ biến' }).click();
-    await expect(fold(page, 'myths')).toHaveAttribute('open');
-    await expect(fold(page, 'myths').locator('summary')).toBeFocused();
-    await expect(page.getByRole('heading', { level: 2, name: 'Hiểu lầm' })).toBeInViewport();
+  for (const viewport of [
+    { width: 1280, height: 800 },
+    { width: 375, height: 812 },
+  ]) {
+    test(`its button is in view at the top and at the end of the page, at ${viewport.width} px`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(viewport);
+      await open(page);
+      await expect(indexButton(page)).toBeInViewport({ ratio: 1 });
+      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+      await expect(indexButton(page)).toBeInViewport({ ratio: 1 });
+      // Not under anything: a click lands on it.
+      await indexButton(page).click();
+      await expect(indexDialog(page)).toBeVisible();
+    });
+  }
 
-    await menu.getByRole('link', { name: 'Nguồn' }).click();
-    await expect(fold(page, 'sources')).toHaveAttribute('open');
+  const WAYS: readonly [string, (page: Page) => Promise<void>][] = [
+    ['its button', (page) => indexDialog(page).getByRole('button', { name: 'Đóng' }).click()],
+    ['Esc', (page) => page.keyboard.press('Escape')],
+    ['a click outside', (page) => page.mouse.click(4, 4)],
+  ];
+  for (const [way, close] of WAYS) {
+    test(`${way} closes it, and focus goes back to the button`, async ({ page }) => {
+      await open(page);
+      await indexButton(page).click();
+      await expect(indexDialog(page)).toBeVisible();
+      await close(page);
+      await expect(indexDialog(page)).toBeHidden();
+      await expect(indexButton(page)).toBeFocused();
+    });
+  }
+
+  test('a click inside it, beside the links, keeps it open', async ({ page }) => {
+    await open(page);
+    await indexButton(page).click();
+    await indexDialog(page).getByRole('heading', { name: 'Trong bài này' }).click();
+    await expect(indexDialog(page)).toBeVisible();
   });
 
-  test('every menu link has a target on the page, and following it shows the target (#95)', async ({
+  test('by keyboard: a folded section opens, comes into view and has focus', async ({ page }) => {
+    await open(page);
+    await indexButton(page).focus();
+    await page.keyboard.press('Enter');
+    await expect(indexDialog(page)).toBeVisible();
+    const link = indexDialog(page).getByRole('link', { name: 'Cơ chế' });
+    for (let i = 0; i < 12; i++) {
+      if (await link.evaluate((el) => el === document.activeElement)) break;
+      await page.keyboard.press('Tab');
+    }
+    await expect(link).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(indexDialog(page)).toBeHidden();
+    await expect(fold(page, 'co-che')).toHaveAttribute('open');
+    await expect(fold(page, 'co-che').locator('summary')).toBeFocused();
+    await expect(page.locator('#co-che')).toBeInViewport();
+  });
+
+  test('every entry has a target on the page, and choosing it shows and focuses it (#95)', async ({
     page,
   }) => {
     await open(page);
-    const menu = page.getByRole('navigation', { name: 'Mục lục' });
-    const hrefs = await menu
-      .getByRole('link')
-      .evaluateAll((as) => as.map((a) => a.getAttribute('href') ?? ''));
+    const links = page.locator('dialog nav a');
+    const hrefs = await links.evaluateAll((as) => as.map((a) => a.getAttribute('href') ?? ''));
     expect(hrefs.length).toBeGreaterThan(0);
     for (const href of hrefs) {
       expect(href).toMatch(/^#[\w-]+$/);
       const target = page.locator(href);
       await expect(target, href).toHaveCount(1);
-      await menu.locator(`a[href="${href}"]`).click();
-      await expect(target, href).toBeVisible();
+      await indexButton(page).click();
+      await indexDialog(page).locator(`a[href="${href}"]`).click();
+      await expect(indexDialog(page)).toBeHidden();
       await expect(target, href).toBeInViewport();
+      const focused = await page.evaluate((id) => {
+        const el = document.getElementById(id);
+        return el !== null && (document.activeElement ?? null) === (el.closest('summary') ?? el);
+      }, href.slice(1));
+      expect(focused, href).toBe(true);
     }
   });
 });
@@ -119,15 +177,14 @@ test.describe('page order (#167)', () => {
   ];
 
   for (const slug of ['itbs', 'pfps']) {
-    test(`${slug}: sections and the menu follow the reading order`, async ({ page }) => {
+    test(`${slug}: sections and the index follow the reading order`, async ({ page }) => {
       await page.goto(`/${slug}`);
       const headings = await page
-        .locator('main :is(section, h2)[id]')
+        .locator('main :is(section, h2)[id]:not(dialog *)')
         .evaluateAll((hs) => hs.map((h) => h.id));
       expect(headings).toEqual(ORDER);
       const menu = await page
-        .getByRole('navigation', { name: 'Mục lục' })
-        .getByRole('link')
+        .locator('dialog nav a')
         .evaluateAll((as) => as.map((a) => a.getAttribute('href')));
       expect(menu).toEqual(ORDER.map((id) => `#${id}`));
     });
@@ -246,27 +303,76 @@ test.describe('symptoms and when to see a doctor (#106, #167, #197)', () => {
     });
   }
 
-  test('the menu lists it after the symptoms, and it and #red-flags land on it', async ({
-    page,
-  }) => {
+  test('a URL with #red-flags lands on it', async ({ page }) => {
     test.slow();
     await open(page, '#red-flags');
     await expect(page.locator('#red-flags')).toBeInViewport();
-    const menu = page.getByRole('navigation', { name: 'Mục lục' });
-    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-    await menu.getByRole('link', { name: RED_FLAGS }).click();
-    await expect(page.locator('#red-flags')).toBeInViewport();
   });
+});
+
+/** The phases as the guide has them: numbered, the first open, each with its three parts. */
+async function expectPhases(page: Page) {
+  const phases = page.getByRole('region', { name: 'Phục hồi' }).locator('details');
+  const n = await phases.count();
+  expect(n).toBeGreaterThan(1);
+  for (let i = 0; i < n; i++) {
+    const phase = phases.nth(i);
+    const gate = phase.getByText('Tiêu chí để đi tiếp:');
+    if (i === 0) await expect(phase).toHaveAttribute('open');
+    else {
+      await expect(phase).not.toHaveAttribute('open');
+      await expect(gate).toBeHidden();
+      await phase.locator('summary b').click();
+    }
+    await expect(phase.getByRole('heading', { name: 'Nên làm' })).toBeVisible();
+    await expect(phase.getByRole('heading', { name: 'Tránh' })).toBeVisible();
+    await expect(gate).toBeVisible();
+  }
+  // Opening one never closes another.
+  await expect(phases.first()).toHaveAttribute('open');
+}
+
+test.describe('causes, rehab, myths and sources (#202)', () => {
+  for (const slug of ['itbs', 'pfps']) {
+    test(`${slug}: the first rehab phase is open, the others fold`, async ({ page }) => {
+      await page.goto(`/${slug}`);
+      await expectPhases(page);
+    });
+
+    test(`${slug}: the causes are open; each myth folds on its own`, async ({ page }) => {
+      // The game links to this id (GAME-4).
+      await page.goto(`/${slug}#nguyen-nhan`);
+      const causes = page.getByRole('region', { name: 'Vì sao runner bị' });
+      await expect(causes.getByRole('listitem').first()).toBeVisible();
+      await expect(causes.locator('details')).toHaveCount(0);
+      const myths = page.getByRole('region', { name: 'Hiểu lầm phổ biến' }).locator('details');
+      await expect(myths.first().locator('p')).toBeHidden();
+      await myths.first().locator('summary').click();
+      await expect(myths.first().locator('p')).toBeVisible();
+      await expect(myths.nth(1)).not.toHaveAttribute('open');
+    });
+  }
 });
 
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
 
-  test('every section can still be opened and read', async ({ page }) => {
-    await page.goto('/itbs');
-    await page.getByRole('heading', { level: 2, name: 'Phục hồi' }).click();
-    await expect(page.locator('.phases > li').first()).toBeVisible();
-  });
+  for (const slug of ['itbs', 'pfps']) {
+    test(`${slug}: every section can be opened and read`, async ({ page }) => {
+      await page.goto(`/${slug}`);
+      await expectPhases(page);
+      const myth = page
+        .getByRole('region', { name: 'Hiểu lầm phổ biến' })
+        .locator('details')
+        .first();
+      await myth.locator('summary').click();
+      await expect(myth.locator('p')).toBeVisible();
+      for (const id of FOLDED) {
+        await fold(page, id).locator('summary').click();
+        await expect(fold(page, id).locator('p, li').first()).toBeVisible();
+      }
+    });
+  }
 
   for (const slug of ['itbs', 'pfps']) {
     test(`${slug}: the symptoms and when to see a doctor are open`, async ({ page }) => {
