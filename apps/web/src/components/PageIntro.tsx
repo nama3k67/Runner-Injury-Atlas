@@ -2,9 +2,9 @@ import type { Injury } from '@atlas/content-schema';
 
 type Props = { injury: Pick<Injury, 'title'> & Partial<Pick<Injury, 'summary'>> };
 
-/** `page-title` and `page-title-night` of docs/design/tokens.json; the caller adds the top margin. */
+/** `page-title` of docs/design/tokens.json; the caller adds the top margin. */
 export const PAGE_TITLE =
-  'mb-0 text-[clamp(28px,3.4vw,42px)] leading-[1.15] font-bold tracking-[-0.01em] night:font-night night:text-[clamp(30px,3.8vw,48px)] night:tracking-normal';
+  'mb-0 text-[clamp(28px,3.4vw,42px)] leading-[1.15] font-bold tracking-[-0.01em]';
 
 /** The opening of an injury page: medical name, where it hurts in plain words, then the lead, if any. */
 export function PageIntro({ injury }: Props) {

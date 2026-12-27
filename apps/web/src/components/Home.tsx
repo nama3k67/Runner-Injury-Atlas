@@ -178,7 +178,7 @@ function SpotNote({ spot }: { spot: Spot }) {
       }}
       className="absolute w-[clamp(186px,21vw,236px)] max-phone:static max-phone:col-start-2 max-phone:row-start-3 max-phone:mt-6 max-phone:w-auto"
     >
-      <h2 id="spot-name" className="m-0 text-[20px] leading-[1.35] font-bold night:font-night">
+      <h2 id="spot-name" className="m-0 text-[20px] leading-[1.35] font-bold">
         {spot.name}
       </h2>
       <p className="mt-1 mb-0 leading-[1.55]">
@@ -227,7 +227,7 @@ function InjuryList({ injuries }: { injuries: readonly HomeInjury[] }) {
           <div>
             <h2
               id={`area-${area.id}`}
-              className="m-0 text-[15px] leading-[1.4] font-bold text-warn night:font-night"
+              className="m-0 text-[15px] leading-[1.4] font-bold text-warn"
             >
               {area.name}
             </h2>

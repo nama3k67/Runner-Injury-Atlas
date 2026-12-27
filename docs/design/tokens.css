@@ -89,7 +89,6 @@
   --stage-height: 600px;
   --phone-max: 900px;
   --font-sans: "Be Vietnam Pro", system-ui, sans-serif;
-  --font-night: "Baloo 2", "Be Vietnam Pro", sans-serif;
 }
 .page-title {
   font-family: var(--font-sans);
@@ -97,12 +96,6 @@
   line-height: 1.15;
   font-weight: 700;
   letter-spacing: -0.01em;
-}
-.page-title-night {
-  font-family: var(--font-night);
-  font-size: 48px;
-  line-height: 1.15;
-  font-weight: 700;
 }
 .section-title {
   font-family: var(--font-sans);

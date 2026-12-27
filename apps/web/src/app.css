@@ -59,8 +59,6 @@
   --shadow-float: var(--shadow-float);
   --shadow-dialog: var(--shadow-dialog);
   --font-mono: var(--mono);
-  /* Headings in the night look only. */
-  --font-night: "Baloo 2", "Be Vietnam Pro", sans-serif;
   /* One column at --phone-max (900 px) and below: `max-phone:`. The design has no other step. */
   --breakpoint-*: initial;
   --breakpoint-phone: 900.02px;
