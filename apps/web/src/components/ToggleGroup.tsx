@@ -8,6 +8,10 @@ const VARIANT = {
     'border-stage-text/22 bg-stage-bg text-stage-text hover:border-stage-text aria-pressed:border-stage-text aria-pressed:bg-stage-text aria-pressed:text-on-action',
 };
 
+/** One small button of the group, also for a button that stands beside one ("Tùy chọn"). */
+export const toggleClass = (variant: keyof typeof VARIANT) =>
+  `inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-lg border-[1.5px] px-3 text-[14px] leading-[1.2] font-semibold [font-family:inherit] max-phone:min-h-11 ${VARIANT[variant]}`;
+
 export interface ToggleOption {
   id: string;
   label: ReactNode;
@@ -27,14 +31,18 @@ export function ToggleGroup({
   options: readonly ToggleOption[];
 }) {
   return (
-    <fieldset aria-label={label} className="m-0 flex min-w-0 flex-wrap gap-1.5 border-0 p-0">
+    // On the stage of a phone the buttons flow in one row with "Tùy chọn", which stands beside them.
+    <fieldset
+      aria-label={label}
+      className={`m-0 flex min-w-0 flex-wrap gap-1.5 border-0 p-0 ${variant === 'stage' ? 'max-phone:contents' : ''}`}
+    >
       {options.map((o) => (
         <button
           key={o.id}
           type="button"
           aria-pressed={o.pressed}
           onClick={o.onPress}
-          className={`inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-lg border-[1.5px] px-3 text-[14px] leading-[1.2] font-semibold [font-family:inherit] max-phone:min-h-11 ${VARIANT[variant]}`}
+          className={toggleClass(variant)}
         >
           {o.label}
         </button>

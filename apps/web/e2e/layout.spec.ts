@@ -18,55 +18,57 @@ test.describe('simulation panel at a desktop width', () => {
   // Both projects run these at 1280 px; only the width decides the layout.
   test.use({ viewport: { width: 1280, height: 800 } });
 
-  test('every control fits a fixed 620 px pane, even with the longest text', async ({ page }) => {
+  test('every control is in view in a panel as tall as the stage, even with the longest text', async ({
+    page,
+  }) => {
     await open(page);
-    const pane = page.locator('#sim-pane-controls');
+    const pane = page.getByTestId('sim-panel');
+    const hip = page.getByLabel('Độ sụp hông bên đối diện');
+    const box = await pane.boundingBox();
+    // Only the explanation may scroll: it is last, so its length never moves a control.
+    const hipAt = await top(hip);
     const fits = async () => {
-      const { scrollHeight, clientHeight } = await pane.evaluate((el) => ({
-        scrollHeight: el.scrollHeight,
-        clientHeight: el.clientHeight,
-      }));
-      expect(scrollHeight).toBeLessThanOrEqual(clientHeight);
+      expect(await pane.evaluate((el) => el.scrollTop)).toBe(0);
+      expect(await top(hip)).toBe(hipAt);
+      expect(hipAt + (await height(hip))).toBeLessThan((box?.y ?? 0) + (box?.height ?? 0));
     };
     // Impingement band plus the hip-drop addendum: the longest manual insight.
     await page.getByLabel('Góc gập gối').fill('25');
-    const hip = page.getByLabel('Độ sụp hông bên đối diện');
     await hip.fill(await hip.evaluate((el) => (el as HTMLInputElement).max));
     await expect(page.getByTestId('sim-insight-hip')).toBeVisible();
     await fits();
-    // A run mode shows its own guidance instead.
+    // A run mode shows its own explanation instead.
     await page
       .getByRole('group', { name: 'Xem gối khi chạy' })
       .getByRole('button', { name: 'Xuống dốc', exact: true })
       .click();
-    await expect(page.getByTestId('sim-insight')).toContainText('Đang mô phỏng');
+    await expect(page.getByTestId('sim-insight')).toContainText('Xuống dốc:');
     await fits();
 
-    expect(await height(page.locator('.side'))).toBe(620);
-    expect(await height(page.getByTestId('sim-stage'))).toBe(620);
+    expect(box?.height).toBe(600);
+    expect(await height(page.getByTestId('sim-stage'))).toBe(600);
   });
 
-  test('the pane holds only the tour, knee, run modes, insight and hip, in that order', async ({
+  test('the pane holds only the narration, knee, run modes, hip and explanation, in that order', async ({
     page,
   }) => {
     await open(page);
-    const pane = page.locator('#sim-pane-controls');
+    const pane = page.getByTestId('sim-panel');
     const order = [
       pane.getByRole('button', { name: /Nghe thuyết minh/ }),
       pane.getByRole('slider', { name: /Góc gập gối/ }),
       pane.getByRole('group', { name: 'Xem gối khi chạy' }),
-      pane.getByTestId('sim-insight-card'),
       pane.getByRole('slider', { name: /Độ sụp hông/ }),
+      pane.getByTestId('sim-insight-card'),
     ];
     const tops = [];
     for (const l of order) tops.push(await top(l));
     expect(tops).toEqual([...tops].sort((a, b) => a - b));
-    // The compression meter is in the insight card's header.
+    // The compression meter is in the insight card.
     await expect(pane.getByTestId('sim-insight-card').getByTestId('sim-compression')).toBeVisible();
 
     // Moved out of the pane, or gone as duplicates.
     await expect(pane.getByRole('group', { name: 'Lớp hiển thị' })).toHaveCount(0);
-    await expect(pane.getByRole('combobox', { name: /Giọng đọc/ })).toHaveCount(0);
     await expect(pane.getByText('Vùng đỏ:')).toHaveCount(0);
     await expect(pane.getByText('Đường cong định tính')).toHaveCount(0);
     await expect(pane.getByTestId('sim-illustration-note')).toHaveCount(0);
@@ -89,9 +91,11 @@ test.describe('simulation panel at a desktop width', () => {
     expect(await top(note)).toBeGreaterThan((stage?.y ?? 0) + (stage?.height ?? 0));
   });
 
-  test('the layer toggles open from the stage and close with Escape', async ({ page }) => {
+  test('the options open from the stage and close with Escape', async ({ page }) => {
     await open(page);
-    const button = page.getByTestId('sim-stage').getByRole('button', { name: 'Lớp', exact: true });
+    const button = page
+      .getByTestId('sim-stage')
+      .getByRole('button', { name: 'Tùy chọn', exact: true });
     const group = page.getByRole('group', { name: 'Lớp hiển thị' });
     await expect(button).toHaveAttribute('aria-expanded', 'false');
     await expect(group).toBeHidden();
@@ -160,7 +164,7 @@ test.describe('simulation panel at a desktop width', () => {
     const [cta, gear, row] = await Promise.all([
       page.getByRole('button', { name: /Nghe thuyết minh/ }).boundingBox(),
       page.getByRole('button', { name: 'Cài đặt thuyết minh' }).boundingBox(),
-      page.locator('.tour-row').boundingBox(),
+      page.getByTestId('tour-row').boundingBox(),
     ]);
     expect(Math.round(gear?.y ?? 0)).toBe(Math.round(cta?.y ?? -1));
     expect(Math.round(gear?.height ?? 0)).toBe(Math.round(cta?.height ?? -1));
@@ -185,12 +189,12 @@ test.describe('simulation panel at a desktop width', () => {
   });
 });
 
-test('on a 375 px screen the layer menu opens inside the stage', async ({ page }) => {
+test('on a 375 px screen the options open inside the stage', async ({ page }) => {
   test.slow();
   await page.setViewportSize({ width: 375, height: 812 });
   await open(page);
   const stage = page.getByTestId('sim-stage');
-  await stage.getByRole('button', { name: 'Lớp', exact: true }).click();
+  await stage.getByRole('button', { name: 'Tùy chọn', exact: true }).click();
   const [s, panel] = await Promise.all([
     stage.boundingBox(),
     page.getByRole('group', { name: 'Lớp hiển thị' }).boundingBox(),
@@ -218,7 +222,7 @@ test('at 375 px every control is at least 44 px high and the page does not scrol
   expect(await low()).toEqual([]);
   // With the hidden controls out too: the narration, the layers and the voice menu.
   await page.getByRole('button', { name: /Nghe thuyết minh/ }).click();
-  await page.getByRole('button', { name: 'Lớp', exact: true }).click();
+  await page.getByRole('button', { name: 'Tùy chọn', exact: true }).click();
   expect(await low()).toEqual([]);
   await page.getByRole('button', { name: 'Cài đặt thuyết minh' }).click();
   expect(await low()).toEqual([]);

@@ -87,8 +87,7 @@ function Leg({ sim, structures, onHover, onReady }: Props) {
 
 /**
  * HTML labels pinned to the rig's anchors, drawn by three's CSS2DRenderer over the canvas (v0.3).
- * The label of the structure being narrated or selected stands out; during a tour, other labels
- * under the caption are hidden so the caption stays readable.
+ * The label of the structure being narrated or selected stands out.
  */
 function useLabels(rig: Rig, structures: Props['structures']) {
   const gl = useThree((s) => s.gl);
@@ -140,20 +139,8 @@ function useLabels(rig: Rig, structures: Props['structures']) {
     const term = selected ?? highlight;
     const focus = term === null ? null : (structures[term] ?? null);
     const narrated = selected === null && highlight !== null;
-    const caption = l.renderer.domElement.parentElement
-      ?.closest('.stage')
-      ?.querySelector('.tour-cap')
-      ?.getBoundingClientRect();
-    // Draw first, then measure: CSS2DRenderer places the labels as it renders.
     const states = l.items.map((item) =>
-      labelState(item.id, {
-        near: item.near,
-        distance,
-        labelsOn,
-        focus,
-        narrated,
-        underCaption: false,
-      }),
+      labelState(item.id, { near: item.near, distance, labelsOn, focus, narrated }),
     );
     l.items.forEach((item, i) => {
       item.object.visible = states[i] !== 'hidden';
@@ -161,33 +148,13 @@ function useLabels(rig: Rig, structures: Props['structures']) {
     l.renderer.render(scene, camera);
     l.items.forEach((item, i) => {
       const el = item.object.element;
-      let state = states[i];
-      if (
-        caption &&
-        state !== 'hidden' &&
-        state !== 'focus' &&
-        overlaps(el.getBoundingClientRect(), caption)
-      ) {
-        state = labelState(item.id, {
-          near: item.near,
-          distance,
-          labelsOn,
-          focus,
-          narrated,
-          underCaption: true,
-        });
-      }
-      el.classList.toggle('lbl-focus', state === 'focus');
-      el.classList.toggle('lbl-dim', state === 'dim');
-      el.classList.toggle('lbl-off', state === 'hidden');
+      el.classList.toggle('lbl-focus', states[i] === 'focus');
+      el.classList.toggle('lbl-dim', states[i] === 'dim');
       // The renderer restacks labels by depth on every render: put the narrated one on top.
-      if (state === 'focus') el.style.zIndex = '1000';
+      if (states[i] === 'focus') el.style.zIndex = '1000';
     });
   });
 }
-
-const overlaps = (a: DOMRect, b: DOMRect): boolean =>
-  a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
 
 const HOVER_INTERVAL_MS = 90;
 
@@ -308,9 +275,11 @@ function CameraRig({ sim }: { sim: Simulation }) {
 
   useEffect(() => {
     if (!controls) return;
+    // Only the reader's own hand raises this, never a camera move of the narration.
     const onStart = () => {
       orbited.current = true;
       move.current = null;
+      useSimStore.getState().userPause();
     };
     controls.addEventListener('start', onStart);
     return () => controls.removeEventListener('start', onStart);

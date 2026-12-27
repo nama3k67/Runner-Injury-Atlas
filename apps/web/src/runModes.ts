@@ -8,21 +8,12 @@ export type GaitMode = (typeof GAIT_MODES)[number];
 export const gaitModesOf = (gait: Simulation['gait']): GaitMode[] =>
   GAIT_MODES.filter((m) => gait[m] !== undefined);
 
-interface GaitModeUi {
-  /** On the mode buttons and the chart legend. */
-  label: string;
-  /** In the insight text while the mode plays. */
-  name: string;
-  /** The mode's curve in the gait chart. */
-  colour: string;
-}
-
 /**
- * How each run mode is named and drawn, from legacy v0.3 (#97). Typed over every running mode
- * of the content schema: a mode added there without a label, name and colour fails the typecheck.
+ * The button of each run mode. Typed over every running mode of the content schema: a mode added
+ * there without a label fails the typecheck.
  */
-export const RUN_MODE_UI: { readonly [M in GaitMode]: GaitModeUi } = {
-  flat: { label: 'Đường phẳng', name: 'đường phẳng, pace dễ', colour: 'var(--accent)' },
-  down: { label: 'Xuống dốc', name: 'xuống dốc', colour: 'var(--warn)' },
-  fast: { label: 'Chạy nhanh', name: 'chạy nhanh', colour: 'var(--ok)' },
+export const RUN_MODE_LABEL: Readonly<Record<GaitMode, string>> = {
+  flat: 'Đường phẳng',
+  down: 'Xuống dốc',
+  fast: 'Chạy nhanh',
 };

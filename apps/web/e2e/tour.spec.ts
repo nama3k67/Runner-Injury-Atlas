@@ -14,10 +14,10 @@ const { steps } = JSON.parse(
   readFileSync(join(process.cwd(), '../../content/injuries/itbs/tour.json'), 'utf8'),
 ) as TourFile;
 const VIEW_LABEL: Record<string, string> = {
-  lateral: 'Mặt ngoài',
-  front: 'Phía trước',
-  knee: 'Cận gối',
+  lateral: 'Cả chân',
+  knee: 'Gối',
   hip: 'Hông',
+  front: 'Phía trước',
 };
 
 /** Camera and knee angle once step `n` (0-based) has been entered, before its line actions. */
@@ -176,33 +176,33 @@ test.describe('guided tour', () => {
 
     await knee.fill('40');
     await expect(page.getByTestId('tour-caption')).toContainText('tạm dừng');
-    await expect(tour.getByRole('button', { name: 'Tiếp tục' })).toBeVisible();
+    await expect(page.getByRole('button', { name: '▶ Nghe tiếp' })).toBeVisible();
 
     // Stop with the keyboard; the scene stays usable.
     await tour.getByRole('button', { name: 'Thoát thuyết minh' }).focus();
     await page.keyboard.press('Enter');
     await expect(tour).toHaveCount(0);
-    await expect(startButton(page)).toHaveText(/Nghe thuyết minh/);
+    await expect(startButton(page)).toBeFocused();
     await knee.fill('25');
-    await expect(page.getByTestId('sim-zone')).toHaveText('TRONG VÙNG ÉP');
+    await expect(page.getByTestId('sim-zone')).toHaveText('Trong vùng ép');
   });
 
-  test('the side panel button pauses and resumes, and leaving the page pauses with a note', async ({
+  test('the big button pauses and resumes, and leaving the page pauses with a note', async ({
     page,
   }) => {
     await stubVietnameseVoice(page);
     await openStage(page);
     await startButton(page).click();
-    const tour = page.getByRole('region', { name: 'Thuyết minh' });
     const caption = page.getByTestId('tour-caption');
     const firstLine = step(0).lines[0]?.text ?? '';
     await expect(caption).toHaveText(firstLine);
 
-    // The big button pauses and resumes; only the tour bar's ✕ leaves the tour.
-    await page.getByRole('button', { name: '⏸ Tạm dừng thuyết minh' }).click();
-    await expect(tour.getByRole('button', { name: 'Tiếp tục' })).toBeVisible();
-    await page.getByRole('button', { name: '▶ Nghe tiếp' }).click();
-    await expect(tour.getByRole('button', { name: 'Tạm dừng' })).toBeVisible();
+    // The big button pauses and resumes; only ✕ leaves the tour.
+    const pause = page.getByRole('button', { name: '⏸ Tạm dừng thuyết minh' });
+    const resume = page.getByRole('button', { name: '▶ Nghe tiếp' });
+    await pause.click();
+    await resume.click();
+    await expect(pause).toBeVisible();
 
     // Hiding the page pauses the tour and the caption says how to go on.
     const setHidden = (hidden: boolean) =>
@@ -213,9 +213,90 @@ test.describe('guided tour', () => {
     await setHidden(true);
     await setHidden(false);
     await expect(caption).toContainText('rời trang');
-    await expect(page.getByRole('button', { name: '▶ Nghe tiếp' })).toBeVisible();
-    await tour.getByRole('button', { name: 'Tiếp tục' }).click();
+    await resume.click();
     await expect(caption).toHaveText(firstLine);
+  });
+
+  test('turning the model by hand pauses it and says why; its own camera moves do not (#199)', async ({
+    page,
+  }) => {
+    await stubVietnameseVoice(page);
+    await openStage(page);
+    await startButton(page).click();
+    const caption = page.getByTestId('tour-caption');
+    const pause = page.getByRole('button', { name: '⏸ Tạm dừng thuyết minh' });
+    // Go to a step that asks for another camera, and let the whole move (0.7 s) play.
+    const moving = steps.findIndex((_, i) => i > 0 && sceneAt(i).camera !== sceneAt(i - 1).camera);
+    expect(moving).toBeGreaterThan(0);
+    await page
+      .getByRole('button', { name: `Bước ${moving + 1}: ${step(moving).title}`, exact: true })
+      .click();
+    await page.waitForTimeout(1000);
+    await expect(pause).toBeVisible();
+
+    const canvas = page.getByTestId('sim-stage').locator('canvas');
+    await canvas.scrollIntoViewIfNeeded();
+    const box = await canvas.boundingBox();
+    if (!box) throw new Error('canvas has no box');
+    const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x + 60, y, { steps: 4 });
+    await page.mouse.up();
+    await expect(caption).toContainText('tạm dừng vì bạn đang tự điều khiển');
+    await expect(page.getByRole('button', { name: '▶ Nghe tiếp' })).toBeVisible();
+  });
+
+  for (const [control, group, name] of [
+    ['a run mode', 'Xem gối khi chạy', 'Xuống dốc'],
+    ['a view button', 'Góc nhìn', 'Hông'],
+  ] as const) {
+    test(`${control} pauses it too`, async ({ page }) => {
+      await stubVietnameseVoice(page);
+      await openStage(page);
+      await startButton(page).click();
+      await page
+        .getByRole('group', { name: group })
+        .getByRole('button', { name, exact: true })
+        .click();
+      await expect(page.getByTestId('tour-caption')).toContainText('tạm dừng vì bạn đang');
+    });
+  }
+
+  test('the narration is in the panel, never over the model (#199)', async ({ page }) => {
+    await stubVietnameseVoice(page);
+    await openStage(page);
+    await startButton(page).click();
+    const panel = page.getByRole('complementary', { name: 'Bảng điều khiển' });
+    await expect(panel.getByTestId('tour-caption')).toBeVisible();
+    for (const name of ['Đoạn trước', 'Đoạn sau', 'Thoát thuyết minh'])
+      await expect(panel.getByRole('button', { name })).toBeVisible();
+    const [stage, tour] = await Promise.all([
+      page.getByTestId('sim-stage').boundingBox(),
+      page.getByTestId('tour').boundingBox(),
+    ]);
+    if (!stage || !tour) throw new Error('not visible');
+    const apart = tour.x >= stage.x + stage.width || tour.y >= stage.y + stage.height;
+    expect(apart).toBe(true);
+  });
+
+  test('at 375 px the line being read and the model are in view together (#199)', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await stubVietnameseVoice(page);
+    await openStage(page);
+    await startButton(page).click();
+    // Starting scrolls the page there by itself.
+    await expect(page.getByTestId('sim-stage')).toBeInViewport({ ratio: 0.95 });
+    await expect(page.getByTestId('tour-caption')).toBeInViewport({ ratio: 1 });
+    // Not covered by the pinned stage or anything else.
+    const covered = () =>
+      page.getByTestId('tour-caption').evaluate((el) => {
+        const r = el.getBoundingClientRect();
+        return !el.contains(document.elementFromPoint(r.left + 10, r.top + r.height / 2));
+      });
+    await expect.poll(covered).toBe(false);
   });
 
   test('without speech synthesis the captions still show and the reader can advance', async ({

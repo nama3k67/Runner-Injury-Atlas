@@ -45,11 +45,9 @@ export const pfCompression: SimModel<Pf> = {
   cameras: PF_CAMERAS,
   copy: {
     zone: 'vùng gập sâu',
-    zoneInside: 'GẬP SÂU: NGỒI XỔM ÉP HƠN',
+    zoneInside: 'Gập sâu: ngồi xổm ép hơn',
     zoneOutside: 'Ngoài vùng gập sâu',
     meter: 'Ngồi xổm ép khớp bánh chè–đùi so với đá đùi bằng máy, cùng góc gối (định tính)',
-    runHint:
-      'Hãy để ý **lúc gối gập nhiều nhất** trong pha chịu lực, rồi đọc giải thích dưới biểu đồ. Thanh so sánh ngồi xổm với đá đùi và màu đỏ sau bánh chè được tắt khi chạy, vì chúng so hai bài tập, không phải bước chạy.',
     illustration:
       'Gân bánh chè, gân cơ tứ đầu, chuyển động của bánh chè và vùng đỏ sau bánh chè là phần minh họa thêm. Thanh đo chỉ so sánh định tính giữa hai bài tập, không phải số đo.',
   },

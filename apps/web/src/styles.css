@@ -120,7 +120,6 @@ sup a {
   margin: 0 auto;
   padding: 0 var(--space-6);
 }
-/* One sticky header: the brand, and on an injury page its section menu (#86, #76). */
 .top {
   border-bottom: 1px solid var(--line);
 }
@@ -175,17 +174,16 @@ h2 {
 .card h2 {
   margin: 0 0 4px;
 }
-/* Simulation: layout, colours and sizes follow legacy v0.3. */
+/* Simulation (Stage and ControlPanel in docs/design/guide.md). */
 .viewer {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 400px;
+  grid-template-columns: minmax(0, 1fr) var(--side-width);
   gap: 16px;
 }
 .stage {
   position: relative;
-  height: 620px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
+  height: var(--stage-height);
+  border-radius: var(--radius-lg);
   overflow: hidden;
   background: var(--stage-bg);
   color: var(--stage-text);
@@ -201,9 +199,9 @@ h2 {
 }
 .hud {
   position: absolute;
-  top: 12px;
+  top: 14px;
   left: 14px;
-  right: 120px;
+  right: 220px;
   z-index: 4;
   display: flex;
   flex-wrap: wrap;
@@ -211,7 +209,7 @@ h2 {
   align-items: center;
   min-width: 0;
 }
-/* A button with a small panel under it: layers on the stage, voice by the tour button (#93). */
+/* A button with a small panel under it: options on the stage, voice by the narration button (#93). */
 .popover {
   position: relative;
 }
@@ -232,44 +230,22 @@ h2 {
 .popover-panel[hidden] {
   display: none;
 }
-.tour-row {
-  display: flex;
-  gap: 8px;
-}
 .readout {
   position: absolute;
-  top: 12px;
+  top: 14px;
   right: 14px;
-  text-align: right;
-  font-family: var(--mono);
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--stage-bg);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
   pointer-events: none;
 }
-.readout-angle {
-  font-size: 34px;
-  font-weight: 600;
-  line-height: 1;
-}
-.readout-zone {
-  display: inline-block;
-  margin-top: 6px;
-  padding: 3px 8px;
-  border-radius: 6px;
-  font-size: 11px;
-  background: var(--stage-bg);
-  color: var(--stage-text);
-}
-.readout-zone.hot {
+.readout.hot {
   background: var(--stage-hot);
   color: #fff;
-}
-.stage-hint {
-  position: absolute;
-  left: 14px;
-  bottom: 12px;
-  margin: 0;
-  font-size: 12px;
-  color: var(--muted);
-  pointer-events: none;
 }
 .labels {
   position: absolute;
@@ -304,9 +280,6 @@ h2 {
 .lbl-dim {
   opacity: 0.4;
 }
-.lbl-off {
-  opacity: 0;
-}
 .tip {
   position: absolute;
   top: 0;
@@ -325,42 +298,14 @@ h2 {
 .side {
   display: flex;
   flex-direction: column;
-  height: 620px;
+  gap: 14px;
+  height: var(--stage-height);
+  /* 16, not the guide's 20: at 380 px the three run modes then fit one row. */
+  padding: 16px;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: var(--radius-lg);
   background: var(--panel);
-  overflow: hidden;
-}
-.tabs {
-  display: flex;
-  border-bottom: 1px solid var(--line);
-}
-.tabs button {
-  flex: 1;
-  padding: 12px;
-  border: 0;
-  border-bottom: 2px solid transparent;
-  background: none;
-  color: var(--muted);
-  font: inherit;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-}
-.tabs button[aria-selected="true"] {
-  color: var(--text);
-  border-bottom-color: var(--accent);
-}
-.pane {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 8px;
-  padding: 12px 16px;
   overflow: auto;
-}
-.pane[hidden] {
-  display: none;
 }
 .ctl label {
   display: block;
@@ -387,30 +332,6 @@ h2 {
   font: inherit;
   font-size: 14px;
 }
-/* The live insight (#89) in one card with the compression meter (#93). */
-.insight-card {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 10px 12px;
-  border: 1px solid var(--line);
-  border-left: 3px solid var(--warn);
-  border-radius: 10px;
-  background: var(--panel2);
-}
-.insight {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  font-size: 13.5px;
-  line-height: 1.5;
-}
-.insight p {
-  margin: 0;
-}
-.insight .tense {
-  color: var(--warn);
-}
 .ctl-sub {
   margin: 4px 0 0;
   font-size: 12px;
@@ -418,14 +339,16 @@ h2 {
 }
 .meter {
   display: flex;
+  /* A long label takes its own line instead of squeezing the bar away. */
+  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-  margin: 10px 0;
-  font-size: 12px;
+  gap: 4px 8px;
+  font-size: 14px;
   color: var(--muted);
 }
 .meter meter {
   flex: 1;
+  min-width: 80px;
   height: 8px;
   border: 0;
   border-radius: 4px;
@@ -505,186 +428,13 @@ h2 {
   gap: 6px;
   margin-top: 12px;
 }
-.empty {
-  margin: 0;
-  font-size: 14px;
-  color: var(--muted);
-}
-/* Gait chart (v0.3 layout). Text and dots are HTML over a stretched SVG. */
-.gait {
-  margin: 16px 0 0;
-  padding: 14px 16px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--panel);
-}
-.gait-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 10px;
-}
-.gait-head h3 {
-  margin: 0;
-  font-size: 15px;
-}
-.gait-head .note {
-  font-size: 12px;
-}
-.gait-verdict {
-  margin: 6px 0 0;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--muted);
-}
-.gait-verdict.in {
-  color: var(--danger);
-}
-.gait-legend {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px 14px;
-  margin: 8px 0 0;
-  font-size: 12px;
-  color: var(--muted);
-}
-.gait-legend i {
-  display: inline-block;
-  width: 9px;
-  height: 9px;
-  margin-right: 6px;
-  border-radius: 50%;
-}
-.gait-zone-key i {
-  border-radius: 2px;
-  background: color-mix(in srgb, var(--press) 45%, transparent);
-}
-.gait-plot {
-  position: relative;
-  height: 180px;
-  margin-top: 6px;
-  font-family: var(--mono);
-  font-size: 11px;
-  line-height: 1;
-}
-.gait-plot svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-.gait-plot span,
-.gait-plot i {
-  position: absolute;
-  white-space: nowrap;
-  pointer-events: none;
-}
-.gait-tick {
-  left: 0;
-  transform: translateY(-50%);
-  color: var(--muted);
-}
-/* Phase names sit in the top strip, above the 120° tick, so they never cover it. */
-.gait-phase {
-  top: 0;
-  padding-left: 4px;
-  color: var(--muted);
-}
-.gait-phase.dim {
-  padding: 0;
-  transform: translateX(-50%);
-  color: var(--muted);
-}
-.gait-axis {
-  position: relative;
-  height: 16px;
-  font-size: 11px;
-  color: var(--muted);
-}
-/* Labels start at their mark (the last ends at it), so they stay apart on a phone. */
-.gait-axis span {
-  position: absolute;
-  top: 0;
-  padding-left: 3px;
-  border-left: 1px solid var(--line);
-  white-space: nowrap;
-}
-.gait-axis span:last-child {
-  padding: 0 3px 0 0;
-  border-left: 0;
-  border-right: 1px solid var(--line);
-  transform: translateX(-100%);
-}
-.gait-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-}
-.gait-dot.now {
-  width: 12px;
-  height: 12px;
-  border: 2px solid var(--bg);
-  background: var(--text);
-}
-.gait-msg {
-  margin: 4px 0 0;
-  font-size: 14px;
-  color: var(--text);
-}
-/* Guided tour (v0.3 layout). */
-.stage[data-touring] .stage-hint {
-  display: none;
-}
-.tour {
-  position: absolute;
-  left: 12px;
-  right: 12px;
-  bottom: 12px;
-  z-index: 4;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.tour-cap {
-  align-self: center;
-  max-width: 760px;
-  min-height: 52px;
-  margin: 0;
-  padding: 10px 14px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--stage-bg) 90%, transparent);
-  font-size: 16px;
-  line-height: 1.5;
-  text-align: center;
-}
-.tour-note {
-  align-self: center;
-  margin: 0;
-  padding: 4px 10px;
-  border-radius: 8px;
-  background: color-mix(in srgb, var(--stage-bg) 90%, transparent);
-  color: var(--warn);
-  font-size: 12px;
-}
-.tour-bar {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 8px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--stage-bg) 90%, transparent);
-}
+/* Narration steps. */
 .tour-dots {
   display: flex;
-  flex: 1;
   flex-wrap: wrap;
   justify-content: center;
-  margin: 0;
+  /* The longest narration has 12 steps: at 375 px they fit one row across the whole block. */
+  margin: 0 -16px;
   padding: 0;
   list-style: none;
 }
@@ -708,45 +458,25 @@ h2 {
 .tour-dots .cur {
   background-color: var(--warn);
 }
-.tour-title {
-  font-size: 12px;
-  color: var(--muted);
-  white-space: nowrap;
-}
-@media (max-width: 1080px) {
+@media (max-width: 900px) {
   .viewer {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .stage {
+    height: 470px;
   }
   .side {
     height: auto;
-  }
-}
-@media (max-width: 680px) {
-  .stage {
-    height: 460px;
-  }
-  .readout {
-    top: auto;
-    bottom: 12px;
-  }
-  .readout-angle {
-    font-size: 26px;
-  }
-  .stage-hint {
-    display: none;
+    overflow: visible;
   }
   .hud {
     right: 14px;
   }
-  /* The readout sits where the tour bar goes on phones. */
-  .stage[data-touring] .readout {
-    display: none;
-  }
-  .tour-cap {
-    font-size: 14px;
-  }
-  .tour-title {
-    display: none;
+  .readout {
+    top: auto;
+    right: auto;
+    bottom: 14px;
+    left: 14px;
   }
 }
 .foot {
@@ -761,34 +491,30 @@ h2 {
 html {
   scroll-padding-top: 64px;
 }
-.top .theme {
+.top .popover {
   margin-left: auto;
 }
 /* One illustration note under the stage (#93). */
 .sim-note {
   margin: 8px 0 0;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
 }
-/* Overrides for the simulation pane (#93), after the rules they refine. */
-.insight-card .meter {
-  margin: 0;
-}
-/* The layer panel hangs from the whole HUD, not its button, which wraps to either side. */
-.layer-menu {
+/* The options hang from the whole row of view buttons, not from their button, which wraps. */
+.on-stage {
   position: static;
 }
-.layer-menu .popover-panel {
+.on-stage .popover-panel {
   right: auto;
   left: 0;
 }
 /* Stacked layout on a tall enough screen: the stage stays pinned under the "Mục lục" button
    (8 px from the top, 44 px high) while the reader works the controls below it, and lets go where
    the viewer ends (#99). */
-@media (max-width: 1080px) and (min-height: 600px) {
+@media (max-width: 900px) and (min-height: 600px) {
   .viewer {
     --pin-top: 60px;
-    --pin-h: min(620px, 45svh);
+    --pin-h: min(470px, 45svh);
   }
   .stage {
     position: sticky;
@@ -799,10 +525,5 @@ html {
   /* Keyboard focus and in-page links land below the pinned stage, not under it. */
   .side * {
     scroll-margin-top: calc(var(--pin-top) + var(--pin-h) + 8px);
-  }
-}
-@media (max-width: 680px) and (min-height: 600px) {
-  .viewer {
-    --pin-h: min(460px, 45svh);
   }
 }

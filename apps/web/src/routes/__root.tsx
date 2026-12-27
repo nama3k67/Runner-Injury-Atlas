@@ -64,7 +64,7 @@ function RootDocument({ children }: { children: ReactNode }) {
       {children}
       <footer className="wrap foot">
         Nội dung để tìm hiểu, không thay thế chẩn đoán hay điều trị. Mô hình 3D: BodyParts3D ©
-        DBCLS, CC BY-SA 2.1 JP.
+        DBCLS, CC BY-SA 2.1 JP, đã chỉnh sửa.
       </footer>
     </>
   );

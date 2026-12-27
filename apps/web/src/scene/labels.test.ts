@@ -22,7 +22,6 @@ describe('labelState', () => {
     labelsOn: true,
     focus: null,
     narrated: false,
-    underCaption: false,
   };
 
   it('shows every label plainly when nothing is narrated or selected', () => {
@@ -41,11 +40,6 @@ describe('labelState', () => {
     expect(labelState('gerdy', { ...base, near: true, distance: 200, focus: 'kaplan' })).toBe(
       'hidden',
     );
-  });
-
-  it('hides other labels under the tour caption, never the narrated one', () => {
-    expect(labelState('gerdy', { ...base, underCaption: true })).toBe('hidden');
-    expect(labelState('kaplan', { ...base, focus: 'kaplan', underCaption: true })).toBe('focus');
   });
 
   it('with labels off, shows only the label the tour is reading', () => {

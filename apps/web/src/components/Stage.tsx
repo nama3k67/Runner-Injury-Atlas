@@ -1,4 +1,4 @@
-import type { Simulation as SimulationContent, Term, Tour } from '@atlas/content-schema';
+import type { Simulation as SimulationContent, Term } from '@atlas/content-schema';
 import { inZone } from '@atlas/sim';
 import {
   Component,
@@ -10,11 +10,12 @@ import {
   useRef,
   useState,
 } from 'react';
+import still from '../../../../docs/design/assets/stage-day.webp';
+import stillPhone from '../../../../docs/design/assets/stage-phone.webp';
 import { modelFor } from '../models/registry';
 import { type CameraView, type Layer, useSimStore } from '../simStore';
 import { Popover } from './Popover';
 import { ToggleGroup } from './ToggleGroup';
-import { TourPlayer } from './Tour';
 
 const AnatomyScene = lazy(() => import('./AnatomyScene'));
 
@@ -26,12 +27,12 @@ const LAYER_UI: Readonly<Record<Layer, { label: string; colour: string }>> = {
   fat: { label: 'Lớp mỡ', colour: '#f2cf63' },
 };
 
-// Camera preset buttons, labels from legacy v0.3.
+// Camera preset buttons, in the guide's order and words.
 const VIEWS: readonly { name: CameraView; label: string }[] = [
-  { name: 'lateral', label: 'Mặt ngoài' },
-  { name: 'front', label: 'Phía trước' },
-  { name: 'knee', label: 'Cận gối' },
+  { name: 'lateral', label: 'Cả chân' },
+  { name: 'knee', label: 'Gối' },
   { name: 'hip', label: 'Hông' },
+  { name: 'front', label: 'Phía trước' },
 ];
 
 type StageState = 'loading' | 'ready' | 'error';
@@ -54,15 +55,15 @@ function Swatch({ colour, children }: { colour: string; children: string }) {
   );
 }
 
-/** The layer toggles, behind a "Lớp" button on the stage next to the view buttons (#93). */
-function LayerMenu({ sim }: { sim: SimulationContent }) {
+/** What to show on the model, behind one "Tùy chọn" button next to the view buttons (#200). */
+function Options({ sim }: { sim: SimulationContent }) {
   const model = modelFor(sim);
   const labels = useSimStore((s) => s.labels);
   const tension = useSimStore((s) => s.tension);
   const layers = useSimStore((s) => s.layers);
   const { toggleLayer, toggleLabels, toggleTension } = useSimStore.getState();
   return (
-    <Popover label="Lớp" className="layer-menu">
+    <Popover label="Tùy chọn" onStage>
       <ToggleGroup
         label="Lớp hiển thị"
         options={[
@@ -90,6 +91,9 @@ function LayerMenu({ sim }: { sim: SimulationContent }) {
             : []),
         ]}
       />
+      <p className="mt-3 mb-0 text-[14px] text-muted">
+        Bấm vào một cấu trúc trên mô hình để đọc về nó.
+      </p>
     </Popover>
   );
 }
@@ -115,35 +119,48 @@ function ViewButtons() {
   );
 }
 
-/** Knee angle and zone over the scene. Its own subscriber, so the canvas does not re-render. */
+/** In or out of the zone, over the scene. Its own subscriber, so the canvas does not re-render. */
 function Readout({ sim }: { sim: SimulationContent }) {
-  // Rounded in the selector: a run mode changes the knee every frame, the readout only per degree.
-  const knee = useSimStore((s) => Math.round(s.knee));
-  const loadShown = useSimStore((s) => s.mode === 'manual');
   const model = modelFor(sim);
-  const hot = inZone(knee, model.zone(sim));
+  const hot = useSimStore((s) => inZone(Math.round(s.knee), model.zone(sim)));
+  const loadShown = useSimStore((s) => s.mode === 'manual');
+  if (!loadShown && !model.runLoad) return null;
   return (
-    <div className="readout">
-      <div className="readout-angle">{knee}°</div>
-      {(loadShown || model.runLoad) && (
-        <div className={hot ? 'readout-zone hot' : 'readout-zone'} data-testid="sim-zone">
-          {hot ? model.copy.zoneInside : model.copy.zoneOutside}
-        </div>
-      )}
+    <p className={hot ? 'readout hot' : 'readout'} data-testid="sim-zone">
+      {hot ? model.copy.zoneInside : model.copy.zoneOutside}
+    </p>
+  );
+}
+
+/**
+ * In place of the scene when 3D cannot start. The pictures show the ITBS knee, so the caption says
+ * what they are on every page. Rendered only then: a working scene never downloads them.
+ */
+function Still() {
+  return (
+    <div role="alert">
+      <picture>
+        <source media="(max-width: 900px)" srcSet={stillPhone} />
+        <img
+          src={still}
+          alt="Mô hình 3D gối phải nhìn từ mặt ngoài, gập 25 độ. Vùng đỏ là nơi dải chậu chày ép lên lớp mỡ."
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+      </picture>
+      <p className="absolute inset-x-3.5 bottom-3.5 m-0 rounded-lg bg-stage-bg px-3 py-2 text-[14px]">
+        Trình duyệt này không chạy được mô hình 3D. Ảnh tĩnh: gối bị hội chứng dải chậu chày (ITBS),
+        gập 25°.
+      </p>
     </div>
   );
 }
 
 export function Stage({
   sim,
-  tour,
-  slug,
   structures,
   terms,
 }: {
   sim: SimulationContent;
-  tour: Tour;
-  slug: string;
   structures: Readonly<Record<string, string>>;
   terms: ReadonlyMap<string, Term>;
 }) {
@@ -151,7 +168,6 @@ export function Stage({
   const ready = useCallback(() => setState('ready'), []);
   const failed = useCallback(() => setState('error'), []);
   const tip = useRef<HTMLDivElement>(null);
-  const touring = useSimStore((s) => s.tour !== null);
 
   // Written straight to the DOM: hover fires many times a second and must not re-render the canvas.
   const hover = useCallback(
@@ -172,35 +188,30 @@ export function Stage({
   }, [failed]);
 
   return (
-    <div
-      className="stage"
-      data-testid="sim-stage"
-      data-state={state}
-      data-touring={touring || undefined}
-    >
-      {state !== 'error' && (
-        <SceneBoundary onError={failed}>
-          <Suspense fallback={null}>
-            <AnatomyScene sim={sim} structures={structures} onHover={hover} onReady={ready} />
-          </Suspense>
-        </SceneBoundary>
-      )}
-      <div className="hud">
-        <ViewButtons />
-        <LayerMenu sim={sim} />
-      </div>
-      <Readout sim={sim} />
-      <p className="stage-hint">
-        Kéo để xoay · Shift, chuột phải hoặc hai ngón để dời · Cuộn/chụm để phóng to · Bấm vào cấu
-        trúc để xem mục từ
-      </p>
-      <div className="tip" ref={tip} role="tooltip" data-testid="sim-tip" hidden />
-      <TourPlayer tour={tour} slug={slug} />
-      {state === 'loading' && <p className="stage-msg">Đang tải mô hình giải phẫu…</p>}
-      {state === 'error' && (
-        <p className="stage-msg" role="alert">
-          Không tải được mô hình 3D trên trình duyệt này. Hãy thử Chrome, Edge hoặc Safari bản mới.
-        </p>
+    <div className="stage" data-testid="sim-stage" data-state={state}>
+      {state === 'error' ? (
+        <Still />
+      ) : (
+        <>
+          <SceneBoundary onError={failed}>
+            <Suspense fallback={null}>
+              <AnatomyScene sim={sim} structures={structures} onHover={hover} onReady={ready} />
+            </Suspense>
+          </SceneBoundary>
+          <div className="hud">
+            <ViewButtons />
+            <Options sim={sim} />
+          </div>
+          <Readout sim={sim} />
+          <p
+            className="pointer-events-none absolute bottom-3.5 left-4 m-0 text-[14px] max-phone:hidden"
+            data-testid="sim-drag-hint"
+          >
+            Kéo để xoay · Cuộn để phóng to · Bấm vào một cấu trúc để đọc về nó
+          </p>
+          <div className="tip" ref={tip} role="tooltip" data-testid="sim-tip" hidden />
+          {state === 'loading' && <p className="stage-msg">Đang tải mô hình giải phẫu…</p>}
+        </>
       )}
     </div>
   );

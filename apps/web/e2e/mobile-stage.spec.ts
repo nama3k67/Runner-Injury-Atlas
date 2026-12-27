@@ -1,6 +1,6 @@
 import { expect, type Locator, type Page, test } from '@playwright/test';
 
-// On a stacked layout the 3D stage stays pinned under the header while the reader works the
+// On a stacked layout the 3D stage stays pinned near the top while the reader works the
 // controls, so the model is in view while dragging the knee (#99).
 
 const open = async (page: Page, viewport: { width: number; height: number }) => {
@@ -24,7 +24,7 @@ const uncovered = (l: Locator) =>
 const scrollToKnee = async (page: Page) => {
   await page.locator('.side').evaluate((el) => el.scrollIntoView({ block: 'start' }));
   await page.evaluate(() => {
-    const knee = document.querySelector('#sim-pane-controls input[type="range"]');
+    const knee = document.querySelector('[data-testid="sim-panel"] input[type="range"]');
     const stage = document.querySelector('[data-testid="sim-stage"]');
     if (!knee || !stage) return;
     window.scrollBy(
@@ -52,7 +52,7 @@ test.describe('pinned stage on a phone', () => {
 
     // Dragging the knee changes what the pinned model shows.
     await knee.fill('25');
-    await expect(page.getByTestId('sim-zone')).toHaveText('TRONG VÙNG ÉP');
+    await expect(page.getByTestId('sim-zone')).toHaveText('Trong vùng ép');
     await expect(page.getByTestId('sim-stage')).toBeInViewport({ ratio: 0.9 });
   });
 
