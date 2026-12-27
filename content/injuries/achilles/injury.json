@@ -5,7 +5,7 @@
     "vi": "Đau gân Achilles",
     "en": "Achilles tendinopathy"
   },
-  "regions": ["ankle"],
+  "regions": ["achilles"],
   "status": "draft",
   "review": null,
   "updatedAt": "2026-12-27"

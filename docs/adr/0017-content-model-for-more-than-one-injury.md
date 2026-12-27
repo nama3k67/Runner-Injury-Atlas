@@ -1,6 +1,7 @@
 # 17. A content model for more than one injury
 
-- Status: Accepted, amended by ADR 0019 (which claims need a checked source)
+- Status: Accepted, amended by ADR 0019 (which claims need a checked source) and
+  ADR 0020 (the list of regions)
 - Date: 2026-12-02
 
 ## Context

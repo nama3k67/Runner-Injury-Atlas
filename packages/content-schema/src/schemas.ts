@@ -71,7 +71,7 @@ export const reviewStampSchema = z
   .strict();
 
 /**
- * Where an injury is commonly felt (ADR 0017). A fixed list, so injuries can be
+ * Where an injury is commonly felt (ADR 0020). A fixed list, so injuries can be
  * listed by region at build time.
  */
 export const REGIONS = [
@@ -80,8 +80,12 @@ export const REGIONS = [
   'knee-lateral',
   'knee-posterior',
   'hip',
-  'lower-leg',
+  'thigh-posterior',
+  'shin',
+  'calf',
+  'achilles',
   'ankle',
+  'heel',
   'foot',
 ] as const;
 export const regionSchema = z.enum(REGIONS);
