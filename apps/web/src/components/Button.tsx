@@ -5,6 +5,7 @@ const BASE =
 const VARIANT = {
   primary: 'border-action bg-action text-on-action hover:border-action-hover hover:bg-action-hover',
   secondary: 'border-line-strong bg-panel text-text hover:bg-panel2',
+  icon: 'w-11 border-transparent bg-transparent px-0! text-text hover:bg-panel2',
 };
 // An icon-only button is square.
 const SIZE = {

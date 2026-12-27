@@ -72,7 +72,10 @@ function RootDocument({ children }: { children: ReactNode }) {
           >
             {SITE_NAME}
           </Link>
-          <ThemeSwitch />
+          {/* Moved out by the empty space around the icon, so the icon ends where the page does. */}
+          <div className="-mr-[11px]">
+            <ThemeSwitch />
+          </div>
         </div>
       </header>
       {children}
