@@ -1,7 +1,8 @@
 {
   "slug": "pfps",
   "title": {
-    "vi": "Đau khớp chè đùi",
+    "plain": "Đau quanh xương bánh chè",
+    "vi": "Đau khớp chè đùi (PFPS)",
     "en": "Patellofemoral pain (PFP)"
   },
   "regions": ["knee-anterior"],

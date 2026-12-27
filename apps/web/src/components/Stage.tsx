@@ -13,6 +13,7 @@ import {
 import { modelFor } from '../models/registry';
 import { type CameraView, type Layer, useSimStore } from '../simStore';
 import { Popover } from './Popover';
+import { ToggleGroup } from './ToggleGroup';
 import { TourPlayer } from './Tour';
 
 const AnatomyScene = lazy(() => import('./AnatomyScene'));
@@ -43,6 +44,16 @@ const hasWebGL = (): boolean => {
   }
 };
 
+/** A layer's colour next to its name. */
+function Swatch({ colour, children }: { colour: string; children: string }) {
+  return (
+    <>
+      <i className="h-2.5 w-2.5 rounded-[3px]" style={{ background: colour }} aria-hidden />
+      {children}
+    </>
+  );
+}
+
 /** The layer toggles, behind a "Lớp" button on the stage next to the view buttons (#93). */
 function LayerMenu({ sim }: { sim: SimulationContent }) {
   const model = modelFor(sim);
@@ -52,31 +63,33 @@ function LayerMenu({ sim }: { sim: SimulationContent }) {
   const { toggleLayer, toggleLabels, toggleTension } = useSimStore.getState();
   return (
     <Popover label="Lớp" className="layer-menu">
-      <fieldset className="layers">
-        <legend>Lớp hiển thị</legend>
-        {model.layers.map((layer) => (
-          <button
-            key={layer}
-            type="button"
-            className="btn"
-            aria-pressed={layers[layer]}
-            onClick={() => toggleLayer(layer)}
-          >
-            <i className="swatch" style={{ background: LAYER_UI[layer].colour }} aria-hidden />
-            {LAYER_UI[layer].label}
-          </button>
-        ))}
-        <button type="button" className="btn" aria-pressed={labels} onClick={toggleLabels}>
-          <i className="swatch" style={{ background: '#ffffff' }} aria-hidden />
-          Nhãn
-        </button>
-        {model.fibreView && (
-          <button type="button" className="btn" aria-pressed={tension} onClick={toggleTension}>
-            <i className="swatch" style={{ background: '#f5a524' }} aria-hidden />
-            Sợi căng
-          </button>
-        )}
-      </fieldset>
+      <ToggleGroup
+        label="Lớp hiển thị"
+        options={[
+          ...model.layers.map((layer) => ({
+            id: layer,
+            label: <Swatch colour={LAYER_UI[layer].colour}>{LAYER_UI[layer].label}</Swatch>,
+            pressed: layers[layer],
+            onPress: () => toggleLayer(layer),
+          })),
+          {
+            id: 'labels',
+            label: <Swatch colour="#ffffff">Nhãn</Swatch>,
+            pressed: labels,
+            onPress: toggleLabels,
+          },
+          ...(model.fibreView
+            ? [
+                {
+                  id: 'tension',
+                  label: <Swatch colour="#f5a524">Sợi căng</Swatch>,
+                  pressed: tension,
+                  onPress: toggleTension,
+                },
+              ]
+            : []),
+        ]}
+      />
     </Popover>
   );
 }
@@ -86,22 +99,19 @@ function ViewButtons() {
   const view = useSimStore((s) => s.view.name);
   const { setView, userPause } = useSimStore.getState();
   return (
-    <fieldset className="views" aria-label="Góc nhìn">
-      {VIEWS.map((v) => (
-        <button
-          key={v.name}
-          type="button"
-          className="btn"
-          aria-pressed={view === v.name}
-          onClick={() => {
-            userPause();
-            setView(v.name);
-          }}
-        >
-          {v.label}
-        </button>
-      ))}
-    </fieldset>
+    <ToggleGroup
+      label="Góc nhìn"
+      variant="stage"
+      options={VIEWS.map((v) => ({
+        id: v.name,
+        label: v.label,
+        pressed: view === v.name,
+        onPress: () => {
+          userPause();
+          setView(v.name);
+        },
+      }))}
+    />
   );
 }
 

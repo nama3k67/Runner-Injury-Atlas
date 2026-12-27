@@ -15,6 +15,7 @@
     "@atlas/content-schema": "workspace:*",
     "@atlas/contracts": "workspace:*",
     "@atlas/sim": "workspace:*",
+    "@fontsource/baloo-2": "^6.0.0",
     "@fontsource/be-vietnam-pro": "^5.3.0",
     "@fontsource/jetbrains-mono": "^5.3.0",
     "@posthog/react": "^1.11.3",

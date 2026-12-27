@@ -3,12 +3,12 @@ import { SECTION } from '../sections';
 import { Fold } from './Fold';
 import { Inline } from './RichText';
 
-/** When to see a doctor: right after the symptoms (#167), collapsible like the other sections (#131). */
+/** When to see a doctor: right after the symptoms (#167). */
 export function RedFlags({ symptoms }: { symptoms: Sections['symptoms'] }) {
   return (
-    <Fold id={SECTION.redFlags.id} title="Khi nào cần đi khám" className="red-flags">
+    <Fold id={SECTION.redFlags.id} title={SECTION.redFlags.label}>
       {symptoms.redFlags.length > 0 && (
-        <ul>
+        <ul className="mt-0 mb-3 flex flex-col gap-2 pl-5">
           {symptoms.redFlags.map((t) => (
             <li key={t}>
               <Inline text={t} />
@@ -16,7 +16,7 @@ export function RedFlags({ symptoms }: { symptoms: Sections['symptoms'] }) {
           ))}
         </ul>
       )}
-      <p className="flag">
+      <p className="m-0">
         <strong>Gặp chuyên gia: </strong>
         <Inline text={symptoms.seeExpert} />
       </p>

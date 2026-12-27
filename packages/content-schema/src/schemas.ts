@@ -90,7 +90,15 @@ export type Region = z.infer<typeof regionSchema>;
 export const injurySchema = z
   .object({
     slug: id,
-    title: z.object({ vi: z.string().min(2), en: z.string().min(2) }).strict(),
+    title: z
+      .object({
+        /** The page title: where it hurts, in plain words. */
+        plain: z.string().min(2),
+        /** The medical name in Vietnamese, with the usual abbreviation in brackets. */
+        vi: z.string().min(2),
+        en: z.string().min(2),
+      })
+      .strict(),
     regions: z.array(regionSchema).min(1),
     /** published: the maintainer has read the page and checked its safety-critical sources. */
     status: z.enum(['draft', 'published']),

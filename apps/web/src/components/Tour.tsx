@@ -20,6 +20,7 @@ import {
   type Speaker,
   STEP_GAP_MS,
 } from '../tour';
+import { Button } from './Button';
 
 // Captions always show: devices without a Vietnamese voice advance them on a timer (#17).
 // ponytail: v0.3's reading-rate button is left out; add if readers ask.
@@ -167,33 +168,27 @@ export function TourPlayer({ tour, slug }: { tour: Tour; slug: string }) {
         {caption}
       </p>
       <div className="tour-bar">
-        <button
-          type="button"
-          className="btn"
+        <Button
           aria-label="Đoạn trước"
           title="Đoạn trước"
           onClick={() => goToStep(tour, previousStep(state))}
         >
           ⏮
-        </button>
-        <button
-          type="button"
-          className="btn"
+        </Button>
+        <Button
           aria-label={playing ? 'Tạm dừng' : 'Tiếp tục'}
           title={playing ? 'Tạm dừng' : 'Tiếp tục'}
           onClick={() => toggleTour(tour)}
         >
           {playing ? '⏸' : '▶'}
-        </button>
-        <button
-          type="button"
-          className="btn"
+        </Button>
+        <Button
           aria-label="Đoạn sau"
           title="Đoạn sau"
           onClick={() => goToStep(tour, state.step + 1)}
         >
           ⏭
-        </button>
+        </Button>
         <ol className="tour-dots" aria-label="Các bước">
           {tour.steps.map((s, i) => (
             <li key={s.id}>
@@ -210,15 +205,9 @@ export function TourPlayer({ tour, slug }: { tour: Tour; slug: string }) {
         <span className="tour-title" data-testid="tour-title">
           {state.step + 1}/{tour.steps.length} · {current?.title}
         </span>
-        <button
-          type="button"
-          className="btn"
-          aria-label="Thoát thuyết minh"
-          title="Thoát thuyết minh"
-          onClick={stopTour}
-        >
+        <Button aria-label="Thoát thuyết minh" title="Thoát thuyết minh" onClick={stopTour}>
           ✕
-        </button>
+        </Button>
       </div>
     </section>
   );

@@ -1,48 +1,64 @@
-import type { Myths, Rehab, Sections, Source, Term } from '@atlas/content-schema';
+import type { Myths, Rehab, Sections, Source } from '@atlas/content-schema';
+import type { ReactNode } from 'react';
 import { SECTION } from '../sections';
 import { Fold } from './Fold';
-import { Inline, RichText } from './RichText';
-import { ShowIn3D } from './ShowIn3D';
+import { Inline } from './RichText';
+import { Table } from './Table';
 
 /**
- * The injury's long-form sections, all collapsed (#76). The page places them in the order of
+ * The injury's text sections, the same for every injury. The page places them in the order of
  * `SECTION` (#167); each component here renders one.
  */
+const H3 = 'mt-0 mb-1.5 text-[17px] leading-[1.35] font-bold';
+const TWO_COLUMNS = 'grid grid-cols-2 gap-x-8 gap-y-5 max-phone:grid-cols-1';
+
+function Bullets({ items }: { items: readonly string[] }) {
+  return (
+    <ul className="m-0 flex flex-col gap-2 pl-5">
+      {items.map((t) => (
+        <li key={t}>
+          <Inline text={t} />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+const Text = ({ children }: { children: string }) => (
+  <p className="m-0 max-w-(--text-max)">
+    <Inline text={children} />
+  </p>
+);
+
+/** A sunken block inside a card. */
+const Inset = ({ children }: { children: ReactNode }) => (
+  <div className="rounded-xl bg-panel2 px-4 py-3">{children}</div>
+);
+
 export function Mechanism({ mechanism }: { mechanism: Sections['mechanism'] }) {
+  const { intro, oldHypothesis, evidence, whyItMatters } = mechanism;
   return (
     <Fold id={SECTION.mechanism.id} title={mechanism.title}>
-      {mechanism.intro && (
-        <p className="intro">
-          <Inline text={mechanism.intro} />
-        </p>
-      )}
-      <div className="vs">
-        {mechanism.oldHypothesis && (
-          <div className="card old">
-            <span className="tag old">{mechanism.oldHypothesis.label}</span>
-            <h3>{mechanism.oldHypothesis.title}</h3>
-            <p>
-              <Inline text={mechanism.oldHypothesis.text} />
-            </p>
+      <div className="flex flex-col gap-5">
+        {intro && <Text>{intro}</Text>}
+        <div className={TWO_COLUMNS}>
+          {oldHypothesis && (
+            <div>
+              <p className="m-0 text-[14px] text-muted">{oldHypothesis.label}</p>
+              <h3 className={H3}>{oldHypothesis.title}</h3>
+              <Text>{oldHypothesis.text}</Text>
+            </div>
+          )}
+          <div>
+            <p className="m-0 text-[14px] text-muted">{evidence.label}</p>
+            <h3 className={H3}>{evidence.title}</h3>
+            <Bullets items={evidence.points} />
           </div>
-        )}
-        <div className="card new">
-          <span className="tag new">{mechanism.evidence.label}</span>
-          <h3>{mechanism.evidence.title}</h3>
-          <ul>
-            {mechanism.evidence.points.map((p) => (
-              <li key={p}>
-                <Inline text={p} />
-              </li>
-            ))}
-          </ul>
         </div>
-      </div>
-      <div className="card">
-        <h3>{mechanism.whyItMatters.title}</h3>
-        <p>
-          <Inline text={mechanism.whyItMatters.text} />
-        </p>
+        <Inset>
+          <h3 className={H3}>{whyItMatters.title}</h3>
+          <Text>{whyItMatters.text}</Text>
+        </Inset>
       </div>
     </Fold>
   );
@@ -50,135 +66,74 @@ export function Mechanism({ mechanism }: { mechanism: Sections['mechanism'] }) {
 
 export function Causes({ causes }: { causes: Sections['causes'] }) {
   return (
-    <Fold id={SECTION.causes.id} title={causes.title}>
-      <p className="intro">
-        <Inline text={causes.intro} />
-      </p>
-      <ul className="cards">
-        {causes.items.map((c) => (
-          <li key={c.title} className="card">
-            <h3>{c.title}</h3>
-            <p>
-              <Inline text={c.text} />
-            </p>
-          </li>
-        ))}
-      </ul>
-    </Fold>
-  );
-}
-
-/** Typical signs and the differential. The red flags are their own section (#106). */
-export function Symptoms({ symptoms }: { symptoms: Sections['symptoms'] }) {
-  return (
-    <Fold id={SECTION.symptoms.id} title={symptoms.title}>
-      <div className="card">
-        <h3>Dấu hiệu điển hình</h3>
-        <ul>
-          {symptoms.typical.map((t) => (
-            <li key={t}>
-              <Inline text={t} />
+    <Fold id={SECTION.causes.id} title={SECTION.causes.label}>
+      <div className="flex flex-col gap-5">
+        <Text>{causes.intro}</Text>
+        <ul className={`m-0 list-none p-0 ${TWO_COLUMNS}`}>
+          {causes.items.map((c) => (
+            <li key={c.title}>
+              <h3 className={H3}>{c.title}</h3>
+              <Text>{c.text}</Text>
             </li>
           ))}
         </ul>
       </div>
-      {symptoms.differential.length > 0 && (
-        <>
-          <h3>Những thứ cũng gây đau gối ngoài</h3>
-          <table className="diff">
-            <thead>
-              <tr>
-                <th scope="col">Tình trạng</th>
-                <th scope="col">Điểm khác</th>
-              </tr>
-            </thead>
-            <tbody>
-              {symptoms.differential.map((d) => (
-                <tr key={d.condition}>
-                  <th scope="row">{d.condition}</th>
-                  <td>
-                    <Inline text={d.difference} />
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </>
-      )}
     </Fold>
   );
 }
 
-export function Tests({
-  tests,
-  terms,
-  slug,
-}: {
-  tests: Sections['tests'];
-  terms: readonly Term[];
-  slug: string;
-}) {
-  const termById = new Map(terms.map((t) => [t.id, t]));
+/** Typical signs. The red flags (#106) and the differential are their own sections. */
+export function Symptoms({ symptoms }: { symptoms: Sections['symptoms'] }) {
   return (
-    <Fold id={SECTION.tests.id} title={tests.title}>
-      <p className="intro">
-        <Inline text={tests.intro} />
-      </p>
-      <ul className="cards">
-        {tests.items.map((t) => (
-          <li key={t.id} className="card">
-            <h3>{t.name}</h3>
-            <p className="en">{t.en}</p>
-            <p>
-              <Inline text={t.text} />
-            </p>
-            {t.scene && (
-              <ShowIn3D
-                term={t.scene.term}
-                hint={{
-                  ...termById.get(t.scene.term)?.injuries[slug]?.scene,
-                  kneeAngle: t.scene.kneeAngle,
-                }}
-                label={`Xem góc ${t.scene.kneeAngle}° trên 3D`}
-              />
-            )}
-          </li>
-        ))}
-      </ul>
+    <Fold id={SECTION.symptoms.id} title={SECTION.symptoms.label}>
+      <Bullets items={symptoms.typical} />
     </Fold>
+  );
+}
+
+/** What it is confused with (CompareTable in the guide): only what tells the two apart. */
+export function Differential({ symptoms }: { symptoms: Sections['symptoms'] }) {
+  const { id, label } = SECTION.differential;
+  return (
+    <section aria-labelledby={id}>
+      <h2 id={id} className="mt-0 mb-3 text-[24px] leading-[1.3] font-bold">
+        {label}
+      </h2>
+      <Table
+        head={['Tình trạng', 'Điểm khác']}
+        rows={symptoms.differential.map((d) => ({
+          name: d.condition,
+          cell: <Inline text={d.difference} />,
+        }))}
+      />
+    </section>
   );
 }
 
 /** Rehab phases, each with what to do, what to avoid and the gate to the next phase. */
 export function RehabPhases({ rehab }: { rehab: Rehab }) {
   return (
-    <Fold id={SECTION.rehab.id} title="Phục hồi theo giai đoạn">
-      <ol className="phases">
+    <Fold id={SECTION.rehab.id} title={SECTION.rehab.label}>
+      <ol className="phases m-0 flex list-none flex-col gap-8 p-0">
         {rehab.phases.map((phase) => (
-          <li key={phase.id} className="card">
-            <h3>
+          <li key={phase.id}>
+            <h3 className={H3}>
               {phase.label} · {phase.title}
             </h3>
-            <p>
+            <p className="mt-0 mb-3 max-w-(--text-max)">
               <Inline text={phase.goal} />
             </p>
-            <h4>Nên làm</h4>
-            <ul>
-              {phase.do.map((item) => (
-                <li key={item}>
-                  <Inline text={item} />
-                </li>
-              ))}
-            </ul>
-            <h4>Tránh</h4>
-            <ul>
-              {phase.avoid.map((item) => (
-                <li key={item}>
-                  <Inline text={item} />
-                </li>
-              ))}
-            </ul>
-            <p className="gate">
+            <div className={TWO_COLUMNS}>
+              <div>
+                <h4 className="mt-0 mb-1.5">Nên làm</h4>
+                <Bullets items={phase.do} />
+              </div>
+              <div>
+                <h4 className="mt-0 mb-1.5">Tránh</h4>
+                <Bullets items={phase.avoid} />
+              </div>
+            </div>
+            <p className="mt-3 mb-0 rounded-xl bg-panel2 px-4 py-3">
               Tiêu chí chuyển giai đoạn: <Inline text={phase.gate} />
             </p>
           </li>
@@ -190,12 +145,12 @@ export function RehabPhases({ rehab }: { rehab: Rehab }) {
 
 export function MythList({ myths }: { myths: Myths }) {
   return (
-    <Fold id={SECTION.myths.id} title="Hiểu lầm phổ biến">
-      <dl className="myths">
+    <Fold id={SECTION.myths.id} title={SECTION.myths.label}>
+      <dl className={`m-0 ${TWO_COLUMNS}`}>
         {myths.map((m) => (
-          <div key={m.id} className="card">
-            <dt>“{m.myth}”</dt>
-            <dd>
+          <div key={m.id}>
+            <dt className={H3}>“{m.myth}”</dt>
+            <dd className="m-0">
               <Inline text={m.fact} />
             </dd>
           </div>
@@ -205,34 +160,12 @@ export function MythList({ myths }: { myths: Myths }) {
   );
 }
 
-/** The dictionary: each term this injury uses, its role here, and a button to show it in 3D. */
-export function TermList({ terms, slug }: { terms: readonly Term[]; slug: string }) {
-  return (
-    <Fold id={SECTION.terms.id} title="Từ điển">
-      <ul className="cards">
-        {terms.map((term) => (
-          <li key={term.id} id={`term-${term.id}`} className="card">
-            <h3>{term.vi}</h3>
-            <p className="en">{term.en}</p>
-            <RichText text={term.body} />
-            <p className="role">
-              <strong>Vai trò: </strong>
-              <Inline text={term.injuries[slug]?.role ?? ''} />
-            </p>
-            <ShowIn3D term={term.id} hint={term.injuries[slug]?.scene} />
-          </li>
-        ))}
-      </ul>
-    </Fold>
-  );
-}
-
 export function SourceList({ sources }: { sources: readonly Source[] }) {
   return (
-    <Fold id={SECTION.sources.id} title="Nguồn tham khảo">
-      <ol className="sources">
+    <Fold id={SECTION.sources.id} title={SECTION.sources.label}>
+      <ol className="sources m-0 pl-8">
         {sources.map((s) => (
-          <li key={s.id} id={s.id}>
+          <li key={s.id} id={s.id} className="wrap-anywhere target:bg-panel2">
             {s.citation} <a href={s.url}>Liên kết</a>
           </li>
         ))}
