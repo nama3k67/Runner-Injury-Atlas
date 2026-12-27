@@ -4,7 +4,7 @@ import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { loadContent, readContentFiles, readNarration } from './load';
 import { ContentParseError, parseContent, stableStringify } from './parse';
-import { type NarrationManifest, narrationManifestSchema } from './schemas';
+import { type Content, type NarrationManifest, narrationManifestSchema } from './schemas';
 import {
   injuryCitations,
   sourceRefs,
@@ -15,6 +15,7 @@ import {
 
 const ROOT = resolve(__dirname, '../../../content');
 const clone = <T>(v: T): T => JSON.parse(JSON.stringify(v));
+const itbsOf = (c: Content) => c.injuries.find((b) => b.injury.slug === 'itbs');
 
 describe('repository content', () => {
   it('parses and passes every cross-file rule', () => {
@@ -36,14 +37,14 @@ describe('repository content', () => {
 
   it('has a stable content hash that ignores workflow fields', () => {
     const files = readContentFiles(ROOT);
-    const before = parseContent(files).injuries[0]?.contentHash;
+    const before = itbsOf(parseContent(files))?.contentHash;
     const edited = clone(files) as Record<string, Record<string, unknown>>;
     const injury = edited['injuries/itbs/injury.json'];
     if (!injury) throw new Error('fixture missing');
     injury.updatedAt = '2030-01-01';
-    expect(parseContent(edited).injuries[0]?.contentHash).toBe(before);
+    expect(itbsOf(parseContent(edited))?.contentHash).toBe(before);
     injury.summary = `${String(injury.summary)} Thêm một câu.`;
-    expect(parseContent(edited).injuries[0]?.contentHash).not.toBe(before);
+    expect(itbsOf(parseContent(edited))?.contentHash).not.toBe(before);
   });
 });
 
@@ -328,7 +329,7 @@ describe('evidence notes', () => {
     });
 
     it('finds citations in every file of the bundle, including source fields', () => {
-      const bundle = loadContent(ROOT).injuries[0];
+      const bundle = itbsOf(loadContent(ROOT));
       if (!bundle) throw new Error('fixture missing');
       const files = new Set(injuryCitations(bundle).map(([where]) => where.split(' ')[0]));
       expect([...files].sort()).toEqual(
@@ -345,9 +346,145 @@ describe('evidence notes', () => {
 
   it('keeps notes out of the content hash', () => {
     const files = clone(readContentFiles(ROOT)) as Record<string, unknown>;
-    const before = parseContent(files).injuries[0]?.contentHash;
+    const before = itbsOf(parseContent(files))?.contentHash;
     files['evidence/r1.json'] = note('r1');
-    expect(parseContent(files).injuries[0]?.contentHash).toBe(before);
+    expect(itbsOf(parseContent(files))?.contentHash).toBe(before);
+  });
+});
+
+describe('a short page: an injury without a simulation (#203)', () => {
+  const DIR = 'injuries/short';
+  type Sections = {
+    symptoms: {
+      typical: string[];
+      seeExpert: string[];
+      redFlags: string[];
+      differential: { difference: string; readMore?: unknown }[];
+    };
+    care: { do: string[]; avoid: string[] };
+  };
+  /** The repository's content plus one short page that cites only r1. */
+  const withShort = (
+    edit: (sections: Sections, injury: Record<string, unknown>) => void = () => {},
+  ) => {
+    const files = clone(readContentFiles(ROOT)) as Record<string, unknown>;
+    const injury = {
+      slug: 'short',
+      title: { plain: 'Đau thử', vi: 'Chấn thương thử', en: 'Test injury' },
+      regions: ['ankle'],
+      status: 'draft',
+      review: null,
+      updatedAt: '2026-12-27',
+    };
+    const sections = {
+      symptoms: {
+        where: 'Chỗ đau nằm ở đây[^r1].',
+        typical: ['Dấu hiệu một[^r1].', 'Dấu hiệu hai[^r1].'],
+        differential: [
+          {
+            condition: 'Bệnh khác',
+            difference: 'Đau ở chỗ khác[^r1].',
+            readMore: { label: 'bệnh khác', url: 'https://example.org/benh-khac' },
+          },
+          { condition: 'Bệnh khác nữa', difference: 'Đau kiểu khác[^r1].' },
+        ],
+        seeExpert: ['Đau kéo dài[^r1].'],
+        redFlags: ['Không đi được[^r1].'],
+      },
+      care: { do: ['Giảm chạy lại[^r1].'], avoid: ['Nghỉ hẳn luôn[^r1].'] },
+    };
+    edit(sections, injury);
+    files[`${DIR}/injury.json`] = injury;
+    files[`${DIR}/sections.json`] = sections;
+    return files;
+  };
+  const errorsOf = (files: Record<string, unknown>) => validateContent(parseContent(files)).errors;
+
+  it('needs only injury.json and sections.json', () => {
+    const files = withShort();
+    expect(errorsOf(files)).toEqual([]);
+    const bundle = parseContent(files).injuries.find((b) => b.injury.slug === 'short');
+    expect(Object.keys(bundle ?? {}).sort()).toEqual(['contentHash', 'injury', 'sections']);
+  });
+
+  it.each([
+    ['simulation', 'tour'],
+    ['tour', 'simulation'],
+  ])('with %s.json but no %s.json, names the missing file', (has, missing) => {
+    const files = withShort();
+    files[`${DIR}/${has}.json`] = files[`injuries/itbs/${has}.json`];
+    expect(() => parseContent(files)).toThrow(`${DIR}/${missing}.json: file is missing`);
+  });
+
+  it('rejects a file or a field of a full page', () => {
+    const files = withShort();
+    files[`${DIR}/myths.json`] = [];
+    expect(() => parseContent(files)).toThrow(`${DIR}/myths.json: not part of a short page`);
+    expect(() =>
+      parseContent(withShort((_, injury) => Object.assign(injury, { featuredTerms: [] }))),
+    ).toThrow(/featuredTerms/);
+    expect(() =>
+      parseContent(withShort((s) => Object.assign(s, { causes: { title: 'Vì sao' } }))),
+    ).toThrow(/causes/);
+  });
+
+  it('allows at most three things to do', () => {
+    expect(() =>
+      parseContent(withShort((s) => s.care.do.push(...Array(3).fill('Thêm một việc[^r1].')))),
+    ).toThrow(/care\.do/);
+  });
+
+  it('fails when a claim has no source, and a reading link does not count as one', () => {
+    const errors = errorsOf(
+      withShort((s) => {
+        s.symptoms.typical[1] = 'Dấu hiệu không có nguồn.';
+        s.care.avoid[0] = 'Lời khuyên không có nguồn.';
+        const [first] = s.symptoms.differential;
+        if (first) first.difference = 'Điểm khác không có nguồn.';
+      }),
+    );
+    expect(errors.map((e) => e.message)).toEqual([
+      'symptoms.typical.1: must cite a source',
+      'symptoms.differential.0.difference: must cite a source',
+      'care.avoid.0: must cite a source',
+    ]);
+  });
+
+  it('takes only an https address as a reading link', () => {
+    const link = (url: string) =>
+      withShort((s) => {
+        const [first] = s.symptoms.differential;
+        if (first) first.readMore = { label: 'bệnh khác', url };
+      });
+    expect(() => parseContent(link('javascript:alert(1)'))).toThrow(/readMore\.url/);
+  });
+
+  it.each([
+    ['symptoms.seeExpert.0', (s: Sections) => s.symptoms.seeExpert],
+    ['symptoms.redFlags.0', (s: Sections) => s.symptoms.redFlags],
+    ['care.do.0', (s: Sections) => s.care.do],
+    ['care.avoid.0', (s: Sections) => s.care.avoid],
+  ])('once published, %s must cite a source with a checked note', (where, list) => {
+    const files = withShort((s, injury) => {
+      injury.status = 'published';
+      list(s)[0] = 'Một câu quan trọng[^r2].';
+    });
+    // Every other claim cites r1, which is checked here.
+    const checkedNote = (source: string) => ({
+      source,
+      studyType: 'Nghiên cứu',
+      supports: ['Một phát hiện.'],
+      doesNotSupport: [],
+      limits: [],
+      checked: true,
+    });
+    files['evidence/r1.json'] = checkedNote('r1');
+    const [error, ...others] = errorsOf(files);
+    expect(others).toEqual([]);
+    expect(error?.file).toBe(DIR);
+    expect(error?.message).toContain(`cites r2 (once, first at sections.json ${where})`);
+    files['evidence/r2.json'] = checkedNote('r2');
+    expect(errorsOf(files)).toEqual([]);
   });
 });
 
@@ -451,7 +588,7 @@ describe('helpers', () => {
 });
 
 describe('narration (ADR 0014)', () => {
-  const tour = loadContent(ROOT).injuries[0]?.tour;
+  const tour = itbsOf(loadContent(ROOT))?.tour;
   if (!tour) throw new Error('no tour in repository content');
   const lines = tour.steps.flatMap((s) => s.lines);
   const FILE = 'narration/itbs/manifest.json';

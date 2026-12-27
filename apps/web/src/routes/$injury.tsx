@@ -10,7 +10,9 @@ import {
   Symptoms,
 } from '../components/LongForm';
 import { PageIntro } from '../components/PageIntro';
+import { PageNote } from '../components/PageNote';
 import { RedFlags } from '../components/RedFlags';
+import { ShortPage } from '../components/ShortPage';
 import { Simulation } from '../components/Simulation';
 import { content, findInjury, termsFor } from '../content';
 import { SECTION } from '../sections';
@@ -33,12 +35,13 @@ function InjuryPage() {
   const { slug } = Route.useLoaderData();
   const bundle = findInjury(slug);
   if (!bundle) return null;
+  if (!bundle.simulation) return <ShortPage bundle={bundle} sources={content.sources} />;
   const { injury, rehab, myths, tour, simulation, sections } = bundle;
   const terms = termsFor(slug);
 
   return (
     <main className="wrap">
-      <IndexDialog />
+      <IndexDialog sections={Object.values(SECTION)} />
       <PageIntro injury={injury} />
       <div className="flex flex-col gap-11 max-phone:gap-8">
         {/* The order is SECTION's, like the menu (#167); an e2e test compares the two. The id is on
@@ -63,11 +66,7 @@ function InjuryPage() {
         <MythList myths={myths} />
         <SourceList sources={content.sources} />
       </div>
-      {/* INJ-8: what the text is and who wrote it, never that a professional checked it (ADR 0019). */}
-      <p className="mt-8 mb-0 text-[14px] text-muted" data-testid="page-note">
-        Nội dung được tổng hợp từ các nghiên cứu, mang tính chất tham khảo, do một runner tự tìm
-        hiểu viết ra. Không thay cho việc đi khám.
-      </p>
+      <PageNote />
     </main>
   );
 }

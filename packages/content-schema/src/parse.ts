@@ -5,12 +5,16 @@ import {
   type Content,
   type EvidenceNote,
   evidenceNoteSchema,
+  type FullInjuryBundle,
   type InjuryBundle,
   injurySchema,
   mythsSchema,
   rehabSchema,
+  type ShortInjuryBundle,
   type Source,
   sectionsSchema,
+  shortInjurySchema,
+  shortSectionsSchema,
   simulationSchema,
   sourceSchema,
   type Term,
@@ -99,6 +103,47 @@ export function parseContent(files: Record<string, unknown>): Content {
   const injuries: InjuryBundle[] = [];
   for (const slug of [...slugs].sort()) {
     const dir = `injuries/${slug}`;
+    const add = <T extends InjuryBundle>(bundle: Omit<T, 'contentHash'>): void => {
+      const { injury, ...rest } = bundle;
+      if (injury.slug !== slug)
+        issues.push({
+          file: `${dir}/injury.json`,
+          message: `slug "${injury.slug}" must match folder`,
+        });
+      // The hash covers what a reviewer signs off: everything except the
+      // workflow fields (status, review stamp, updatedAt).
+      const { status: _s, review: _r, updatedAt: _u, ...reviewable } = injury;
+      const contentHash = bytesToHex(
+        sha256(
+          utf8ToBytes(
+            stableStringify({
+              injury: reviewable,
+              ...rest,
+              terms: terms.filter((t) => slug in t.injuries),
+              sources,
+            }),
+          ),
+        ),
+      );
+      injuries.push({ ...bundle, contentHash } as T);
+    };
+
+    // Neither file: a short page (INJ-7). Only one of them: the other is reported missing below.
+    if (!(`${dir}/simulation.json` in files) && !(`${dir}/tour.json` in files)) {
+      const own = [`${dir}/injury.json`, `${dir}/sections.json`];
+      for (const file of Object.keys(files))
+        if (file.startsWith(`${dir}/`) && !own.includes(file))
+          issues.push({
+            file,
+            message:
+              'not part of a short page, which has only injury.json and sections.json; a full page also needs simulation.json and tour.json',
+          });
+      const injury = parse(`${dir}/injury.json`, shortInjurySchema);
+      const sections = parse(`${dir}/sections.json`, shortSectionsSchema);
+      if (injury && sections) add<ShortInjuryBundle>({ injury, sections });
+      continue;
+    }
+
     const injury = parse(`${dir}/injury.json`, injurySchema);
     const rehab = parse(`${dir}/rehab.json`, rehabSchema);
     const myths = parse(`${dir}/myths.json`, mythsSchema);
@@ -106,31 +151,7 @@ export function parseContent(files: Record<string, unknown>): Content {
     const simulation = parse(`${dir}/simulation.json`, simulationSchema);
     const sections = parse(`${dir}/sections.json`, sectionsSchema);
     if (!injury || !rehab || !myths || !tour || !simulation || !sections) continue;
-    if (injury.slug !== slug)
-      issues.push({
-        file: `${dir}/injury.json`,
-        message: `slug "${injury.slug}" must match folder`,
-      });
-    // The hash covers what a reviewer signs off: everything except the
-    // workflow fields (status, review stamp, updatedAt).
-    const { status: _s, review: _r, updatedAt: _u, ...reviewable } = injury;
-    const contentHash = bytesToHex(
-      sha256(
-        utf8ToBytes(
-          stableStringify({
-            injury: reviewable,
-            rehab,
-            myths,
-            tour,
-            simulation,
-            sections,
-            terms: terms.filter((t) => slug in t.injuries),
-            sources,
-          }),
-        ),
-      ),
-    );
-    injuries.push({ injury, rehab, myths, tour, simulation, sections, contentHash });
+    add<FullInjuryBundle>({ injury, rehab, myths, tour, simulation, sections });
   }
 
   if (issues.length > 0) throw new ContentParseError(issues);

@@ -73,7 +73,7 @@ draft ──► PR (agent or human) ──► pnpm check ──► content-audit
 
 - Every claim cites `[^rN]`; the validator rejects citations of sources that do not exist.
 - **Safety-critical claims** are the red flags, the advice on when to see someone, and all of
-  `rehab.json`. On a published page they cite only sources whose evidence note the maintainer
+  `rehab.json` (`care` on a short page). On a published page they cite only sources whose evidence note the maintainer
   has checked. The validator fails otherwise; for a draft, and for every other claim, it warns.
 - To publish: read the page, open the sources behind the safety-critical claims, set
   `"checked": true` on their notes, then set `status` to `published`. An agent can do neither;

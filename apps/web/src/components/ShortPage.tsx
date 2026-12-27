@@ -1,0 +1,64 @@
+import { injuryCitations, type ShortInjuryBundle, type Source } from '@atlas/content-schema';
+import { SHORT_SECTION } from '../sections';
+import { Bullets } from './Bullets';
+import { IndexDialog } from './IndexDialog';
+import { CardSection, Differential, H3, SourceList, Text, TWO_COLUMNS } from './LongForm';
+import { PageIntro } from './PageIntro';
+import { PageNote } from './PageNote';
+import { RedFlags } from './RedFlags';
+import { SourceNumbers } from './RichText';
+
+/**
+ * An injury without a simulation (INJ-7): four parts, then only the sources they cite, numbered
+ * from 1 in the order a reader meets them. The order is SHORT_SECTION's, like the menu.
+ */
+export function ShortPage({
+  bundle,
+  sources,
+}: {
+  bundle: ShortInjuryBundle;
+  /** Every source of the site. */
+  sources: readonly Source[];
+}) {
+  const { injury, sections } = bundle;
+  const { symptoms, care } = sections;
+  const ids = new Set(injuryCitations(bundle).map(([, id]) => id));
+  const cited = [...ids].flatMap((id) => sources.find((s) => s.id === id) ?? []);
+  return (
+    <SourceNumbers value={new Map(cited.map((s, i) => [s.id, { n: i + 1 }]))}>
+      <main className="wrap">
+        <IndexDialog sections={Object.values(SHORT_SECTION)} />
+        <PageIntro injury={injury} />
+        <div className="flex flex-col gap-11 max-phone:gap-8">
+          <CardSection {...SHORT_SECTION.signs}>
+            <div className="flex flex-col gap-3">
+              <Text>{symptoms.where}</Text>
+              <Bullets items={symptoms.typical} />
+            </div>
+          </CardSection>
+          <Differential symptoms={symptoms} />
+          <RedFlags symptoms={symptoms} />
+          <CardSection {...SHORT_SECTION.care}>
+            <div className={TWO_COLUMNS}>
+              <div>
+                <h3 className={H3}>Nên</h3>
+                <Bullets items={care.do} />
+              </div>
+              <div>
+                <h3 className={H3}>Tránh</h3>
+                <Bullets items={care.avoid} />
+              </div>
+              {care.outlook && (
+                <div className="col-span-full">
+                  <Text>{care.outlook}</Text>
+                </div>
+              )}
+            </div>
+          </CardSection>
+          <SourceList sources={cited} />
+        </div>
+        <PageNote />
+      </main>
+    </SourceNumbers>
+  );
+}

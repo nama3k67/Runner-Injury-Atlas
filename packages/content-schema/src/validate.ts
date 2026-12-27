@@ -1,7 +1,13 @@
 import { sha256 } from '@noble/hashes/sha2.js';
 import { bytesToHex, utf8ToBytes } from '@noble/hashes/utils.js';
 import type { Issue } from './parse';
-import { type Content, type NarrationManifest, sectionClaims, type Tour } from './schemas';
+import {
+  type Content,
+  type NarrationManifest,
+  sectionClaims,
+  shortSectionClaims,
+  type Tour,
+} from './schemas';
 
 export interface ValidationReport {
   errors: Issue[];
@@ -94,8 +100,24 @@ export function validateContent(content: Content): ValidationReport {
   }
 
   for (const bundle of content.injuries) {
+    const dir = `injuries/${bundle.injury.slug}`;
+    const checkClaims = (claims: [where: string, text: string][]) => {
+      for (const [where, text] of claims) {
+        checkRefs(`${dir}/sections.json`, where, text);
+        if (sourceRefs(text).length === 0)
+          errors.push({ file: `${dir}/sections.json`, message: `${where}: must cite a source` });
+      }
+    };
+    if (bundle.injury.review)
+      errors.push({
+        file: `${dir}/injury.json`,
+        message: '"review" must stay null: the site never claims a professional review (ADR 0019)',
+      });
+    if (!bundle.simulation) {
+      checkClaims(shortSectionClaims(bundle.sections));
+      continue;
+    }
     const { injury, rehab, myths, tour, simulation, sections } = bundle;
-    const dir = `injuries/${injury.slug}`;
 
     for (const ref of injury.summarySources)
       checkSourceId(`${dir}/injury.json`, 'summarySources', ref);
@@ -108,11 +130,6 @@ export function validateContent(content: Content): ValidationReport {
           message: `featuredTerms: term "${t}" has no role for this injury`,
         });
     }
-    if (injury.review)
-      errors.push({
-        file: `${dir}/injury.json`,
-        message: '"review" must stay null: the site never claims a professional review (ADR 0019)',
-      });
 
     checkSourceId(`${dir}/rehab.json`, 'painRule.source', rehab.painRule.source);
     for (const phase of rehab.phases) {
@@ -128,11 +145,7 @@ export function validateContent(content: Content): ValidationReport {
         });
     }
 
-    for (const [where, text] of sectionClaims(sections)) {
-      checkRefs(`${dir}/sections.json`, where, text);
-      if (sourceRefs(text).length === 0)
-        errors.push({ file: `${dir}/sections.json`, message: `${where}: must cite a source` });
-    }
+    checkClaims(sectionClaims(sections));
     for (const t of sections.tests.items)
       if (t.scene) checkTerm(`${dir}/sections.json`, `tests.${t.id}.scene.term`, t.scene.term);
 
@@ -280,8 +293,11 @@ export function validateContent(content: Content): ValidationReport {
   return { errors, warnings };
 }
 
-/** Where a mistake can hurt someone: red flags, when to see someone, and rehab (ADR 0019). */
-const SAFETY_CRITICAL = /^(rehab\.json |sections\.json symptoms\.(redFlags|seeExpert)\b)/;
+/**
+ * Where a mistake can hurt someone: red flags, when to see someone, and rehab (ADR 0019).
+ * `care`, what to do and avoid, is the rehab of a short page.
+ */
+const SAFETY_CRITICAL = /^(rehab\.json |sections\.json (symptoms\.(redFlags|seeExpert)|care)\b)/;
 
 const SOURCE_FIELD = /^(source|sources|summarySources)$/;
 

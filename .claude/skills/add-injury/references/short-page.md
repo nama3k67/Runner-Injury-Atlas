@@ -13,6 +13,23 @@ order, and nothing else:
 
 Then the sources. If a part grows past this, cut the weakest item instead of adding a heading.
 
+## Files
+
+`content/injuries/<slug>/` holds two files and nothing else; any other file or field fails
+`pnpm check` (`shortInjurySchema` and `shortSectionsSchema` in
+`packages/content-schema/src/schemas.ts`).
+
+| File            | Holds                                                                                             |
+| --------------- | ------------------------------------------------------------------------------------------------- |
+| `injury.json`   | `slug`, `title`, `regions`, `status`, `review`, `updatedAt`. No summary, model, structures, terms |
+| `sections.json` | `symptoms`: `where`, `typical` (part 1), `differential` (2), `seeExpert` and `redFlags` (3)       |
+|                 | `care`: `do`, `avoid` and the optional `outlook` (4)                                              |
+
+Every text cites `[^rN]`. "Đọc thêm" is `readMore: { label, url }` on a `differential` item; it is
+not a source, so the item still cites one. The page lists only the sources it cites, numbered from 1.
+Once the page is published, `seeExpert`, `redFlags` and all of `care` cite only sources with a
+checked note.
+
 ## Check table for the PR
 
 The maintainer checks sentences, not whole papers. Put one row per claim in the PR description, the

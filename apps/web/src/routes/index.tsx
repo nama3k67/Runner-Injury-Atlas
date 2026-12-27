@@ -20,7 +20,7 @@ function Home() {
               </Link>
             </h2>
             <p className="en">{injury.title.en}</p>
-            <p>{injury.summary}</p>
+            {'summary' in injury && <p>{injury.summary}</p>}
           </li>
         ))}
       </ul>
