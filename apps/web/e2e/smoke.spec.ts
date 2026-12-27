@@ -89,3 +89,26 @@ for (const slug of ['itbs', 'pfps']) {
     expect(api).toEqual([]);
   });
 }
+
+test('every page names the site icon in each size, and each file is an image (#193)', async ({
+  page,
+  request,
+}) => {
+  for (const path of ['/', '/itbs']) {
+    await page.goto(path);
+    const links = await page
+      .locator('link[rel="icon"], link[rel="apple-touch-icon"]')
+      .evaluateAll((els) => els.map((el) => el.getAttribute('href') ?? ''));
+    expect(links).toEqual(['/favicon.ico', '/favicon.svg', '/apple-touch-icon.png']);
+    const manifest = await request.get(
+      (await page.locator('link[rel="manifest"]').getAttribute('href')) ?? '',
+    );
+    const { icons } = (await manifest.json()) as { icons: { src: string }[] };
+    expect(icons).toHaveLength(2);
+    for (const href of [...links, ...icons.map((i) => i.src)]) {
+      const file = await request.get(href);
+      expect(file.status(), href).toBe(200);
+      expect(file.headers()['content-type'], href).toMatch(/^image\//);
+    }
+  }
+});

@@ -30,6 +30,15 @@ Riêng cảnh núi rừng ở trang chủ có màu vẽ riêng, tên bắt đầ
 - Chuyển động chỉ để giải thích, và tắt khi máy yêu cầu giảm chuyển động.
 - Trang nào có hình mô hình 3D phải ghi: BodyParts3D © DBCLS, CC BY-SA 2.1 JP, đã chỉnh sửa.
 
+## Biểu tượng trang
+
+Chân đang chạy với chấm vàng ở gối, lấy từ chính hình chân trên trang chủ. Con dê là của trợ lý và game, không dùng làm biểu tượng trang.
+
+- `assets/icon.svg`: bản đầy đủ, có đồi. Dùng cho màn hình chính điện thoại (`apple-touch-icon.png`, `icon-192.png`, `icon-512.png`) và ảnh chia sẻ.
+- `assets/icon-small.svg`: bản đơn giản, nền tối. Dùng cho tab trình duyệt (`favicon.svg`, `favicon.ico`).
+- Hai file `icon-192` và `icon-512` để hình nhỏ hơn và vào giữa, vì Android có thể cắt thành hình tròn.
+- Đổi hình thì đổi ở `assets/` trước, rồi xuất lại các file trong `apps/web/public/`.
+
 ## Component nền tảng
 
 ### Button

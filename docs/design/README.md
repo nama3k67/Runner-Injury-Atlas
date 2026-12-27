@@ -3,14 +3,14 @@
 The exact look of the site: read this before writing or changing any UI. The pictures in
 `docs/images/v0.5/` show how the parts sit together; the values come from here.
 
-| File             | What it holds                                                                                                        |
-| ---------------- | -------------------------------------------------------------------------------------------------------------------- |
-| `tokens.json`    | Every colour in both looks, type size, space, radius and shadow, each with where to use it. **The source of values** |
-| `guide.md`       | How to use them: principles, wording, layout, and one section per component (in Vietnamese)                          |
-| `components.css` | A reference stylesheet for the 21 components, built only from tokens                                                 |
-| `preview.html`   | All components on one page. Open it in a browser; the button switches the look                                       |
-| `tokens.css`     | `tokens.json` as CSS variables, for the preview                                                                      |
-| `assets/`        | The legs, the goat, the region circles, and the still pictures of the 3D stage. Use the files, do not redraw them    |
+| File             | What it holds                                                                                                                    |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `tokens.json`    | Every colour in both looks, type size, space, radius and shadow, each with where to use it. **The source of values**             |
+| `guide.md`       | How to use them: principles, wording, layout, and one section per component (in Vietnamese)                                      |
+| `components.css` | A reference stylesheet for the 21 components, built only from tokens                                                             |
+| `preview.html`   | All components on one page. Open it in a browser; the button switches the look                                                   |
+| `tokens.css`     | `tokens.json` as CSS variables, for the preview                                                                                  |
+| `assets/`        | The site icon, the legs, the goat, the region circles, and the still pictures of the 3D stage. Use the files, do not redraw them |
 
 ## How it reaches the app
 
