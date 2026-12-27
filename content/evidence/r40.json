@@ -1,0 +1,22 @@
+{
+  "source": "r40",
+  "studyType": "Patient information page (NHS website), not a study or guideline",
+  "supports": [
+    "The plantar fascia is the part of the foot that connects the heel bone to the toes.",
+    "Plantar fasciitis causes pain on the bottom of the foot, around the heel and arch.",
+    "The pain is much worse when you first start walking after sleeping or resting.",
+    "The pain gradually gets better when you start moving around, but gets worse if you stand, walk or run for a long time.",
+    "It is painful to stretch the bottom of the foot, for example when raising the toes off the floor or walking up stairs."
+  ],
+  "doesNotSupport": [
+    "What the plantar fascia is made of, or how thick it is: the page only says what it connects.",
+    "Anything about the Achilles tendon: the page does not mention it.",
+    "How to tell plantar fasciitis from an Achilles problem."
+  ],
+  "limits": [
+    "General advice for the public, not specific to runners.",
+    "Cited only for what the plantar fascia is; its self-care, treatment and 'See a GP' advice is for plantar fasciitis and is not summarised here.",
+    "Page last reviewed 14 February 2025; next review due 14 February 2028."
+  ],
+  "checked": false
+}

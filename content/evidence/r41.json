@@ -1,0 +1,21 @@
+{
+  "source": "r41",
+  "studyType": "Patient information page (NHS website), not a study or guideline",
+  "supports": [
+    "Bursae are fluid-filled sacs that cushion the joints.",
+    "Bursitis is when these sacs have become painful and swollen (inflamed).",
+    "Bursitis usually gives a dull, achy pain; the joint may be tender, warmer than the surrounding skin, swollen, and more painful when moved or pressed. The area may also be red.",
+    "Bursitis can affect any joint, but is most common in the shoulders, hips, elbows or knees."
+  ],
+  "doesNotSupport": [
+    "How large a bursa is.",
+    "Anything specific to the heel or the Achilles tendon: the page mentions neither.",
+    "How to tell bursitis at the heel from an Achilles problem."
+  ],
+  "limits": [
+    "General advice for the public, about bursitis at any joint.",
+    "Cited only for what a bursa is; its self-care, treatment and 'See a GP' advice is for bursitis and is not summarised here.",
+    "Page last reviewed 30 October 2023; next review due 30 October 2026, which has passed."
+  ],
+  "checked": false
+}

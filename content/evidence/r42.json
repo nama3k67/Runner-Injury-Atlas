@@ -1,0 +1,23 @@
+{
+  "source": "r42",
+  "studyType": "Patient information page (NHS website), not a study or guideline",
+  "supports": [
+    "Urgent advice, contact NHS 111 if you have difficulty breathing; you may be more short of breath than usual.",
+    "Urgent advice, contact NHS 111 if you are short of breath and feel sick or are being sick, are coughing up blood, have pain or swelling in 1 of your legs, or have heart palpitations.",
+    "Call 999 or go to A&E immediately if you have severe difficulty breathing (gasping, choking or not able to get words out), your chest feels tight or heavy, you have pain that spreads to your arms, back, neck and jaw, your lips or skin are turning very pale, blue or grey, or you feel suddenly confused.",
+    "See a GP if shortness of breath gets worse during normal activities or when you lie down, if you feel short of breath and have swollen ankles, or if you have been coughing for 3 weeks or more.",
+    "Shortness of breath might not be anything to worry about, but sometimes it can be serious.",
+    "The page tells readers not to try to self-diagnose the cause of shortness of breath, and always to see a GP."
+  ],
+  "doesNotSupport": [
+    "Fever together with shortness of breath: the page does not mention fever.",
+    "Any link between shortness of breath and the Achilles tendon or heel pain.",
+    "Sudden weight loss: the page does not mention it."
+  ],
+  "limits": [
+    "General advice for the public, not specific to runners. It does not say how to tell this from normal breathlessness during exercise.",
+    "Routes readers to UK services (999, A&E, NHS 111, GP); the urgency levels carry over, the services do not.",
+    "Page last reviewed 30 January 2024; next review due 30 January 2027."
+  ],
+  "checked": false
+}

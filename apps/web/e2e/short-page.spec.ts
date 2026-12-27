@@ -27,14 +27,12 @@ test('home opens the Achilles page, which never downloads the 3D model', async (
   expect(model).toEqual([]);
 });
 
-test('a source number opens the sources: only the four this page cites, from 1', async ({
-  page,
-}) => {
+test('a source number opens the sources: only those this page cites, from 1', async ({ page }) => {
   await page.goto('/achilles');
   const numbers = await page
     .locator('main sup a')
     .evaluateAll((as) => as.map((a) => Number(a.textContent)));
-  expect([...new Set(numbers)].sort()).toEqual([1, 2, 3, 4]);
+  expect([...new Set(numbers)].sort()).toEqual(cited.map((_, i) => i + 1));
   await page.getByRole('region', { name: PARTS[2] }).locator('sup a').first().click();
   const items = page.locator('ol.sources li');
   await expect(items.first()).toBeVisible();
