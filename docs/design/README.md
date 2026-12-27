@@ -25,7 +25,7 @@ The exact look of the site: read this before writing or changing any UI. The pic
   are the React prop names. Do not add a variant or a state no screen uses.
 - `components.css` is a reference. The app writes its own markup (ADR 0018); it copies the
   measurements, not the `at-` class names.
-- Fonts come from `@fontsource`, as today. `@fontsource/baloo-2` is new, for night headings.
+- Fonts come from `@fontsource`, as today.
 
 ## Keeping both sides the same
 

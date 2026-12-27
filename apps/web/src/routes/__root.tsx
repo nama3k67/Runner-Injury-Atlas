@@ -67,7 +67,7 @@ function RootDocument({ children }: { children: ReactNode }) {
         <div className="flex items-center justify-between gap-3 pt-3">
           <Link
             to="/"
-            className="text-[22px] leading-[44px] font-bold whitespace-nowrap text-text no-underline max-phone:text-[18px] night:font-night"
+            className="text-[22px] leading-[44px] font-bold whitespace-nowrap text-text no-underline max-phone:text-[18px]"
           >
             Atlas Chấn thương Runner
           </Link>
