@@ -276,8 +276,9 @@ test.describe('symptoms and when to see a doctor (#106, #167, #197)', () => {
     test(`only the heading and its icon are red, on the plain card (${theme})`, async ({
       page,
     }) => {
-      await page.emulateMedia({ colorScheme: theme });
+      await page.addInitScript((t) => localStorage.setItem('theme', t), theme);
       await page.goto('/itbs');
+      await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
       const colours = await page.evaluate(() => {
         const danger = document.createElement('i');
         danger.style.color = 'var(--danger)';

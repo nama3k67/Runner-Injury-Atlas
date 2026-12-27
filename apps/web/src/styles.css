@@ -2,15 +2,14 @@
 @import "@fontsource/be-vietnam-pro/400.css";
 @import "@fontsource/be-vietnam-pro/600.css";
 @import "@fontsource/be-vietnam-pro/700.css";
-@import "@fontsource/be-vietnam-pro/800.css";
 @import "@fontsource/baloo-2/700.css";
 @import "@fontsource/jetbrains-mono/400.css";
 @import "@fontsource/jetbrains-mono/600.css";
 
 /* Design tokens (#194). The values come from docs/design/tokens.json and design-tokens.test.ts
-   keeps the two equal: change them there first. Dark is the default; the light look overrides it
-   on <html>. The 3D stage is dark in both looks, so it always takes the dark set. The inline script
-   in __root.tsx sets data-theme before first paint. */
+   keeps the two equal: change them there first. <html> is prerendered with data-theme="light", and
+   the inline script in __root.tsx sets "dark" before first paint for a reader who chose it. The 3D
+   stage is dark in both looks, so it always takes the dark set. */
 :root,
 .stage {
   --bg: #161b1d;
@@ -119,21 +118,6 @@ sup a {
   max-width: var(--page-max);
   margin: 0 auto;
   padding: 0 var(--space-6);
-}
-.top {
-  border-bottom: 1px solid var(--line);
-}
-.top .wrap {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  min-height: 56px;
-}
-.brand {
-  font-weight: 800;
-  white-space: nowrap;
-  text-decoration: none;
-  color: var(--text);
 }
 h1 {
   font-size: clamp(28px, 4vw, 42px);
@@ -490,9 +474,6 @@ h2 {
 /* Links land below the "Mục lục" button, which stays 8 px from the top (#198). */
 html {
   scroll-padding-top: 64px;
-}
-.top .popover {
-  margin-left: auto;
 }
 /* One illustration note under the stage (#93). */
 .sim-note {
