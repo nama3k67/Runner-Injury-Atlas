@@ -22,8 +22,8 @@ Read the reference files when the step names them; they are not needed before.
    flags and the rehab before publishing (ADR 0019).
 3. **Draft.** Create `content/injuries/<slug>/` as `references/page-anatomy.md` describes,
    with ITBS as the example. `injury.json` lists `regions` from the fixed list in the content
-   schema; `simulation.json` names its `model` (ADR 0017). Write by `references/style-vi.md`.
-   Red flags and rehab follow
+   schema, the main one first: the home page lists the injury under it. `simulation.json` names
+   its `model` (ADR 0017). Write by `references/style-vi.md`. Red flags and rehab follow
    `references/templates.md`. Every claim cites `[^rN]`, and only what that source's note
    lists under `supports`. Status "draft", review null.
 4. **Simulate.** If the scene needs code beyond data (a new model, rig or structure), list it

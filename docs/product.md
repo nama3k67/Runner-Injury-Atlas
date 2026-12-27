@@ -47,14 +47,14 @@ The 11 injuries, by region:
 
 ### Home
 
-| Code   | Requirement                                                                                                                                               |
-| ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| HOME-1 | Picking a spot on the 2D legs shows a short text note naming every injury felt there, as plain links. It comes from `regions`, not from the component     |
-| HOME-2 | A plain list of the 11 injuries in four regions. Every row opens a page. No status labels                                                                 |
-| HOME-3 | One "Hỏi trợ lý" button in the note opens the assistant with "Tôi đau ở …" filled in; it does not ask for the place again                                 |
-| HOME-4 | Light look by default, night look by choice, remembered and applied to every page. There is no "follow the system"; a reader who had chosen it gets light |
-| HOME-5 | The home page never downloads the 3D model                                                                                                                |
-| HOME-6 | The game is an item in the menu. The home page does not advertise it. Until there is a game, the header has no menu                                       |
+| Code   | Requirement                                                                                                                                                                                                                                      |
+| ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| HOME-1 | Picking a spot on the 2D legs shows a short text note naming every injury felt there, as plain links. It says "Có thể do…", never a conclusion (BR-8). The spots and the injuries come from `regions`, not from the component                    |
+| HOME-2 | A plain list of the injuries that have a page, under four region headings. A heading or a spot shows only when an injury needs it, so a new page appears by itself. An injury is listed once, under the first of its `regions`. No status labels |
+| HOME-3 | One "Hỏi trợ lý" button in the note opens the assistant with "Tôi đau ở …" filled in; it does not ask for the place again. Built with the assistant (#190)                                                                                       |
+| HOME-4 | Light look by default, night look by choice, remembered and applied to every page. There is no "follow the system"; a reader who had chosen it gets light                                                                                        |
+| HOME-5 | The home page never downloads the 3D model                                                                                                                                                                                                       |
+| HOME-6 | The game is an item in the menu. The home page does not advertise it. Until there is a game, the header has no menu                                                                                                                              |
 
 ### Injury page
 
@@ -119,8 +119,8 @@ other nine injuries follow the ITBS page.
 1. The design tokens in `styles.css`, with a test that compares them to `docs/design/tokens.json`.
    Then the injury page template for ITBS and patellofemoral pain, without the review badge
    (INJ-1 to INJ-6, INJ-8).
-2. The home page and both looks (HOME-1 to HOME-5).
-3. The assistant (AST-1 to AST-5).
+2. The home page and both looks (HOME-1, HOME-2, HOME-4, HOME-5).
+3. The assistant, with its button in the home page's note (AST-1 to AST-5, HOME-3).
 4. Short pages for the other nine injuries, one PR each (INJ-7), written by the
    `add-injury` skill. Achilles comes first: its text is in the skill's `example-achilles.md`.
 5. The game: rules first, then the screen (GAME-1 to GAME-6, HOME-6). It depends on nothing

@@ -37,4 +37,4 @@ The same system is an artifact in Claude, "Atlas Chấn thương Runner", where 
    in the PR and ask for the token to change.
 
 `apps/web/src/design-tokens.test.ts` compares `styles.css` with `tokens.json` and fails when they
-differ. The `scene-` colours are left out until the home page uses them.
+differ.

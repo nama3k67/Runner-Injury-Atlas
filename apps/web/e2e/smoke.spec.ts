@@ -4,7 +4,10 @@ import { expect, test } from '@playwright/test';
 
 test('home lists injuries and links to the ITBS page', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('link', { name: 'Hội chứng dải chậu chày' }).click();
+  await page
+    .getByTestId('injury-list')
+    .getByRole('link', { name: /dải chậu chày/ })
+    .click();
   await expect(page).toHaveURL(/\/itbs$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Đau mặt ngoài gối');
 });
@@ -39,10 +42,10 @@ test('fonts are served by the app, with Vietnamese glyphs, never by Google (#23)
 
 test('a Tailwind utility beats a conflicting rule in styles.css (ADR 0018)', async ({ page }) => {
   await page.goto('/');
-  // `.card` sets padding 16px in styles.css; `px-3` (12px) is a utility the app already uses.
+  // `.side` sets padding 16px in styles.css; `px-3` (12px) is a utility the app already uses.
   const padding = await page.evaluate(() => {
     const el = document.createElement('span');
-    el.className = 'card px-3';
+    el.className = 'side px-3';
     document.body.append(el);
     const { paddingLeft, paddingTop } = getComputedStyle(el);
     el.remove();
