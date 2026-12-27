@@ -40,6 +40,8 @@ test('each spot names every injury felt there, as a possibility (HOME-1, BR-8)',
   await expect(spots).toHaveCount(regions.length);
   const seen: string[] = [];
   for (const spot of await spots.all()) {
+    // The heel is below a 720 px screen, and a mouse click does not scroll by itself.
+    await spot.scrollIntoViewIfNeeded();
     // A tap in the middle of the target, over any neighbour drawn on top of it.
     const box = await spot.boundingBox();
     if (!box) throw new Error('spot has no box');
