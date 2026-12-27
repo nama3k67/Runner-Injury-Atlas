@@ -507,7 +507,7 @@ test.describe('the explanation comes from simulation.json (#199)', () => {
 
 test.describe('when 3D cannot start (#200)', () => {
   for (const slug of ['itbs', 'pfps']) {
-    test(`${slug}: a still picture, and everything else still works`, async ({ page }) => {
+    test(`${slug}: a message, and everything else still works`, async ({ page }) => {
       await page.addInitScript(() => {
         const original = HTMLCanvasElement.prototype.getContext;
         HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, id: string) {
@@ -517,10 +517,13 @@ test.describe('when 3D cannot start (#200)', () => {
       await page.goto(`/${slug}`);
       const stage = page.getByTestId('sim-stage');
       await expect(stage).toHaveAttribute('data-state', 'error');
-      const still = stage.getByRole('img', { name: /ảnh|gối phải/i });
-      await expect
-        .poll(() => still.evaluate((el) => (el as HTMLImageElement).naturalWidth))
-        .toBeGreaterThan(0);
+      // The picture shows the ITBS knee, so only that page has it.
+      const still = stage.locator('img');
+      if (slug === 'itbs')
+        await expect
+          .poll(() => still.evaluate((el) => (el as HTMLImageElement).naturalWidth))
+          .toBeGreaterThan(0);
+      else await expect(still).toHaveCount(0);
       await expect(stage.getByRole('alert')).toContainText('không chạy được mô hình 3D');
       await expect(page.getByRole('group', { name: 'Góc nhìn' })).toHaveCount(0);
       await expect(page.getByRole('button', { name: 'Tùy chọn' })).toHaveCount(0);
