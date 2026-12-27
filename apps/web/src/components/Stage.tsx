@@ -133,10 +133,17 @@ function Readout({ sim }: { sim: SimulationContent }) {
 }
 
 /**
- * In place of the scene when 3D cannot start. The pictures show the ITBS knee, so the caption says
- * what they are on every page. Rendered only then: a working scene never downloads them.
+ * In place of the scene when 3D cannot start. The pictures show the ITBS knee, so only that model
+ * gets them; any other gets the message alone. A working scene never downloads them.
  */
-function Still() {
+function Still({ model }: { model: SimulationContent['model'] }) {
+  const message = 'Trình duyệt này không chạy được mô hình 3D.';
+  if (model !== 'itb-compression')
+    return (
+      <p role="alert" className="stage-msg">
+        {message}
+      </p>
+    );
   return (
     <div role="alert">
       <picture>
@@ -148,8 +155,7 @@ function Still() {
         />
       </picture>
       <p className="absolute inset-x-3.5 bottom-3.5 m-0 rounded-lg bg-stage-bg px-3 py-2 text-[14px]">
-        Trình duyệt này không chạy được mô hình 3D. Ảnh tĩnh: gối bị hội chứng dải chậu chày (ITBS),
-        gập 25°.
+        {message} Ảnh tĩnh: gối bị hội chứng dải chậu chày (ITBS), gập 25°.
       </p>
     </div>
   );
@@ -190,7 +196,7 @@ export function Stage({
   return (
     <div className="stage" data-testid="sim-stage" data-state={state}>
       {state === 'error' ? (
-        <Still />
+        <Still model={sim.model} />
       ) : (
         <>
           <SceneBoundary onError={failed}>

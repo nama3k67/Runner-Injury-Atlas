@@ -65,7 +65,7 @@ The 11 injuries, by region:
 | INJ-3 | A "Mục lục" button near the top stays in view and opens a dialog. Choosing an item scrolls to it and opens it if folded. Works by keyboard                                                                   |
 | INJ-4 | Narration with its text beside it: pause, back, next. Moving the model by hand pauses it                                                                                                                     |
 | INJ-5 | Moving the knee angle or choosing a run mode changes the explanation, from the simulation data                                                                                                               |
-| INJ-6 | Without WebGL: a still picture and a message, the 3D controls hidden, all text readable                                                                                                                      |
+| INJ-6 | Without WebGL: a message, with a still picture only when one shows this injury, the 3D controls hidden, all text readable                                                                                    |
 | INJ-7 | An injury without a simulation is a short page with four parts and its sources: signs, what it is confused with, when to see a doctor, what to do and avoid. No empty 3D frame                               |
 | INJ-8 | A note says the text is compiled from research, is for reference, and is written by a self-taught runner. No "Bản nháp", no "đã duyệt"                                                                       |
 

@@ -140,7 +140,7 @@ Khung mô hình 3D. Yêu cầu INJ-5, INJ-6.
 - Nền luôn tối (`stage-bg`) ở cả hai giao diện.
 - Nút góc nhìn ở trên bên trái, nhãn đọc trạng thái ở trên bên phải. Các tùy chọn khác gộp trong nút “Tùy chọn”.
 - Nhãn chuyển sang `stage-hot` khi gối nằm trong vùng ép, và luôn có chữ đi kèm màu.
-- 3D lỗi: giữ nguyên khung, thay bằng ảnh tĩnh (`Stage/stage-*.webp`), ẩn các nút chỉ dùng cho 3D.
+- 3D lỗi: giữ nguyên khung, hiện thông báo và ẩn các nút chỉ dùng cho 3D. Ảnh tĩnh (`Stage/stage-*.webp`) là gối ITBS nên chỉ dùng ở trang ITBS.
 - Hình ở đây là ảnh tĩnh; mô hình thật chạy bằng three.js.
 - Ghép từ: ToggleGroup.
 
