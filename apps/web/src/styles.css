@@ -122,12 +122,7 @@ sup a {
 }
 /* One sticky header: the brand, and on an injury page its section menu (#86, #76). */
 .top {
-  position: sticky;
-  top: 0;
-  z-index: 10;
   border-bottom: 1px solid var(--line);
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  backdrop-filter: blur(10px);
 }
 .top .wrap {
   display: flex;
@@ -762,59 +757,12 @@ h2 {
   padding-top: 20px;
   padding-bottom: 40px;
 }
-/* Section menu (#76), in the sticky header; links land below the header. */
+/* Links land below the "Mục lục" button, which stays 8 px from the top (#198). */
 html {
   scroll-padding-top: 64px;
 }
-.toc {
-  display: flex;
-  gap: 4px;
-  min-width: 0;
-  margin-left: auto;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-/* Phones: the menu takes its own row under the brand and scrolls sideways. */
-@media (max-width: 680px) {
-  html {
-    scroll-padding-top: 98px;
-  }
-  .top .wrap {
-    flex-wrap: wrap;
-    gap: 0;
-    padding-top: 6px;
-  }
-  .toc {
-    flex-basis: 100%;
-    order: 1;
-    margin: 0 calc(-1 * var(--space-6));
-    padding: 0 14px 6px;
-  }
-}
 .top .theme {
   margin-left: auto;
-}
-/* After the section menu, which takes the free space (not on phones: it has its own row). */
-@media (min-width: 681px) {
-  .top .toc + .theme {
-    margin-left: 0;
-  }
-}
-.toc::-webkit-scrollbar {
-  display: none;
-}
-.toc a {
-  padding: 6px 10px;
-  border-radius: 8px;
-  color: var(--muted);
-  font-size: 13px;
-  text-decoration: none;
-  white-space: nowrap;
-}
-.toc a:hover,
-.toc a:focus-visible {
-  color: var(--text);
-  background: var(--panel);
 }
 /* One illustration note under the stage (#93). */
 .sim-note {
@@ -834,13 +782,12 @@ html {
   right: auto;
   left: 0;
 }
-/* Stacked layout on a tall enough screen: the stage stays pinned under the header while the
-   reader works the controls below it, and lets go where the viewer ends (#99).
-   ponytail: the header heights (57/90 px) are measured, not shared with .top; move them to a
-   variable on :root if the header changes. */
+/* Stacked layout on a tall enough screen: the stage stays pinned under the "Mục lục" button
+   (8 px from the top, 44 px high) while the reader works the controls below it, and lets go where
+   the viewer ends (#99). */
 @media (max-width: 1080px) and (min-height: 600px) {
   .viewer {
-    --pin-top: 57px;
+    --pin-top: 60px;
     --pin-h: min(620px, 45svh);
   }
   .stage {
@@ -856,7 +803,6 @@ html {
 }
 @media (max-width: 680px) and (min-height: 600px) {
   .viewer {
-    --pin-top: 90px;
     --pin-h: min(460px, 45svh);
   }
 }

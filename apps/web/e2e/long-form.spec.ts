@@ -30,7 +30,7 @@ test('the long-form sections render with numbered source links', async ({ page }
   for (const title of titles) {
     await expect(page.getByRole('heading', { level: 2, name: title, exact: true })).toBeVisible();
   }
-  // Sections start collapsed (#76); following a source link opens the sources.
+  // The mechanism starts folded (#76); following a source link opens the sources.
   await page
     .getByRole('heading', { level: 2, name: sections.mechanism.title, exact: true })
     .click();
@@ -73,7 +73,6 @@ for (const slug of ['itbs', 'pfps']) {
 
 test('a rehab phase goal cites its sources as links', async ({ page }) => {
   await page.goto('/pfps');
-  await page.getByRole('heading', { level: 2, name: 'Phục hồi' }).click();
-  const goal = page.locator('ol.phases > li').first().locator('h3 + p');
+  const goal = page.getByRole('region', { name: 'Phục hồi' }).locator('h3 + p').first();
   await expect(goal.locator('sup a[href="#r29"]')).toBeVisible();
 });

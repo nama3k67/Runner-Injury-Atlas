@@ -8,11 +8,9 @@ import {
   Outlet,
   ScriptOnce,
   Scripts,
-  useMatch,
 } from '@tanstack/react-router';
 import type { ReactNode } from 'react';
 import appCss from '../app.css?url';
-import { SectionMenu } from '../components/SectionMenu';
 import { ThemeSwitch } from '../components/ThemeSwitch';
 import { themeScript } from '../theme';
 
@@ -53,8 +51,6 @@ if (typeof window !== 'undefined' && !posthogToken && import.meta.env.DEV) {
 }
 
 function RootDocument({ children }: { children: ReactNode }) {
-  // An injury page puts its section menu in the sticky header, next to the brand (#86).
-  const injury = useMatch({ from: '/$injury', shouldThrow: false });
   const app = (
     <>
       <header className="top">
@@ -62,7 +58,6 @@ function RootDocument({ children }: { children: ReactNode }) {
           <Link to="/" className="brand">
             Atlas Chấn thương Runner
           </Link>
-          {injury && <SectionMenu />}
           <ThemeSwitch />
         </div>
       </header>

@@ -3,7 +3,7 @@ import type { Injury } from '@atlas/content-schema';
 /** The opening of an injury page: medical name, where it hurts in plain words, then the lead. */
 export function PageIntro({ injury }: { injury: Injury }) {
   return (
-    <div className="mt-6 mb-6 max-w-(--text-max)">
+    <div className="mt-6 mb-6 max-w-(--text-max) max-phone:mt-1.5">
       <p className="m-0 font-semibold text-warn">{injury.title.vi}</p>
       <h1 className="mt-1.5 mb-0 text-[clamp(28px,3.4vw,42px)] leading-[1.15] font-bold tracking-[-0.01em] night:font-night night:text-[clamp(30px,3.8vw,48px)] night:tracking-normal">
         {injury.title.plain}

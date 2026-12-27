@@ -1,7 +1,7 @@
 import { expect, type Locator, type Page, test } from '@playwright/test';
 
-// The header follows v0.3 (#86). The simulation panel answers one question, what happens at this
-// knee angle, and everything else lives elsewhere (#93).
+// The simulation panel answers one question, what happens at this knee angle, and everything else
+// lives elsewhere (#93).
 
 const open = async (page: Page) => {
   await page.goto('/itbs');
@@ -228,27 +228,3 @@ test('at 375 px every control is at least 44 px high and the page does not scrol
   });
   expect(await sideways()).toBeLessThanOrEqual(0);
 });
-
-for (const viewport of [
-  { width: 1280, height: 800 },
-  { width: 375, height: 812 },
-]) {
-  test(`brand and section menu share one sticky header at ${viewport.width} px`, async ({
-    page,
-  }) => {
-    test.slow();
-    await page.setViewportSize(viewport);
-    await open(page);
-    const header = page.getByRole('banner');
-    const menu = header.getByRole('navigation', { name: 'Mục lục' });
-    await expect(header.getByRole('link', { name: 'Atlas Chấn thương Runner' })).toBeVisible();
-    await expect(menu).toBeVisible();
-
-    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-    await expect(header).toBeInViewport();
-    expect(await top(header)).toBe(0);
-    if (viewport.width < 680) {
-      expect(await menu.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(true);
-    }
-  });
-}

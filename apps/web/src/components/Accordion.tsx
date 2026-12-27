@@ -5,9 +5,18 @@ import type { ReactNode } from 'react';
  * expanded or collapsed, and its content stays in the prerendered HTML. The whole row is the
  * toggle, and opening one never closes another.
  */
-export function Accordion({ title, children }: { title: ReactNode; children: ReactNode }) {
+export function Accordion({
+  title,
+  open,
+  children,
+}: {
+  title: ReactNode;
+  /** Open when the page loads. */
+  open?: boolean;
+  children: ReactNode;
+}) {
   return (
-    <details className="group [&+&]:border-t [&+&]:border-line">
+    <details open={open} className="group [&+&]:border-t [&+&]:border-line">
       <summary className="flex min-h-11 cursor-pointer list-none items-center gap-4 px-[22px] py-4 -outline-offset-4 hover:bg-panel2 max-phone:px-4 [&::-webkit-details-marker]:hidden">
         {title}
         <span

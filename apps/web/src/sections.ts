@@ -8,6 +8,7 @@ export const SECTION = {
   symptoms: { id: 'trieu-chung', label: 'Triệu chứng' },
   redFlags: { id: 'red-flags', label: 'Khi nào cần đi khám' },
   differential: { id: 'de-nham', label: 'Dễ nhầm với' },
+  // The game links to this id (GAME-4): do not rename it.
   causes: { id: 'nguyen-nhan', label: 'Vì sao runner bị' },
   mechanism: { id: 'co-che', label: 'Cơ chế' },
   rehab: { id: 'rehab', label: 'Phục hồi' },
