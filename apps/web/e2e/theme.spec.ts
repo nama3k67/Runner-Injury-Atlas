@@ -1,6 +1,6 @@
 import { expect, type Page, test } from '@playwright/test';
 
-// Light and dark theme (#178): follows the system, a switch in the header, the stage stays dark.
+// Light by default, night by choice (HOME-4); the 3D stage stays dark in both.
 const LIGHT_BG = 'rgb(232, 232, 227)';
 const DARK_BG = 'rgb(22, 27, 29)';
 
@@ -18,48 +18,85 @@ const recordFirstFrame = (page: Page) =>
 const firstFrameTheme = (page: Page) =>
   page.evaluate(() => (window as unknown as { firstFrameTheme?: string }).firstFrameTheme);
 
-const pick = async (page: Page, name: 'Hệ thống' | 'Sáng' | 'Tối') => {
-  const header = page.getByRole('banner');
-  await header.getByRole('button', { name: 'Giao diện' }).click();
-  await header.getByRole('button', { name, exact: true }).click();
-};
+const switchTo = (page: Page, look: 'đêm' | 'sáng') =>
+  page.getByRole('banner').getByRole('button', { name: `Giao diện ${look}`, exact: true });
 
 for (const scheme of ['light', 'dark'] as const) {
-  test(`a first visit follows a ${scheme} system, from the first frame`, async ({ page }) => {
+  test(`a first visit is light on a ${scheme} system, from the first frame (HOME-4)`, async ({
+    page,
+  }) => {
     await page.emulateMedia({ colorScheme: scheme });
     await recordFirstFrame(page);
     await page.goto('/itbs');
-    expect(await firstFrameTheme(page)).toBe(scheme);
-    expect(await bodyBg(page)).toBe(scheme === 'light' ? LIGHT_BG : DARK_BG);
+    expect(await firstFrameTheme(page)).toBe('light');
+    expect(await bodyBg(page)).toBe(LIGHT_BG);
+    expect(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme)).toBe(
+      'light',
+    );
   });
 }
 
-test('the switch overrides the system and is remembered', async ({ page }) => {
-  await page.emulateMedia({ colorScheme: 'light' });
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false, colorScheme: 'dark' });
+  test('the page is light (HOME-4)', async ({ page }) => {
+    await page.goto('/itbs');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    await expect(page.locator('body')).toHaveCSS('background-color', LIGHT_BG);
+  });
+});
+
+test('the button names the other look; the choice is remembered on every page (HOME-4)', async ({
+  page,
+}) => {
   await page.goto('/');
-  await pick(page, 'Tối');
+  await expect(switchTo(page, 'sáng')).toHaveCount(0);
+  await switchTo(page, 'đêm').click();
   expect(await bodyBg(page)).toBe(DARK_BG);
-  await expect(
-    page.getByRole('banner').getByRole('button', { name: 'Tối', exact: true }),
-  ).toHaveAttribute('aria-pressed', 'true');
+  await expect(switchTo(page, 'đêm')).toHaveCount(0);
+  await expect(switchTo(page, 'sáng')).toBeFocused();
 
   await recordFirstFrame(page);
-  await page.reload();
-  expect(await firstFrameTheme(page)).toBe('dark');
-  expect(await bodyBg(page)).toBe(DARK_BG);
+  for (const path of ['/', '/itbs', '/achilles']) {
+    await page.goto(path);
+    expect(await firstFrameTheme(page)).toBe('dark');
+    expect(await bodyBg(page)).toBe(DARK_BG);
+  }
 
-  // Back to the system: nothing stored, and a change of system scheme is followed live.
-  await pick(page, 'Hệ thống');
-  expect(await page.evaluate(() => localStorage.getItem('theme'))).toBeNull();
+  // Back to light by keyboard, remembered too.
+  await switchTo(page, 'sáng').press('Enter');
   expect(await bodyBg(page)).toBe(LIGHT_BG);
-  await page.emulateMedia({ colorScheme: 'dark' });
-  await expect.poll(() => bodyBg(page)).toBe(DARK_BG);
+  await page.reload();
+  expect(await firstFrameTheme(page)).toBe('light');
+});
+
+test('the header has no menu, and on a phone only the icon of the button shows', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/');
+  const button = switchTo(page, 'đêm');
+  const name = button.getByText('Giao diện đêm', { exact: true });
+  await expect(page.getByRole('banner').getByRole('navigation')).toHaveCount(0);
+  await expect(name).toBeInViewport();
+  expect((await name.boundingBox())?.width ?? 0).toBeGreaterThan(50);
+
+  await page.setViewportSize({ width: 375, height: 812 });
+  // Still named for screen readers, and big enough to tap.
+  await expect(button).toBeVisible();
+  expect((await name.boundingBox())?.width ?? 99).toBeLessThanOrEqual(1);
+  const box = await button.boundingBox();
+  expect(box?.width ?? 0).toBeGreaterThanOrEqual(44);
+  expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
+  ).toBeLessThanOrEqual(0);
 });
 
 test('the 3D stage looks the same in both looks; the header follows the page', async ({ page }) => {
-  const look = async (scheme: 'light' | 'dark') => {
-    await page.emulateMedia({ colorScheme: scheme });
+  const look = async (theme: 'light' | 'dark') => {
     await page.goto('/itbs');
+    await page.evaluate((t) => localStorage.setItem('theme', t), theme);
+    await page.reload();
     const stage = page.getByTestId('sim-stage');
     await expect(stage).toHaveAttribute('data-state', 'ready', { timeout: 20_000 });
     return {
@@ -67,7 +104,7 @@ test('the 3D stage looks the same in both looks; the header follows the page', a
         const s = getComputedStyle(el);
         return [s.backgroundColor, s.color, s.colorScheme, s.getPropertyValue('--panel').trim()];
       }),
-      header: await page.locator('header.top').evaluate((el) => getComputedStyle(el).color),
+      header: await page.getByRole('banner').evaluate((el) => getComputedStyle(el).color),
       text: await page.evaluate(() => getComputedStyle(document.body).color),
     };
   };

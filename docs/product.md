@@ -47,14 +47,14 @@ The 11 injuries, by region:
 
 ### Home
 
-| Code   | Requirement                                                                                                                                           |
-| ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| HOME-1 | Picking a spot on the 2D legs shows a short text note naming every injury felt there, as plain links. It comes from `regions`, not from the component |
-| HOME-2 | A plain list of the 11 injuries in four regions. Every row opens a page. No status labels                                                             |
-| HOME-3 | One "Hỏi trợ lý" button in the note opens the assistant with "Tôi đau ở …" filled in; it does not ask for the place again                             |
-| HOME-4 | Light look by default, night look by choice, remembered and applied to every page                                                                     |
-| HOME-5 | The home page never downloads the 3D model                                                                                                            |
-| HOME-6 | The game is an item in the menu. The home page does not advertise it                                                                                  |
+| Code   | Requirement                                                                                                                                               |
+| ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| HOME-1 | Picking a spot on the 2D legs shows a short text note naming every injury felt there, as plain links. It comes from `regions`, not from the component     |
+| HOME-2 | A plain list of the 11 injuries in four regions. Every row opens a page. No status labels                                                                 |
+| HOME-3 | One "Hỏi trợ lý" button in the note opens the assistant with "Tôi đau ở …" filled in; it does not ask for the place again                                 |
+| HOME-4 | Light look by default, night look by choice, remembered and applied to every page. There is no "follow the system"; a reader who had chosen it gets light |
+| HOME-5 | The home page never downloads the 3D model                                                                                                                |
+| HOME-6 | The game is an item in the menu. The home page does not advertise it. Until there is a game, the header has no menu                                       |
 
 ### Injury page
 

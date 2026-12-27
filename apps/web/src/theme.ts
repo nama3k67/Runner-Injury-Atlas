@@ -1,55 +1,23 @@
 /**
- * Light and dark theme (#178). The reader's choice stays in their own browser (ADR 0008):
- * "light" or "dark" in localStorage, nothing stored for "follow the system".
+ * Light by default, night by choice (HOME-4). The choice stays in the reader's own browser
+ * (ADR 0008). The page is prerendered with data-theme="light" on <html>; styles.css does the rest.
  */
-export type ThemeChoice = 'system' | 'light' | 'dark';
 export type Theme = 'light' | 'dark';
 
 export const THEME_KEY = 'theme';
-const DARK_QUERY = '(prefers-color-scheme: dark)';
 
-export const parseChoice = (stored: string | null): ThemeChoice =>
-  stored === 'light' || stored === 'dark' ? stored : 'system';
-
-export const resolveTheme = (choice: ThemeChoice, systemDark: boolean): Theme =>
-  choice === 'system' ? (systemDark ? 'dark' : 'light') : choice;
-
-/** Sets the theme on <html>: the tokens in styles.css and native controls follow it. */
-export const applyTheme = (theme: Theme) => {
+/** Switches to the other look, remembers it, and returns it. */
+export const toggleTheme = (): Theme => {
   const root = document.documentElement;
+  const theme: Theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
   root.dataset.theme = theme;
-  root.style.colorScheme = theme;
-};
-
-export const systemDark = () => matchMedia(DARK_QUERY).matches;
-
-export const readChoice = (): ThemeChoice => {
   try {
-    return parseChoice(localStorage.getItem(THEME_KEY));
-  } catch {
-    return 'system';
-  }
-};
-
-export const saveChoice = (choice: ThemeChoice) => {
-  try {
-    if (choice === 'system') localStorage.removeItem(THEME_KEY);
-    else localStorage.setItem(THEME_KEY, choice);
+    localStorage.setItem(THEME_KEY, theme);
   } catch {
     // Storage blocked: the choice lasts until the page is left.
   }
+  return theme;
 };
 
-/** Watches the system scheme; returns the unsubscribe. */
-export const onSystemChange = (fn: (dark: boolean) => void) => {
-  const mq = matchMedia(DARK_QUERY);
-  const listener = (e: MediaQueryListEvent) => fn(e.matches);
-  mq.addEventListener('change', listener);
-  return () => mq.removeEventListener('change', listener);
-};
-
-/**
- * Inline in <head>, before the stylesheet paints: the same logic as above, as plain ES5, so a
- * stored "light" never flashes dark on the prerendered page.
- */
-export const themeScript = `(function(){var c=null;try{c=localStorage.getItem(${JSON.stringify(THEME_KEY)})}catch(e){}var t=c==="light"||c==="dark"?c:matchMedia(${JSON.stringify(DARK_QUERY)}).matches?"dark":"light";var r=document.documentElement;r.dataset.theme=t;r.style.colorScheme=t})()`;
+/** Inline in <head>, before the first paint, so a stored night look never flashes light. */
+export const themeScript = `try{if(localStorage.getItem(${JSON.stringify(THEME_KEY)})==="dark")document.documentElement.dataset.theme="dark"}catch(e){}`;

@@ -1,64 +1,39 @@
-import { useEffect, useState } from 'react';
 import { useCapture } from '../analytics';
-import {
-  applyTheme,
-  onSystemChange,
-  readChoice,
-  resolveTheme,
-  saveChoice,
-  systemDark,
-  type ThemeChoice,
-} from '../theme';
-import { Popover } from './Popover';
-import { ToggleGroup } from './ToggleGroup';
+import { toggleTheme } from '../theme';
+import { Button } from './Button';
 
-const CHOICES: readonly { value: ThemeChoice; label: string }[] = [
-  { value: 'system', label: 'Hệ thống' },
-  { value: 'light', label: 'Sáng' },
-  { value: 'dark', label: 'Tối' },
-];
+const ICON = {
+  viewBox: '0 0 24 24',
+  width: 18,
+  height: 18,
+  fill: 'none',
+  stroke: 'currentColor',
+  strokeWidth: 2.2,
+  strokeLinecap: 'round',
+  strokeLinejoin: 'round',
+} as const;
 
-/** Light, dark or the system's, in the header (#178). The inline script in <head> applies the
- * stored choice before first paint; this reads it after hydration, so the prerendered markup
- * and the first client render agree. */
+/**
+ * Names the look it switches to (HOME-4). Both names are in the markup and CSS shows one, so the
+ * prerendered page is right before React starts. On a phone the name is for screen readers only.
+ */
 export function ThemeSwitch() {
-  const [choice, setChoice] = useState<ThemeChoice | null>(null);
   const capture = useCapture();
-
-  useEffect(() => setChoice(readChoice()), []);
-
-  useEffect(() => {
-    if (!choice) return;
-    applyTheme(resolveTheme(choice, systemDark()));
-    if (choice !== 'system') return;
-    return onSystemChange((dark) => applyTheme(resolveTheme('system', dark)));
-  }, [choice]);
-
   return (
-    <Popover label={<ThemeIcon />} title="Giao diện">
-      <ToggleGroup
-        label="Giao diện"
-        options={CHOICES.map(({ value, label }) => ({
-          id: value,
-          label,
-          pressed: choice === value,
-          onPress: () => {
-            saveChoice(value);
-            capture('theme_changed', { theme: value });
-            setChoice(value);
-          },
-        }))}
-      />
-    </Popover>
-  );
-}
-
-/** A half-filled circle: drawn, so it does not depend on the font. */
-function ThemeIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden>
-      <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" strokeWidth="2.2" />
-      <path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" />
-    </svg>
+    <Button onClick={() => capture('theme_changed', { theme: toggleTheme() })}>
+      <span className="flex items-center gap-2 night:hidden">
+        <svg {...ICON} aria-hidden>
+          <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" />
+        </svg>
+        <span className="max-phone:sr-only">Giao diện đêm</span>
+      </span>
+      <span className="hidden items-center gap-2 night:flex">
+        <svg {...ICON} aria-hidden>
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" />
+        </svg>
+        <span className="max-phone:sr-only">Giao diện sáng</span>
+      </span>
+    </Button>
   );
 }

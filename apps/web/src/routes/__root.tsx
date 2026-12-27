@@ -60,9 +60,13 @@ if (typeof window !== 'undefined' && !posthogToken && import.meta.env.DEV) {
 function RootDocument({ children }: { children: ReactNode }) {
   const app = (
     <>
-      <header className="top">
-        <div className="wrap">
-          <Link to="/" className="brand">
+      {/* No menu until there is a game to put in it (docs/product.md, HOME-6). */}
+      <header className="wrap">
+        <div className="flex items-center justify-between gap-3 pt-3">
+          <Link
+            to="/"
+            className="text-[22px] leading-[44px] font-bold whitespace-nowrap text-text no-underline max-phone:text-[18px] night:font-night"
+          >
             Atlas Chấn thương Runner
           </Link>
           <ThemeSwitch />
@@ -76,8 +80,8 @@ function RootDocument({ children }: { children: ReactNode }) {
     </>
   );
   return (
-    // The inline script sets data-theme on <html> before React hydrates (#178).
-    <html lang="vi" suppressHydrationWarning>
+    // Light unless the inline script finds a stored night look, before React hydrates (HOME-4).
+    <html lang="vi" data-theme="light" suppressHydrationWarning>
       <head>
         <ScriptOnce>{themeScript}</ScriptOnce>
         <HeadContent />
