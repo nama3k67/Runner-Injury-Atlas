@@ -1,0 +1,45 @@
+{
+  "source": "r38",
+  "studyType": "Patient information page (NHS website), not a study or guideline",
+  "supports": [
+    "See a GP if heel pain is severe or stopping you doing normal activities.",
+    "See a GP if the pain is getting worse or keeps coming back.",
+    "See a GP if the pain has not improved after treating it at home for 2 weeks.",
+    "See a GP if you have any tingling or loss of sensation in your foot.",
+    "See a GP if you have diabetes and have heel pain; foot problems can be more serious if you have diabetes.",
+    "If you think you might have broken your heel bone, do not try to treat it yourself; contact NHS 111.",
+    "Urgent advice, contact NHS 111 if you have severe heel pain after an injury.",
+    "Urgent advice, contact NHS 111 if you feel faint, dizzy or sick from the pain.",
+    "Urgent advice, contact NHS 111 if you have an ankle or foot that has changed shape or is at an odd angle.",
+    "Urgent advice, contact NHS 111 if you heard a snap, grinding or popping noise at the time of injury.",
+    "Urgent advice, contact NHS 111 if you are not able to walk.",
+    "Urgent advice, contact NHS 111 if you are not able to walk on your tiptoes.",
+    "Urgent advice, contact NHS 111 if you are not able to walk up the stairs.",
+    "Urgent advice, contact NHS 111 if you have swelling and bruising in your calf and ankle.",
+    "The signs in the NHS 111 list might be signs of a broken heel bone or broken ankle.",
+    "Pain in the back of the heel, and in the ankle and calf, is listed with Achilles tendonitis as a possible cause.",
+    "Sudden sharp pain in the heel, swelling, a popping or snapping sound during the injury and difficulty walking are listed with heel fracture or ruptured Achilles tendon as a possible cause.",
+    "Sharp pain between the arch and heel that feels worse when you start walking and better when resting, with difficulty raising the toes off the floor, is listed with plantar fasciitis as a possible cause.",
+    "Redness and swelling with a dull aching pain in the heel is listed with bursitis as a possible cause.",
+    "The page tells readers not to try to diagnose the cause of the pain themselves.",
+    "Self-care advice includes resting and raising the heel when you can, and regular gentle stretching exercises.",
+    "Exercising too much is listed as a cause of heel pain."
+  ],
+  "doesNotSupport": [
+    "A 999 or A&E list: the page has only the GP list and the NHS 111 list.",
+    "That the signs in the NHS 111 list point to a ruptured Achilles tendon: the page ties that list to a broken heel bone or ankle, and names Achilles rupture only in the table of causes.",
+    "Morning stiffness, tenderness or a lump as signs of an Achilles problem.",
+    "How to tell a heel fracture from a ruptured Achilles tendon: they share one row in the table.",
+    "Calf raises, an exercise dose or a pain limit during exercise.",
+    "A recovery time or the share of people with long-term symptoms; '2 weeks' is only when to see a GP.",
+    "Advice on returning to running or sport.",
+    "Low-level laser or therapeutic ultrasound."
+  ],
+  "limits": [
+    "General heel pain advice for the public, not specific to runners or to Achilles tendinopathy.",
+    "The page uses the name 'Achilles tendonitis', not 'tendinopathy'.",
+    "Routes readers to UK services (NHS 111, GP); the urgency levels carry over, the services do not.",
+    "Page last reviewed 24 October 2025; next review due 24 October 2028."
+  ],
+  "checked": false
+}

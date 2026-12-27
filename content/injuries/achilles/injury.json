@@ -1,0 +1,12 @@
+{
+  "slug": "achilles",
+  "title": {
+    "plain": "Đau ngay trên gót chân",
+    "vi": "Đau gân Achilles",
+    "en": "Achilles tendinopathy"
+  },
+  "regions": ["ankle"],
+  "status": "draft",
+  "review": null,
+  "updatedAt": "2026-12-27"
+}

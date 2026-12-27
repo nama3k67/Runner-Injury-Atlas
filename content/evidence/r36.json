@@ -1,0 +1,45 @@
+{
+  "source": "r36",
+  "studyType": "Multidisciplinary clinical practice guideline (Dutch), based on literature searches up to May 2019 with GRADE used where applicable, a 9-member patient panel and a questionnaire answered by 97 patients with Achilles tendinopathy",
+  "supports": [
+    "Midportion Achilles tendinopathy is diagnosed on four findings: symptoms localised 2–7 cm proximal to the Achilles tendon insertion, a painful midportion on (sports) loading, local thickening of the midportion (which may be absent when symptoms are of short duration), and pain on local palpation of the midportion.",
+    "Insertional Achilles tendinopathy is diagnosed on the same four kinds of finding, with symptoms at the insertion region (within 2 cm of the insertion).",
+    "In patients with posterior ankle pain, alternative diagnoses should be considered.",
+    "Start treatment with patient education, load management advice and progressive calf-muscle strengthening exercises for at least 12 weeks.",
+    "Load management advice includes temporary cessation of pain-provoking (sports) activities and their temporary replacement with non-provocative (sports) activities.",
+    "Load management advice includes using a pain scale to monitor the level of complaints related to (sports) activities.",
+    "The degree of pain during and after the exercises, measured on a Visual Analogue Scale or Numeric Rating Scale, and muscle fatigue lead the speed of progression of the exercises.",
+    "For insertional Achilles tendinopathy, consider doing the exercises on a flat surface at first.",
+    "Treatment should be provided by a sufficiently qualified medical or paramedical healthcare provider.",
+    "Patients with chronic Achilles tendinopathy should be told that no, or only limited, improvement is expected in the short term from a wait-and-see policy.",
+    "If there is no improvement after 3 months of patient education, load management advice and exercise therapy, additional treatment options should be discussed with the patient.",
+    "Therapeutic ultrasound, friction massage, laser therapy and light therapy are listed among the passive modalities that can be considered as additional treatment options when education and loading advice with continued exercise therapy are not effective enough.",
+    "Surgery should be considered only in patients who do not recover after at least 6 months of active treatment.",
+    "The majority of patients recover, but symptoms may persist in the long term despite treatment: 23–37% have persistent symptoms, at least up to 10 years.",
+    "The majority of athletes with Achilles tendinopathy (85%) return to sports; it is unknown whether this is at their original level or without symptoms.",
+    "A return to sports within days is associated with a greater likelihood of recurrence.",
+    "A return to full symptom-free loading is only possible after a few months of active treatment at a minimum.",
+    "To prevent recurrence, build up (sports) loading gradually after recovery and consider continuing calf-muscle exercise therapy after symptoms have resolved."
+  ],
+  "doesNotSupport": [
+    "Morning stiffness as a symptom: the word 'stiffness' was not found in the article text.",
+    "A numeric pain limit: the guideline says to use a pain scale but gives no cut-off in the text.",
+    "An exact calf-raise dose (sets, repetitions, times per day): the text gives only 'at least 12 weeks'.",
+    "A recommendation against laser or therapeutic ultrasound: they are listed as additional options, not as treatments to avoid.",
+    "A statement about complete rest: it advises temporarily stopping or replacing provocative activities and does not use the words 'complete rest'.",
+    "How to tell tendinopathy from Achilles rupture, heel fracture or plantar fasciitis: complete ruptures are out of scope, and heel fracture and plantar conditions are not mentioned in the article text.",
+    "Recovery within 12 weeks or 3 months: 12 weeks is the minimum length of exercise therapy, not a recovery time.",
+    "That 85% of runners return at their previous level or free of pain.",
+    "One treatment being superior to another: the comparative effectiveness of the options is described as poorly known.",
+    "A list of symptoms for which a patient should seek urgent care."
+  ],
+  "limits": [
+    "Read as the article's web text on PMC; the online supplements (including supplemental table 2.5, the alternative diagnoses, and the evidence assessments) and the image content of Figure 3 (exercise programme) were not seen.",
+    "Adults only: patients under 18 are excluded, as are complete Achilles tendon ruptures.",
+    "Not specific to runners; the prognosis and return-to-sport figures are for patients and athletes with Achilles tendinopathy.",
+    "The authors conclude that evidence on risk factors, prevention, diagnosis, imaging, treatment and prognosis is inconclusive.",
+    "Literature searched only up to May 2019; published online 29 June 2021.",
+    "Written for Dutch health care."
+  ],
+  "checked": false
+}

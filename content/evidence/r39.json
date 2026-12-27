@@ -1,0 +1,50 @@
+{
+  "source": "r39",
+  "studyType": "Clinical practice guideline for physical therapists (AOPT/APTA, third version, 2024), with a systematic review of randomised trials and of systematic reviews of trials on physical therapy interventions; 30 new articles contributed; recommendations graded A (strong evidence) to F (expert opinion)",
+  "supports": [
+    "The recommendations are specific to midportion Achilles tendinopathy (pain more than 2 cm above the tendon attachment) and may not generalise to insertional Achilles tendinopathy.",
+    "The diagnosis is primarily clinical: symptoms in the midportion of the tendon, pain provoked by tendon-loading activities, and tenderness in the midportion.",
+    "Localised thickening of the tendon helps rule in the diagnosis but may be absent in some individuals.",
+    "Conditions to consider in nontraumatic posterior ankle pain include partial tear of the Achilles tendon, retrocalcaneal or subcutaneous bursitis, posterior ankle impingement, sural nerve irritation or neuroma, tibial or calcaneal stress fractures, systemic inflammatory disease and insertional Achilles tendinopathy (2018 list, restated without update).",
+    "Grade A (strong evidence): clinicians should use tendon loading exercise, with loads as high as tolerated, as a first-line treatment to improve function and decrease pain in midportion Achilles tendinopathy without presumed frailty of the tendon structure.",
+    "Grade E (theoretical/foundational evidence): tendon loading exercise should be done at least 3 times a week at an intensity as high as tolerated.",
+    "Several types of loading (eccentric, heavy-load slow-speed, progressive, isometric) are effective, so clinicians are not restricted to eccentric exercise.",
+    "Across studies, exercise frequency (once per day to 3 times per week), total sessions (24–168) and duration of care (6 weeks to 6 months) did not seem to influence clinical outcomes.",
+    "Studies of tendon loading exercise show improvement as soon as 2 weeks, and an improvement of 18 to 21 points on the VISA-A scale by 12 weeks.",
+    "The most commonly reported harm of exercise is temporary aggravation of symptoms.",
+    "Grade B (moderate evidence): clinicians should advise that complete rest is not indicated for midportion Achilles tendinopathy and that people should continue their activities within their pain tolerance.",
+    "Pain monitoring to guide the level of activity, and activity modification, are named among common education topics as self-management strategies for symptom relief.",
+    "Aggressive high tendon loading programmes may be poorly tolerated in the early stages by people with high symptom irritability.",
+    "Most individuals will improve, but the extent of recovery and the time to recover vary between individuals.",
+    "Recovery time can vary from brief to many months (2018 summary, restated).",
+    "Grade C (weak evidence): clinicians should not use low-level laser therapy for individuals with midportion Achilles tendinopathy.",
+    "The evidence on low-level laser therapy is minimal and of low quality: a systematic review of 4 low-quality trials (119 participants), comparing laser plus exercise with sham laser plus exercise, rated its certainty low to very low, and no severe harms were reported.",
+    "Grade C (weak evidence): clinicians should not use therapeutic ultrasound alone to treat Achilles tendinopathy.",
+    "The recommendation on therapeutic ultrasound rests on one trial with 13 people per group, in which ultrasound was no better than placebo ultrasound; there is little evidence on its benefits."
+  ],
+  "doesNotSupport": [
+    "When or how to return to running: no timing, criteria or programme was found in the text.",
+    "Advice for insertional Achilles pain: the guideline refers readers to the Dutch guideline (r36) for it.",
+    "Morning stiffness: the word 'morning' was not found; stiffness appears only in general terms, such as the title and outcome measures.",
+    "Red flags or a list of when to see a doctor or seek urgent care: none was found in the guideline, decision tree included.",
+    "How to recognise a complete Achilles rupture; plantar fasciitis is not on its list of conditions to consider.",
+    "A numeric pain limit during activity or exercise: it says 'within their pain tolerance' and 'as high as tolerated'.",
+    "One recommended number of calf-raise sets and repetitions, or a recommended programme length in weeks.",
+    "A typical recovery time, or the share of people with long-term symptoms; it says there is still a gap in information on the typical course. The 6–12 months in the decision tree labels a successful outcome; it is not a measured course.",
+    "That recovery takes 12 weeks: that figure is when improvement in function was measured.",
+    "That low-level laser or therapeutic ultrasound is harmful, or proven not to work.",
+    "That therapeutic ultrasound should never be used: the recommendation is against using it alone.",
+    "That complete rest is harmful: it says complete rest is not indicated."
+  ],
+  "limits": [
+    "Read as text extracted from the published PDF. The decision tree (CPG18–CPG19) is an image and was read by eye: it lists no red flags for patients, and names successful recovery at 6–12 months (VISA-A above 80, tolerable intermittent pain, primary activities resumed).",
+    "Midportion tendinopathy only, and not specific to runners.",
+    "Studies mostly cover pain lasting more than 3 months in physically active people; generalisation to acute symptoms or people with low activity is limited.",
+    "Only interventions were systematically reviewed; the differential diagnosis list is restated from 2018 without update.",
+    "Physical therapy scope: drugs and surgery (unless directly compared with physical therapy) and extracorporeal shockwave therapy as a treatment under review are excluded.",
+    "The minimum of 3 sessions a week is grade E, which is theoretical/foundational evidence, not trial evidence.",
+    "Laser evidence is mixed in one place: a network meta-analysis cited under multimodal care ranked exercise plus adjuncts, including low-level laser, above eccentric exercise alone in the short term, with low strength of evidence.",
+    "Literature searched to March 2024; published 27 November 2024 (epub); to be considered for review in 2029."
+  ],
+  "checked": false
+}

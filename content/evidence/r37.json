@@ -1,0 +1,41 @@
+{
+  "source": "r37",
+  "studyType": "Patient information page (RJAH, an NHS hospital; supported self-care), not a study or guideline",
+  "supports": [
+    "The Achilles tendon attaches the calf muscles to the heel bone.",
+    "Achilles tendinopathy causes pain just above the heel, which can be tender to touch or when gently squeezed.",
+    "Occasionally there is a visible lump or swelling in the painful region.",
+    "There can be stiffness around the Achilles in the morning, which usually eases after a few minutes of walking but can take longer.",
+    "Most people notice that pain increases after a long walk or run, or at the end of the day, particularly when they relax.",
+    "A new high-load activity or a sudden increase in running or jumping is listed as raising the risk.",
+    "Rest from aggravating activities, but do not stop all activities.",
+    "On a scale from 0 (your baseline/no pain) to 10 (severe pain), a temporary rise to 2–3/10 that settles quickly is acceptable.",
+    "Adapt or limit an activity if symptoms are worse than 4/10 or last long after stopping.",
+    "A gentle and gradual return to activity is best.",
+    "Heel raise: repeat 10–30 times, twice daily.",
+    "Seated heel raise with weight on the knee: repeat 10–15 times, aiming for 3 sets.",
+    "Isometric hold on a step: hold for 30–45 seconds, repeat 3 times.",
+    "Isometric hold with a band or towel: hold for 30–45 seconds, relax and repeat 10 times.",
+    "If an exercise causes moderate to high pain during or afterwards, make it easier or stop it.",
+    "See a GP or physiotherapist if the pain is no better after at least a month or other symptoms develop.",
+    "See a GP or physiotherapist if the foot is hot, red and swollen.",
+    "See a GP or physiotherapist if you are feverish and short of breath, or have had a sudden unexplained loss of weight."
+  ],
+  "doesNotSupport": [
+    "How many weeks to do the exercises: no programme length is given.",
+    "Sets for the standing heel raise, or times per day for the seated heel raise and the isometric holds.",
+    "A time to recover, or the share of people with long-term symptoms.",
+    "Advice for the range between 3/10 and 4/10.",
+    "Achilles rupture: the page does not mention it or its warning signs.",
+    "Low-level laser or therapeutic ultrasound: neither is mentioned.",
+    "A specific plan or timing for returning to running.",
+    "That complete rest is harmful: it says only not to stop all activities."
+  ],
+  "limits": [
+    "General advice for patients of one hospital; no study is cited here for the doses or pain numbers.",
+    "Read through a text extraction of the web page; any video or image content was not seen.",
+    "Routes readers to UK services (GP, physiotherapist).",
+    "The page shows 'Review Date: July 2024' without saying whether this is the last or the next review."
+  ],
+  "checked": false
+}

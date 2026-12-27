@@ -1,0 +1,64 @@
+{
+  "symptoms": {
+    "where": "Gân Achilles là đoạn gân nối bắp chân với xương gót[^r37]. Chỗ đau thường nằm ngay trên gót[^r37].",
+    "typical": [
+      "**Sáng ngủ dậy:** vùng quanh gân hay bị cứng. Đi lại vài phút thì thường đỡ, có khi lâu hơn[^r37].",
+      "**Khi chạy:** gân đau khi phải chịu lực[^r36]. Nhiều người thấy đau tăng lên sau buổi chạy dài hoặc vào cuối ngày, nhất là lúc nghỉ ngơi[^r37].",
+      "**Khi bóp nhẹ vào gân:** có thể thấy đau. Đôi khi chỗ đau có một cục nhỏ hoặc bị sưng[^r37]."
+    ],
+    "differential": [
+      {
+        "condition": "Đứt gân Achilles hoặc gãy xương gót",
+        "difference": "Đến đột ngột: đau nhói ở gót, nghe tiếng “bốp” hoặc “rắc” lúc bị, sưng và khó đi. Có những dấu hiệu này thì cần đi khám ngay[^r38].",
+        "readMore": {
+          "label": "đứt gân gót",
+          "url": "https://www.vinmec.com/vie/bai-viet/dau-hieu-dut-gan-got-chan-vi"
+        }
+      },
+      {
+        "condition": "Đau cân gan chân",
+        "difference": "Đau nhói ở giữa gót và vòm bàn chân. Đau hơn khi bắt đầu đi, đỡ khi nghỉ[^r38].",
+        "readMore": {
+          "label": "đau cân gan chân",
+          "url": "https://www.vinmec.com/vie/bai-viet/viem-can-gan-chan-chan-doan-va-dieu-tri-vi"
+        }
+      },
+      {
+        "condition": "Viêm bao hoạt dịch ở gót",
+        "difference": "Gót đỏ, sưng và đau âm ỉ[^r38].",
+        "readMore": {
+          "label": "viêm bao hoạt dịch gót",
+          "url": "https://www.vinmec.com/vie/bai-viet/viem-bao-hoat-dich-got-chan-tong-hop-nhung-dieu-can-biet"
+        }
+      }
+    ],
+    "seeExpert": [
+      "Đau nhiều, đau làm bạn không sinh hoạt bình thường được, đau nặng dần hoặc cứ tái lại[^r38].",
+      "Tự chăm sóc 2 tuần mà không đỡ[^r38], hoặc có thêm triệu chứng khác[^r37].",
+      "Bàn chân tê rần hoặc mất cảm giác[^r38].",
+      "Bạn bị tiểu đường và đau gót[^r38].",
+      "Bàn chân nóng, đỏ và sưng[^r37].",
+      "Bạn sốt và khó thở, hoặc sụt cân đột ngột không rõ lý do[^r37]."
+    ],
+    "redFlags": [
+      "Đau gót dữ dội sau một chấn thương, hoặc nghe tiếng “bốp”, “rắc” hay lạo xạo lúc bị[^r38].",
+      "Không đi được, không đi kiễng chân được, hoặc không leo được cầu thang[^r38].",
+      "Bàn chân hoặc cổ chân bị biến dạng, lệch[^r38].",
+      "Bắp chân và cổ chân sưng, bầm[^r38].",
+      "Đau đến muốn ngất, choáng váng hoặc buồn nôn[^r38]."
+    ]
+  },
+  "care": {
+    "do": [
+      "**Lúc đầu, tạm dừng những bài làm gân đau**[^r36][^r37]. Thay bằng bài không đau[^r36].",
+      "**Tập kiễng gót.** Kiễng lên rồi hạ gót từ từ, 10–30 lần, ngày 2 lượt[^r37]. Tăng dần độ nặng tùy mức đau và độ mỏi cơ, tập ít nhất 12 tuần[^r36].",
+      "**Theo dõi mức đau, từ 0 (mức bình thường của bạn) đến 10.** Khi tập, đau tăng tới 2–3 rồi lắng nhanh thì vẫn ổn. Trên 4, hoặc còn đau lâu sau khi dừng, thì giảm lại hoặc đổi bài[^r37]."
+    ],
+    "avoid": [
+      "Ngừng hẳn mọi vận động[^r37][^r39].",
+      "Quay lại chạy chỉ sau vài ngày: khả năng bị lại cao hơn. Khi chạy lại, tăng từng chút một[^r36].",
+      "Chiếu laser công suất thấp, hoặc chỉ dùng siêu âm trị liệu mà không tập. Hướng dẫn năm 2024 về đau ở đoạn giữa gân khuyên không dùng, dù bằng chứng còn yếu[^r39]. Hướng dẫn năm 2021 thì coi laser và siêu âm là lựa chọn thêm bên cạnh việc tập, khi chỉ tập thì chưa đủ đỡ[^r36]."
+    ],
+    "outlook": "Phần lớn người bị sẽ hồi phục, nhưng thường cần ít nhất vài tháng điều trị mới tập lại đầy đủ mà không đau, và một số người (23–37%) vẫn còn triệu chứng lâu dài. Nếu đã tập đều 3 tháng cùng người điều trị mà không đỡ, hãy hỏi họ về cách khác[^r36]."
+  }
+}
