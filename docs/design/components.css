@@ -33,9 +33,6 @@
   font-weight: 600;
   text-underline-offset: 4px;
 }
-[data-theme="dark"] .at-display {
-  font-family: var(--font-night);
-}
 
 .at-btn {
   display: inline-flex;
@@ -306,9 +303,6 @@
   line-height: 1.15;
   font-weight: 700;
   letter-spacing: -0.01em;
-}
-[data-theme="dark"] .at-intro h1 {
-  font-size: clamp(30px, 3.8vw, 48px);
 }
 .at-intro__lead {
   margin-top: 12px;

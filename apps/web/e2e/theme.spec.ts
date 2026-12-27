@@ -54,6 +54,11 @@ test('the button names the other look; the choice is remembered on every page (H
   expect(await bodyBg(page)).toBe(DARK_BG);
   await expect(switchTo(page, 'đêm')).toHaveCount(0);
   await expect(switchTo(page, 'sáng')).toBeFocused();
+  // One font in both looks: the old night font drew "ấ" like "ẫ".
+  await expect(page.getByRole('heading', { level: 1 })).toHaveCSS(
+    'font-family',
+    /^"Be Vietnam Pro"/,
+  );
 
   await recordFirstFrame(page);
   for (const path of ['/', '/itbs', '/achilles']) {
