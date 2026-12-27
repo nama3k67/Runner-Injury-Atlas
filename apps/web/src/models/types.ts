@@ -66,8 +66,6 @@ export interface SimModel<S extends Simulation = Simulation> {
     zoneInside: string;
     zoneOutside: string;
     meter: string;
-    /** Second paragraph of the insight while a run mode plays: the moment to watch, and why. */
-    runHint: string;
     /** What in the scene is illustration, under the viewer. */
     illustration: string;
   };

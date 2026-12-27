@@ -1,5 +1,6 @@
 import { type ReactNode, useEffect, useId, useRef, useState } from 'react';
 import { Button, type ButtonSize } from './Button';
+import { toggleClass } from './ToggleGroup';
 
 /**
  * A button that shows a small panel under it (#93). Escape or a press outside closes it, and
@@ -10,7 +11,7 @@ export function Popover({
   label,
   title,
   size,
-  className,
+  onStage = false,
   children,
 }: {
   /** What the button shows. */
@@ -18,7 +19,8 @@ export function Popover({
   /** Accessible name, when `label` is only an icon. */
   title?: string;
   size?: ButtonSize;
-  className?: string;
+  /** Beside the view buttons on the 3D stage: looks like them, and opens inside the stage. */
+  onStage?: boolean;
   children: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
@@ -44,18 +46,21 @@ export function Popover({
     };
   }, [open]);
 
+  const toggle = {
+    ref: button,
+    'aria-label': title,
+    'aria-expanded': open,
+    'aria-controls': id,
+    onClick: () => setOpen((o) => !o),
+    children: label,
+  };
   return (
-    <div ref={root} className={className ? `popover ${className}` : 'popover'}>
-      <Button
-        ref={button}
-        size={size}
-        aria-label={title}
-        aria-expanded={open}
-        aria-controls={id}
-        onClick={() => setOpen((o) => !o)}
-      >
-        {label}
-      </Button>
+    <div ref={root} className={onStage ? 'popover on-stage' : 'popover'}>
+      {onStage ? (
+        <button type="button" {...toggle} className={toggleClass('stage')} />
+      ) : (
+        <Button size={size} {...toggle} />
+      )}
       <div id={id} className="popover-panel" hidden={!open}>
         {children}
       </div>

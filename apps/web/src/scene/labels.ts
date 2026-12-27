@@ -44,7 +44,7 @@ export type LabelState = 'hidden' | 'normal' | 'focus' | 'dim';
 
 /**
  * How one label shows this frame. `focus` is the structure being narrated or selected: its
- * label shows at any distance and in front of the caption, and the others step back. With
+ * label shows at any distance and in front of the others, which step back. With
  * labels off, only a `narrated` focus (the tour's) shows, as part of the narration.
  */
 export function labelState(
@@ -56,11 +56,10 @@ export function labelState(
     focus: string | null;
     /** The focus comes from the tour, not from the reader's selection. */
     narrated: boolean;
-    underCaption: boolean;
   },
 ): LabelState {
   if (id === o.focus && (o.labelsOn || o.narrated)) return 'focus';
   if (!o.labelsOn) return 'hidden';
-  if (!labelShown(o.near, o.distance, true) || o.underCaption) return 'hidden';
+  if (!labelShown(o.near, o.distance, true)) return 'hidden';
   return o.focus === null ? 'normal' : 'dim';
 }

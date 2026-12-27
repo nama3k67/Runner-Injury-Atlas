@@ -39,13 +39,7 @@ export function Simulation({ sim, tour, terms, injury }: Props) {
             </div>
           }
         >
-          <Stage
-            sim={sim}
-            tour={tour}
-            slug={injury.slug}
-            structures={structures}
-            terms={termById}
-          />
+          <Stage sim={sim} structures={structures} terms={termById} />
           <Ticker gait={sim.gait} />
         </ClientOnly>
         <Side sim={sim} tour={tour} terms={termById} injury={injury} />

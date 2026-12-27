@@ -35,7 +35,7 @@ export function ThemeSwitch() {
   }, [choice]);
 
   return (
-    <Popover className="theme" label={<ThemeIcon />} title="Giao diện">
+    <Popover label={<ThemeIcon />} title="Giao diện">
       <ToggleGroup
         label="Giao diện"
         options={CHOICES.map(({ value, label }) => ({

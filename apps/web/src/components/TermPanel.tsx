@@ -13,25 +13,15 @@ const CATEGORY: Readonly<Record<Term['category'], string>> = {
 };
 
 interface Props {
+  term: Term;
   /** Terms linked to this injury, by id. */
   terms: ReadonlyMap<string, Term>;
   injury: { slug: string; name: string };
 }
 
-export function TermPanel({ terms, injury }: Props) {
-  const selected = useSimStore((s) => s.selected);
+export function TermPanel({ term, terms, injury }: Props) {
   const { select, openTerm } = useSimStore.getState();
-  const term = selected === null ? undefined : terms.get(selected);
-  const link = term?.injuries[injury.slug];
-
-  if (!term || !link) {
-    return (
-      <p className="empty" data-testid="term-hint">
-        Bấm vào một cấu trúc trên mô hình 3D để mở mục từ tại đây.
-      </p>
-    );
-  }
-
+  const link = term.injuries[injury.slug];
   const related = term.related.flatMap((id) => terms.get(id) ?? []);
 
   return (
@@ -46,10 +36,12 @@ export function TermPanel({ terms, injury }: Props) {
         <Inline text={term.short} />
       </p>
       <RichText text={term.body} />
-      <div className="entry-role">
-        <strong>Vai trò trong {injury.name}</strong>
-        <Inline text={link.role} />
-      </div>
+      {link && (
+        <div className="entry-role">
+          <strong>Vai trò trong {injury.name}</strong>
+          <Inline text={link.role} />
+        </div>
+      )}
       {related.length > 0 && (
         <nav className="entry-related" aria-label="Thuật ngữ liên quan">
           {related.map((r) => (

@@ -1,10 +1,9 @@
 import type { Simulation } from '@atlas/content-schema';
 import { type GaitKeyframe, gaitAngle, touchdownVerdict } from '@atlas/sim';
+import { useEffect, useRef, useState } from 'react';
 import { modelFor } from '../models/registry';
-import { gaitModesOf, RUN_MODE_UI } from '../runModes';
+import { gaitModesOf, RUN_MODE_LABEL } from '../runModes';
 import { useSimStore } from '../simStore';
-import { Inline } from './RichText';
-import { ToggleGroup } from './ToggleGroup';
 
 const WHERE: Readonly<Record<ReturnType<typeof touchdownVerdict>['where'], string>> = {
   below: 'duỗi hơn',
@@ -12,191 +11,149 @@ const WHERE: Readonly<Record<ReturnType<typeof touchdownVerdict>['where'], strin
   above: 'đã gập quá',
 };
 
-// The SVG stretches to the box (preserveAspectRatio="none"), so text and dots are HTML laid
-// over it in percent; they would be squashed inside the SVG on a phone.
 const DEG_MAX = 130;
-// Starts at 9%, so the touchdown dot clears the degree ticks on a phone.
-const X = (phase: number) => 9 + phase * 89;
-const Y = (deg: number) => 94 - (deg / DEG_MAX) * 86;
 const GRID = [0, 30, 60, 90, 120];
-const pct = (n: number) => `${n.toFixed(2)}%`;
+// The plot inside the SVG, in px. The SVG is drawn at the box's real width, never scaled, so its
+// text stays 13 px and its dots stay round at every width.
+const HEIGHT = 190;
+const LEFT = 44;
+const RIGHT = 8;
+const TOP = 10;
+const BOTTOM = 162;
+const y = (deg: number) => BOTTOM - (deg / DEG_MAX) * (BOTTOM - TOP);
+/** Until the box is measured: server render, and no JavaScript. */
+const FALLBACK_WIDTH = 880;
 
 /** SVG path of the curve between two stride phases. */
-function curve(keyframes: readonly GaitKeyframe[], from: number, to: number): string {
+function curve(
+  keyframes: readonly GaitKeyframe[],
+  x: (phase: number) => number,
+  from: number,
+  to: number,
+): string {
   const n = Math.max(2, Math.ceil((to - from) * 200));
   return Array.from({ length: n + 1 }, (_, i) => {
     const phase = from + ((to - from) * i) / n;
-    return `${i ? 'L' : 'M'}${X(phase).toFixed(2)},${Y(gaitAngle(keyframes, phase)).toFixed(2)}`;
+    return `${i ? 'L' : 'M'}${x(phase).toFixed(1)},${y(gaitAngle(keyframes, phase)).toFixed(1)}`;
   }).join('');
 }
 
+/** The knee through one stride, for the chosen run mode only (GaitChart in the guide). */
 export function GaitChart({ sim }: { sim: Simulation }) {
   const mode = useSimStore((s) => s.mode);
-  const modes = gaitModesOf(sim.gait);
-  // With no run mode the chart still shows the injury's first curve, so the chart reads before
-  // any click; only a run mode animates.
-  const shown = mode !== 'manual' && sim.gait[mode] ? mode : modes[0];
+  const svg = useRef<SVGSVGElement>(null);
+  const [width, setWidth] = useState(FALLBACK_WIDTH);
+  useEffect(() => {
+    if (!svg.current) return;
+    const size = new ResizeObserver(([entry]) => {
+      if (entry) setWidth(Math.max(200, Math.round(entry.contentRect.width)));
+    });
+    size.observe(svg.current);
+    return () => size.disconnect();
+  }, []);
+
+  // With no run mode the chart still shows the injury's first curve; only a run mode animates.
+  const shown = mode !== 'manual' && sim.gait[mode] ? mode : gaitModesOf(sim.gait)[0];
   const active = shown && sim.gait[shown];
   if (!shown || !active) return null; // the schema requires at least one mode
   const { stanceEnd, keyframes } = active;
-  const model = modelFor(sim);
-  const zone = model.zone(sim);
+  const { zone: zoneName } = modelFor(sim).copy;
+  const zone = modelFor(sim).zone(sim);
   const verdict = touchdownVerdict(keyframes, zone);
+  const label = RUN_MODE_LABEL[shown];
+  const x = (phase: number) => LEFT + phase * (width - LEFT - RIGHT);
+  const stance = x(stanceEnd) - x(0);
 
   return (
-    <figure className="gait" data-testid="gait-chart" data-mode={mode}>
-      <figcaption className="gait-head">
-        <h3>Góc gối trong một chu kỳ bước chạy</h3>
-        <span className="note">{sim.note}</span>
+    <figure
+      className="mx-0 mt-4 mb-0 rounded-2xl border border-line bg-panel px-[22px] py-5 max-phone:px-4"
+      data-testid="gait-chart"
+      data-mode={mode}
+    >
+      <figcaption>
+        <h3 className="m-0 text-[17px] leading-[1.35] font-bold">Góc gối trong một bước chạy</h3>
+        <p className="mt-1 mb-2 max-w-(--text-max) text-[15px] text-muted">
+          <strong className="text-text" data-testid="gait-verdict">
+            {label}: tiếp đất ở khoảng {verdict.deg}°, {WHERE[verdict.where]} {zoneName}.
+          </strong>{' '}
+          Dải đỏ là {zoneName} {zone.minDeg}–{zone.maxDeg}° trong lúc chân chạm đất. Đường cong và
+          các con số là minh họa, không phải số đo; nét đứt là lúc chân trên không.
+        </p>
       </figcaption>
-      <p className={`gait-verdict ${verdict.where}`} data-testid="gait-verdict">
-        {RUN_MODE_UI[shown].label} — tiếp đất ~{verdict.deg}°: {WHERE[verdict.where]}{' '}
-        {model.copy.zone}
-      </p>
-      <div className="gait-legend">
-        <ToggleGroup
-          label="Đường cong trên biểu đồ"
-          options={modes.map((m) => ({
-            id: m,
-            label: (
-              <>
-                <i style={{ background: RUN_MODE_UI[m].colour }} aria-hidden />
-                {RUN_MODE_UI[m].label}
-              </>
-            ),
-            pressed: mode === m,
-            onPress: () => {
-              const { userPause, setMode } = useSimStore.getState();
-              userPause('knee');
-              setMode(m);
-            },
-          }))}
+      <svg
+        ref={svg}
+        viewBox={`0 0 ${width} ${HEIGHT}`}
+        height={HEIGHT}
+        className="block w-full text-[13px] font-semibold"
+        role="img"
+        aria-label={`Góc gối khi chạy, ${label.toLowerCase()}: tiếp đất ở khoảng ${verdict.deg} độ, ${WHERE[verdict.where]} ${zoneName} ${zone.minDeg} đến ${zone.maxDeg} độ.`}
+      >
+        <rect
+          x={x(0)}
+          y={TOP}
+          width={stance}
+          height={BOTTOM - TOP}
+          className="fill-panel2"
+          data-testid="gait-stance"
         />
-        <span className="gait-zone-key">
-          <i aria-hidden />
-          {model.copy.zone} {zone.minDeg}–{zone.maxDeg}°
-        </span>
-      </div>
-      <div className="gait-plot">
-        <svg
-          viewBox="0 0 100 100"
-          preserveAspectRatio="none"
-          role="img"
-          aria-label={`Góc gối theo chu kỳ bước chạy: ${modes.map((m) => RUN_MODE_UI[m].label).join(', ')}. Đang tô đậm: ${RUN_MODE_UI[shown].label}. Dải đỏ trong pha chạm đất là ${model.copy.zone}.`}
-        >
-          <rect
-            x={X(0)}
-            y={Y(DEG_MAX)}
-            width={X(stanceEnd) - X(0)}
-            height={Y(0) - Y(DEG_MAX)}
-            style={{ fill: 'color-mix(in srgb, var(--text) 5%, transparent)' }}
-            data-testid="gait-stance"
-          />
-          <rect
-            x={X(0)}
-            y={Y(zone.maxDeg)}
-            width={X(stanceEnd) - X(0)}
-            height={Y(zone.minDeg) - Y(zone.maxDeg)}
-            style={{ fill: 'var(--press-soft)' }}
-            data-testid="gait-zone"
-          />
-          {GRID.map((d) => (
-            <line
-              key={d}
-              x1={X(0)}
-              x2={X(1)}
-              y1={Y(d)}
-              y2={Y(d)}
-              style={{ stroke: 'var(--line)' }}
-            />
-          ))}
-          <line
-            x1={X(stanceEnd)}
-            x2={X(stanceEnd)}
-            y1={Y(DEG_MAX)}
-            y2={Y(0)}
-            style={{ stroke: 'var(--line-strong)' }}
-            strokeDasharray="3 3"
-            vectorEffect="non-scaling-stroke"
-          />
-          {/* The highlighted curve last, so it is drawn on top. */}
-          {[...modes.filter((m) => m !== shown), shown].map((m) => {
-            const on = m === shown;
-            const g = sim.gait[m];
-            if (!g) return null;
-            return (
-              <g
-                key={m}
-                fill="none"
-                style={{ stroke: RUN_MODE_UI[m].colour }}
-                strokeWidth={on ? 3 : 1.2}
-                opacity={on ? 1 : 0.3}
-              >
-                <path
-                  d={curve(g.keyframes, 0, g.stanceEnd)}
-                  vectorEffect="non-scaling-stroke"
-                  data-mode={m}
-                  data-active={on || undefined}
-                />
-                {/* Swing values are illustrative (only touchdown is sourced): drawn dashed and fainter. */}
-                <path
-                  d={curve(g.keyframes, g.stanceEnd, 1)}
-                  vectorEffect="non-scaling-stroke"
-                  strokeDasharray="4 4"
-                  opacity={0.55}
-                  data-swing={m}
-                />
-              </g>
-            );
-          })}
-        </svg>
-        {GRID.map((d) => (
-          <span key={d} className="gait-tick" style={{ top: pct(Y(d)) }}>
-            {d}°
-          </span>
+        <rect
+          x={x(0)}
+          y={y(zone.maxDeg)}
+          width={stance}
+          height={y(zone.minDeg) - y(zone.maxDeg)}
+          className="fill-press-soft"
+          data-testid="gait-zone"
+        />
+        {GRID.map((deg) => (
+          <g key={deg}>
+            <line x1={x(0)} x2={x(1)} y1={y(deg)} y2={y(deg)} className="stroke-line" />
+            <text x={LEFT - 8} y={y(deg)} dy="0.35em" textAnchor="end" className="fill-muted">
+              {deg}°
+            </text>
+          </g>
         ))}
-        <span className="gait-phase" style={{ left: pct(X(0)) }}>
-          Pha chịu lực
-        </span>
-        <span className="gait-phase dim" style={{ left: pct(X((1 + stanceEnd) / 2)) }}>
-          Pha bay
-        </span>
-        <i
-          className="gait-dot"
+        <g fill="none" className="stroke-chart-line" strokeWidth={3}>
+          <path d={curve(keyframes, x, 0, stanceEnd)} data-mode={shown} data-testid="gait-curve" />
+          {/* Swing values are illustrative (only the stance is sourced): dashed and fainter. */}
+          <path
+            d={curve(keyframes, x, stanceEnd, 1)}
+            strokeDasharray="5 6"
+            opacity={0.6}
+            data-testid="gait-swing"
+          />
+        </g>
+        <text x={x(0)} y={HEIGHT - 8} className="fill-muted">
+          Chạm đất
+        </text>
+        <text x={x(stanceEnd) + 6} y={HEIGHT - 8} className="fill-muted">
+          Trên không
+        </text>
+        <circle
+          cx={x(0)}
+          cy={y(verdict.deg)}
+          r={5}
+          className="fill-chart-line"
           data-testid="gait-touchdown"
-          style={{
-            left: pct(X(0)),
-            top: pct(Y(verdict.deg)),
-            background: RUN_MODE_UI[shown].colour,
-          }}
         />
-        {mode !== 'manual' && <CurrentPoint />}
-      </div>
-      <div className="gait-axis" data-testid="gait-axis">
-        <span style={{ left: pct(X(0)) }}>Tiếp đất</span>
-        <span style={{ left: pct(X(stanceEnd)) }}>Nhấc chân</span>
-        <span style={{ left: pct(X(1)) }}>Tiếp đất kế</span>
-      </div>
-      <p className="gait-msg" data-testid="gait-msg">
-        {mode === 'manual' ? (
-          `Bấm một chế độ chạy để xem gối đi qua ${model.copy.zone} lúc nào.`
-        ) : (
-          <Inline text={active.explanation} />
-        )}
-      </p>
+        {mode !== 'manual' && <CurrentPoint x={x} />}
+      </svg>
+      <p className="mt-2 mb-0 max-w-(--text-max) text-[14px] text-muted">{sim.note}</p>
     </figure>
   );
 }
 
-/** Where the knee is in the stride now. Its own subscriber, so the curves do not re-render. */
-function CurrentPoint() {
+/** Where the knee is in the stride now. Its own subscriber, so the curve does not re-render. */
+function CurrentPoint({ x }: { x: (phase: number) => number }) {
   const phase = useSimStore((s) => s.phase);
   const knee = useSimStore((s) => s.knee);
   return (
-    <i
-      className="gait-dot now"
+    <circle
+      cx={x(phase)}
+      cy={y(knee)}
+      r={6}
+      strokeWidth={2}
+      className="fill-text stroke-panel"
       data-testid="gait-now"
-      style={{ left: pct(X(phase)), top: pct(Y(knee)) }}
     />
   );
 }

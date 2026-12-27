@@ -15,15 +15,15 @@ const termByName = new Map(
   }),
 );
 const VIEW_LABEL: Record<string, string> = {
-  lateral: 'Mặt ngoài',
-  front: 'Phía trước',
-  knee: 'Cận gối',
+  lateral: 'Cả chân',
+  knee: 'Gối',
   hip: 'Hông',
+  front: 'Phía trước',
 };
 
-/** A layer toggle. The toggles sit behind the "Lớp" button on the stage (#93); open it if closed. */
+/** A layer toggle. The toggles sit behind "Tùy chọn" on the stage (#200); open it if closed. */
 const layerToggle = async (page: Page, name: string) => {
-  const menu = page.getByTestId('sim-stage').getByRole('button', { name: 'Lớp', exact: true });
+  const menu = page.getByTestId('sim-stage').getByRole('button', { name: 'Tùy chọn', exact: true });
   if ((await menu.getAttribute('aria-expanded')) !== 'true') await menu.click();
   return page
     .getByRole('group', { name: 'Lớp hiển thị' })
@@ -61,7 +61,7 @@ test('knee angle drives the impingement readout', async ({ page }) => {
   await expect(zone).toHaveText('Ngoài vùng ép');
   await knee.fill('25');
   await expect(page.getByTestId('sim-knee')).toHaveText('25°');
-  await expect(zone).toHaveText('TRONG VÙNG ÉP');
+  await expect(zone).toHaveText('Trong vùng ép');
   await expect(pressure).not.toHaveText('0%');
 
   await knee.fill('0');
@@ -93,12 +93,17 @@ test.describe('run modes', () => {
     await down.click();
     await expect(down).toHaveAttribute('aria-pressed', 'true');
     await expect(chart).toHaveAttribute('data-mode', 'down');
-    await expect(chart.locator('path[data-active]')).toHaveAttribute('data-mode', 'down');
+    await expect(page.getByTestId('gait-curve')).toHaveCount(1);
+    await expect(page.getByTestId('gait-curve')).toHaveAttribute('data-mode', 'down');
     await expect(page.getByTestId('gait-stance')).toHaveCount(1);
     await expect(page.getByTestId('gait-now')).toBeVisible();
-    await expect(page.getByTestId('gait-msg')).toContainText('Xuống dốc');
+    await expect(page.getByTestId('gait-verdict')).toContainText('Xuống dốc');
     // ITBS keeps its zone readout through the stride (#160).
     await expect(page.getByTestId('sim-zone')).toBeVisible();
+    // The dot follows the stride.
+    const dot = page.getByTestId('gait-now');
+    const from = await dot.getAttribute('cx');
+    await expect.poll(() => dot.getAttribute('cx')).not.toBe(from);
     // The knee keeps moving through the stride.
     const seen = new Set<string>();
     await expect
@@ -119,35 +124,16 @@ test.describe('run modes', () => {
     await expect(knee).toHaveText('25°');
   });
 
-  test('the chart legend picks the run mode, in sync with the panel', async ({ page }) => {
-    const panel = page.getByRole('group', { name: 'Xem gối khi chạy' });
-    const legend = page.getByTestId('gait-chart').getByRole('group');
-    const down = legend.getByRole('button', { name: 'Xuống dốc', exact: true });
-    await expect(down).toHaveAttribute('aria-pressed', 'false');
-
-    await down.click();
-    await expect(down).toHaveAttribute('aria-pressed', 'true');
-    await expect(panel.getByRole('button', { name: 'Xuống dốc', exact: true })).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    );
-    await expect(page.getByTestId('gait-now')).toBeVisible();
-
-    await panel.getByRole('button', { name: 'Chạy nhanh', exact: true }).click();
-    await expect(legend.getByRole('button', { name: 'Chạy nhanh', exact: true })).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    );
-    await expect(down).toHaveAttribute('aria-pressed', 'false');
-  });
-
-  test('with no run mode the chart highlights the flat curve and stays still', async ({ page }) => {
+  test('with no run mode the chart draws only the first curve and stays still', async ({
+    page,
+  }) => {
     const chart = page.getByTestId('gait-chart');
     await expect(chart).toHaveAttribute('data-mode', 'manual');
-    await expect(chart.locator('path[data-active]')).toHaveAttribute('data-mode', 'flat');
+    await expect(page.getByTestId('gait-curve')).toHaveCount(1);
+    await expect(page.getByTestId('gait-curve')).toHaveAttribute('data-mode', 'flat');
     await expect(page.getByTestId('gait-touchdown')).toBeVisible();
     await expect(page.getByTestId('gait-verdict')).toContainText('trong vùng ép');
-    // Highlighting is not playing: no moving point, and the knee readout does not change.
+    // Drawn is not playing: no moving point, and the knee readout does not change.
     await expect(page.getByTestId('gait-now')).toHaveCount(0);
     const knee = page.getByTestId('sim-knee');
     const still = await knee.textContent();
@@ -155,7 +141,7 @@ test.describe('run modes', () => {
     await expect(knee).toHaveText(still ?? '');
   });
 
-  test('the red zone covers only the stance of the highlighted mode', async ({ page }) => {
+  test('the red zone covers only the stance of the drawn mode', async ({ page }) => {
     const chart = page.getByTestId('gait-chart');
     const zone = page.getByTestId('gait-zone');
     const stance = page.getByTestId('gait-stance');
@@ -169,7 +155,10 @@ test.describe('run modes', () => {
     };
     const flatWidth = await sameSpan();
     // Fast running has the shortest stance in the content, so the band must shrink with it.
-    await chart.getByRole('group').getByRole('button', { name: 'Chạy nhanh', exact: true }).click();
+    await page
+      .getByRole('group', { name: 'Xem gối khi chạy' })
+      .getByRole('button', { name: 'Chạy nhanh', exact: true })
+      .click();
     await expect(chart).toHaveAttribute('data-mode', 'fast');
     expect(await sameSpan()).toBeLessThan(flatWidth);
   });
@@ -186,13 +175,62 @@ test.describe('run modes', () => {
   });
 });
 
-test('the gait chart labels the stride on its X axis', async ({ page }) => {
-  await page.goto('/itbs');
-  const axis = page.getByTestId('gait-axis');
-  for (const name of ['Tiếp đất', 'Nhấc chân', 'Tiếp đất kế']) {
-    await expect(axis.getByText(name, { exact: true })).toBeVisible();
-  }
-});
+for (const slug of ['itbs', 'pfps']) {
+  test(`${slug}: one curve with its meaning in words, readable text at both widths (#201)`, async ({
+    page,
+  }) => {
+    test.slow();
+    for (const viewport of [
+      { width: 1280, height: 800 },
+      { width: 375, height: 812 },
+    ]) {
+      await page.setViewportSize(viewport);
+      await page.goto(`/${slug}`);
+      const chart = page.getByTestId('gait-chart');
+      const svg = chart.getByRole('img');
+      // Before a choice: the injury's first run mode, and nothing else.
+      const curve = page.getByTestId('gait-curve');
+      await expect(curve).toHaveCount(1);
+      await expect(curve).toHaveAttribute('data-mode', 'flat');
+      await expect(page.getByTestId('gait-swing')).toHaveAttribute('stroke-dasharray', /\d/);
+      await expect(chart.getByRole('button')).toHaveCount(0);
+      await expect(chart.locator('figcaption')).toContainText(/Dải đỏ là vùng/);
+      await expect(chart.locator('figcaption')).toContainText('minh họa, không phải số đo');
+      await expect(svg).toHaveAttribute('aria-label', /đường phẳng: tiếp đất ở khoảng \d+ độ/);
+
+      for (const name of ['Xuống dốc', ...(slug === 'itbs' ? ['Chạy nhanh'] : [])]) {
+        // Drawn 1:1, so 13 px is 13 px; no label is cut off or lies over another.
+        const text = () =>
+          svg.evaluate((el) => {
+            const box = el.getBoundingClientRect();
+            const rects = [...el.querySelectorAll('text')].map((t) => t.getBoundingClientRect());
+            const cut = rects.some((r) => r.left < box.left || r.right > box.right + 0.5);
+            const over = rects.some((a, i) =>
+              rects.some(
+                (b, k) =>
+                  k > i &&
+                  a.left < b.right &&
+                  b.left < a.right &&
+                  a.top < b.bottom - 3 &&
+                  b.top < a.bottom - 3,
+              ),
+            );
+            const scale = box.width / (el as unknown as SVGSVGElement).viewBox.baseVal.width;
+            return { cut, over, px: parseFloat(getComputedStyle(el).fontSize) * scale };
+          });
+        await expect.poll(async () => (await text()).px).toBeCloseTo(13, 1);
+        expect(await text()).toMatchObject({ cut: false, over: false });
+        await page
+          .getByRole('group', { name: 'Xem gối khi chạy' })
+          .getByRole('button', { name, exact: true })
+          .click();
+        await expect(curve).toHaveCount(1);
+        await expect(svg).toHaveAttribute('aria-label', new RegExp(name.toLowerCase()));
+        expect(await text()).toMatchObject({ cut: false, over: false });
+      }
+    }
+  });
+}
 
 test('layer buttons toggle and report their state', async ({ page }) => {
   await page.goto('/itbs');
@@ -235,7 +273,7 @@ test.describe('picking a structure in the 3D scene', () => {
     });
   });
 
-  const centre = async (page: import('@playwright/test').Page) => {
+  const centre = async (page: Page) => {
     // The section menu above the scene (#76) can push its centre below a 720 px viewport.
     const canvas = page.getByTestId('sim-stage').locator('canvas');
     await canvas.scrollIntoViewIfNeeded();
@@ -244,19 +282,18 @@ test.describe('picking a structure in the 3D scene', () => {
     return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
   };
 
-  const tab = (page: import('@playwright/test').Page, name: string) =>
-    page.getByRole('tablist', { name: 'Bảng mô phỏng' }).getByRole('tab', { name });
+  /** A picked structure takes the controls' place in the panel. */
+  const controls = (page: Page) => page.getByLabel('Góc gập gối');
 
   test('a click opens the term in the side panel, related terms open from it, and it can be cleared', async ({
     page,
   }, info) => {
-    await expect(tab(page, 'Điều khiển')).toHaveAttribute('aria-selected', 'true');
     const { x, y } = await centre(page);
     await page.mouse.click(x, y);
 
     const panel = page.getByTestId('term-panel');
-    await expect(tab(page, 'Mục từ')).toHaveAttribute('aria-selected', 'true');
     await expect(panel).toBeVisible();
+    await expect(controls(page)).toHaveCount(0);
     // Side by side on desktop: the reader sees the term without scrolling (v0.3 stacks on phones).
     if (info.project.name === 'desktop') await expect(panel.getByRole('heading')).toBeInViewport();
     const first = await panel.getByRole('heading').textContent();
@@ -278,16 +315,12 @@ test.describe('picking a structure in the 3D scene', () => {
         views.getByRole('button', { name: VIEW_LABEL[hint.camera], exact: true }),
       ).toHaveAttribute('aria-pressed', 'true');
     }
+    await panel.getByRole('button', { name: 'Bỏ chọn' }).click();
+    await expect(panel).toHaveCount(0);
+    await expect(controls(page)).toBeVisible();
     if (hint?.kneeAngle !== undefined) {
       await expect(page.getByTestId('sim-knee')).toHaveText(`${hint.kneeAngle}°`);
     }
-
-    await panel.getByRole('button', { name: 'Bỏ chọn' }).click();
-    await expect(panel).toHaveCount(0);
-    await expect(page.getByTestId('term-hint')).toBeVisible();
-
-    await tab(page, 'Điều khiển').click();
-    await expect(page.getByLabel('Góc gập gối')).toBeVisible();
   });
 
   test('hovering names the structure where the pointer stops, with a pointer cursor', async ({
@@ -316,7 +349,7 @@ test.describe('picking a structure in the 3D scene', () => {
     await page.mouse.down();
     await page.mouse.move(x + 40, y + 10, { steps: 5 });
     await page.mouse.up();
-    await expect(tab(page, 'Điều khiển')).toHaveAttribute('aria-selected', 'true');
+    await expect(controls(page)).toBeVisible();
     await expect(page.getByTestId('term-panel')).toHaveCount(0);
   });
 
@@ -326,14 +359,14 @@ test.describe('picking a structure in the 3D scene', () => {
     }
     const { x, y } = await centre(page);
     await page.mouse.click(x, y);
-    await expect(tab(page, 'Điều khiển')).toHaveAttribute('aria-selected', 'true');
+    await expect(controls(page)).toBeVisible();
     await expect(page.getByTestId('term-panel')).toHaveCount(0);
   });
 
   test('camera preset buttons show which view is chosen', async ({ page }) => {
     const views = page.getByRole('group', { name: 'Góc nhìn' });
-    const lateral = views.getByRole('button', { name: 'Mặt ngoài', exact: true });
-    const knee = views.getByRole('button', { name: 'Cận gối', exact: true });
+    const lateral = views.getByRole('button', { name: 'Cả chân', exact: true });
+    const knee = views.getByRole('button', { name: 'Gối', exact: true });
     await expect(lateral).toHaveAttribute('aria-pressed', 'true');
     await knee.click();
     await expect(knee).toHaveAttribute('aria-pressed', 'true');
@@ -359,7 +392,7 @@ test.describe('picking a structure in the 3D scene', () => {
     // Up close: the landmarks appear.
     await page
       .getByRole('group', { name: 'Góc nhìn' })
-      .getByRole('button', { name: 'Cận gối' })
+      .getByRole('button', { name: 'Gối', exact: true })
       .click();
     await expect(label('Lớp mỡ')).toBeVisible();
 
@@ -410,22 +443,126 @@ test.describe('insight box (#89)', () => {
     await expect(page.getByTestId('sim-insight-hip')).toBeVisible();
     await expect(box).toContainText(lead(20));
   });
+});
 
-  test('a run mode shows how to read it instead of the angle text', async ({ page }) => {
-    const box = page.getByTestId('sim-insight');
-    const modes = page.getByRole('group', { name: 'Xem gối khi chạy' });
-    const flat = modes.getByRole('button', { name: 'Đường phẳng', exact: true });
-    await flat.click();
-    await expect(box).toContainText('Đang mô phỏng: đường phẳng, pace dễ.');
-    await expect(box).toContainText('Bấm lại "Đường phẳng" hoặc kéo góc gối để dừng.');
-    await expect(box).not.toContainText('Tay');
-    // ITBS names the moment to watch and keeps its meter through the stride (#157).
-    await expect(box).toContainText(
-      'Hãy để ý lúc tiếp đất (đầu chu kỳ) gối đang ở đâu so với vùng ép.',
-    );
-    await expect(page.getByTestId('sim-compression')).toBeVisible();
+test.describe('the explanation comes from simulation.json (#199)', () => {
+  test.slow();
+  interface SimFile {
+    insight: { bands: { minDeg: number; text: string }[] };
+    gait: Record<string, { explanation: string }>;
+  }
+  const MODE_LABEL: Record<string, string> = {
+    flat: 'Đường phẳng',
+    down: 'Xuống dốc',
+    fast: 'Chạy nhanh',
+  };
+  /** The words as the page shows them, without markup, and the source numbers in order. */
+  const parts = (text: string) => ({
+    words: text
+      .replace(/\[\^r\d+\]|\*/g, '')
+      .replace(/\s+/g, ' ')
+      .trim(),
+    sources: [...text.matchAll(/\[\^r(\d+)\]/g)].map((m) => `#r${m[1]}`),
+  });
 
-    await flat.click();
-    await expect(box).not.toContainText('Đang mô phỏng');
+  for (const slug of ['itbs', 'pfps']) {
+    test(`${slug}: by knee band and by run mode, with its sources`, async ({ page }) => {
+      const sim = JSON.parse(
+        readFileSync(join(process.cwd(), `../../content/injuries/${slug}/simulation.json`), 'utf8'),
+      ) as SimFile;
+      await page.goto(`/${slug}`);
+      await expect(page.getByTestId('sim-stage')).toHaveAttribute('data-state', 'ready', {
+        timeout: 20_000,
+      });
+      const box = page.getByTestId('sim-insight');
+      const expectText = async (text: string) => {
+        const { words, sources } = parts(text);
+        await expect
+          .poll(() =>
+            box.evaluate((el) => {
+              const copy = el.cloneNode(true) as HTMLElement;
+              for (const sup of copy.querySelectorAll('sup')) sup.remove();
+              return copy.textContent?.replace(/\s+/g, ' ').trim();
+            }),
+          )
+          .toBe(words);
+        expect(
+          await box.locator('sup a').evaluateAll((as) => as.map((a) => a.getAttribute('href'))),
+        ).toEqual(sources);
+      };
+      for (const band of sim.insight.bands) {
+        await page.getByLabel('Góc gập gối').fill(String(band.minDeg));
+        await expectText(band.text);
+      }
+      for (const [mode, { explanation }] of Object.entries(sim.gait)) {
+        await page
+          .getByRole('group', { name: 'Xem gối khi chạy' })
+          .getByRole('button', { name: MODE_LABEL[mode], exact: true })
+          .click();
+        await expectText(explanation);
+      }
+    });
+  }
+});
+
+test.describe('when 3D cannot start (#200)', () => {
+  for (const slug of ['itbs', 'pfps']) {
+    test(`${slug}: a still picture, and everything else still works`, async ({ page }) => {
+      await page.addInitScript(() => {
+        const original = HTMLCanvasElement.prototype.getContext;
+        HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, id: string) {
+          return id.startsWith('webgl') ? null : Reflect.apply(original, this, [id]);
+        } as typeof original;
+      });
+      await page.goto(`/${slug}`);
+      const stage = page.getByTestId('sim-stage');
+      await expect(stage).toHaveAttribute('data-state', 'error');
+      const still = stage.getByRole('img', { name: /ảnh|gối phải/i });
+      await expect
+        .poll(() => still.evaluate((el) => (el as HTMLImageElement).naturalWidth))
+        .toBeGreaterThan(0);
+      await expect(stage.getByRole('alert')).toContainText('không chạy được mô hình 3D');
+      await expect(page.getByRole('group', { name: 'Góc nhìn' })).toHaveCount(0);
+      await expect(page.getByRole('button', { name: 'Tùy chọn' })).toHaveCount(0);
+      await expect(page.getByTestId('sim-drag-hint')).toHaveCount(0);
+
+      // The slider and the run modes still drive the explanation and the chart.
+      const insight = page.getByTestId('sim-insight');
+      const before = await insight.textContent();
+      await page.getByLabel('Góc gập gối').fill('80');
+      await expect(insight).not.toHaveText(before ?? '');
+      await page
+        .getByRole('group', { name: 'Xem gối khi chạy' })
+        .getByRole('button', { name: 'Xuống dốc', exact: true })
+        .click();
+      await expect(insight).toContainText('Xuống dốc:');
+      await expect(page.getByTestId('gait-curve')).toHaveAttribute('data-mode', 'down');
+      await expect(page.getByTestId('gait-now')).toBeVisible();
+
+      // Every text section can be read, and the model is still credited.
+      for (const summary of await page.locator('main summary').all()) {
+        const fold = summary.locator('xpath=..');
+        if ((await fold.getAttribute('open')) === null) await summary.click();
+        await expect(fold.locator(':scope > div')).toBeVisible();
+      }
+      for (const name of ['Triệu chứng', 'Khi nào cần đi khám', 'Dễ nhầm với', 'Vì sao runner bị'])
+        await expect(page.getByRole('region', { name, exact: true })).toBeVisible();
+      await expect(page.getByText(/BodyParts3D © DBCLS/)).toBeVisible();
+    });
+  }
+
+  test('a working scene never downloads the picture, and the model is credited', async ({
+    page,
+  }) => {
+    const images: string[] = [];
+    page.on('request', (r) => {
+      if (/\.webp|stage-/.test(r.url())) images.push(r.url());
+    });
+    await page.goto('/itbs');
+    await expect(page.getByTestId('sim-stage')).toHaveAttribute('data-state', 'ready', {
+      timeout: 20_000,
+    });
+    expect(images).toEqual([]);
+    await expect(page.getByText(/BodyParts3D © DBCLS/)).toBeVisible();
   });
 });
