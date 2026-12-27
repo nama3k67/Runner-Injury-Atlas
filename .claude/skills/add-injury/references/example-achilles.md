@@ -46,7 +46,7 @@ Nên đi khám nếu:
 - Bàn chân hoặc cổ chân bị biến dạng, lệch (nguồn 3).
 - Bắp chân và cổ chân sưng, bầm (nguồn 3).
 - Đau đến choáng váng hoặc buồn nôn (nguồn 3).
-- Bạn sốt và khó thở (nguồn 2, 7).
+- Bạn khó thở, dù có sốt hay không (nguồn 2, 7).
 
 ## Nên làm gì, tránh gì
 
@@ -81,8 +81,8 @@ What the page chose where the sources differ or are silent:
 
 - Pain limit: source 1 gives no number, another NHS page allows up to 5/10. The page uses the lower one.
 - When to see a doctor: source 3 says 2 weeks, source 2 a month. The page uses 2 weeks.
-- Fever with breathlessness: source 2 sends it to a GP, source 7 makes trouble breathing urgent. The
-  page says to go at once.
+- Breathlessness: source 2 sends it to a GP when it comes with fever, source 7 makes trouble breathing
+  urgent by itself. The page says to go at once, with or without fever.
 - Laser and ultrasound: sources 1 and 4 disagree, so the page leaves them out.
 - Dose: source 4 says at least three sessions a week, as heavy as tolerated. The page uses the lighter
   one from source 2.
