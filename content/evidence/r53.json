@@ -1,0 +1,48 @@
+{
+  "source": "r53",
+  "studyType": "Patient information page (AAOS OrthoInfo, peer-reviewed by a surgeon), not a study or guideline",
+  "supports": [
+    "Ligaments are strong, fibrous tissues that connect bones to other bones throughout the body.",
+    "An ankle sprain occurs when the ligaments that support the ankle are stretched beyond their limits and tear, most often on the outside of the ankle.",
+    "Most sprains involve the anterior talofibular and calcaneofibular ligaments; less commonly the deltoid ligament on the inner side is injured.",
+    "The foot can roll or turn inward (inversion), leading to a sprain of the ligaments on the outside of the ankle.",
+    "Walking, working or exercising on an uneven surface is listed as a cause.",
+    "A previous ankle sprain increases the risk of a repeat sprain.",
+    "Symptoms are pain at rest and with weightbearing or activity, swelling, bruising, tenderness to touch, and instability or a feeling that the ankle is giving out.",
+    "Tenderness is often limited to the area directly over the injured ligaments.",
+    "If there is severe tearing of the ligaments, you might also hear or feel a pop.",
+    "Symptoms of a severe sprain are similar to those of a broken bone and require prompt medical evaluation.",
+    "You may need to be seen by a medical professional, to make sure you do not have a severe sprain or fracture, if you have trouble putting weight on your ankle.",
+    "You may need to be seen by a medical professional, to make sure you do not have a severe sprain or fracture, if the ankle remains swollen or painful for several weeks despite conservative treatments.",
+    "Grade 1 is slight stretching and microscopic tearing of the ligament fibers, grade 2 is partial tearing, and grade 3 is a complete tear.",
+    "A high ankle sprain is an injury to the ligaments and structures connecting the bones of the lower leg (tibia and fibula).",
+    "Phase 1 of treatment is a short period of immobilization, rest and ice to reduce swelling, with early weightbearing as tolerated.",
+    "In most cases, swelling and pain will last 2 to 3 days; walking may be difficult during this time and a doctor may recommend crutches as needed.",
+    "Grade 3 sprains may require a short leg cast or cast-brace for 10 to 14 days.",
+    "Phase 2 typically starts early and focuses on range-of-motion exercises, isometric strengthening and balance (proprioception) training; it is important to end immobilization during this phase to avoid stiffness.",
+    "Phase 3 includes more advanced strengthening and proprioception exercises and the gradual return to pre-injury activities, first those without turning or twisting and later cutting sports; early return may require taping or bracing.",
+    "The three-phase treatment may take just 2 weeks for minor sprains, or up to 6 to 12 weeks for more severe injuries.",
+    "Home care is rest, ice for 20 to 30 minutes 3 or 4 times daily, compression, and elevation above the level of the heart as often as possible during the first 48 hours.",
+    "Nonsteroidal anti-inflammatory drugs such as ibuprofen and naproxen can help control pain and swelling.",
+    "Surgical treatment of ankle sprains is rare.",
+    "If pain continues for more than 4 to 6 weeks, you may have a chronic ankle sprain.",
+    "A chronic or untreated severe sprain can weaken the ankle, and this can happen if you return to sports before the ankle heals and is rehabilitated.",
+    "The best way to prevent ankle sprains is to maintain good muscle strength, balance and flexibility; paying careful attention when running on an uneven surface is also advised."
+  ],
+  "doesNotSupport": [
+    "A way for readers to tell a severe sprain from a fracture: the page says the symptoms are similar.",
+    "That a pop means a broken bone: the page links it to severe tearing of the ligaments.",
+    "An emergency list, or an urgency level beyond 'prompt medical evaluation'.",
+    "Healing by 2 weeks for everyone: that is for minor sprains only.",
+    "Dates for each phase, or exercise doses.",
+    "A recovery time for a high ankle sprain.",
+    "Criteria that say when to start running again.",
+    "Evidence grades or cited studies behind the advice."
+  ],
+  "limits": [
+    "General advice for the public from a US surgeons' association, not specific to runners.",
+    "Its ice advice (20 to 30 minutes, 3 or 4 times daily) differs from the NHS page in r51 (up to 20 minutes every 2 to 3 hours).",
+    "No page date is shown on the page; the date in the citation comes from its metadata (dateModified)."
+  ],
+  "checked": false
+}
