@@ -9,10 +9,9 @@ The page shows two lists: "Nên đi khám nếu" (`seeExpert`) first, then "Đi 
 
 Each item names a sign the reader can notice and what to do. Sort them into the lists like this:
 
-- signs that need care the same day (cannot bear weight, the joint locks, rapid swelling
-  after an injury, a hot red joint with fever);
-- signs that need an appointment soon (pain at rest or at night, numbness or tingling,
-  giving way);
+- signs that need care the same day (cannot bear weight, the joint locks or gives way, rapid
+  swelling after an injury, a hot red joint with fever);
+- signs that need an appointment soon (pain at rest or at night, numbness or tingling);
 - when self-management is not enough (no improvement after a time the source states).
 
 Write the action with the sign ("…: đi khám trong ngày"). Do not list conditions the

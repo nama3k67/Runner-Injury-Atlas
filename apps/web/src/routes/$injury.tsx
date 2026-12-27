@@ -1,5 +1,4 @@
 import { createFileRoute, notFound } from '@tanstack/react-router';
-import { Fragment, type ReactNode } from 'react';
 import {
   Causes,
   Differential,
@@ -13,7 +12,7 @@ import { PageIntro } from '../components/PageIntro';
 import { RedFlags } from '../components/RedFlags';
 import { Simulation } from '../components/Simulation';
 import { content, findInjury, termsFor } from '../content';
-import { SECTION, type SectionKey } from '../sections';
+import { SECTION } from '../sections';
 
 export const Route = createFileRoute('/$injury')({
   loader: ({ params }) => {
@@ -36,37 +35,31 @@ function InjuryPage() {
   const { injury, rehab, myths, tour, simulation, sections } = bundle;
   const terms = termsFor(slug);
 
-  // One entry per section; the page renders them in SECTION's order, like the menu (#167).
-  const body: Record<SectionKey, ReactNode> = {
-    sim: (
-      // The id is on the section: its heading is for screen readers only, so it is no scroll target.
-      <section id={SECTION.sim.id} aria-label={SECTION.sim.label}>
-        <h2 className="sr-only">{SECTION.sim.label}</h2>
-        <Simulation
-          sim={simulation}
-          tour={tour}
-          terms={terms}
-          injury={{ slug, name: injury.title.vi }}
-        />
-      </section>
-    ),
-    symptoms: <Symptoms symptoms={sections.symptoms} />,
-    redFlags: <RedFlags symptoms={sections.symptoms} />,
-    differential: <Differential symptoms={sections.symptoms} />,
-    causes: <Causes causes={sections.causes} />,
-    mechanism: <Mechanism mechanism={sections.mechanism} />,
-    rehab: <RehabPhases rehab={rehab} />,
-    myths: <MythList myths={myths} />,
-    sources: <SourceList sources={content.sources} />,
-  };
-
   return (
     <main className="wrap">
       <PageIntro injury={injury} />
       <div className="flex flex-col gap-11 max-phone:gap-8">
-        {Object.keys(SECTION).map((key) => (
-          <Fragment key={key}>{body[key as SectionKey]}</Fragment>
-        ))}
+        {/* The order is SECTION's, like the menu (#167); an e2e test compares the two. The id is on
+            the section: its heading is for screen readers only, so it is no scroll target. */}
+        <section id={SECTION.sim.id} aria-label={SECTION.sim.label}>
+          <h2 className="sr-only">{SECTION.sim.label}</h2>
+          <Simulation
+            sim={simulation}
+            tour={tour}
+            terms={terms}
+            injury={{ slug, name: injury.title.vi }}
+          />
+        </section>
+        <div className="grid grid-cols-2 gap-4 max-phone:grid-cols-1">
+          <Symptoms symptoms={sections.symptoms} />
+          <RedFlags symptoms={sections.symptoms} />
+        </div>
+        <Differential symptoms={sections.symptoms} />
+        <Causes causes={sections.causes} />
+        <Mechanism mechanism={sections.mechanism} />
+        <RehabPhases rehab={rehab} />
+        <MythList myths={myths} />
+        <SourceList sources={content.sources} />
       </div>
       {/* INJ-8: what the text is and who wrote it, never that a professional checked it (ADR 0019). */}
       <p className="mt-8 mb-0 text-[14px] text-muted" data-testid="page-note">

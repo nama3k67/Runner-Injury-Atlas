@@ -14,5 +14,3 @@ export const SECTION = {
   myths: { id: 'myths', label: 'Hiểu lầm phổ biến' },
   sources: { id: 'sources', label: 'Nguồn tham khảo' },
 } as const;
-
-export type SectionKey = keyof typeof SECTION;

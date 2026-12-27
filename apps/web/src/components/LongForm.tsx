@@ -1,6 +1,8 @@
 import type { Myths, Rehab, Sections, Source } from '@atlas/content-schema';
 import type { ReactNode } from 'react';
 import { SECTION } from '../sections';
+import { Bullets } from './Bullets';
+import { Card } from './Card';
 import { Fold } from './Fold';
 import { Inline } from './RichText';
 import { Table } from './Table';
@@ -11,18 +13,6 @@ import { Table } from './Table';
  */
 const H3 = 'mt-0 mb-1.5 text-[17px] leading-[1.35] font-bold';
 const TWO_COLUMNS = 'grid grid-cols-2 gap-x-8 gap-y-5 max-phone:grid-cols-1';
-
-function Bullets({ items }: { items: readonly string[] }) {
-  return (
-    <ul className="m-0 flex flex-col gap-2 pl-5">
-      {items.map((t) => (
-        <li key={t}>
-          <Inline text={t} />
-        </li>
-      ))}
-    </ul>
-  );
-}
 
 const Text = ({ children }: { children: string }) => (
   <p className="m-0 max-w-(--text-max)">
@@ -82,12 +72,16 @@ export function Causes({ causes }: { causes: Sections['causes'] }) {
   );
 }
 
-/** Typical signs. The red flags (#106) and the differential are their own sections. */
+/** Typical signs, always open (INJ-2). */
 export function Symptoms({ symptoms }: { symptoms: Sections['symptoms'] }) {
+  const { id, label } = SECTION.symptoms;
   return (
-    <Fold id={SECTION.symptoms.id} title={SECTION.symptoms.label}>
+    <Card as="section" aria-labelledby={id}>
+      <h2 id={id} className="mt-0 mb-2.5 text-[20px] leading-[1.3] font-bold">
+        {label}
+      </h2>
       <Bullets items={symptoms.typical} />
-    </Fold>
+    </Card>
   );
 }
 
