@@ -1,0 +1,13 @@
+{
+  "name": "Atlas Chấn thương Runner",
+  "short_name": "Atlas Runner",
+  "lang": "vi",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#e8e8e3",
+  "theme_color": "#e8e8e3",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
