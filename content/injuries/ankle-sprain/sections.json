@@ -1,0 +1,54 @@
+{
+  "symptoms": {
+    "where": "Dây chằng là dải mô chắc nối xương với xương. Bong gân cổ chân là khi dây chằng giữ cổ chân bị giãn quá mức và rách[^r53]. Chỗ đau thường nằm ở phía ngoài cổ chân[^r53].",
+    "typical": [
+      "**Lúc bị:** thường là khi bàn chân lật vào trong[^r53], ví dụ lúc tiếp đất sau khi nhảy[^r49] hoặc chạy trên mặt đường không bằng phẳng[^r53].",
+      "**Sau đó:** cổ chân thường đau, sưng, bầm, chạm vào thấy đau[^r53].",
+      "**Khi đứng hoặc đi:** có thể đau, hoặc thấy cổ chân lỏng lẻo như sắp khuỵu[^r53]. Nếu dồn sức lên chân thấy đau, hãy đi khám ngay để kiểm tra có gãy xương không[^r52]."
+    ],
+    "differential": [
+      {
+        "condition": "Gãy xương cổ chân",
+        "difference": "Bong gân nặng và gãy xương có thể đau, sưng, bầm giống nhau, nên khó tự phân biệt; bác sĩ có thể cho chụp X-quang để kiểm tra[^r53]. Không chắc có gãy hay không thì vẫn nên đi khám càng sớm càng tốt[^r52].",
+        "readMore": {
+          "label": "gãy xương mắt cá chân",
+          "url": "https://hellobacsi.com/benh-co-xuong-khop/ran-xuong-gay-xuong/gay-xuong-mat-ca-chan/"
+        }
+      },
+      {
+        "condition": "Bong gân cổ chân cao",
+        "difference": "Là tổn thương dây chằng nối hai xương cẳng chân với nhau[^r53]. Chỗ đau nằm cao hơn khớp cổ chân, thường kéo dài, và khó nhún chân đẩy người về phía trước. Loại này cần được cố định đủ lâu để lành[^r49], nên hãy đi khám."
+      }
+    ],
+    "seeExpert": [
+      "Bạn nghĩ đây là bong gân, và tình trạng nặng dần[^r51].",
+      "Đã tự chăm sóc nhưng sau vài tuần cổ chân vẫn còn sưng hoặc đau[^r53]."
+    ],
+    "redFlags": [
+      "Cổ chân biến dạng, lệch[^r51], hoặc xương lòi ra ngoài[^r52]. **Đi cấp cứu**, và đừng tự lái xe[^r51].",
+      "Nghe tiếng “rắc” lúc bị[^r51], hoặc đau dữ dội[^r52]. **Đi cấp cứu.**",
+      "Chỗ bị thương tê, râm ran hoặc như kim châm. Da quanh đó đổi màu, ví dụ xanh tái hoặc xám, hoặc sờ thấy lạnh[^r51]. Ngón chân xanh, trắng bệch hoặc tê[^r52]. **Đi cấp cứu.**",
+      "Có vết cắt hoặc vết thương nặng ở cổ chân[^r52]. **Đi cấp cứu.**",
+      "Rất đau, hoặc đau ngày càng tăng[^r51].",
+      "Nghe hoặc cảm thấy tiếng “bốp” lúc bị: dây chằng có thể đã rách nặng[^r53].",
+      "Sưng hoặc bầm nhiều, hoặc ngày càng sưng, bầm nặng hơn[^r51].",
+      "Dồn sức lên chân thấy đau[^r52], không dồn sức được, hoặc không đi nổi quá vài bước[^r51].",
+      "Cổ chân cứng đờ hoặc khó cử động[^r51].",
+      "Sốt cao, hoặc thấy nóng, lạnh hoặc run người: có thể là nhiễm trùng[^r51].",
+      "Tự chăm sóc mà không thấy đỡ chút nào[^r51]."
+    ]
+  },
+  "care": {
+    "do": [
+      "**Trong 2–3 ngày đầu: nghỉ, chườm lạnh, băng lại và kê cao chân.** Ngừng tập, cố gắng không dồn sức lên chân đau, có thể đeo nẹp đỡ. Bọc đá trong khăn, chườm tối đa 20 phút, cách 2–3 giờ một lần[^r51].",
+      "**Cử động lại sớm.** Khi cơn đau không còn cản bạn cử động, hãy tập cử động cổ chân để khớp khỏi cứng[^r51]. Với bong gân nhẹ và vừa, đeo nẹp hoặc băng dán rồi tập tăng dần tốt hơn là bất động[^r49]. Bong gân nặng thì cần được cố định trước[^r49], nên hãy đi khám sớm[^r53].",
+      "**Tập giữ thăng bằng**, ví dụ trên ván thăng bằng, để giảm nguy cơ bị lại. Khi chơi thể thao lại, đeo nẹp[^r49][^r50] hoặc băng dán cổ chân[^r49]."
+    ],
+    "avoid": [
+      "Chườm nóng, tắm nước nóng, uống rượu bia và xoa bóp trong vài ngày đầu[^r51].",
+      "Chạy hoặc tập nặng quá sớm. Có thể phải tránh đến 8 tuần, vì có nguy cơ tổn thương thêm[^r51].",
+      "Quay lại chạy khi chân còn đau hoặc còn yếu hơn hẳn. Trước đó, chân đau nên đạt ít nhất 80% chân lành trong các bài thử như nhảy xa một chân, và làm được mà không đau. Đừng chỉ dựa vào một bài thử; nên nhờ người điều trị kiểm tra[^r49]."
+    ],
+    "outlook": "Phần lớn các ca bong gân nói chung đỡ sau 2 tuần, nhưng bong gân nặng có thể mất nhiều tháng[^r51]. Không ít người vẫn còn khó chịu lâu dài, và đã bong gân cổ chân một lần thì dễ bị lại hơn[^r49]."
+  }
+}
