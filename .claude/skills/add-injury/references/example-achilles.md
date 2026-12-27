@@ -46,7 +46,7 @@ Nên đi khám nếu:
 - Bàn chân hoặc cổ chân bị biến dạng, lệch (nguồn 3).
 - Bắp chân và cổ chân sưng, bầm (nguồn 3).
 - Đau đến choáng váng hoặc buồn nôn (nguồn 3).
-- Bạn khó thở, dù có sốt hay không (nguồn 2, 7).
+- Bạn khó thở hơn bình thường, dù có sốt hay không (nguồn 2, 7).
 
 ## Nên làm gì, tránh gì
 
