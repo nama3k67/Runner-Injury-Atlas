@@ -318,9 +318,15 @@ const differentialItem = z
   .object({
     condition: heading,
     difference: claim,
-    /** "Đọc thêm": explains the other condition. A reading link, never a source. */
+    /**
+     * "Đọc thêm": explains the other condition. A reading link, never a source. An https
+     * address, or "/slug" for this site's own page; validate.ts checks that page exists.
+     */
     readMore: z
-      .object({ label: heading, url: z.url({ protocol: /^https$/ }) })
+      .object({
+        label: heading,
+        url: z.union([z.url({ protocol: /^https$/ }), z.string().regex(/^\/[a-z0-9-]+$/)]),
+      })
       .strict()
       .optional(),
   })

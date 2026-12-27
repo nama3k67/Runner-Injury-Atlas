@@ -1,0 +1,41 @@
+{
+  "source": "r44",
+  "studyType": "Patient information page (AAOS OrthoInfo), not a study or guideline",
+  "supports": [
+    "A stress fracture is a small crack in a bone, or severe bruising within a bone; most are caused by overuse and repetitive activity.",
+    "The pain usually develops gradually and is worse during weightbearing activities, with tenderness when pressing over the injured bone.",
+    "The most common symptom of a stress fracture in the foot or ankle is pain.",
+    "Listed symptoms include pain that goes away during rest and pain associated with physical activities throughout the day.",
+    "Listed symptoms include tenderness when pressing directly over the injured bone, swelling on the top of the foot or outside of the ankle, and possible bruising.",
+    "See your doctor as soon as possible if you think you have a stress fracture in your foot or ankle.",
+    "Ignoring the pain can have serious consequences; the bone may break completely.",
+    "The calcaneus (heel bone) is the second most common area of the foot to develop stress fractures.",
+    "The telltale symptom of a heel bone stress fracture is pain in the heel during exercise.",
+    "The discomfort of a heel bone stress fracture can be similar to that of plantar fasciitis or heel bone spurs, so a doctor may recommend an MRI to help make the diagnosis.",
+    "The most common cause of stress fractures is a sudden increase in physical activity.",
+    "Worn-out or flimsy shoes that have lost their shock-absorbing ability may contribute to stress fractures.",
+    "Osteoporosis and related conditions raise the risk of stress fractures.",
+    "Stress fractures are often difficult to see on X-rays at first and may not show for several weeks; MRI and bone scans are more sensitive and can detect them earlier.",
+    "Until seeing a doctor, the page advises rest (avoiding weight on the foot, or a very supportive shoe if you must walk), ice, compression and elevation.",
+    "Cold packs are used for 20 minutes at a time, several times a day.",
+    "Most stress fractures are treated without surgery, with modified activity, protective footwear or casting.",
+    "In most cases it takes 6 to 8 weeks for a stress fracture to heal; more serious or chronic fractures can take longer.",
+    "Returning to activity too quickly can delay healing and increase the risk of a complete fracture, which takes longer to recover from and often requires surgery.",
+    "Return to activity is gradual, and may begin by alternating days of activity with days of rest."
+  ],
+  "doesNotSupport": [
+    "How to tell a heel bone stress fracture from plantar fasciitis by symptoms at home: the page says they can feel similar and names MRI.",
+    "Night pain, pain at rest or a positive heel squeeze test as signs of a heel bone stress fracture.",
+    "Morning first-step pain as a sign that it is not a fracture.",
+    "A healing time for the heel bone in particular: 6 to 8 weeks is for stress fractures in general.",
+    "A return-to-sport time for heel fractures: '12 weeks' on the page is for the fifth metatarsal base.",
+    "Emergency care or a number of days to wait before seeing a doctor: the page says 'as soon as possible'.",
+    "Any treatment, exercise or recovery time for plantar fasciitis."
+  ],
+  "limits": [
+    "General patient information on the foot and ankle, not specific to runners; the heel bone gets one short section.",
+    "The swelling listed is on the top of the foot or outside of the ankle, not at the heel.",
+    "No page date is shown on the page; the date in the citation comes from its metadata (dateModified)."
+  ],
+  "checked": false
+}
