@@ -459,6 +459,20 @@ describe('a short page: an injury without a simulation (#203)', () => {
     expect(() => parseContent(link('javascript:alert(1)'))).toThrow(/readMore\.url/);
   });
 
+  it("takes this site's own page as a reading link, when that page exists", () => {
+    const link = (url: string) =>
+      withShort((s) => {
+        const [first] = s.symptoms.differential;
+        if (first) first.readMore = { label: 'bệnh khác', url };
+      });
+    expect(errorsOf(link('/itbs'))).toEqual([]);
+    expect(errorsOf(link('/khong-co')).map((e) => e.message)).toEqual([
+      'symptoms.differential.0.readMore.url: no page "/khong-co"',
+    ]);
+    for (const url of ['//example.org', '/itbs/../x', 'itbs'])
+      expect(() => parseContent(link(url))).toThrow(/readMore\.url/);
+  });
+
   it.each([
     ['symptoms.seeExpert.0', (s: Sections) => s.symptoms.seeExpert],
     ['symptoms.redFlags.0', (s: Sections) => s.symptoms.redFlags],

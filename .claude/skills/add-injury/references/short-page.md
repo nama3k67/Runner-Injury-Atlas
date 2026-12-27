@@ -34,7 +34,8 @@ Then the sources. If a part grows past this, cut the weakest item instead of add
 |                 | `care`: `do`, `avoid` and the optional `outlook` (4)                                              |
 
 Every text cites `[^rN]`. "Đọc thêm" is `readMore: { label, url }` on a `differential` item; it is
-not a source, so the item still cites one. The page lists only the sources it cites, numbered from 1.
+not a source, so the item still cites one. Its `url` is an https address, or `/<slug>` once this site
+has that page. The page lists only the sources it cites, numbered from 1.
 Once the page is published, `seeExpert`, `redFlags` and all of `care` cite only sources with a
 checked note.
 
