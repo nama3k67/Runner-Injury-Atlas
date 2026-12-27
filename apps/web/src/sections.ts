@@ -15,3 +15,12 @@ export const SECTION = {
   myths: { id: 'myths', label: 'Hiểu lầm phổ biến' },
   sources: { id: 'sources', label: 'Nguồn tham khảo' },
 } as const;
+
+/** The same for a short page (INJ-7), an injury without a simulation. */
+export const SHORT_SECTION = {
+  signs: { id: SECTION.symptoms.id, label: 'Đau ở đâu, lúc nào' },
+  differential: SECTION.differential,
+  redFlags: SECTION.redFlags,
+  care: { id: 'nen-lam', label: 'Nên làm gì, tránh gì' },
+  sources: SECTION.sources,
+} as const;

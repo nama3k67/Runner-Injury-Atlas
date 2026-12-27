@@ -1,14 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { content } from '../content';
+import { content, findInjury } from '../content';
 import { MODELS, modelFor } from './registry';
 
 describe('simulation model registry', () => {
   it('has a model for every simulation in content', () => {
-    for (const { simulation } of content.injuries) expect(modelFor(simulation)).toBeDefined();
+    for (const { simulation } of content.injuries)
+      if (simulation) expect(modelFor(simulation)).toBeDefined();
   });
 
   it('gives the ITBS model its zone, load and hip control from the content', () => {
-    const sim = content.injuries[0]?.simulation;
+    const sim = findInjury('itbs')?.simulation;
     if (sim?.model !== 'itb-compression') throw new Error('fixture missing');
     const model = modelFor(sim);
     expect(model).toBe(MODELS['itb-compression']);
@@ -19,7 +20,7 @@ describe('simulation model registry', () => {
   });
 
   it('fails loudly on a model name the app does not know', () => {
-    const sim = content.injuries[0]?.simulation;
+    const sim = findInjury('itbs')?.simulation;
     if (!sim) throw new Error('fixture missing');
     expect(() => modelFor({ ...sim, model: 'no-such-model' } as never)).toThrow(
       /No simulation model "no-such-model"/,
@@ -28,7 +29,7 @@ describe('simulation model registry', () => {
 });
 
 describe('pf-compression model', () => {
-  const itbs = content.injuries[0]?.simulation;
+  const itbs = findInjury('itbs')?.simulation;
   if (!itbs) throw new Error('fixture missing');
   const pf = {
     model: 'pf-compression' as const,

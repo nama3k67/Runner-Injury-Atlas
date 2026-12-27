@@ -12,6 +12,9 @@ worked example; the schema of each file is in `packages/content-schema/src/schem
 | `rehab.json`      | the pain rule with its source, phases with goal, do, avoid and a gate to the next phase                                                                                                    | The rehab plan                                  |
 | `myths.json`      | myth and fact pairs; every fact cites                                                                                                                                                      | The myths section                               |
 
+An injury without a simulation has only `injury.json` and `sections.json`, both smaller: see
+`short-page.md`. A folder with only one of `simulation.json` and `tour.json` fails `pnpm check`.
+
 Terms live in `content/terms/<id>.json` and are shared between injuries. Add this injury to
 an existing term's `injuries` with its role before creating a new term for the same
 structure.

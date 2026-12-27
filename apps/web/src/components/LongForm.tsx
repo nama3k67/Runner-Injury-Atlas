@@ -12,10 +12,10 @@ import { Table } from './Table';
  * The injury's text sections, the same for every injury. The page places them in the order of
  * `SECTION` (#167); each component here renders one.
  */
-const H3 = 'mt-0 mb-1.5 text-[17px] leading-[1.35] font-bold';
-const TWO_COLUMNS = 'grid grid-cols-2 gap-x-8 gap-y-5 max-phone:grid-cols-1';
+export const H3 = 'mt-0 mb-1.5 text-[17px] leading-[1.35] font-bold';
+export const TWO_COLUMNS = 'grid grid-cols-2 gap-x-8 gap-y-5 max-phone:grid-cols-1';
 
-const Text = ({ children }: { children: string }) => (
+export const Text = ({ children }: { children: string }) => (
   <p className="m-0 max-w-(--text-max)">
     <Inline text={children} />
   </p>
@@ -87,28 +87,57 @@ export function Causes({ causes }: { causes: Sections['causes'] }) {
   );
 }
 
-/** Typical signs, always open (INJ-2). */
-export function Symptoms({ symptoms }: { symptoms: Sections['symptoms'] }) {
-  const { id, label } = SECTION.symptoms;
+/** A section in one card with its heading inside, always open. */
+export function CardSection({
+  id,
+  label,
+  children,
+}: {
+  id: string;
+  label: string;
+  children: ReactNode;
+}) {
   return (
     <Card as="section" aria-labelledby={id}>
       <h2 id={id} className="mt-0 mb-2.5 text-[20px] leading-[1.3] font-bold">
         {label}
       </h2>
-      <Bullets items={symptoms.typical} />
+      {children}
     </Card>
   );
 }
 
+/** Typical signs, always open (INJ-2). */
+export function Symptoms({ symptoms }: { symptoms: Sections['symptoms'] }) {
+  return (
+    <CardSection {...SECTION.symptoms}>
+      <Bullets items={symptoms.typical} />
+    </CardSection>
+  );
+}
+
 /** What it is confused with (CompareTable in the guide): only what tells the two apart. */
-export function Differential({ symptoms }: { symptoms: Sections['symptoms'] }) {
+export function Differential({
+  symptoms,
+}: {
+  symptoms: Pick<Sections['symptoms'], 'differential'>;
+}) {
   return (
     <Section {...SECTION.differential}>
       <Table
         head={['Tình trạng', 'Điểm khác']}
         rows={symptoms.differential.map((d) => ({
           name: d.condition,
-          cell: <Inline text={d.difference} />,
+          cell: (
+            <>
+              <Inline text={d.difference} />
+              {d.readMore && (
+                <a href={d.readMore.url} className="flex min-h-11 w-fit items-center">
+                  Đọc thêm: {d.readMore.label}
+                </a>
+              )}
+            </>
+          ),
         }))}
       />
     </Section>

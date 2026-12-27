@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { SECTION } from '../sections';
 import { Button } from './Button';
 import { Dialog } from './Dialog';
 
@@ -45,7 +44,7 @@ const focusSection = (id: string) =>
  * The "Mục lục" button and its dialog (INJ-3). A direct child of <main>, so the button can stay
  * in view down to the end of the page. It floats over the page only once the page has scrolled.
  */
-export function IndexDialog() {
+export function IndexDialog({ sections }: { sections: readonly { id: string; label: string }[] }) {
   useRevealOnLink();
   const dialog = useRef<HTMLDialogElement>(null);
   const start = useRef<HTMLDivElement>(null);
@@ -70,7 +69,7 @@ export function IndexDialog() {
       </div>
       <Dialog ref={dialog} title="Trong bài này">
         <nav aria-label="Mục lục">
-          {Object.values(SECTION).map(({ id, label }) => (
+          {sections.map(({ id, label }) => (
             <a
               key={id}
               href={`#${id}`}

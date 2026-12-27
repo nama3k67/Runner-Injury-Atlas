@@ -29,4 +29,4 @@ not open a source, say so for that row; never mark a citation as checked when it
 End with a one-line verdict: ready for the maintainer to read, or not.
 
 You cannot approve content. Only the maintainer publishes it. List separately every source cited by
-a red flag, `seeExpert` or `rehab.json` whose evidence note is not checked.
+a red flag, `seeExpert`, `rehab.json` or the `care` of a short page whose evidence note is not checked.

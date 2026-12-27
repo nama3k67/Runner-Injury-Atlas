@@ -114,6 +114,16 @@ export const injurySchema = z
   .strict();
 export type Injury = z.infer<typeof injurySchema>;
 
+/** `injury.json` of a short page (INJ-7): no model to describe, and no text outside its four parts. */
+export const shortInjurySchema = injurySchema.omit({
+  summary: true,
+  summarySources: true,
+  anatomyModel: true,
+  structures: true,
+  featuredTerms: true,
+});
+export type ShortInjury = z.infer<typeof shortInjurySchema>;
+
 export const rehabSchema = z
   .object({
     painRule: z.object({ acceptableMax: z.number().int().min(0).max(10), source: sourceId }),
@@ -300,6 +310,18 @@ const heading = z.string().min(2);
 /** A sentence that makes a medical claim. Validation requires a [^rN] in it. */
 const claim = z.string().min(10);
 
+const differentialItem = z
+  .object({
+    condition: heading,
+    difference: claim,
+    /** "Đọc thêm": explains the other condition. A reading link, never a source. */
+    readMore: z
+      .object({ label: heading, url: z.url({ protocol: /^https$/ }) })
+      .strict()
+      .optional(),
+  })
+  .strict();
+
 /** The long-form sections of an injury page: mechanism, causes, symptoms, clinical tests. */
 export const sectionsSchema = z
   .object({
@@ -334,7 +356,7 @@ export const sectionsSchema = z
         seeExpert: z.array(claim),
         /** "Đi khám ngay nếu". Each list may be empty while its claims wait for a source. */
         redFlags: z.array(claim),
-        differential: z.array(z.object({ condition: heading, difference: claim }).strict()),
+        differential: z.array(differentialItem),
       })
       .strict(),
     tests: z
@@ -388,7 +410,57 @@ export const sectionClaims = (s: Sections): [where: string, text: string][] => [
   ...s.tests.items.map((t, i): [string, string] => [`tests.items.${i}.text`, t.text]),
 ];
 
-export interface InjuryBundle {
+/**
+ * `sections.json` of a short page (INJ-7), in reading order. The counts are those of
+ * references/short-page.md in the /add-injury skill.
+ */
+export const shortSectionsSchema = z
+  .object({
+    symptoms: z
+      .object({
+        /** Where the part is on the body. */
+        where: claim,
+        typical: z.array(claim).min(2).max(4),
+        differential: z.array(differentialItem).min(2).max(3),
+        seeExpert: z.array(claim).min(1),
+        redFlags: z.array(claim).min(1),
+      })
+      .strict(),
+    care: z
+      .object({
+        do: z.array(claim).min(1).max(3),
+        avoid: z.array(claim).min(1).max(3),
+        /** How long it takes, when a source says so. */
+        outlook: claim.optional(),
+      })
+      .strict(),
+  })
+  .strict();
+export type ShortSections = z.infer<typeof shortSectionsSchema>;
+
+/** `sectionClaims` for a short page. */
+export const shortSectionClaims = ({
+  symptoms,
+  care,
+}: ShortSections): [where: string, text: string][] => {
+  const list = (path: string, items: readonly string[]) =>
+    items.map((t, i): [string, string] => [`${path}.${i}`, t]);
+  return [
+    ['symptoms.where', symptoms.where],
+    ...list('symptoms.typical', symptoms.typical),
+    ...symptoms.differential.map((d, i): [string, string] => [
+      `symptoms.differential.${i}.difference`,
+      d.difference,
+    ]),
+    ...list('symptoms.seeExpert', symptoms.seeExpert),
+    ...list('symptoms.redFlags', symptoms.redFlags),
+    ...list('care.do', care.do),
+    ...list('care.avoid', care.avoid),
+    ...(care.outlook ? [['care.outlook', care.outlook] as [string, string]] : []),
+  ];
+};
+
+export interface FullInjuryBundle {
   injury: Injury;
   rehab: Rehab;
   myths: Myths;
@@ -398,6 +470,19 @@ export interface InjuryBundle {
   /** sha256 over the injury's files and the terms it uses. */
   contentHash: string;
 }
+
+/** An injury without a simulation: `if (bundle.simulation)` tells the two apart. */
+export interface ShortInjuryBundle {
+  injury: ShortInjury;
+  sections: ShortSections;
+  rehab?: undefined;
+  myths?: undefined;
+  tour?: undefined;
+  simulation?: undefined;
+  contentHash: string;
+}
+
+export type InjuryBundle = FullInjuryBundle | ShortInjuryBundle;
 
 /**
  * apps/web/public/narration/<injury>/manifest.json, written by tools/narration (ADR 0014).

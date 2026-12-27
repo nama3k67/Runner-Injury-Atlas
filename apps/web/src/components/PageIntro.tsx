@@ -1,14 +1,16 @@
 import type { Injury } from '@atlas/content-schema';
 
-/** The opening of an injury page: medical name, where it hurts in plain words, then the lead. */
-export function PageIntro({ injury }: { injury: Injury }) {
+type Props = { injury: Pick<Injury, 'title'> & Partial<Pick<Injury, 'summary'>> };
+
+/** The opening of an injury page: medical name, where it hurts in plain words, then the lead, if any. */
+export function PageIntro({ injury }: Props) {
   return (
     <div className="mt-6 mb-6 max-w-(--text-max) max-phone:mt-1.5">
       <p className="m-0 font-semibold text-warn">{injury.title.vi}</p>
       <h1 className="mt-1.5 mb-0 text-[clamp(28px,3.4vw,42px)] leading-[1.15] font-bold tracking-[-0.01em] night:font-night night:text-[clamp(30px,3.8vw,48px)] night:tracking-normal">
         {injury.title.plain}
       </h1>
-      <p className="mt-3 mb-0 text-[18px] text-muted">{injury.summary}</p>
+      {injury.summary && <p className="mt-3 mb-0 text-[18px] text-muted">{injury.summary}</p>}
     </div>
   );
 }

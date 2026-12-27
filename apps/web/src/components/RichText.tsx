@@ -1,7 +1,12 @@
+import { createContext, useContext } from 'react';
 import { sourceIndex } from '../content';
 import { paragraphs, tokenize } from '../richtext';
 
+/** The number each source is cited by. A page that lists only its own sources counts them itself. */
+export const SourceNumbers = createContext<ReadonlyMap<string, { n: number }>>(sourceIndex);
+
 export function Inline({ text }: { text: string }) {
+  const numbers = useContext(SourceNumbers);
   const tokens = tokenize(text);
   return (
     <>
@@ -11,7 +16,7 @@ export function Inline({ text }: { text: string }) {
         if (t.type === 'bold') return <strong key={key}>{t.text}</strong>;
         if (t.type === 'italic') return <em key={key}>{t.text}</em>;
         if (t.type === 'source') {
-          const n = sourceIndex.get(t.id)?.n ?? '?';
+          const n = numbers.get(t.id)?.n ?? '?';
           return (
             <sup key={key}>
               {/* "1,2", not "12", when sources follow each other (v0.3). */}

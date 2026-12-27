@@ -4,10 +4,14 @@ import { Bullets } from './Bullets';
 import { Card } from './Card';
 
 /**
- * When to see a doctor, beside the symptoms and never folded (INJ-2). What can wait for an
+ * When to see a doctor, never folded (INJ-2). What can wait for an
  * appointment comes first, then what cannot. Only the heading and its icon are red.
  */
-export function RedFlags({ symptoms }: { symptoms: Sections['symptoms'] }) {
+export function RedFlags({
+  symptoms,
+}: {
+  symptoms: Pick<Sections['symptoms'], 'seeExpert' | 'redFlags'>;
+}) {
   const { id, label } = SECTION.redFlags;
   const lists = [
     { title: 'Nên đi khám nếu', items: symptoms.seeExpert },
