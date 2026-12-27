@@ -1,7 +1,8 @@
 {
   "slug": "itbs",
   "title": {
-    "vi": "Hội chứng dải chậu chày",
+    "plain": "Đau mặt ngoài gối",
+    "vi": "Hội chứng dải chậu chày (ITBS)",
     "en": "Iliotibial band syndrome (ITBS)"
   },
   "regions": ["knee-lateral"],

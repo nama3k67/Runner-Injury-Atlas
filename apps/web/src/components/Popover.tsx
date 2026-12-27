@@ -1,4 +1,5 @@
 import { type ReactNode, useEffect, useId, useRef, useState } from 'react';
+import { Button, type ButtonSize } from './Button';
 
 /**
  * A button that shows a small panel under it (#93). Escape or a press outside closes it, and
@@ -8,6 +9,7 @@ import { type ReactNode, useEffect, useId, useRef, useState } from 'react';
 export function Popover({
   label,
   title,
+  size,
   className,
   children,
 }: {
@@ -15,6 +17,7 @@ export function Popover({
   label: ReactNode;
   /** Accessible name, when `label` is only an icon. */
   title?: string;
+  size?: ButtonSize;
   className?: string;
   children: ReactNode;
 }) {
@@ -43,17 +46,16 @@ export function Popover({
 
   return (
     <div ref={root} className={className ? `popover ${className}` : 'popover'}>
-      <button
+      <Button
         ref={button}
-        type="button"
-        className="btn"
+        size={size}
         aria-label={title}
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen((o) => !o)}
       >
         {label}
-      </button>
+      </Button>
       <div id={id} className="popover-panel" hidden={!open}>
         {children}
       </div>

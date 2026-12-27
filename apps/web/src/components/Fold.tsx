@@ -1,28 +1,20 @@
 import type { ReactNode } from 'react';
+import { Accordion } from './Accordion';
+import { Card } from './Card';
 
-/**
- * A long-form section that starts closed (#76). Native <details>: it opens without JavaScript,
- * is announced as expanded or collapsed, and the content stays in the prerendered HTML.
- */
-export function Fold({
-  id,
-  title,
-  className,
-  children,
-}: {
-  id: string;
-  title: ReactNode;
-  className?: string;
-  children: ReactNode;
-}) {
+/** A long-form section that starts folded (#76): its heading is the toggle. */
+export function Fold({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <section aria-labelledby={id} className={className}>
-      <details className="fold">
-        <summary>
-          <h2 id={id}>{title}</h2>
-        </summary>
+    <Card as="section" flush aria-labelledby={id}>
+      <Accordion
+        title={
+          <h2 id={id} className="m-0 text-[20px] leading-[1.3] font-bold">
+            {title}
+          </h2>
+        }
+      >
         {children}
-      </details>
-    </section>
+      </Accordion>
+    </Card>
   );
 }

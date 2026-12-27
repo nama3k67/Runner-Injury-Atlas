@@ -24,7 +24,7 @@ Riêng cảnh núi rừng ở trang chủ có màu vẽ riêng, tên bắt đầ
 ## Chi tiết khi dựng trang
 
 - Trang rộng tối đa `page-max`, đoạn chữ rộng tối đa `text-max`. Từ `phone-max` trở xuống xếp một cột, không cuộn ngang ở 375px.
-- Thứ tự trang chấn thương: mở đầu, khung 3D cạnh bảng điều khiển, biểu đồ, Triệu chứng cạnh Khi nào cần đi khám, Dễ nhầm với, Vì sao runner bị, Phục hồi, Hiểu lầm phổ biến, Nguồn.
+- Thứ tự trang chấn thương: mở đầu, khung 3D cạnh bảng điều khiển, biểu đồ, Triệu chứng cạnh Khi nào cần đi khám, Dễ nhầm với, Vì sao runner bị, Cơ chế (để gập), Phục hồi, Hiểu lầm phổ biến, Nguồn.
 - Be Vietnam Pro cho toàn trang; Baloo 2 chỉ cho tiêu đề ở giao diện đêm. Câu đầy đủ không nhỏ hơn 14px.
 - Thẻ không có bóng. Bóng chỉ dành cho thứ nổi trên trang.
 - Chuyển động chỉ để giải thích, và tắt khi máy yêu cầu giảm chuyển động.

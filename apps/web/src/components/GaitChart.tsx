@@ -4,6 +4,7 @@ import { modelFor } from '../models/registry';
 import { gaitModesOf, RUN_MODE_UI } from '../runModes';
 import { useSimStore } from '../simStore';
 import { Inline } from './RichText';
+import { ToggleGroup } from './ToggleGroup';
 
 const WHERE: Readonly<Record<ReturnType<typeof touchdownVerdict>['where'], string>> = {
   below: 'duỗi hơn',
@@ -53,24 +54,24 @@ export function GaitChart({ sim }: { sim: Simulation }) {
         {model.copy.zone}
       </p>
       <div className="gait-legend">
-        <fieldset aria-label="Đường cong trên biểu đồ">
-          {modes.map((m) => (
-            <button
-              key={m}
-              type="button"
-              aria-pressed={mode === m}
-              className={m === shown ? 'on' : undefined}
-              onClick={() => {
-                const { userPause, setMode } = useSimStore.getState();
-                userPause('knee');
-                setMode(m);
-              }}
-            >
-              <i style={{ background: RUN_MODE_UI[m].colour }} aria-hidden />
-              {RUN_MODE_UI[m].label}
-            </button>
-          ))}
-        </fieldset>
+        <ToggleGroup
+          label="Đường cong trên biểu đồ"
+          options={modes.map((m) => ({
+            id: m,
+            label: (
+              <>
+                <i style={{ background: RUN_MODE_UI[m].colour }} aria-hidden />
+                {RUN_MODE_UI[m].label}
+              </>
+            ),
+            pressed: mode === m,
+            onPress: () => {
+              const { userPause, setMode } = useSimStore.getState();
+              userPause('knee');
+              setMode(m);
+            },
+          }))}
+        />
         <span className="gait-zone-key">
           <i aria-hidden />
           {model.copy.zone} {zone.minDeg}–{zone.maxDeg}°

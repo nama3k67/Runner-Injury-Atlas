@@ -1,5 +1,6 @@
 import type { Term } from '@atlas/content-schema';
 import { useSimStore } from '../simStore';
+import { Button } from './Button';
 import { Inline, RichText } from './RichText';
 
 // Category labels from legacy v0.3.
@@ -35,14 +36,9 @@ export function TermPanel({ terms, injury }: Props) {
 
   return (
     <article className="entry" aria-labelledby="term-panel-title" data-testid="term-panel">
-      <button
-        type="button"
-        className="entry-close"
-        aria-label="Bỏ chọn"
-        onClick={() => select(null)}
-      >
+      <Button aria-label="Bỏ chọn" onClick={() => select(null)}>
         ×
-      </button>
+      </Button>
       <span className="entry-cat">{CATEGORY[term.category]}</span>
       <h3 id="term-panel-title">{term.vi}</h3>
       <p className="entry-en">{term.en}</p>
@@ -57,14 +53,9 @@ export function TermPanel({ terms, injury }: Props) {
       {related.length > 0 && (
         <nav className="entry-related" aria-label="Thuật ngữ liên quan">
           {related.map((r) => (
-            <button
-              key={r.id}
-              type="button"
-              className="btn"
-              onClick={() => openTerm(r.id, r.injuries[injury.slug]?.scene)}
-            >
+            <Button key={r.id} onClick={() => openTerm(r.id, r.injuries[injury.slug]?.scene)}>
               {r.vi}
-            </button>
+            </Button>
           ))}
         </nav>
       )}

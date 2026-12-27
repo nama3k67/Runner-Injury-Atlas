@@ -8,6 +8,9 @@
 @import "tailwindcss/utilities.css" layer(utilities);
 @import "./styles.css" layer(components);
 
+/* The night look, for the few things that differ by more than a token. */
+@custom-variant night (&:where([data-theme="dark"] *));
+
 /* Only the project's colours compile: Tailwind's palette is cleared. */
 @theme {
   --color-*: initial;
@@ -45,4 +48,9 @@
   --radius-md: 0.375rem;
   --radius-lg: 0.5rem;
   --font-mono: var(--mono);
+  /* Headings in the night look only. */
+  --font-night: "Baloo 2", "Be Vietnam Pro", sans-serif;
+  /* One column at --phone-max (900 px) and below: `max-phone:`. The design has no other step. */
+  --breakpoint-*: initial;
+  --breakpoint-phone: 900.02px;
 }

@@ -75,7 +75,7 @@ test.describe('simulation panel at a desktop width', () => {
   test('the knee slider tells screen readers where the zone is', async ({ page }) => {
     await open(page);
     await expect(page.getByRole('slider', { name: /Góc gập gối/ })).toHaveAccessibleDescription(
-      /vùng ép 20–30°/i,
+      /20–30° vùng ép/,
     );
   });
 
@@ -197,6 +197,36 @@ test('on a 375 px screen the layer menu opens inside the stage', async ({ page }
   ]);
   expect(panel?.x ?? -1).toBeGreaterThanOrEqual(s?.x ?? 0);
   expect((panel?.x ?? 0) + (panel?.width ?? 0)).toBeLessThanOrEqual((s?.x ?? 0) + (s?.width ?? 0));
+});
+
+test('at 375 px every control is at least 44 px high and the page does not scroll sideways (#195)', async ({
+  page,
+}) => {
+  test.slow();
+  await page.setViewportSize({ width: 375, height: 812 });
+  await open(page);
+  const low = () =>
+    page.evaluate(() =>
+      [...document.querySelectorAll('button, summary, select, input[type="range"]')]
+        .filter((el) => el.checkVisibility())
+        .map((el) => [el.textContent || el.getAttribute('aria-label'), el.getBoundingClientRect()])
+        .filter(([, r]) => (r as DOMRect).height < 44)
+        .map(([name, r]) => `${name}: ${(r as DOMRect).height}`),
+    );
+  const sideways = () =>
+    page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  expect(await low()).toEqual([]);
+  // With the hidden controls out too: the narration, the layers and the voice menu.
+  await page.getByRole('button', { name: /Nghe thuyết minh/ }).click();
+  await page.getByRole('button', { name: 'Lớp', exact: true }).click();
+  expect(await low()).toEqual([]);
+  await page.getByRole('button', { name: 'Cài đặt thuyết minh' }).click();
+  expect(await low()).toEqual([]);
+  // And with every section open.
+  await page.evaluate(() => {
+    for (const d of document.querySelectorAll('details')) d.open = true;
+  });
+  expect(await sideways()).toBeLessThanOrEqual(0);
 });
 
 for (const viewport of [

@@ -71,8 +71,8 @@ packages/sim (pure maths) ──► 3D scene                                    
 
 ## What works today, and what does not
 
-Works: content pipeline with validation, ITBS page rendered from data, feedback form,
-review badge driven by the API, unit, integration and browser tests for all of it, and the
+Works: content pipeline with validation, ITBS page rendered from data, the feedback
+and review API, unit, integration and browser tests for all of it, and the
 ITBS 3D rig in React Three Fiber (knee and hip-drop sliders, compression shown on the ITB and
 fat pad, layers, picking, labels, camera presets, run modes and the gait chart) and the guided
 tour read by the browser's voice, and the long-form ITBS sections as data.

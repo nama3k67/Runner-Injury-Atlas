@@ -20,7 +20,7 @@ with AI agents; the process in `docs/process.md` is part of the product.
 
 ```
 apps/web/              TanStack Start (React 19, Vite), prerendered. Routes in src/routes.
-apps/api/              NestJS 12 + Drizzle + Postgres. Feedback inbox. The review workflow is being removed (ADR 0019).
+apps/api/              NestJS 12 + Drizzle + Postgres. Feedback inbox (no page posts to it now). The review workflow is being removed (ADR 0019).
 packages/contracts/    zod schemas for every API request/response. Both apps import them.
 packages/content-schema/  zod schemas, loader and cross-file rules for content/.
 packages/sim/          Pure simulation maths (compression, gait curves, skin weights).
@@ -89,6 +89,6 @@ Open work is in GitHub issues, one milestone per phase: `gh issue list --milesto
 `docs/backlog.md` is the roadmap. The gaps that change how you work:
 
 - No evidence note is checked by the maintainer yet, so no page can be published (ADR 0019).
-- The app still shows the v0.4 home page and the review badge; `docs/product.md` replaces both.
+- The app still shows the v0.4 home page; `docs/product.md` replaces it.
 
 Edit this list only when a gap appears or disappears, not on every PR.

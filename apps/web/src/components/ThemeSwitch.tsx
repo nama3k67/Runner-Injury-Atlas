@@ -10,6 +10,7 @@ import {
   type ThemeChoice,
 } from '../theme';
 import { Popover } from './Popover';
+import { ToggleGroup } from './ToggleGroup';
 
 const CHOICES: readonly { value: ThemeChoice; label: string }[] = [
   { value: 'system', label: 'Hệ thống' },
@@ -35,24 +36,19 @@ export function ThemeSwitch() {
 
   return (
     <Popover className="theme" label={<ThemeIcon />} title="Giao diện">
-      <fieldset className="theme-choices">
-        <legend>Giao diện</legend>
-        {CHOICES.map(({ value, label }) => (
-          <button
-            key={value}
-            type="button"
-            className="btn"
-            aria-pressed={choice === value}
-            onClick={() => {
-              saveChoice(value);
-              capture('theme_changed', { theme: value });
-              setChoice(value);
-            }}
-          >
-            {label}
-          </button>
-        ))}
-      </fieldset>
+      <ToggleGroup
+        label="Giao diện"
+        options={CHOICES.map(({ value, label }) => ({
+          id: value,
+          label,
+          pressed: choice === value,
+          onPress: () => {
+            saveChoice(value);
+            capture('theme_changed', { theme: value });
+            setChoice(value);
+          },
+        }))}
+      />
     </Popover>
   );
 }
