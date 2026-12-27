@@ -16,6 +16,7 @@ import { ShortPage } from '../components/ShortPage';
 import { Simulation } from '../components/Simulation';
 import { content, findInjury, termsFor } from '../content';
 import { SECTION } from '../sections';
+import { SITE_NAME } from '../site';
 
 export const Route = createFileRoute('/$injury')({
   loader: ({ params }) => {
@@ -25,7 +26,7 @@ export const Route = createFileRoute('/$injury')({
   head: ({ params }) => {
     const bundle = findInjury(params.injury);
     return {
-      meta: bundle ? [{ title: `${bundle.injury.title.vi} · Atlas Chấn thương Runner` }] : [],
+      meta: bundle ? [{ title: `${bundle.injury.title.vi} · ${SITE_NAME}` }] : [],
     };
   },
   component: InjuryPage,

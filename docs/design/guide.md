@@ -30,7 +30,9 @@ Riêng cảnh núi rừng ở trang chủ có màu vẽ riêng, tên bắt đầ
 - Chuyển động chỉ để giải thích, và tắt khi máy yêu cầu giảm chuyển động.
 - Trang nào có hình mô hình 3D phải ghi: BodyParts3D © DBCLS, CC BY-SA 2.1 JP, đã chỉnh sửa.
 
-## Biểu tượng trang
+## Tên và biểu tượng trang
+
+Tên trang là **Runner Atlas**, viết đúng như vậy ở đầu trang, tiêu đề và màn hình chính điện thoại. Tiêu đề trang chủ có thêm "Chấn thương chạy bộ, giải thích dễ hiểu", vì riêng tên chưa nói trang này về gì. Trang chủ không lặp lại dòng đó.
 
 Chân đang chạy với chấm vàng ở gối, lấy từ chính hình chân trên trang chủ. Con dê là của trợ lý và game, không dùng làm biểu tượng trang.
 
