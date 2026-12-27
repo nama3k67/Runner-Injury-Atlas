@@ -141,6 +141,8 @@ test.describe('the index dialog (#198)', () => {
   test('every entry has a target on the page, and choosing it shows and focuses it (#95)', async ({
     page,
   }) => {
+    // Six actions for each of the ten sections, at about 1.5 s each on CI (lessons.md L2).
+    test.setTimeout(180_000);
     await open(page);
     const links = page.locator('dialog nav a');
     const hrefs = await links.evaluateAll((as) => as.map((a) => a.getAttribute('href') ?? ''));
