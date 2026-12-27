@@ -41,7 +41,12 @@ const PAIRS: [string, string[]][] = [
   ['ok', SURFACES],
   ['on-action', ['action', 'action-hover']],
   ['on-solid', ['solid']],
-  ['stage-text', ['stage-bg', 'stage-hot']],
+  ['stage-text', ['stage-bg', 'stage-hot', 'scene-ground']],
+  // The home page puts its list and its note straight on the landscape.
+  ['text', ['scene-sky', 'scene-sky-low', 'scene-far']],
+  // Links stay above the near hills: accent on scene-mid is 3.99:1. home.spec.ts checks the place.
+  ['accent', ['scene-sky', 'scene-sky-low', 'scene-far']],
+  ['warn', ['scene-sky', 'scene-sky-low', 'scene-far']],
 ];
 
 describe('theme tokens', async () => {

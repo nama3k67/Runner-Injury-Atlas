@@ -36,8 +36,7 @@ describe('design tokens', async () => {
   const design = JSON.parse(
     await readFile(resolve(here, '../../../docs/design/tokens.json'), 'utf8'),
   ) as Tokens;
-  // The drawing colours of the home page come with the home page (#189).
-  const colours = design.color.tokens.filter((t) => !t.name.startsWith('scene-'));
+  const colours = design.color.tokens;
   const { spacing, radius, shadow, layout } = design;
   const tokens = [colours, spacing.tokens, radius.tokens, shadow.tokens, layout.tokens].flat();
 

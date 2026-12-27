@@ -89,6 +89,5 @@ Open work is in GitHub issues, one milestone per phase: `gh issue list --milesto
 `docs/backlog.md` is the roadmap. The gaps that change how you work:
 
 - No evidence note is checked by the maintainer yet, so no page can be published (ADR 0019).
-- The app still shows the v0.4 home page; `docs/product.md` replaces it.
 
 Edit this list only when a gap appears or disappears, not on every PR.

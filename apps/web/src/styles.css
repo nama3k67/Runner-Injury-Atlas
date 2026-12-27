@@ -35,6 +35,14 @@
   --stage-bg: #022f2e;
   --stage-text: #f1f3f3;
   --stage-hot: #c10007;
+  --scene-sky: #08222b;
+  --scene-sky-low: #1c5550;
+  --scene-far: #18494a;
+  --scene-mid: #113b3e;
+  --scene-tree: #0d3236;
+  --scene-tree-near: #0a282c;
+  --scene-edge: #4fae7f;
+  --scene-ground: #071a1d;
   --shadow-float: 0 4px 16px rgba(0, 0, 0, 0.45);
   --shadow-dialog: 0 8px 34px rgba(0, 0, 0, 0.6);
   color-scheme: dark;
@@ -63,6 +71,14 @@
   --stage-bg: #022f2e;
   --stage-text: #f1f3f3;
   --stage-hot: #c10007;
+  --scene-sky: #d3e6e6;
+  --scene-sky-low: #f6efdc;
+  --scene-far: #c3d8cc;
+  --scene-mid: #a3c4b3;
+  --scene-tree: #7aa892;
+  --scene-tree-near: #5d927b;
+  --scene-edge: #8cc79a;
+  --scene-ground: #2f6654;
   --shadow-float: 0 4px 16px rgba(23, 48, 47, 0.18);
   --shadow-dialog: 0 8px 34px rgba(10, 30, 30, 0.32);
   color-scheme: light;
@@ -127,36 +143,9 @@ h1 {
 h2 {
   margin: 40px 0 12px;
 }
-.en {
-  color: var(--accent);
-  font-size: 13px;
-  margin: 0;
-}
-.lead {
-  color: var(--muted);
-  font-size: 17px;
-  max-width: 820px;
-}
 .note {
   color: var(--muted);
   font-size: 14px;
-}
-.cards {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  gap: 14px;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-}
-.card {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 16px;
-}
-.card h2 {
-  margin: 0 0 4px;
 }
 /* Simulation (Stage and ControlPanel in docs/design/guide.md). */
 .viewer {

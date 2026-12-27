@@ -8,6 +8,7 @@ import {
   Outlet,
   ScriptOnce,
   Scripts,
+  useMatch,
 } from '@tanstack/react-router';
 import type { ReactNode } from 'react';
 import appCss from '../app.css?url';
@@ -58,10 +59,11 @@ if (typeof window !== 'undefined' && !posthogToken && import.meta.env.DEV) {
 }
 
 function RootDocument({ children }: { children: ReactNode }) {
+  const home = useMatch({ from: '/', shouldThrow: false });
   const app = (
     <>
       {/* No menu until there is a game to put in it (docs/product.md, HOME-6). */}
-      <header className="wrap">
+      <header className="wrap relative z-1">
         <div className="flex items-center justify-between gap-3 pt-3">
           <Link
             to="/"
@@ -73,10 +75,19 @@ function RootDocument({ children }: { children: ReactNode }) {
         </div>
       </header>
       {children}
-      <footer className="wrap foot">
-        Nội dung để tìm hiểu, không thay thế chẩn đoán hay điều trị. Mô hình 3D: BodyParts3D ©
-        DBCLS, CC BY-SA 2.1 JP, đã chỉnh sửa.
-      </footer>
+      {home ? (
+        // The ground of the landscape above it, down to the bottom of the window.
+        <footer className="bg-scene-ground text-stage-text max-phone:mt-6 phone:min-h-[max(68px,calc(100svh-792px))]">
+          <p className="wrap py-6 text-[14px] leading-[1.5]">
+            Thông tin được tổng hợp từ các nghiên cứu, mang tính chất tham khảo.
+          </p>
+        </footer>
+      ) : (
+        <footer className="wrap foot">
+          Nội dung để tìm hiểu, không thay thế chẩn đoán hay điều trị. Mô hình 3D: BodyParts3D ©
+          DBCLS, CC BY-SA 2.1 JP, đã chỉnh sửa.
+        </footer>
+      )}
     </>
   );
   return (
