@@ -42,6 +42,14 @@
   --color-stage-bg: var(--stage-bg);
   --color-stage-text: var(--stage-text);
   --color-stage-hot: var(--stage-hot);
+  --color-scene-sky: var(--scene-sky);
+  --color-scene-sky-low: var(--scene-sky-low);
+  --color-scene-far: var(--scene-far);
+  --color-scene-mid: var(--scene-mid);
+  --color-scene-tree: var(--scene-tree);
+  --color-scene-tree-near: var(--scene-tree-near);
+  --color-scene-edge: var(--scene-edge);
+  --color-scene-ground: var(--scene-ground);
   /* Tailwind's own values, inlined: styles.css has --radius-sm, -md and -lg with other values, and
      they would change these utilities. tokens.json counts on rounded-lg being 8 px (radius-sm). */
   --radius-sm: 0.25rem;
