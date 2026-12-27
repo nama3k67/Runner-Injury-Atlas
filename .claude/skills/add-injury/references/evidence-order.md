@@ -32,7 +32,8 @@ Rules:
 
 - Open every source before adding it; a search snippet is not a source.
 - Prefer open-access full text, so the maintainer can check the note against it.
-- One source per claim is enough when it is strong; a contested claim names both sides.
+- One source per claim is enough when it is strong; a contested claim names both sides, except
+  a treatment on a short page, which is left out (`short-page.md`).
 - Check that a guideline covers this injury and this part of the body. The 2023 JOSPT heel pain
   guideline is about plantar heel pain, not the Achilles tendon.
 - When sources give different numbers, use the safer or lighter one and list the difference in

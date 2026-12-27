@@ -11,6 +11,14 @@ order, and nothing else:
 4. **Nên làm gì, tránh gì.** At most three things to do and three to avoid, then one honest sentence
    on how long it takes and that some people still have pain, when the source says so.
 
+Two rules for the text:
+
+- **Always explain a term.** A medical word the reader may not know ("cân gan chân", "bao hoạt dịch")
+  gets one plain sentence saying what it is, with its own source. If the sources at hand do not
+  explain it, find one that does; never drop the sentence.
+- **Leave out a treatment the guidelines disagree on.** When one advises against it and another
+  accepts it, the short page does not mention it. List it in the PR.
+
 Then the sources. If a part grows past this, cut the weakest item instead of adding a heading.
 
 ## Files
