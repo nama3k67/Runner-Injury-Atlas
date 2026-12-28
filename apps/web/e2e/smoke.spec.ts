@@ -112,3 +112,16 @@ test('every page names the site icon in each size, and each file is an image (#1
     }
   }
 });
+
+test('the site is called Runner Atlas in the header, the title and on a phone (#193)', async ({
+  page,
+  request,
+}) => {
+  await page.goto('/');
+  await expect(page).toHaveTitle('Runner Atlas – Chấn thương chạy bộ, giải thích dễ hiểu');
+  const manifest = await request.get('/site.webmanifest');
+  expect(await manifest.json()).toMatchObject({ name: 'Runner Atlas', short_name: 'Runner Atlas' });
+  await page.goto('/itbs');
+  await expect(page).toHaveTitle(/ · Runner Atlas$/);
+  await expect(page.getByRole('banner').getByRole('link')).toHaveText('Runner Atlas');
+});

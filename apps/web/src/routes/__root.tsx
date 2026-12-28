@@ -13,6 +13,7 @@ import {
 import type { ReactNode } from 'react';
 import appCss from '../app.css?url';
 import { ThemeSwitch } from '../components/ThemeSwitch';
+import { SITE_NAME } from '../site';
 import { themeScript } from '../theme';
 
 export const Route = createRootRoute({
@@ -20,7 +21,7 @@ export const Route = createRootRoute({
     meta: [
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-      { title: 'Atlas Chấn thương Runner' },
+      { title: `${SITE_NAME} – Chấn thương chạy bộ, giải thích dễ hiểu` },
       {
         name: 'description',
         content: 'Từ điển tương tác về chấn thương chạy bộ, với mô phỏng 3D giải phẫu thật.',
@@ -69,7 +70,7 @@ function RootDocument({ children }: { children: ReactNode }) {
             to="/"
             className="text-[22px] leading-[44px] font-bold whitespace-nowrap text-text no-underline max-phone:text-[18px]"
           >
-            Atlas Chấn thương Runner
+            {SITE_NAME}
           </Link>
           <ThemeSwitch />
         </div>

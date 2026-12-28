@@ -1,6 +1,6 @@
 # Runner Injury Atlas
 
-> Atlas Chấn thương Runner — từ điển tương tác về chấn thương chạy bộ, bằng tiếng Việt,
+> **Runner Atlas** — từ điển tương tác về chấn thương chạy bộ, bằng tiếng Việt,
 > xoay quanh mô phỏng 3D giải phẫu thật. Mỗi nhận định đều có nguồn.
 
 An interactive, source-cited dictionary of running injuries. Each injury gets one focused
