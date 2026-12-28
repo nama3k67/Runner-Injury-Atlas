@@ -1,0 +1,37 @@
+{
+  "source": "r47",
+  "studyType": "Patient information page (NHS website), not a study or guideline",
+  "supports": [
+    "Shin splints is a type of shin pain, usually caused by exercise; it is not serious.",
+    "Shin splints usually get better within a few weeks.",
+    "The symptoms are pain and tenderness along the front of the lower leg (shin).",
+    "Shin splints happen when you have put too much stress on your leg.",
+    "It is more likely if you have started exercising after not being active for some time, you run or jump on hard surfaces, or you do not have a good running technique.",
+    "Painkillers such as paracetamol or ibuprofen gel can be used to ease the pain.",
+    "Put an ice pack (or bag of frozen vegetables) in a towel on the shin for up to 20 minutes every 2 to 3 hours.",
+    "Switch to gentle exercise such as yoga or swimming while healing.",
+    "Exercise on soft ground, if you can, when you are feeling better.",
+    "Warm up before exercise and stretch after exercise.",
+    "Make sure your trainers or shoes support your feet properly.",
+    "Do not continue doing the exercise that caused the shin splints.",
+    "Do not rush back into exercise at the level you were at; build the exercise routine back up slowly.",
+    "See a GP if you have tried things to help but the pain is getting worse or not getting better.",
+    "Urgent advice, contact NHS 111 if you have shin splints and the pain is severe.",
+    "Urgent advice, contact NHS 111 if you have injured your shin.",
+    "Physiotherapy may help if symptoms persist."
+  ],
+  "doesNotSupport": [
+    "Anything about stress fractures: the page does not mention them.",
+    "Pinpoint pain, rest pain, night pain or swelling as warning signs.",
+    "That the pain is on the inner edge of the shinbone: the page says the front of the lower leg.",
+    "A number of weeks before seeing a GP, or an exact recovery time.",
+    "A pain-free period or other test to pass before running again.",
+    "A strengthening programme or exercise dose."
+  ],
+  "limits": [
+    "General advice for the public, not specific to runners; cites no studies on the page.",
+    "Routes readers to UK services (NHS 111, GP); the urgency levels carry over, the services do not.",
+    "Page last reviewed 9 February 2023; its next review was due 9 February 2026 and the page still showed that date when opened in December 2026, so it is past its review date."
+  ],
+  "checked": false
+}

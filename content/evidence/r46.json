@@ -1,0 +1,41 @@
+{
+  "source": "r46",
+  "studyType": "Patient information page (AAOS OrthoInfo), not a study or guideline",
+  "supports": [
+    "Shin splints refers to pain along the inner edge of the shinbone (tibia).",
+    "Shin splints often occur after sudden changes in physical activity: in frequency (more exercise days each week), duration (running longer distances) or intensity (such as running on hills after only flat surfaces).",
+    "Flat feet, rigid arches and worn-out shoes are listed as contributing factors.",
+    "Runners have the highest risk of developing shin splints; dancers and military recruits are also frequently diagnosed.",
+    "The pain may be sharp or dull and throbbing, occur both during and after exercise, and be aggravated by touching the sore spot.",
+    "There may be mild swelling.",
+    "Stress fractures, tendinitis and chronic exertional compartment syndrome are listed as other conditions that can cause shin pain.",
+    "If shin splints do not respond to treatment, the doctor may want to make sure there is no stress fracture, a small crack or cracks in the tibia caused by stress and overuse.",
+    "A bone scan or MRI will often show stress fractures in the tibia.",
+    "In chronic exertional compartment syndrome the pain is brought on by exercise and usually eases soon after the activity stops.",
+    "Standard treatment includes several weeks of rest from the activity that caused the pain.",
+    "Lower-impact aerobic activity, such as swimming or cycling, can be substituted during recovery.",
+    "Cold packs can be used for 20 minutes at a time, several times a day.",
+    "Anti-inflammatory medicines such as ibuprofen, aspirin and naproxen reduce pain and swelling.",
+    "Shoes with good cushioning during daily activities help reduce stress in the shins.",
+    "Before returning to exercise, you should be pain-free for at least 2 weeks.",
+    "On return, exercise at a lower level of intensity and with more rest between workouts, warm up and stretch thoroughly first, and increase training slowly.",
+    "If the same pain starts again, stop exercising immediately, use a cold pack and rest for a day or two, then increase training even more slowly than before.",
+    "See a doctor if shin splints do not improve after rest and the other methods described.",
+    "Prevention advice includes properly fitted athletic shoes suited to the sport, alternating running with lower-impact sports such as swimming or cycling, and increasing training slowly."
+  ],
+  "doesNotSupport": [
+    "How to tell a stress fracture from shin splints by symptoms such as a pinpoint spot, rest pain or night pain: the page mentions neither rest nor night pain.",
+    "A list of urgent or emergency signs.",
+    "A total recovery time: 'several weeks' is the rest period and '2 weeks' is time without pain before exercise.",
+    "A percentage or weekly rate for increasing training.",
+    "A strengthening programme or exercise dose.",
+    "That barefoot running prevents shin splints: the page says there is no clear evidence that it reduces injury risk."
+  ],
+  "limits": [
+    "General advice for the public; gives no evidence grading.",
+    "The pain-free-for-2-weeks rule is stated without a cited study.",
+    "Uses the lay term 'shin splints' for medial tibial stress syndrome.",
+    "No page date is shown on the page; the date in the citation comes from its metadata (dateModified)."
+  ],
+  "checked": false
+}
