@@ -1,6 +1,10 @@
 import { defineConfig, devices } from '@playwright/test';
 
 const ADMIN_API_KEY = 'e2e-admin-key-e2e-admin-key-e2e';
+// Set both to run next to a dev server or another worktree's tests (#238).
+const WEB_PORT = process.env.WEB_PORT || '3000';
+const API_PORT = process.env.API_PORT || '3001';
+const WEB_URL = `http://localhost:${WEB_PORT}`;
 
 // Boots the real stack: the built API on in-process Postgres (PGlite) and the
 // prerendered web app. No Docker, no shared state between runs.
@@ -12,7 +16,7 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? 'github' : 'list',
   use: {
-    baseURL: 'http://localhost:3000',
+    baseURL: WEB_URL,
     trace: 'retain-on-failure',
     // Set CHROME_PATH to reuse an installed Chrome instead of downloading one.
     launchOptions: process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {},
@@ -25,14 +29,20 @@ export default defineConfig({
   webServer: [
     {
       command: 'pnpm --filter @atlas/api build && pnpm --filter @atlas/api start',
-      url: 'http://localhost:3001/api/health',
-      env: { PORT: '3001', DATABASE_URL: 'pglite://memory', ADMIN_API_KEY },
+      url: `http://localhost:${API_PORT}/api/health`,
+      env: {
+        PORT: API_PORT,
+        CORS_ORIGIN: WEB_URL,
+        DATABASE_URL: 'pglite://memory',
+        ADMIN_API_KEY,
+      },
       reuseExistingServer: false,
       timeout: 60_000,
     },
     {
-      command: 'pnpm build && pnpm preview',
-      url: 'http://localhost:3000',
+      // strictPort: fail on a busy port instead of moving to the next one.
+      command: `pnpm build && pnpm exec vite preview --port ${WEB_PORT} --strictPort`,
+      url: WEB_URL,
       reuseExistingServer: false,
       timeout: 120_000,
     },

@@ -40,6 +40,9 @@ pnpm dev:web          # web on :3000
 pnpm e2e              # Playwright against the real stack
 ```
 
+`pnpm e2e` uses ports 3000 and 3001. While a dev server or another worktree has them, pick two
+others: `WEB_PORT=3100 API_PORT=3101 pnpm e2e`.
+
 With a real Postgres instead: `docker compose up -d`, copy `apps/api/.env.example` to
 `apps/api/.env`, then `pnpm --filter @atlas/api db:migrate && pnpm dev:api`. To run the API
 tests on it, start from an empty, migrated database (`docker compose down -v` resets it) and
