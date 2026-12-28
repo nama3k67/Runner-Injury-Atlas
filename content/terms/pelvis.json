@@ -1,14 +1,14 @@
 {
   "id": "pelvis",
-  "vi": "Xương chậu & mào chậu",
-  "en": "Pelvis · Iliac crest",
+  "vi": "Xương chậu",
+  "en": "Pelvis",
   "category": "bone",
-  "short": "Nơi xuất phát của dải chậu chày (củ mào chậu) và các cơ hông.",
-  "body": "Khi đứng một chân, nếu cơ mông nhỡ yếu, xương chậu bên kia rơi xuống (dấu hiệu Trendelenburg). Thanh ngang màu vàng trên mô hình cho thấy độ nghiêng này.",
+  "short": "Nơi nhiều cơ hông và đầu trên của dải chậu chày bám vào.",
+  "body": "Đóng thẻ này rồi kéo thanh \"Độ sụp hông bên đối diện\": thanh màu cam trên mô hình sẽ nghiêng theo hông.",
   "related": ["gmed", "hipdrop"],
   "injuries": {
     "itbs": {
-      "role": "Điểm neo phía trên của toàn bộ hệ dải chậu chày.",
+      "role": "Khi chạy, có lúc bạn chỉ đứng trên một chân. Nếu hông bên kia rơi xuống, đùi bên đang đứng khép vào trong. Đùi khép càng nhiều, dải chậu chày càng căng[^r7].",
       "scene": {
         "structure": "pelvis",
         "camera": "hip"

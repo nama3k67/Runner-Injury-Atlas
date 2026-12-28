@@ -30,7 +30,7 @@ export function Side({
     <aside className="side" aria-label="Bảng điều khiển" data-testid="sim-panel">
       <Narration tour={tour} slug={injury.slug} />
       {term ? (
-        <TermPanel term={term} terms={terms} injury={injury} />
+        <TermPanel term={term} terms={terms} slug={injury.slug} />
       ) : (
         <Controls sim={sim} slug={injury.slug} />
       )}

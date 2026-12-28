@@ -164,6 +164,16 @@ Bảng điều khiển bên cạnh khung 3D: thuyết minh, góc gối, kiểu c
 - Đoạn giải thích (`at-inset`) đổi theo góc và kiểu chạy, lấy từ dữ liệu mô phỏng, luôn kèm số nguồn.
 - Ghép từ: Card, Button, Slider, ToggleGroup.
 
+### TermPanel
+
+Thẻ của bộ phận vừa chọn trên mô hình, thay chỗ các nút điều khiển trong ControlPanel cho tới khi đóng.
+
+- Mở đầu bằng dải “Từ điển” (biểu tượng sách, nền `panel2`, kẻ hết bề ngang) để tách khỏi nút thuyết minh. Nút đóng nằm trên dải này. Chỉ phần dưới dải cuộn.
+- Thứ tự: tên thường gọi, tên tiếng Anh, một câu mô tả, “Liên quan gì tới chấn thương này?” (`at-inset`), giải thích thêm, rồi “Xem tiếp”.
+- “Xem tiếp” dùng nút nhỏ như ToggleGroup, không dùng Button, vì chỉ là liên kết phụ.
+- Nhắc tới một thanh trượt thì gọi đúng nhãn của nó. Thẻ đang che thanh trượt, nên bảo người đọc đóng thẻ trước.
+- Ghép từ: Button (nút đóng, chỉ có biểu tượng).
+
 ### GaitChart
 
 Biểu đồ góc gối trong một bước chạy. Yêu cầu INJ-1.

@@ -8,7 +8,7 @@
   "related": ["hipdrop", "itb"],
   "injuries": {
     "itbs": {
-      "role": "Không bám vào dải chậu chày, nhưng quyết định dải căng đến đâu. Thử thanh \"Hông rơi\".",
+      "role": "Không bám vào dải chậu chày, nhưng quyết định dải căng đến đâu. Đóng thẻ này rồi thử kéo thanh \"Độ sụp hông bên đối diện\".",
       "scene": {
         "structure": "gmed",
         "camera": "hip",
