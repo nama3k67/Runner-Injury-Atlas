@@ -47,7 +47,7 @@ Chân đang chạy với chấm vàng ở gối, lấy từ chính hình chân t
 
 Nút bấm.
 
-- `variant`: `primary` cho việc quan trọng nhất, mỗi khu vực một nút. `secondary` (mặc định) cho mọi việc khác.
+- `variant`: `primary` cho việc quan trọng nhất, mỗi khu vực một nút. `secondary` (mặc định) cho mọi việc khác. `icon` chỉ có biểu tượng, không viền, không nền, rê chuột mới hiện nền; chỉ dùng cho nút phụ có biểu tượng ai cũng quen, như đổi giao diện.
 - `size`: `md` cao 44px (mặc định). `lg` cao 48px, khi đứng cạnh ô nhập hoặc chiếm cả chiều ngang.
 - `fullWidth`: nút dài hết chiều ngang của khung chứa.
 - `disabled`: không bấm được. Nên có chữ gần đó nói lý do.
@@ -114,7 +114,7 @@ Bảng hai cột trở lên, nằm trong thẻ. Trên điện thoại mỗi hàn
 Đầu trang: tên trang, menu hai mục và nút đổi giao diện. Yêu cầu HOME-4, HOME-6.
 
 - Menu chỉ có **Chấn thương** và **Game**.
-- Nút ghi giao diện _sẽ chuyển tới_, không ghi giao diện đang dùng. Trên điện thoại chỉ còn biểu tượng, nhưng vẫn có tên cho trình đọc màn hình.
+- Nút đổi giao diện chỉ có biểu tượng (`icon`), vẽ giao diện _sẽ chuyển tới_: mặt trăng ở giao diện sáng, mặt trời ở giao diện đêm. Tên “Giao diện đêm” hoặc “Giao diện sáng” hiện khi rê chuột và dành cho trình đọc màn hình.
 - Lựa chọn được nhớ trên máy của người đọc. Mặc định là giao diện sáng.
 - Ghép từ: Button.
 

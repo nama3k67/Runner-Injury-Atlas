@@ -74,27 +74,29 @@ test('the button names the other look; the choice is remembered on every page (H
   expect(await firstFrameTheme(page)).toBe('light');
 });
 
-test('the header has no menu, and on a phone only the icon of the button shows', async ({
+test('the header has no menu, and the look button is only an icon with a name', async ({
   page,
 }) => {
-  await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/');
-  const button = switchTo(page, 'đêm');
-  const name = button.getByText('Giao diện đêm', { exact: true });
   await expect(page.getByRole('banner').getByRole('navigation')).toHaveCount(0);
-  await expect(name).toBeInViewport();
-  expect((await name.boundingBox())?.width ?? 0).toBeGreaterThan(50);
-
-  await page.setViewportSize({ width: 375, height: 812 });
-  // Still named for screen readers, and big enough to tap.
-  await expect(button).toBeVisible();
-  expect((await name.boundingBox())?.width ?? 99).toBeLessThanOrEqual(1);
-  const box = await button.boundingBox();
-  expect(box?.width ?? 0).toBeGreaterThanOrEqual(44);
-  expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
-  expect(
-    await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
-  ).toBeLessThanOrEqual(0);
+  for (const width of [1280, 375]) {
+    await page.setViewportSize({ width, height: 812 });
+    const button = switchTo(page, 'đêm');
+    await expect(button.locator('svg:visible')).toHaveCount(1);
+    // The name is the tooltip and is there for screen readers, but is not drawn.
+    await expect(button.getByTitle('Giao diện đêm', { exact: true })).toBeVisible();
+    const name = await button.getByText('Giao diện đêm', { exact: true }).boundingBox();
+    expect(name?.width ?? 99).toBeLessThanOrEqual(1);
+    await expect(button).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+    await expect(button).toHaveCSS('border-top-color', 'rgba(0, 0, 0, 0)');
+    // Big enough to tap.
+    const box = await button.boundingBox();
+    expect(box?.width ?? 0).toBeGreaterThanOrEqual(44);
+    expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
+    ).toBeLessThanOrEqual(0);
+  }
 });
 
 test('the 3D stage looks the same in both looks; the header follows the page', async ({ page }) => {

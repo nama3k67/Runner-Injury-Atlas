@@ -60,6 +60,12 @@
   border-color: var(--action-hover);
   background: var(--action-hover);
 }
+.at-btn--icon {
+  width: 44px;
+  padding: 0;
+  border-color: transparent;
+  background: transparent;
+}
 .at-btn--lg {
   min-height: 48px;
 }
@@ -191,13 +197,6 @@
   .at-nav {
     order: 3;
     width: 100%;
-  }
-  .at-header .at-btn > span > span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
   }
 }
 
