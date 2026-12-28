@@ -1,0 +1,50 @@
+{
+  "source": "r51",
+  "studyType": "Patient information page (NHS website), not a study or guideline",
+  "supports": [
+    "Immediate action, call 999 or go to A&E if you heard a crack when you had your injury.",
+    "Immediate action, call 999 or go to A&E if the injured body part has changed shape or is pointing at an odd angle.",
+    "Immediate action, call 999 or go to A&E if the injured body part is numb, tingling or has pins and needles.",
+    "Immediate action, call 999 or go to A&E if the skin around the injury has changed colour, such as looking blue or grey, or is cold to touch.",
+    "Urgent advice, contact NHS 111 if you've had an injury and it's very painful, or the pain is getting worse.",
+    "Urgent advice, contact NHS 111 if you've had an injury and there's a large amount of swelling or bruising, or the swelling or bruising is getting worse.",
+    "Urgent advice, contact NHS 111 if you've had an injury and you cannot put any weight on it or walk more than a few steps.",
+    "Urgent advice, contact NHS 111 if you've had an injury and it feels very stiff or is difficult to move.",
+    "Urgent advice, contact NHS 111 if you've had an injury and it's not feeling any better after treating it yourself.",
+    "Urgent advice, contact NHS 111 if you've had an injury and you also have a very high temperature, or feel hot, cold or shivery.",
+    "For the NHS 111 list, going to an urgent treatment centre is given as another option.",
+    "Non-urgent advice, see a GP if you think you have a sprain or strain and it's getting worse or not feeling better after treating it yourself.",
+    "A sprain is a torn or twisted ligament, and the ankle is listed among the common places; a strain is an overstretched or torn muscle.",
+    "Signs of a sprain or strain are pain, tenderness or weakness, swelling or bruising, not being able to put weight on the injury or use it normally, and muscle spasms or cramping.",
+    "For the first 2 to 3 days, the page advises PRICE: protection, rest, ice, compression and elevation.",
+    "Protection: protect the injury, for example by using a support.",
+    "Rest: stop any exercise or activities and try not to put any weight on the injury.",
+    "Ice: apply an ice pack for up to 20 minutes every 2 to 3 hours.",
+    "Compression: wrap a bandage around the injury to support it during the day.",
+    "Elevate: keep it raised on a pillow as much as possible.",
+    "Try to avoid heat (such as hot baths and heat packs), alcohol and massages for the first couple of days.",
+    "When you can move the injured area without pain stopping you, try to keep moving it so the joint or muscle does not become stiff.",
+    "For pain, the page suggests paracetamol first and ibuprofen gel, mousse or spray to bring down swelling, then ibuprofen tablets, capsules or syrup if needed.",
+    "After 2 weeks, most sprains and strains will feel better.",
+    "Avoid strenuous exercise such as running for up to 8 weeks, as there's a risk of further damage.",
+    "Severe sprains and strains can take months to get back to normal.",
+    "The page says a very high temperature, or feeling hot, cold or shivery, could be an infection.",
+    "After the 999 list the page says you may have broken a bone and will need an X-ray, and not to drive yourself to A&E.",
+    "Protect the injury in the first 2 to 3 days with a support, or shoes that support the foot or ankle; stop exercise and try not to put weight on it."
+  ],
+  "doesNotSupport": [
+    "That a crack, an odd angle, numbness or a colour change means the ankle is broken; the notes above record only how urgently to get help.",
+    "That everyone must stop running for 8 weeks: the page says 'up to 8 weeks'.",
+    "That a sprain is healed after 2 weeks: the page says most will 'feel better'.",
+    "Healing times for the ankle in particular: the times cover all sprains and strains.",
+    "Balance exercises, a brace to prevent another sprain, or criteria for returning to running.",
+    "The Ottawa rules, or a set number of steps: the page says 'more than a few steps'."
+  ],
+  "limits": [
+    "General advice for sprains and strains anywhere in the body, not specific to the ankle or to runners.",
+    "'Not feeling better after treating it yourself' is in both the NHS 111 list and the GP list, so its urgency level is not clear-cut.",
+    "Routes readers to UK services (999, A&E, NHS 111, GP); the urgency levels carry over, the services do not.",
+    "Page last reviewed 23 April 2024; next review due 23 April 2027."
+  ],
+  "checked": false
+}

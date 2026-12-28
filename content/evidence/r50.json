@@ -1,0 +1,31 @@
+{
+  "source": "r50",
+  "studyType": "Evidence-based clinical guideline, 2018 update of an earlier guideline (only the abstract was read)",
+  "supports": [
+    "Ligament damage after an ankle sprain is best assessed by a delayed physical examination, 4 to 5 days after the injury (a finding of the previous guideline, restated in the abstract).",
+    "After diagnosis, a short time of immobilisation may be helpful in relieving pain and swelling.",
+    "Patients with an acute lateral ankle ligament rupture benefit most from tape or a brace in combination with an exercise programme.",
+    "Participation in certain sports is associated with a heightened risk of sustaining a lateral ankle sprain.",
+    "Nonsteroidal anti-inflammatory drugs may be used to reduce pain and swelling, but with care, because they carry complications and may suppress the natural healing process.",
+    "Supervised exercise-based programmes are preferred over passive modalities, as they stimulate the recovery of functional joint stability.",
+    "Surgery should be reserved for cases that do not respond to thorough and comprehensive exercise-based treatment.",
+    "Ankle braces should be considered as an efficacious option for the prevention of recurrent lateral ankle sprains."
+  ],
+  "doesNotSupport": [
+    "Any level of evidence or strength of recommendation: the abstract gives none.",
+    "How long to immobilise the ankle: the abstract says only 'a short time'.",
+    "Which exercises to do, how often or for how long.",
+    "Criteria or a time for returning to running or sport: the abstract does not address them.",
+    "That running is one of the 'certain sports' with a higher risk: the abstract names none.",
+    "The Ottawa rules, signs of a fracture or when to seek care: not in the abstract.",
+    "Ice, compression or elevation: not in the abstract.",
+    "That anti-inflammatory drugs do delay healing: the abstract says 'may'."
+  ],
+  "limits": [
+    "Only the abstract was read, from the Europe PMC record; the full text is not open access. Read the full guideline before relying on details.",
+    "The abstract is about lateral ankle sprains; it says nothing on high or medial sprains.",
+    "Written for clinicians, not specific to runners.",
+    "Published in 2018; later evidence is not included."
+  ],
+  "checked": false
+}

@@ -1,0 +1,49 @@
+{
+  "symptoms": {
+    "where": "Trang này nói về chứng đau dọc bờ trong xương chày, tên y khoa viết tắt là MTSS. Xương chày là xương ống quyển ở cẳng chân[^r46]. Chỗ đau thường nằm ở hai phần ba dưới của cẳng chân, thành một đoạn dài ít nhất 5 cm[^r45].",
+    "typical": [
+      "**Khi chạy:** đau nhói, hoặc đau cả một vùng[^r45].",
+      "**Sau khi chạy xong:** có thể còn đau vài giờ đến vài ngày[^r45].",
+      "**Khi chạm vào chỗ đau:** có thể đau hơn. Có khi hơi sưng[^r46]."
+    ],
+    "differential": [
+      {
+        "condition": "Tổn thương xương do quá tải, gồm gãy xương do mỏi",
+        "difference": "Gãy xương do mỏi là vết nứt nhỏ trong xương chày do chịu tải quá nhiều[^r46]. Thường đau ở một chỗ mà bạn chỉ tay vào được, đau nhiều, thường đến mức không chơi thể thao được, có khi đau cả lúc nghỉ hoặc ban đêm[^r45]. Tập tiếp cũng không đỡ[^r48]. Hai bệnh có nhiều dấu hiệu giống nhau, nên khó tự phân biệt. Nếu nghi ngờ, hãy ngừng chạy và đi khám sớm: cố chạy khi xương đã tổn thương có thể làm nặng thêm, có khi phải mổ[^r48].",
+        "readMore": {
+          "label": "gãy xương do mỏi",
+          "url": "https://hellobacsi.com/benh-co-xuong-khop/ran-xuong-gay-xuong/gay-xuong-do-moi/"
+        }
+      },
+      {
+        "condition": "Hội chứng chèn ép khoang mạn tính do gắng sức",
+        "difference": "Cơ ở cẳng chân nằm trong các khoang. Khi vận động, áp lực trong đó tăng quá cao và gây đau[^r45][^r46]. Cẳng chân đau hoặc căng tức tăng dần khi tập, có khi phải dừng lại, rồi giảm sau khi nghỉ. Thường gặp ở cả hai chân[^r45].",
+        "readMore": {
+          "label": "hội chứng chèn ép khoang",
+          "url": "https://hellobacsi.com/benh-co-xuong-khop/van-de-khop-day-chang-khac/hoi-chung-chen-ep-khoang/"
+        }
+      }
+    ],
+    "seeExpert": [
+      "Chỉ đau ở một chỗ, hoặc đau cả khi nghỉ[^r48]. Đây có thể là tổn thương xương do quá tải: hãy ngừng chạy và đi khám sớm, đừng chờ xem có đỡ không[^r48].",
+      "Đau cả ban đêm, nhất là khi đau làm mất ngủ[^r45].",
+      "Ấn vào xương chày thấy đau. Đau ống quyển cũng có dấu hiệu này, nên khó tự phân biệt với gãy xương do mỏi[^r48].",
+      "Đã nghỉ rồi tập lại từ từ mà vẫn không đỡ[^r48].",
+      "Đã tự chăm sóc mà đau nặng thêm hoặc không đỡ[^r47]."
+    ],
+    "redFlags": ["Đau dữ dội[^r47].", "Ống quyển bị chấn thương[^r47]."]
+  },
+  "care": {
+    "do": [
+      "**Nghỉ chạy vài tuần.** Trong lúc đó, thay bằng bài ít va đập như bơi hoặc đạp xe tại chỗ[^r46].",
+      "**Chỉ chạy lại khi đã hết đau hẳn được ít nhất 2 tuần.** Lúc đầu chạy ít buổi hơn, ngắn hơn và nhẹ hơn trước khi bị, rồi tăng từ từ[^r46].",
+      "**Tập để chân dần chịu tải tốt hơn.** Bài tập dựa trên hạn chế và cách vận động của từng người. Bằng chứng còn yếu, chưa rõ có tốt hơn nghỉ ngơi không[^r45]. Nếu mãi không đỡ, có thể cần tập vật lý trị liệu[^r47]."
+    ],
+    "avoid": [
+      "Tiếp tục bài tập đã gây đau[^r47].",
+      "Quay lại ngay mức tập cũ[^r47].",
+      "Cố chạy khi cơn đau cũ trở lại. Hãy dừng ngay, nghỉ một hai ngày, rồi chạy lại ngắn hơn, nhẹ hơn và tăng chậm hơn lần trước[^r46]."
+    ],
+    "outlook": "Đau ống quyển thường đỡ trong vài tuần[^r47], nhưng có người lâu hơn: sau 12 tuần điều trị, phần lớn người bệnh đau cẳng chân do vận động vẫn chưa hết hẳn hoặc chưa tập lại được như cũ, nhưng phải thấy đỡ dần. Nếu lúc đó vẫn không đỡ, cần khám lại để xem lại chẩn đoán và cách điều trị, hoặc gặp bác sĩ chuyên khoa[^r45]. Có dấu hiệu tổn thương xương thì đi khám sớm, đừng chờ 12 tuần[^r48]."
+  }
+}

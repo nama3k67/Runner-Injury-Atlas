@@ -1,0 +1,12 @@
+{
+  "slug": "ankle-sprain",
+  "title": {
+    "plain": "Đau cổ chân sau khi trẹo chân",
+    "vi": "Bong gân cổ chân",
+    "en": "Ankle sprain"
+  },
+  "regions": ["ankle"],
+  "status": "draft",
+  "review": null,
+  "updatedAt": "2026-12-27"
+}

@@ -1,0 +1,38 @@
+{
+  "source": "r48",
+  "studyType": "Hospital health-library article for the public (HSS), based on two primary sports medicine physicians; not a study or guideline",
+  "supports": [
+    "People with a stress fracture feel pain in a specific area of the leg, foot or ankle, where the break has occurred.",
+    "In a stress fracture that area will often be tender to the touch.",
+    "Stress fracture pain is reproducible: it continues to occur and does not improve with continued exercise.",
+    "With shin splints, pain tends to spread across a larger area, often inside or outside the entire length of the lower leg.",
+    "Pain from shin splints will sometimes improve during exercise.",
+    "Ramping up training too fast is given as a cause of both shin splints and stress fractures.",
+    "Low bone density conditions such as osteoporosis can contribute to stress fractures.",
+    "See a doctor for pain that does not improve following rest and a slow progression back to activity.",
+    "See a doctor for pain while at rest or pain only in a localised area.",
+    "See a doctor for tenderness over the tibia (shin) bone.",
+    "Pushing through the pain of a bone stress injury can lead to a stress fracture.",
+    "Rest, ice, compression and elevation is given as the first treatment for both injuries.",
+    "For shin splints, people should take a break from high-impact activities for at least one to two weeks.",
+    "For a stress fracture, a supportive device such as a walking boot may be prescribed, and some stress fractures might need surgery.",
+    "Prevention advice includes cross-training, such as mixing running with swimming or resistance training to limit repetitive loads on bones and joints.",
+    "Failing to seek prompt treatment for a stress fracture can lead to long-term problems; working through the pain can make a bone stress injury worse, and in more severe cases may lead to a stress fracture that needs surgery.",
+    "Pain and tenderness are the main symptoms of both injuries, so they can be hard to tell apart."
+  ],
+  "doesNotSupport": [
+    "Night pain as a sign of a stress fracture: the page does not mention it.",
+    "That a reader can rule out a stress fracture from symptoms alone.",
+    "A length in centimetres that separates the two injuries.",
+    "A hop test or any other self-test.",
+    "How soon to see a doctor (same day, within days or weeks), or emergency signs.",
+    "Which scan or X-ray is needed: the page does not discuss imaging.",
+    "A recovery time or return-to-running plan for a stress fracture; 'one to two weeks' is a minimum break for shin splints only."
+  ],
+  "limits": [
+    "Expert opinion from two physicians at one US hospital; no evidence grading.",
+    "Covers stress fractures of the foot, ankle and lower leg together, not only the tibia.",
+    "Tenderness over the shin bone is a reason to see a doctor here, but other sources list tenderness as a usual sign of shin splints, so it does not separate the two."
+  ],
+  "checked": false
+}

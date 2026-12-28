@@ -1,0 +1,61 @@
+{
+  "symptoms": {
+    "where": "Cân gan chân là phần bàn chân nối xương gót với các ngón chân[^r40]. Chỗ đau nằm dưới bàn chân, quanh gót và vòm bàn chân[^r40].",
+    "typical": [
+      "**Sáng ngủ dậy, hoặc đứng lên sau khi nghỉ:** những bước đầu tiên đau hơn hẳn. Đi lại một lúc thì đỡ dần[^r40].",
+      "**Khi chạy:** có thể đau lúc bắt đầu, hết khi người đã nóng lên, rồi đau lại khi mệt[^r43]. Đứng, đi hoặc chạy lâu thì đau tăng[^r40].",
+      "**Khi lòng bàn chân bị kéo căng:** thấy đau, ví dụ lúc nhấc các ngón chân lên khỏi sàn hoặc leo cầu thang[^r40]."
+    ],
+    "differential": [
+      {
+        "condition": "Tổn thương xương gót do quá tải (gãy xương do mỏi)",
+        "difference": "Là vết nứt nhỏ hoặc chỗ dập nặng trong xương, hay gặp nhất khi tăng vận động đột ngột[^r44]. Gót đau khi tập, có thể giống đau cân gan chân, nên khó tự phân biệt. Cơn đau thường đến từ từ, nặng hơn khi dồn sức lên chân. Nếu nghi ngờ, hãy đi khám càng sớm càng tốt[^r44].",
+        "readMore": {
+          "label": "gãy xương do mỏi",
+          "url": "https://hellobacsi.com/benh-co-xuong-khop/ran-xuong-gay-xuong/gay-xuong-do-moi/"
+        }
+      },
+      {
+        "condition": "Đau gân Achilles",
+        "difference": "Gân Achilles là đoạn gân nối bắp chân với xương gót[^r37]. Chỗ đau thường nằm ngay trên gót[^r37], không phải dưới bàn chân như đau cân gan chân[^r40].",
+        "readMore": { "label": "đau gân Achilles", "url": "/achilles" }
+      },
+      {
+        "condition": "Viêm bao hoạt dịch ở gót",
+        "difference": "Bao hoạt dịch là túi chứa dịch, làm đệm cho khớp[^r41]. Khi túi ở gót bị viêm, gót đỏ, sưng và đau âm ỉ[^r38]. Chỗ đỏ, ấn vào thấy đau, có thể nằm ở phía sau gót[^r43].",
+        "readMore": {
+          "label": "viêm bao hoạt dịch gót",
+          "url": "https://www.vinmec.com/vie/bai-viet/viem-bao-hoat-dich-got-chan-tong-hop-nhung-dieu-can-biet"
+        }
+      }
+    ],
+    "seeExpert": [
+      "Đau nhiều, hoặc đau làm bạn không sinh hoạt bình thường được[^r40].",
+      "Đau nặng dần hoặc cứ tái lại[^r40].",
+      "Tự chăm sóc 2 tuần mà không đỡ[^r40].",
+      "Bàn chân tê rần hoặc mất cảm giác[^r40].",
+      "Bạn bị tiểu đường và đau bàn chân[^r40].",
+      "Bạn nghi xương gót bị tổn thương do quá tải: đi khám càng sớm càng tốt, vì nếu bỏ qua cơn đau, xương có thể gãy hẳn. Trong lúc chờ khám, tránh những hoạt động dồn sức lên bàn chân đó[^r44]."
+    ],
+    "redFlags": [
+      "Đau gót dữ dội sau một chấn thương, hoặc nghe tiếng “bốp”, “rắc” hay lạo xạo lúc bị[^r38].",
+      "Không đi được, không đi kiễng chân được, hoặc không leo được cầu thang[^r38].",
+      "Bàn chân hoặc cổ chân bị biến dạng, lệch[^r38].",
+      "Bắp chân và cổ chân sưng, bầm[^r38].",
+      "Đau đến muốn ngất, choáng váng hoặc buồn nôn[^r38]."
+    ]
+  },
+  "care": {
+    "do": [
+      "**Tạm đổi bài làm đau lấy bài không đau**[^r43], ví dụ bơi[^r40]. Khi tập lại, chọn mức tập chỉ gây đau tối đa 3 trên thang 0–10, cả trong lẫn sau khi tập, rồi tăng bài tập lên từ từ[^r43].",
+      "**Kéo giãn cân gan chân mỗi ngày.** Ngồi, gác bàn chân đau lên chân kia, kéo các ngón chân về phía mu bàn chân đến khi thấy căng ở lòng bàn chân. Giữ 10 giây, làm 10 lần, ngày 3 lượt, ít nhất 12 tuần. Lúc tập có thể hơi đau[^r43].",
+      "**Đi giày có đệm gót và đỡ tốt vòm bàn chân**[^r40]. Để ý xem đi loại giày nào thì ít đau hơn[^r43]."
+    ],
+    "avoid": [
+      "Đứng hoặc đi bộ lâu[^r40].",
+      "Giày cao gót, giày mũi nhọn chật, dép xỏ ngón và dép không có quai sau[^r40].",
+      "Tăng lượng tập đột ngột[^r43]."
+    ],
+    "outlook": "Thường phải vài tháng cơn đau mới thay đổi rõ, và mỗi người mỗi khác. Tập 12 tuần thì có thể bớt đau, đi lại tốt hơn, nhưng phần lớn người tập vẫn chưa hết hẳn. Về lâu dài, có người khỏi hoàn toàn, nhưng trong một nghiên cứu theo dõi 174 người, gần một nửa (46%) vẫn còn đau sau khoảng 10 năm, dù nhiều người trong số đó vẫn sinh hoạt được[^r43]. Nhưng nếu tự chăm sóc 2 tuần mà không đỡ thì vẫn nên đi khám[^r40]."
+  }
+}

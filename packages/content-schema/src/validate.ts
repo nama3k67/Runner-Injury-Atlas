@@ -113,6 +113,13 @@ export function validateContent(content: Content): ValidationReport {
         file: `${dir}/injury.json`,
         message: '"review" must stay null: the site never claims a professional review (ADR 0019)',
       });
+    bundle.sections.symptoms.differential.forEach(({ readMore }, i) => {
+      if (readMore?.url.startsWith('/') && !slugs.has(readMore.url.slice(1)))
+        errors.push({
+          file: `${dir}/sections.json`,
+          message: `symptoms.differential.${i}.readMore.url: no page "${readMore.url}"`,
+        });
+    });
     if (!bundle.simulation) {
       checkClaims(shortSectionClaims(bundle.sections));
       continue;
