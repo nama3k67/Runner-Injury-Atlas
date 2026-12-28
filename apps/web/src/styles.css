@@ -278,6 +278,9 @@ h2 {
   border-radius: var(--radius-lg);
   background: var(--panel);
   overflow: auto;
+  /* No track: a mouse user's always-visible bar painted a strip over the right border. */
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
 }
 .ctl label {
   display: block;
@@ -344,61 +347,6 @@ h2 {
 .meter strong {
   font-family: var(--mono);
   font-weight: 600;
-}
-.entry {
-  position: relative;
-}
-.entry > button {
-  position: absolute;
-  top: 0;
-  right: 0;
-}
-.entry h3 {
-  margin: 0;
-  padding-right: 60px;
-  font-size: 22px;
-  letter-spacing: -0.01em;
-}
-.entry p {
-  margin: 0 0 10px;
-  font-size: 14px;
-  color: var(--text);
-}
-.entry-cat {
-  display: inline-block;
-  margin-bottom: 8px;
-  padding: 2px 8px;
-  border-radius: 6px;
-  background: var(--panel2);
-  color: var(--muted);
-  font-size: 11px;
-}
-.entry .entry-en {
-  margin: 2px 0 10px;
-  font-family: var(--mono);
-  font-size: 12px;
-  color: var(--accent);
-}
-.entry-role {
-  padding: 10px 12px;
-  border-left: 3px solid var(--warn);
-  border-radius: 8px;
-  background: var(--panel2);
-  font-size: 14px;
-}
-.entry-role strong {
-  display: block;
-  margin-bottom: 3px;
-  color: var(--warn);
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-.entry-related {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 12px;
 }
 /* Narration steps. */
 .tour-dots {

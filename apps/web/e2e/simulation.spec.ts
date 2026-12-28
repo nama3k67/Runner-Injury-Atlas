@@ -295,16 +295,19 @@ test.describe('picking a structure in the 3D scene', () => {
     await expect(panel).toBeVisible();
     await expect(controls(page)).toHaveCount(0);
     // Side by side on desktop: the reader sees the term without scrolling (v0.3 stacks on phones).
-    if (info.project.name === 'desktop') await expect(panel.getByRole('heading')).toBeInViewport();
-    const first = await panel.getByRole('heading').textContent();
-    await expect(panel.getByText(/^Vai trò trong /)).toBeVisible();
+    if (info.project.name === 'desktop') {
+      await expect(panel.getByRole('heading', { level: 3 })).toBeInViewport();
+      // A long entry scrolls inside itself: the panel, and so the close button, stays put.
+      const pane = page.getByTestId('sim-panel');
+      expect(await pane.evaluate((el) => el.scrollHeight - el.clientHeight)).toBe(0);
+    }
+    const first = await panel.getByRole('heading', { level: 3 }).textContent();
+    await expect(panel.getByText('Liên quan gì tới chấn thương này?')).toBeVisible();
 
-    const related = panel
-      .getByRole('navigation', { name: 'Thuật ngữ liên quan' })
-      .getByRole('button');
+    const related = panel.getByRole('navigation', { name: 'Xem tiếp' }).getByRole('button');
     const target = await related.first().textContent();
     await related.first().click();
-    await expect(panel.getByRole('heading')).toHaveText(target ?? '');
+    await expect(panel.getByRole('heading', { level: 3 })).toHaveText(target ?? '');
     expect(target).not.toBe(first);
 
     // A related term applies its scene hint: camera preset and pose.
@@ -315,7 +318,7 @@ test.describe('picking a structure in the 3D scene', () => {
         views.getByRole('button', { name: VIEW_LABEL[hint.camera], exact: true }),
       ).toHaveAttribute('aria-pressed', 'true');
     }
-    await panel.getByRole('button', { name: 'Bỏ chọn' }).click();
+    await panel.getByRole('button', { name: 'Đóng' }).click();
     await expect(panel).toHaveCount(0);
     await expect(controls(page)).toBeVisible();
     if (hint?.kneeAngle !== undefined) {
@@ -331,7 +334,10 @@ test.describe('picking a structure in the 3D scene', () => {
     await expect(canvas).toHaveCSS('cursor', 'grab');
     const { x, y } = await centre(page);
     await page.mouse.click(x, y);
-    const name = await page.getByTestId('term-panel').getByRole('heading').textContent();
+    const name = await page
+      .getByTestId('term-panel')
+      .getByRole('heading', { level: 3 })
+      .textContent();
     await expect(tip).toBeHidden();
 
     // Let the click's own hover window (90 ms) close, then make two moves inside a fresh one:
