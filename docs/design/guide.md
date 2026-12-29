@@ -103,6 +103,9 @@ Mục gập mở, dùng thẻ `<details>` có sẵn của trình duyệt nên ch
 
 Hộp nổi trên trang, dùng thẻ `<dialog>` có sẵn của trình duyệt. Có `shadow-dialog`.
 
+- Mở ngay dưới nút của nó, cách 8px, thẳng mép phải. Nền trang không tối đi.
+- Hiện dần và trượt nhẹ từ phía nút theo `motion-open`.
+- Dài hơn chỗ còn lại thì cuộn bên trong hộp.
 - Đóng bằng nút, phím Esc, hoặc bấm ra ngoài.
 - Đóng xong thì tiêu điểm trở về nút đã mở nó.
 
@@ -222,7 +225,8 @@ Danh sách mục gập, dùng cho giai đoạn phục hồi, hiểu lầm phổ 
 
 Hộp Mục lục, mở từ nút ở đầu trang. Yêu cầu INJ-3.
 
-- Chọn một mục thì đóng hộp, cuộn tới mục đó và mở nó nếu đang gập.
+- Mục đang đọc có nền `panel2` và dấu ✓. “Khi nào cần đi khám” dùng màu `danger`.
+- Chọn một mục thì đóng hộp, cuộn tới mục đó và mở nó nếu đang gập. Cuộn mượt khi mục cách tối đa hai màn hình; xa hơn thì tới thẳng.
 - Đóng được bằng phím Esc và bằng cách bấm ra ngoài; tiêu điểm trở về nút Mục lục.
 - Ghép từ: Dialog.
 

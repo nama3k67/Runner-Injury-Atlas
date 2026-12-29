@@ -62,7 +62,7 @@ The 11 injuries, by region:
 | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | INJ-1 | One template: introduction, simulation, chart, then the sections. A new injury is new data, not a new page                                                                                                   |
 | INJ-2 | "Triệu chứng" and "Khi nào cần đi khám" are always open, right after the simulation. The second has a red heading on a plain card, no pink background, and lists "Nên đi khám nếu" before "Đi khám ngay nếu" |
-| INJ-3 | A "Mục lục" button near the top stays in view and opens a dialog. Choosing an item scrolls to it and opens it if folded. Works by keyboard                                                                   |
+| INJ-3 | A "Mục lục" button near the top stays in view and opens a list right under itself, with the section being read marked. Choosing an item scrolls to it and opens it if folded. Works by keyboard              |
 | INJ-4 | Narration with its text beside it: pause, back, next. Moving the model by hand pauses it                                                                                                                     |
 | INJ-5 | Moving the knee angle or choosing a run mode changes the explanation, from the simulation data                                                                                                               |
 | INJ-6 | Without WebGL: a message, with a still picture only when one shows this injury, the 3D controls hidden, all text readable                                                                                    |

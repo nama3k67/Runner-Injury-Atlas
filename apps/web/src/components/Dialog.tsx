@@ -4,7 +4,7 @@ import { Button } from './Button';
 /**
  * A box over the page on the native <dialog> (docs/design/guide.md). Open it with
  * `ref.current.showModal()`: the browser then handles Esc, keeps Tab inside, and gives focus back
- * to the button that opened it.
+ * to the button that opened it. It hangs from the element with `[anchor-name:--dialog-button]`.
  */
 export function Dialog({
   ref,
@@ -26,7 +26,7 @@ export function Dialog({
       onClick={(e) => {
         if (e.target === e.currentTarget) close();
       }}
-      className="m-auto max-h-[calc(100dvh-32px)] w-[320px] max-w-[calc(100vw-32px)] overflow-auto rounded-2xl border border-line bg-panel p-0 text-text shadow-dialog"
+      className="hang w-[320px] max-w-[calc(100vw-32px)] overflow-auto rounded-2xl border border-line bg-panel p-0 text-text shadow-dialog backdrop:bg-transparent"
     >
       <div className="p-2.5">
         <div className="mb-1 flex items-center justify-between gap-3 pl-3">
