@@ -17,7 +17,7 @@ import {
 } from '@atlas/sim';
 import * as THREE from 'three';
 import meta from '../../public/anatomy/leg-right.meta.json';
-import type { Rig } from '../models/types';
+import type { KneeRig } from '../models/types';
 import type { CameraView } from '../simStore';
 import { LABELS } from './labels';
 import { buildLeg, HIP, PIVOT, vec } from './leg';
@@ -168,8 +168,8 @@ const FAT_HOT = new THREE.Color(0xef4444);
 const FAT_GLOW = new THREE.Color(0x7a0a0a);
 const BLACK = new THREE.Color(0x000000);
 
-/** The ITBS rig is a `Rig` (models/types.ts); the alias keeps its name readable here. */
-export type ItbsRig = Rig;
+/** The ITBS rig is a `KneeRig` (models/types.ts); the alias keeps its name readable here. */
+export type ItbsRig = KneeRig;
 
 /**
  * The parts this rig skins and colours. The GLB also carries parts for other injuries

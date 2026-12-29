@@ -34,7 +34,7 @@ export interface TourState {
   status: TourStatus;
 }
 
-interface SimState {
+export interface SimState {
   /** Knee flexion (deg). A run mode sets it every frame, so it is not always a whole number. */
   knee: number;
   hip: number;

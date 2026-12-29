@@ -1,13 +1,16 @@
 import type { Simulation } from '@atlas/content-schema';
 import { compression } from '@atlas/sim';
 import { buildItbsRig } from '../scene/itbsRig';
-import type { SimModel } from './types';
+import { followKnee, WHOLE_LEG } from './knee';
+import type { KneeModel } from './types';
 
 /** ITBS: the iliotibial band compressing the fat pad near 20–30° of knee flexion. */
 type Itb = Extract<Simulation, { model: 'itb-compression' }>;
 
-export const itbCompression: SimModel<Itb> = {
-  buildRig: (scene, sim) => buildItbsRig(scene, sim.compression),
+export const itbCompression: KneeModel<Itb> = {
+  ...WHOLE_LEG,
+  buildRig: (scene, sim) =>
+    followKnee(buildItbsRig(scene, sim.compression), itbCompression.runLoad),
   zone: (sim) => sim.impingementZone,
   load: (sim, knee, hip) => compression(knee, hip, sim.compression),
   loadText: (sim, knee, hip) => `${Math.round(compression(knee, hip, sim.compression) * 100)}%`,

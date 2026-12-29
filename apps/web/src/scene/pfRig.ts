@@ -1,7 +1,7 @@
 import { bestVertex } from '@atlas/sim';
 import * as THREE from 'three';
 import meta from '../../public/anatomy/leg-right.meta.json';
-import type { Rig } from '../models/types';
+import type { KneeRig } from '../models/types';
 import type { CameraView } from '../simStore';
 import type { CameraPreset } from './itbsRig';
 import { LABELS } from './labels';
@@ -70,7 +70,7 @@ function stretch(mesh: THREE.Mesh, a: THREE.Vector3, b: THREE.Vector3): void {
  * Builds the patellofemoral scene. `load(kneeDeg)` is the model's illustrated joint load,
  * 0–1, which colours the patella and the contact behind it.
  */
-export function buildPfRig(gltfScene: THREE.Object3D, load: (kneeDeg: number) => number): Rig {
+export function buildPfRig(gltfScene: THREE.Object3D, load: (kneeDeg: number) => number): KneeRig {
   const leg = buildLeg(gltfScene, { parts: PF_PARTS, context: CONTEXT_MUSCLES });
   const { root, femur, tibia, patella, patellaPivot, byLayer, disposables, source } = leg;
   if (!patella) throw new Error('leg-right.glb: the patellofemoral scene needs the patella');

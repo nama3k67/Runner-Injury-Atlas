@@ -668,3 +668,20 @@ test.describe('when 3D cannot start (#200)', () => {
     await expect(page.getByText(/BodyParts3D © DBCLS/)).toBeVisible();
   });
 });
+
+for (const slug of ['itbs', 'pfps']) {
+  test(`${slug}: the page downloads its own model's anatomy file and no other (ADR 0021)`, async ({
+    page,
+  }) => {
+    const files: string[] = [];
+    page.on('request', (r) => {
+      const { pathname } = new URL(r.url());
+      if (pathname.endsWith('.glb')) files.push(pathname);
+    });
+    await page.goto(`/${slug}`);
+    await expect(page.getByTestId('sim-stage')).toHaveAttribute('data-state', 'ready', {
+      timeout: 20_000,
+    });
+    expect([...new Set(files)]).toEqual(['/anatomy/leg-right.glb']);
+  });
+}

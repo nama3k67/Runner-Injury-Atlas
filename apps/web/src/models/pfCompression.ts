@@ -1,6 +1,7 @@
 import type { Simulation } from '@atlas/content-schema';
 import { buildPfRig, PF_CAMERAS } from '../scene/pfRig';
-import type { SimModel } from './types';
+import { followKnee, WHOLE_LEG } from './knee';
+import type { KneeModel } from './types';
 
 type Pf = Extract<Simulation, { model: 'pf-compression' }>;
 type Comparison = Pf['comparison'][number]['squatVsExtension'];
@@ -26,8 +27,13 @@ export function comparisonAt(sim: Pf, kneeDeg: number): Comparison {
 }
 
 /** Patellofemoral pain: the squat against knee extension, angle by angle. */
-export const pfCompression: SimModel<Pf> = {
-  buildRig: (scene, sim) => buildPfRig(scene, (knee) => LEVEL[comparisonAt(sim, knee)]),
+export const pfCompression: KneeModel<Pf> = {
+  ...WHOLE_LEG,
+  buildRig: (scene, sim) =>
+    followKnee(
+      buildPfRig(scene, (knee) => LEVEL[comparisonAt(sim, knee)]),
+      pfCompression.runLoad,
+    ),
   zone: (sim) => {
     const higher = sim.comparison.filter((b) => b.squatVsExtension === 'higher');
     const first = higher[0];

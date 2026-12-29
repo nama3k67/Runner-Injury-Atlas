@@ -1,17 +1,14 @@
-import type { Simulation } from '@atlas/content-schema';
+import type { KneeSimulation, Simulation } from '@atlas/content-schema';
 import type { Band, Zone } from '@atlas/sim';
 import type * as THREE from 'three';
 import type { CameraPreset } from '../scene/itbsRig';
-import type { CameraView, Layer, LayerVisibility } from '../simStore';
+import type { CameraView, Layer, LayerVisibility, SimState } from '../simStore';
 
 /** What the scene needs from a model's rig. Every rig builds one from the anatomy GLB. */
 export interface Rig {
   root: THREE.Group;
-  /**
-   * Pose the rig and recolour tissue. Call once per frame. With `loadShown` false the tissue
-   * is drawn as at zero load (see `SimModel.runLoad`).
-   */
-  update(kneeDeg: number, hipDropDeg: number, fibreView?: boolean, loadShown?: boolean): void;
+  /** Pose the rig and recolour tissue from the store. Call once per frame. */
+  frame(state: SimState): void;
   /** Show or hide whole layers. Cheap enough to call every frame. */
   showLayers(layers: LayerVisibility): void;
   /**
@@ -21,9 +18,15 @@ export interface Rig {
   labelAnchors: readonly { id: string; object: THREE.Object3D; near?: boolean }[];
   /** Term of the nearest visible structure under the ray, or null. */
   pick(raycaster: THREE.Raycaster): string | null;
-  /** Pulse one structure (a term id), or none. Call every frame after `update`. */
+  /** Pulse one structure (a term id), or none. Call every frame after `frame`. */
   highlight(structure: string | null, seconds: number): void;
   dispose(): void;
+}
+
+/** A rig posed by the knee angle and the hip drop. `followKnee` turns it into a `Rig`. */
+export interface KneeRig extends Omit<Rig, 'frame'> {
+  /** With `loadShown` false the tissue is drawn as at zero load (see `KneeModel.runLoad`). */
+  update(kneeDeg: number, hipDropDeg: number, fibreView?: boolean, loadShown?: boolean): void;
 }
 
 /** Insight text by knee band, and an optional line once the hip drops far enough. */
@@ -33,11 +36,33 @@ export interface ModelInsight {
 }
 
 /**
- * One simulation model (ADR 0017, decision 3): everything the page asks of it, so no
+ * What every simulation model gives the page (ADR 0017, decision 3), whatever drives it. No
  * component reads a model's own fields or compares an injury slug.
  */
-export interface SimModel<S extends Simulation = Simulation> {
+interface BaseModel<S extends Simulation> {
+  /** The anatomy file the scene loads. A page downloads only its own model's file (ADR 0021). */
+  glb: string;
   buildRig(gltfScene: THREE.Object3D, sim: S): Rig;
+  /** Height of the ground grid in the rig's own coordinates (cm). */
+  groundY: number;
+  /** The camera buttons over the scene, in order. */
+  views: readonly { name: CameraView; label: string }[];
+  /** Camera presets this model frames its own way, over the shared ones. */
+  cameras?: Partial<Record<CameraView, CameraPreset>>;
+  /** The layer toggles this model offers. */
+  layers: readonly Layer[];
+  /** Whether the "Sợi căng" fibre view exists for this model. */
+  fibreView: boolean;
+  /** Reader-facing words that belong to this model. */
+  copy: {
+    /** What in the scene is illustration, under the viewer. */
+    illustration: string;
+  };
+}
+
+/** A model driven by the knee angle: a slider, run modes, and a chart of the stride. */
+export interface KneeModel<S extends KneeSimulation = KneeSimulation> extends BaseModel<S> {
+  driver: 'knee';
   /** The knee band the model highlights on the slider, the readout and the gait chart. */
   zone(sim: S): Zone;
   /** The illustrated load at this pose, 0–1, for the meter. */
@@ -47,26 +72,23 @@ export interface SimModel<S extends Simulation = Simulation> {
   /** Upper end of the hip-drop slider, or null when the model has no hip control. */
   hipMaxDeg(sim: S): number | null;
   insight(sim: S): ModelInsight | undefined;
-  /** Camera presets this model frames its own way, over the shared ones. */
-  cameras?: Partial<Record<CameraView, CameraPreset>>;
-  /** The layer toggles this model offers. */
-  layers: readonly Layer[];
-  /** Whether the "Sợi căng" fibre view exists for this model. */
-  fibreView: boolean;
   /**
    * Whether the load illustration follows the knee while a run mode plays: the meter, the
    * tissue tint and the zone line of the readout (#157, #160).
    */
   runLoad: boolean;
-  /** Reader-facing words that belong to this model. */
-  copy: {
+  copy: BaseModel<S>['copy'] & {
     /** The highlighted knee band, as the reader sees it named: "vùng ép". */
     zone: string;
     /** The readout over the scene inside and outside that band. */
     zoneInside: string;
     zoneOutside: string;
     meter: string;
-    /** What in the scene is illustration, under the viewer. */
-    illustration: string;
   };
 }
+
+/**
+ * One simulation model. `driver` says what moves it (ADR 0021); a model driven by something else
+ * is one more member here, and one more entry in `components/drivers.ts`.
+ */
+export type SimModel<S extends Simulation = Simulation> = KneeModel<S>;
