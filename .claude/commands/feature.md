@@ -24,10 +24,14 @@ Follow docs/process.md stages 1 to 5. Do not skip a step.
    with the implementation as sub-issues (only the parent carries `draft`), and stop. Build a
    sub-issue only when the ADR is Accepted on `main` and neither it nor its parent has `draft`
    (ADR 0013).
-3. **Plan.** List files to change, tests to add, and risks, in under 15 lines.
-4. **Build.** Contracts first, then failing tests, then code. If the work will span sessions
-   before it has a PR, open a draft PR early with `Closes #N`: that moves the board card to In
-   Progress (ADR 0013). Keep controllers and components thin; put logic in packages.
+3. **Plan.** List files to change, tests to add, and risks, in under 15 lines. First look at the
+   work in progress: `gh pr list --json number,title,files`, `git worktree list`, and
+   `git -C <dir> status --short` in each worktree. Name the files it shares with your plan. If there
+   are any, stack on that branch or wait, and say which (docs/process.md, "Parallel work").
+4. **Build.** Work in the task's own worktree, never in the main checkout. Contracts first,
+   then failing tests, then code. If the work will span sessions before it has a PR, open a draft
+   PR early with `Closes #N`: that moves the board card to In Progress (ADR 0013). Keep controllers
+   and components thin; put logic in packages.
 5. **Verify.** Run `pnpm check`. Run `pnpm e2e` if UI, API routes or contracts changed. Fix
    until green without weakening any test, schema or guard rule.
 6. **Report** using .github/pull_request_template.md: what changed, how each criterion was
