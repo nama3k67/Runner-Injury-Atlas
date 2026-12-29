@@ -132,9 +132,15 @@ describe('run modes per injury (#157)', () => {
   };
   const errorsOf = (files: Files) =>
     validateContent(parseContent(files)).errors.map((e) => `${e.file}: ${e.message}`);
+  type TourFile = {
+    steps: { id: string; enter: { mode?: string }; lines: { id: string; actions?: unknown[] }[] }[];
+  };
+  const tourOf = (files: Files) => files['injuries/itbs/tour.json'] as unknown as TourFile;
   const stripTourModes = (files: Files) => {
-    const tour = files['injuries/itbs/tour.json'] as { steps: { enter: { mode?: string } }[] };
-    for (const step of tour.steps) if (step.enter.mode !== 'manual') delete step.enter.mode;
+    for (const step of tourOf(files).steps) {
+      if (step.enter.mode !== 'manual') delete step.enter.mode;
+      for (const line of step.lines) delete line.actions;
+    }
     return files;
   };
 
@@ -146,16 +152,17 @@ describe('run modes per injury (#157)', () => {
     expect(() => parseContent(withGait([]))).toThrow(/simulation\.json: gait/);
   });
 
-  it('rejects a tour step that plays a mode the injury does not have', () => {
-    const files = withGait(['flat', 'down']);
-    const tour = files['injuries/itbs/tour.json'] as {
-      steps: { id: string; enter: { mode?: string } }[];
-    };
-    const step = tour.steps.find((s) => s.enter.mode === 'fast');
-    if (!step) throw new Error('fixture missing');
-    expect(errorsOf(files)).toContain(
+  it('rejects a tour step or a line that plays a mode the injury does not have', () => {
+    const files = stripTourModes(withGait(['flat', 'down']));
+    const [step] = tourOf(files).steps;
+    const line = step?.lines[0];
+    if (!step || !line) throw new Error('fixture missing');
+    step.enter.mode = 'fast';
+    line.actions = [{ type: 'mode', mode: 'fast', afterMs: 1000 }];
+    expect(errorsOf(files)).toEqual([
       `injuries/itbs/tour.json: ${step.id}.enter.mode: "fast" is not a run mode of this injury`,
-    );
+      `injuries/itbs/tour.json: ${line.id}.actions: "fast" is not a run mode of this injury`,
+    ]);
   });
 });
 

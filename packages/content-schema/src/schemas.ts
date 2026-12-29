@@ -157,6 +157,8 @@ export const mythsSchema = z.array(
 );
 export type Myths = z.infer<typeof mythsSchema>;
 
+/** Wait this long after the line starts, for a line that moves the scene twice. */
+const afterMs = z.number().int().positive().optional();
 const tourActionSchema = z.discriminatedUnion('type', [
   z
     .object({
@@ -164,9 +166,11 @@ const tourActionSchema = z.discriminatedUnion('type', [
       param: z.enum(['kneeAngle', 'hipDrop']),
       to: z.number(),
       ms: z.number().int().positive(),
+      afterMs,
     })
     .strict(),
-  z.object({ type: z.literal('highlight'), structure: id }).strict(),
+  z.object({ type: z.literal('highlight'), structure: id, afterMs }).strict(),
+  z.object({ type: z.literal('mode'), mode: runModeSchema, afterMs }).strict(),
 ]);
 
 export const tourSchema = z

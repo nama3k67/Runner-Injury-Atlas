@@ -22,3 +22,22 @@ The reader is a runner, not a clinician. The page answers first and explains on 
   trưởng thành". Simulation values are "minh họa", never measurements.
 - **Sentences** short; one idea each. Lists for steps and symptoms, prose for explanations.
 - Code, ids and comments stay in English; everything the reader sees is Vietnamese.
+
+## Narration (`tour.json`)
+
+The test: a child in first grade can follow it, by ear, once.
+
+- **At most seven steps,** one or two short sentences each.
+- **One idea for the whole narration:** why it hurts. What does not serve it stays on the page.
+- **One hard name,** the part that hurts or causes the pain, said once with "Nó tên là …". Compare
+  what happens to something from every day: a finger pressing a sponge, a rubber band.
+- **No study names, numbers, angles or measuring methods.** They belong in the written sections.
+- **The scene shows what the line says,** while it says it. Nothing on the screen may say the opposite.
+- **Simple is not stronger.** Every claim is on the page with its source, and the line says no more
+  than that source: "có thể", "chưa ai biết chắc".
+- **It ends with what to do,** and when to see a doctor.
+
+The maintainer approves the wording. Do not reword a line afterwards, not even to fix it: report it.
+
+Examples: `content/injuries/itbs/tour.json`, `content/injuries/pfps/tour.json`, and the seven lines for
+Achilles in issue #248 (its "Narration, word for word" table).
