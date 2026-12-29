@@ -1,6 +1,10 @@
-import { describe, expect, it } from 'vitest';
+import { existsSync } from 'node:fs';
+import { describe, expect, it, vi } from 'vitest';
 import { content, findInjury } from '../content';
+import { useSimStore } from '../simStore';
+import { followKnee } from './knee';
 import { MODELS, modelFor } from './registry';
+import type { KneeRig } from './types';
 
 describe('simulation model registry', () => {
   it('has a model for every simulation in content', () => {
@@ -78,5 +82,28 @@ describe('model wording', () => {
     });
     expect(MODELS['pf-compression'].copy.zone).toBe('vùng gập sâu');
     expect(MODELS['pf-compression'].copy.zoneInside).not.toMatch(/vùng ép/i);
+  });
+});
+
+describe('what a model brings to the page (ADR 0021)', () => {
+  it.each(Object.entries(MODELS))('%s names an anatomy file that exists', (_, model) => {
+    expect(existsSync(new URL(`../../public${model.glb}`, import.meta.url))).toBe(true);
+  });
+
+  it('keeps the four camera buttons of the leg, in order', () => {
+    for (const model of Object.values(MODELS))
+      expect(model.views.map((v) => v.label)).toEqual(['Cả chân', 'Gối', 'Hông', 'Phía trước']);
+  });
+
+  it('poses a knee rig from the store, and shows the load in a run mode only with runLoad', () => {
+    const update = vi.fn();
+    const rig = { update } as unknown as KneeRig;
+    const state = { ...useSimStore.getState(), knee: 25, hip: 4, tension: true };
+    followKnee(rig, false).frame({ ...state, mode: 'manual' });
+    expect(update).toHaveBeenLastCalledWith(25, 4, true, true);
+    followKnee(rig, false).frame({ ...state, mode: 'flat' });
+    expect(update).toHaveBeenLastCalledWith(25, 4, true, false);
+    followKnee(rig, true).frame({ ...state, mode: 'flat' });
+    expect(update).toHaveBeenLastCalledWith(25, 4, true, true);
   });
 });

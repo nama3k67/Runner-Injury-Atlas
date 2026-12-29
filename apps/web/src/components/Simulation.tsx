@@ -3,7 +3,7 @@ import { ClientOnly } from '@tanstack/react-router';
 import { useEffect, useMemo } from 'react';
 import { modelFor } from '../models/registry';
 import { useSimStore } from '../simStore';
-import { GaitChart } from './GaitChart';
+import { driverUi } from './drivers';
 import { Side } from './SidePanel';
 import { Stage } from './Stage';
 
@@ -19,6 +19,7 @@ export function Simulation({ sim, tour, terms, injury }: Props) {
   // Reset on unmount so the next injury page starts from the neutral pose without a flash.
   useEffect(() => useSimStore.getState().reset, []);
 
+  const { Ticker, Chart } = driverUi(sim);
   const termById = useMemo(() => new Map(terms.map((t) => [t.id, t])), [terms]);
   const structures = useMemo(() => {
     const out: Record<string, string> = {};
@@ -40,37 +41,14 @@ export function Simulation({ sim, tour, terms, injury }: Props) {
           }
         >
           <Stage sim={sim} structures={structures} terms={termById} />
-          <Ticker gait={sim.gait} />
+          <Ticker sim={sim} />
         </ClientOnly>
         <Side sim={sim} tour={tour} terms={termById} injury={injury} />
       </div>
       <p className="note sim-note" data-testid="sim-illustration-note">
         {modelFor(sim).copy.illustration}
       </p>
-      <GaitChart sim={sim} />
+      <Chart sim={sim} />
     </>
   );
-}
-
-/**
- * One frame loop for the stride and the tweens, outside the canvas so both run without
- * WebGL. It runs only while something moves.
- */
-function Ticker({ gait }: { gait: SimulationContent['gait'] }) {
-  const moving = useSimStore(
-    (s) => s.mode !== 'manual' || s.tour !== null || Object.keys(s.tweens).length > 0,
-  );
-  useEffect(() => {
-    if (!moving) return;
-    let last = performance.now();
-    let id = requestAnimationFrame(function frame(now) {
-      const sim = useSimStore.getState();
-      sim.advanceGait((now - last) / 1000, gait, now);
-      sim.tick(now);
-      last = now;
-      id = requestAnimationFrame(frame);
-    });
-    return () => cancelAnimationFrame(id);
-  }, [moving, gait]);
-  return null;
 }

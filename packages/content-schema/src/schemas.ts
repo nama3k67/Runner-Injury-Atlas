@@ -213,9 +213,9 @@ export type Tour = z.infer<typeof tourSchema>;
 
 const keyframe = z.object({ phase: z.number().min(0).max(1), deg: z.number() }).strict();
 /**
- * Simulation models (ADR 0017). Every model shares `model`, `note`, `sources`,
- * `gait` and the insight `bands`; the rest belongs to one model. A new model is
- * one more member of the union below.
+ * Simulation models (ADR 0017, 0021). Every model shares `model`, `note` and `sources`. `gait` and
+ * the insight `bands` belong to the models the knee drives; the rest belongs to one model. A new
+ * model is one more member of the union below.
  */
 const SIM_MODELS = ['itb-compression', 'pf-compression'] as const;
 const insightBand = z
@@ -313,6 +313,8 @@ export const simulationSchema = z.discriminatedUnion(
   },
 );
 export type Simulation = z.infer<typeof simulationSchema>;
+/** The simulations driven by the knee angle: the ones with a stride to play (ADR 0021). */
+export type KneeSimulation = Extract<Simulation, { gait: unknown }>;
 
 const heading = z.string().min(2);
 /** A sentence that makes a medical claim. Validation requires a [^rN] in it. */

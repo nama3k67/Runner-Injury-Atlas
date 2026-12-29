@@ -10,7 +10,7 @@ import { modelFor } from '../models/registry';
 import type { Rig } from '../models/types';
 import { reducedMotion } from '../motion';
 import { ENVIRONMENT_INTENSITY, roomEnvironment } from '../scene/environment';
-import { CAMERA_PRESETS, cameraPose, FOOT_Y } from '../scene/itbsRig';
+import { CAMERA_PRESETS, cameraPose } from '../scene/itbsRig';
 import { LABELS, labelState } from '../scene/labels';
 import { isClick } from '../scene/picking';
 import { useSimStore } from '../simStore';
@@ -24,7 +24,6 @@ interface Props {
   onReady: () => void;
 }
 
-const GLB_URL = '/anatomy/leg-right.glb';
 const FOV = 30;
 
 export default function AnatomyScene(props: Props) {
@@ -43,7 +42,7 @@ export default function AnatomyScene(props: Props) {
           canvas (dark, or navy in the light theme, #178). On dark they give the v0.3 colours. */}
       <gridHelper
         args={[120, 24, 0x7eb2ff, 0x4267a2]}
-        position={[0, FOOT_Y - 0.3, 0]}
+        position={[0, modelFor(props.sim).groundY, 0]}
         material-transparent
         material-opacity={0.2}
       />
@@ -63,8 +62,8 @@ export default function AnatomyScene(props: Props) {
 }
 
 function Leg({ sim, structures, onHover, onReady }: Props) {
-  const gltf = useLoader(GLTFLoader, GLB_URL);
   const model = modelFor(sim);
+  const gltf = useLoader(GLTFLoader, model.glb);
   const rig = useMemo(() => model.buildRig(gltf.scene, sim), [gltf, model, sim]);
 
   useEffect(() => {
@@ -76,8 +75,9 @@ function Leg({ sim, structures, onHover, onReady }: Props) {
   useLabels(rig, structures);
 
   useFrame(({ clock }) => {
-    const { knee, hip, layers, selected, highlight, tension, mode } = useSimStore.getState();
-    rig.update(knee, hip, tension, mode === 'manual' || model.runLoad);
+    const state = useSimStore.getState();
+    const { layers, selected, highlight } = state;
+    rig.frame(state);
     rig.showLayers(layers);
     const term = selected ?? highlight;
     rig.highlight(term === null ? null : (structures[term] ?? null), clock.elapsedTime);

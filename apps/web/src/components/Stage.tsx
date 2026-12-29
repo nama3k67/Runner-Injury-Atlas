@@ -1,5 +1,4 @@
 import type { Simulation as SimulationContent, Term } from '@atlas/content-schema';
-import { inZone } from '@atlas/sim';
 import {
   Component,
   lazy,
@@ -13,7 +12,8 @@ import {
 import still from '../../../../docs/design/assets/stage-day.webp';
 import stillPhone from '../../../../docs/design/assets/stage-phone.webp';
 import { modelFor } from '../models/registry';
-import { type CameraView, type Layer, useSimStore } from '../simStore';
+import { type Layer, useSimStore } from '../simStore';
+import { driverUi } from './drivers';
 import { Popover } from './Popover';
 import { ToggleGroup } from './ToggleGroup';
 
@@ -26,14 +26,6 @@ const LAYER_UI: Readonly<Record<Layer, { label: string; colour: string }>> = {
   itb: { label: 'Dải chậu chày', colour: '#7cc4f5' },
   fat: { label: 'Lớp mỡ', colour: '#f2cf63' },
 };
-
-// Camera preset buttons, in the guide's order and words.
-const VIEWS: readonly { name: CameraView; label: string }[] = [
-  { name: 'lateral', label: 'Cả chân' },
-  { name: 'knee', label: 'Gối' },
-  { name: 'hip', label: 'Hông' },
-  { name: 'front', label: 'Phía trước' },
-];
 
 type StageState = 'loading' | 'ready' | 'error';
 
@@ -99,14 +91,14 @@ function Options({ sim }: { sim: SimulationContent }) {
 }
 
 /** Camera presets over the scene. Choosing one again brings the camera back after orbiting. */
-function ViewButtons() {
+function ViewButtons({ sim }: { sim: SimulationContent }) {
   const view = useSimStore((s) => s.view.name);
   const { setView, userPause } = useSimStore.getState();
   return (
     <ToggleGroup
       label="Góc nhìn"
       variant="stage"
-      options={VIEWS.map((v) => ({
+      options={modelFor(sim).views.map((v) => ({
         id: v.name,
         label: v.label,
         pressed: view === v.name,
@@ -116,19 +108,6 @@ function ViewButtons() {
         },
       }))}
     />
-  );
-}
-
-/** In or out of the zone, over the scene. Its own subscriber, so the canvas does not re-render. */
-function Readout({ sim }: { sim: SimulationContent }) {
-  const model = modelFor(sim);
-  const hot = useSimStore((s) => inZone(Math.round(s.knee), model.zone(sim)));
-  const loadShown = useSimStore((s) => s.mode === 'manual');
-  if (!loadShown && !model.runLoad) return null;
-  return (
-    <p className={hot ? 'readout hot' : 'readout'} data-testid="sim-zone">
-      {hot ? model.copy.zoneInside : model.copy.zoneOutside}
-    </p>
   );
 }
 
@@ -174,6 +153,7 @@ export function Stage({
   const ready = useCallback(() => setState('ready'), []);
   const failed = useCallback(() => setState('error'), []);
   const tip = useRef<HTMLDivElement>(null);
+  const { Readout } = driverUi(sim);
 
   // Written straight to the DOM: hover fires many times a second and must not re-render the canvas.
   const hover = useCallback(
@@ -205,7 +185,7 @@ export function Stage({
             </Suspense>
           </SceneBoundary>
           <div className="hud">
-            <ViewButtons />
+            <ViewButtons sim={sim} />
             <Options sim={sim} />
           </div>
           <Readout sim={sim} />
