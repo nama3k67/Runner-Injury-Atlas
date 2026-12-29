@@ -10,7 +10,7 @@ const VARIANT = {
 
 /** One small button of the group, also for a button that stands beside one ("Tùy chọn"). */
 export const toggleClass = (variant: keyof typeof VARIANT) =>
-  `inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-lg border-[1.5px] px-3 text-[14px] leading-[1.2] font-semibold [font-family:inherit] max-phone:min-h-11 ${VARIANT[variant]}`;
+  `pressable inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-lg border-[1.5px] px-3 text-[14px] leading-[1.2] font-semibold [font-family:inherit] max-phone:min-h-11 ${VARIANT[variant]}`;
 
 export interface ToggleOption {
   id: string;

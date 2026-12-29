@@ -1,6 +1,7 @@
 import type { Tour } from '@atlas/content-schema';
 import { useEffect, useRef, useState } from 'react';
 import { useCapture, useLog } from '../analytics';
+import { reducedMotion } from '../motion';
 import {
   audioPlayer,
   audioUrl,
@@ -150,7 +151,7 @@ export function Narration({ tour, slug }: { tour: Tour; slug: string }) {
     goToStep(tour, 0);
     // One column: the pinned model on top, the line being read right under it.
     document.querySelector('.viewer')?.scrollIntoView({
-      behavior: 'smooth',
+      behavior: reducedMotion() ? 'auto' : 'smooth',
       block: matchMedia('(max-width: 900px)').matches ? 'start' : 'nearest',
     });
   };

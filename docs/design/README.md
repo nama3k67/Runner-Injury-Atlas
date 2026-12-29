@@ -5,7 +5,7 @@ The exact look of the site: read this before writing or changing any UI. The pic
 
 | File             | What it holds                                                                                                                    |
 | ---------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `tokens.json`    | Every colour in both looks, type size, space, radius and shadow, each with where to use it. **The source of values**             |
+| `tokens.json`    | Every colour in both looks, type size, space, radius, shadow and motion, each with where to use it. **The source of values**     |
 | `guide.md`       | How to use them: principles, wording, layout, and one section per component (in Vietnamese)                                      |
 | `components.css` | A reference stylesheet for the 21 components, built only from tokens                                                             |
 | `preview.html`   | All components on one page. Open it in a browser; the button switches the look                                                   |

@@ -27,7 +27,10 @@ Riêng cảnh núi rừng ở trang chủ có màu vẽ riêng, tên bắt đầ
 - Thứ tự trang chấn thương: mở đầu, khung 3D cạnh bảng điều khiển, biểu đồ, Triệu chứng cạnh Khi nào cần đi khám, Dễ nhầm với, Vì sao runner bị, Cơ chế (để gập), Phục hồi, Hiểu lầm phổ biến, Nguồn.
 - Be Vietnam Pro cho toàn trang, ở cả hai giao diện. Không thêm font tiêu đề khác nếu chưa thử với “ấ”, “ố”, “ẫ”, “ỗ”. Câu đầy đủ không nhỏ hơn 14px.
 - Thẻ không có bóng. Bóng chỉ dành cho thứ nổi trên trang.
-- Chuyển động chỉ để giải thích, và tắt khi máy yêu cầu giảm chuyển động.
+- Chuyển động chỉ để giải thích, hoặc để đáp lại một lần bấm. Không nảy, không tự hiện ra khi cuộn trang.
+- Thời lượng lấy từ `motion-press` (rê chuột, nhấn) và `motion-open` (mở, đóng), nhịp là `motion-ease`.
+- Khi máy yêu cầu giảm chuyển động: màu, hộp và mục gập đổi ngay, trang không cuộn mượt, camera tới thẳng góc nhìn mới. Chỉ còn chuyển động người đọc tự bật: kiểu chạy, thuyết minh, và xoay mô hình bằng tay.
+- Đổi giao diện sáng, đêm thì cả trang đổi màu cùng lúc.
 - Trang nào có hình mô hình 3D phải ghi: BodyParts3D © DBCLS, CC BY-SA 2.1 JP, đã chỉnh sửa.
 
 ## Tên và biểu tượng trang
@@ -53,6 +56,8 @@ Nút bấm.
 - `disabled`: không bấm được. Nên có chữ gần đó nói lý do.
 - `loading`: hiện vòng xoay, đổi chữ thành “Đang gửi”, và bỏ qua lần bấm tiếp theo.
 
+Rê chuột hoặc nhấn thì màu đổi dần theo `motion-press`; đang nhấn thì nút thu nhỏ còn 97%.
+
 Chữ trên nút là một động từ, không viết hoa cả cụm.
 
 ### ToggleGroup
@@ -61,6 +66,7 @@ Vài nút nhỏ để chọn một trong số đó, như kiểu chạy hoặc g�
 
 - `variant`: `default` trên thẻ. `stage` trên khung 3D, giữ nguyên màu ở cả hai giao diện.
 - Cao 36px trên máy tính, tự lên 44px trên điện thoại.
+- Nhấn thì phản hồi như Button.
 - Dùng khi có từ 2 đến 5 lựa chọn ngắn.
 
 ### Input

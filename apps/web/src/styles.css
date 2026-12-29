@@ -100,10 +100,29 @@
   --side-width: 380px;
   --stage-height: 600px;
   --phone-max: 900px;
+  --motion-press: 120ms;
+  --motion-open: 200ms;
+  --motion-ease: cubic-bezier(0.2, 0, 0, 1);
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 * {
   box-sizing: border-box;
+}
+/* No transition runs when the device asks for less motion, nor while the look switches: a colour
+   that eases would trail behind the page (theme.ts sets data-switching, #233). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    /* biome-ignore lint/complexity/noImportantStyles: a utility is in a later layer and would win */
+    transition: none !important;
+  }
+}
+:root[data-switching] *,
+:root[data-switching] *::before,
+:root[data-switching] *::after {
+  /* biome-ignore lint/complexity/noImportantStyles: a utility is in a later layer and would win */
+  transition: none !important;
 }
 body {
   margin: 0;

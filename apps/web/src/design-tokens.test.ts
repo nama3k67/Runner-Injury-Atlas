@@ -18,6 +18,7 @@ interface Tokens {
   radius: { tokens: Token[] };
   shadow: { tokens: Token[] };
   layout: { tokens: Token[] };
+  motion: { tokens: Token[] };
 }
 
 /** The custom properties declared in the first block that opens with `selector {`. */
@@ -37,8 +38,11 @@ describe('design tokens', async () => {
     await readFile(resolve(here, '../../../docs/design/tokens.json'), 'utf8'),
   ) as Tokens;
   const colours = design.color.tokens;
-  const { spacing, radius, shadow, layout } = design;
-  const tokens = [colours, spacing.tokens, radius.tokens, shadow.tokens, layout.tokens].flat();
+  const { spacing, radius, shadow, layout, motion } = design;
+  const tokens = [
+    colours,
+    ...[spacing, radius, shadow, layout, motion].map((group) => group.tokens),
+  ].flat();
 
   const shared = declared(css, ':root');
   const looks = {
