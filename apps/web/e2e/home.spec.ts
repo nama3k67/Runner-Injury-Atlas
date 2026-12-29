@@ -149,3 +149,148 @@ test('at 375 px: one column, targets of 44 px, no sideways scroll', async ({ pag
     expect((await target.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(44);
   expect(await sideways(page)).toBeLessThanOrEqual(0);
 });
+
+// Picking a spot (#237): the dots, the line and the note ease, and the reader never waits for them.
+
+/** Picks a spot that is not picked and looks at the page in the next frame, while things ease. */
+const pickAnother = (page: Page) =>
+  page.evaluate(async () => {
+    const need = <T extends Element>(selector: string) => {
+      const el = document.querySelector<T>(selector);
+      if (!el) throw new Error(`no ${selector}`);
+      return el;
+    };
+    const frame = () => new Promise(requestAnimationFrame);
+    const note = need('[data-testid="spot-note"]');
+    const list = need('[data-testid="injury-list"]');
+    const [before, spot] = [
+      need<HTMLElement>('fieldset [aria-pressed="true"]'),
+      need<HTMLElement>('fieldset [aria-pressed="false"]'),
+    ];
+    const what = (el: Element | null) =>
+      el === before.firstElementChild
+        ? 'earlier dot'
+        : el === spot.firstElementChild
+          ? 'picked dot'
+          : el && note.contains(el)
+            ? 'note'
+            : (el?.tagName ?? '');
+    // What a screen reader hears of: content put into the live region.
+    const announced: string[] = [];
+    const watch = new MutationObserver((records) => {
+      for (const r of records) {
+        if (r.type === 'characterData') announced.push(r.target.textContent ?? '');
+        for (const n of r.addedNodes) announced.push(n.textContent ?? '');
+      }
+    });
+    watch.observe(note, { childList: true, characterData: true, subtree: true });
+
+    spot.click();
+    await frame();
+    const eased = document.getAnimations().map((a) => {
+      const effect = a.effect as KeyframeEffect;
+      const property = a instanceof CSSTransition ? a.transitionProperty : 'keyframes';
+      const steps = effect.getKeyframes().map((k) => String(k[property]));
+      return {
+        what: what(effect.target),
+        change: `${property} ${steps.join(' > ')}`,
+        timing: `${effect.getTiming().duration} ${effect.getTiming().easing}`,
+      };
+    });
+    const text = note.textContent;
+    // From here to well after the end, nothing below the note may move again.
+    const tops = new Set<number>();
+    const start = performance.now();
+    for (let i = 0; i < 5 || performance.now() - start < 400; i++) {
+      tops.add(list.getBoundingClientRect().top);
+      await frame();
+    }
+    watch.disconnect();
+    return {
+      eased,
+      text,
+      announced,
+      tops: tops.size,
+      heading: note.querySelector('h2')?.textContent,
+      earlier: before.getAttribute('aria-label') ?? '',
+      picked: spot.getAttribute('aria-label') ?? '',
+      sizes: [before, spot].map((b) => getComputedStyle(b.firstElementChild ?? b).width),
+    };
+  });
+
+test('a picked spot grows, the earlier one shrinks, and the line and note fade in (#237)', async ({
+  page,
+}) => {
+  await page.goto('/', { waitUntil: 'networkidle' });
+  const { eased, sizes } = await pickAnother(page);
+  const changes = eased.map((e) => `${e.what}: ${e.change}`);
+  expect(changes).toContain('picked dot: width 16px > 24px');
+  expect(changes).toContain('earlier dot: width 24px > 16px');
+  expect(changes).toContain('note: opacity 0 > 1');
+  // The line is beside the legs only on a wide screen.
+  const wide = (page.viewportSize()?.width ?? 0) > 900;
+  expect(changes.filter((c) => c === 'path: opacity 0 > 1')).toHaveLength(wide ? 1 : 0);
+  expect([...new Set(eased.map((e) => e.timing))]).toEqual(['200 cubic-bezier(0.2, 0, 0, 1)']);
+  expect(sizes).toEqual(['16px', '24px']);
+});
+
+test('the new note replaces the old one, is announced once and moves nothing later (#237)', async ({
+  page,
+}) => {
+  await page.goto('/', { waitUntil: 'networkidle' });
+  const { text, announced, heading, earlier, picked, tops } = await pickAnother(page);
+  expect(heading).toBe(picked);
+  expect(text).not.toContain(earlier);
+  expect(announced).toEqual([text]);
+  expect(tops).toBe(1);
+});
+
+test('a link in the note opens while the note is still fading in (#237)', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'networkidle' });
+  await page.evaluate(async () => {
+    document.querySelector<HTMLElement>('fieldset [aria-pressed="false"]')?.click();
+    await new Promise(requestAnimationFrame);
+    for (const a of document.getAnimations()) a.pause();
+  });
+  const link = note(page).getByRole('link').first();
+  expect(
+    await link.evaluate((el) => {
+      let shown = 1;
+      for (let e: Element | null = el; e; e = e.parentElement)
+        shown *= Number(getComputedStyle(e).opacity);
+      return shown;
+    }),
+  ).toBeLessThan(0.5);
+  const href = (await link.getAttribute('href')) ?? '';
+  await link.click();
+  await expect(page).toHaveURL(new RegExp(`${href}$`));
+});
+
+test('nothing fades when the page opens or the look switches (#237)', async ({ page }) => {
+  await page.addInitScript(() => {
+    const w = window as unknown as { faded: number };
+    w.faded = 0;
+    document.addEventListener('transitionrun', (e) => {
+      if (e.propertyName === 'opacity') w.faded++;
+    });
+  });
+  const faded = () => page.evaluate(() => (window as unknown as { faded: number }).faded);
+  await page.goto('/', { waitUntil: 'networkidle' });
+  expect(await faded()).toBe(0);
+  await pickAnother(page);
+  const after = await faded();
+  expect(after).toBeGreaterThan(0);
+  // The beam appears with the night look.
+  await page.getByRole('button', { name: 'Giao diện đêm', exact: true }).click();
+  await page.waitForTimeout(100);
+  expect(await faded()).toBe(after);
+});
+
+test('with reduced motion a pick changes everything at once (#237)', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/', { waitUntil: 'networkidle' });
+  const { eased, heading, picked, sizes } = await pickAnother(page);
+  expect(eased).toEqual([]);
+  expect(heading).toBe(picked);
+  expect(sizes).toEqual(['16px', '24px']);
+});

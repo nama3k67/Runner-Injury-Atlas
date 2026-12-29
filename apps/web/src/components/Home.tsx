@@ -41,6 +41,11 @@ const place = (x: number, y: number) => ({
 const NOTE_X = 712;
 const noteY = (spotY: number) => Math.min(372, Math.max(40, spotY - 112));
 
+/** For what is put in at a newly picked spot (#237). A transition, not a keyframe animation: it starts
+ * only on a new element, and styles.css turns it off for reduced motion and a switch of look. */
+const FADE_IN =
+  'transition-opacity duration-(--motion-open) ease-(--motion-ease) starting:opacity-0';
+
 const OR = new Intl.ListFormat('vi', { type: 'disjunction' });
 
 /**
@@ -49,7 +54,10 @@ const OR = new Intl.ListFormat('vi', { type: 'disjunction' });
  */
 export function Home({ injuries }: { injuries: readonly HomeInjury[] }) {
   const spots = spotsWith(injuries);
-  const [region, setRegion] = useState<Region | undefined>(() => firstRegion(injuries));
+  const [picked, setPicked] = useState<Region>();
+  const region = picked ?? firstRegion(injuries);
+  // The first note is part of the page: only a pick fades in.
+  const fade = picked ? FADE_IN : '';
   const spot = spots.find((s) => s.region === region);
   return (
     // The page starts under the header, so that the sky covers both.
@@ -60,8 +68,8 @@ export function Home({ injuries }: { injuries: readonly HomeInjury[] }) {
       </h1>
       {/* On a phone this box dissolves: the legs stay in the landscape, the note goes below it. */}
       <div className="relative col-start-2 row-span-full ml-[max(362px,39.2%)] w-[clamp(300px,35vw,446px)] self-end phone:-mb-[5px] max-phone:contents">
-        <Legs spots={spots} region={region} onPick={setRegion} />
-        {spot && <SpotNote spot={spot} />}
+        <Legs spots={spots} region={region} fade={fade} onPick={setPicked} />
+        {spot && <SpotNote spot={spot} fade={fade} />}
       </div>
       <InjuryList injuries={injuries} />
     </main>
@@ -73,10 +81,12 @@ type Spot = ReturnType<typeof spotsWith<HomeInjury>>[number];
 function Legs({
   spots,
   region,
+  fade,
   onPick,
 }: {
   spots: Spot[];
   region: Region | undefined;
+  fade: string;
   onPick: (region: Region) => void;
 }) {
   const box = useRef<HTMLFieldSetElement>(null);
@@ -121,10 +131,11 @@ function Legs({
           <path fill="#fff3d6" d="M403 -95H599L591 26H410Z" />
           <path fill="rgba(60,20,40,.2)" d="M403 -95H466L482 26H410Z" />
         </g>
-        {picked && <Beam x={picked.x} y={picked.y} />}
+        {picked && <Beam key={`beam-${picked.region}`} x={picked.x} y={picked.y} fade={fade} />}
         {picked && (
           <path
-            className="stroke-text max-phone:hidden"
+            key={`line-${picked.region}`}
+            className={`stroke-text max-phone:hidden ${fade}`}
             fill="none"
             strokeWidth="2"
             d={`M${picked.x} ${picked.y}L${NOTE_X - 26} ${noteY(picked.y) + 18}H${NOTE_X - 10}`}
@@ -141,7 +152,7 @@ function Legs({
           style={place(s.x, s.y)}
           className="group absolute grid size-11 -translate-1/2 cursor-pointer place-items-center rounded-full border-0 bg-transparent p-0"
         >
-          <span className="size-4 rounded-full border-[3px] border-on-action bg-stage-text group-hover:bg-action group-aria-pressed:size-6 group-aria-pressed:border-4 group-aria-pressed:bg-action" />
+          <span className="size-4 rounded-full border-[3px] border-on-action bg-stage-text transition-[width,height,border-width,background-color] duration-(--motion-open) ease-(--motion-ease) group-hover:bg-action group-aria-pressed:size-6 group-aria-pressed:border-4 group-aria-pressed:bg-action" />
         </button>
       ))}
     </fieldset>
@@ -149,12 +160,12 @@ function Legs({
 }
 
 /** At night the goat's head lamp lights the picked spot. */
-function Beam({ x, y }: { x: number; y: number }) {
+function Beam({ x, y, fade }: { x: number; y: number; fade: string }) {
   const lamp = { x: 822, y: 768 };
   const reach = Math.hypot(x - lamp.x, y - lamp.y);
   const [dx, dy] = [((lamp.y - y) / reach) * 40, ((x - lamp.x) / reach) * 40];
   return (
-    <g className="hidden fill-accent opacity-30 night:block">
+    <g className={`hidden fill-accent opacity-30 night:block ${fade}`}>
       <path d={`M${lamp.x} ${lamp.y}L${x + dx} ${y + dy}L${x - dx} ${y - dy}Z`} />
       <circle cx={x} cy={y} r="40" />
     </g>
@@ -162,7 +173,7 @@ function Beam({ x, y }: { x: number; y: number }) {
 }
 
 /** Names what can hurt there, never a conclusion (BR-8). "Hỏi trợ lý" comes with #190. */
-function SpotNote({ spot }: { spot: Spot }) {
+function SpotNote({ spot, fade }: { spot: Spot; fade: string }) {
   const names = spot.injuries.map(
     ({ title }) => title.vi.charAt(0).toLowerCase() + title.vi.slice(1),
   );
@@ -178,27 +189,31 @@ function SpotNote({ spot }: { spot: Spot }) {
       }}
       className="absolute w-[clamp(186px,21vw,236px)] max-phone:static max-phone:col-start-2 max-phone:row-start-3 max-phone:mt-6 max-phone:w-auto"
     >
-      <h2 id="spot-name" className="m-0 text-[20px] leading-[1.35] font-bold">
-        {spot.name}
-      </h2>
-      <p className="mt-1 mb-0 leading-[1.55]">
-        Có thể do{' '}
-        {OR.formatToParts(names).map((part) => {
-          const injury = part.type === 'element' ? spot.injuries[next++] : undefined;
-          return injury ? (
-            <InjuryLink
-              key={injury.slug}
-              slug={injury.slug}
-              className="font-semibold underline-offset-4"
-            >
-              {part.value}
-            </InjuryLink>
-          ) : (
-            part.value
-          );
-        })}
-        .
-      </p>
+      {/* New for each spot, inside a live region that stays: the old text is gone at once, and a
+          screen reader gets the new one as a single change. */}
+      <div key={spot.region} className={fade}>
+        <h2 id="spot-name" className="m-0 text-[20px] leading-[1.35] font-bold">
+          {spot.name}
+        </h2>
+        <p className="mt-1 mb-0 leading-[1.55]">
+          Có thể do{' '}
+          {OR.formatToParts(names).map((part) => {
+            const injury = part.type === 'element' ? spot.injuries[next++] : undefined;
+            return injury ? (
+              <InjuryLink
+                key={injury.slug}
+                slug={injury.slug}
+                className="font-semibold underline-offset-4"
+              >
+                {part.value}
+              </InjuryLink>
+            ) : (
+              part.value
+            );
+          })}
+          .
+        </p>
+      </div>
     </section>
   );
 }
