@@ -1,0 +1,26 @@
+{
+  "source": "r56",
+  "studyType": "Biomechanical modelling study: finite element model of the foot, driven by ground reaction forces and cineradiography measured during walking and running (abstract, plus one short passage of the paper; full text not read)",
+  "supports": [
+    "Not in the abstract, and to be confirmed in the paper itself: in the model, force in the Achilles tendon peaked at 70% of stance in walking and 60% of stance in running (passage of the paper that cites its Fig. 5, seen on ResearchGate; it gives the same timing for the plantar fascia and plantar ligaments).",
+    "The abstract states that large forces and calcaneal (heel bone) stresses arise late in stance, with maximum loads at approximately 70% of stance in walking and approximately 60% in running, for the gait velocities analysed.",
+    "The maximum predicted Achilles tendon forces were 3.9 body weights in walking and 7.7 body weights in running (the abstract does not give the speeds).",
+    "The calculated force-time profile of the Achilles tendon varied with the time-history curve of the moment about the ankle joint."
+  ],
+  "doesNotSupport": [
+    "From the abstract alone, that 70% and 60% are for the Achilles tendon: there they describe 'maximum loads' in general. Only the passage of the paper names the tendon.",
+    "A measured time of peak tendon force: the forces are calculated by a model.",
+    "The same timing at every speed: the abstract limits it to the gait velocities analysed, which it does not give.",
+    "The full shape of the force curve between landing, peak and leaving the ground: the figure was not read.",
+    "That these loads cause heel or Achilles pain: the abstract reports no injury or pain outcome."
+  ],
+  "limits": [
+    "The full text was not read: Europe PMC lists it as free on the journal's site (https://journals.lww.com/acsm-msse/fulltext/2000/03000/calcaneal_loading_during_walking_and_running.12.aspx), but a bot check blocked it. This note rests on the PubMed abstract only, except the tendon-specific timing, which rests on a short passage of the paper shown on ResearchGate's page for its figure (https://www.researchgate.net/figure/Force-in-the-Achilles-tendon-plantar-ligaments-and-plantar-fascia-as-predicted-by-the_fig3_232197349).",
+    "Confirm the passage near Fig. 5 in the paper itself before marking this note as checked.",
+    "Number and characteristics of participants, the walking and running speeds and the model's assumptions were not seen.",
+    "Model results, not measurements; the percentages are approximate.",
+    "Absolute forces differ from those in r55 (another method, and speeds not known to be the same); do not put the two on one scale.",
+    "Published 2000."
+  ],
+  "checked": false
+}
