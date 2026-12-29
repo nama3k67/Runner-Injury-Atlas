@@ -26,7 +26,7 @@ export function Dialog({
       onClick={(e) => {
         if (e.target === e.currentTarget) close();
       }}
-      className="hang w-[320px] max-w-[calc(100vw-32px)] overflow-auto rounded-2xl border border-line bg-panel p-0 text-text shadow-dialog backdrop:bg-transparent"
+      className="hang drop-in w-[320px] max-w-[calc(100vw-32px)] overflow-auto rounded-2xl border border-line bg-panel p-0 text-text shadow-dialog backdrop:bg-transparent"
     >
       <div className="p-2.5">
         <div className="mb-1 flex items-center justify-between gap-3 pl-3">

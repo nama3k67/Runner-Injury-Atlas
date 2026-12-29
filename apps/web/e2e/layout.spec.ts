@@ -206,6 +206,8 @@ test('on a 375 px screen the options open inside the stage', async ({ page }) =>
 test('at 375 px every control is at least 44 px high and the page does not scroll sideways (#195)', async ({
   page,
 }) => {
+  // Sizes only: nothing is measured while a menu slides or a fold eases.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   test.slow();
   await page.setViewportSize({ width: 375, height: 812 });
   await open(page);

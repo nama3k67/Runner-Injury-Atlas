@@ -98,6 +98,7 @@ Mục gập mở, dùng thẻ `<details>` có sẵn của trình duyệt nên ch
 
 - Bấm được cả dòng, không chỉ mũi tên.
 - Mở mục này không tự đóng mục khác.
+- Mở, đóng thì chiều cao đổi dần và mũi tên xoay theo `motion-open`. Link dẫn vào mục đang gập thì mục mở ngay.
 
 ### Dialog
 
