@@ -12,6 +12,19 @@ Read the reference files when the step names them; they are not needed before.
 **No simulation planned?** Then it is a short page: skip steps 1 and 4, and in step 3 follow
 `references/short-page.md` instead of `page-anatomy.md`. Its check table goes in the PR.
 
+**Several pages in one round?** Sources come first, in a PR of their own (ADR 0017), so the
+pages can be written at the same time instead of stacked:
+
+- That PR does step 2 for every page of the round: the sources and their draft evidence notes,
+  nothing else. Until a page cites them, `pnpm validate:content` warns "is never cited"; that is
+  expected.
+- Once it is merged, each page branches from `main`, skips step 2 and gets its own PR.
+- A page that needs one more source later adds it in its own PR, with the next id that is free on
+  `main` and in the open PRs. If another PR merges that id first, merge `main` and renumber yours:
+  the entry, the evidence note (file name and `source`) and every `[^rN]` in the page.
+
+A single page does all the steps in one PR.
+
 1. **Scope.** Propose the main simulation (what the reader should understand by moving one
    control), its model name, and the structures it needs. Check them against the anatomy
    (`tools/anatomy-pipeline/process.py` and BodyParts3D); a structure the dataset lacks is a
