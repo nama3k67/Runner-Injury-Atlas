@@ -14,7 +14,7 @@ type Triple = readonly number[];
 export function vec(a: Triple | undefined): THREE.Vector3 {
   const [x, y, z] = a ?? [];
   if (x === undefined || y === undefined || z === undefined) {
-    throw new Error('leg-right.meta.json: expected an [x, y, z] vector');
+    throw new Error('anatomy metadata: expected an [x, y, z] vector');
   }
   return new THREE.Vector3(x, y, z);
 }
@@ -30,7 +30,7 @@ const Y = new THREE.Vector3(0, 1, 0);
 const Z = new THREE.Vector3(0, 0, 1);
 const D = THREE.MathUtils.degToRad;
 // Bright enough to show on cream bone as well as red muscle; a dim blue vanished on the patella.
-const HIGHLIGHT = new THREE.Color(0x4db8ff);
+export const HIGHLIGHT = new THREE.Color(0x4db8ff);
 
 const MUSCLE_COLOUR: Readonly<Record<string, number>> = {
   gmax: 0xa8423d,
@@ -42,6 +42,9 @@ const MUSCLE_COLOUR: Readonly<Record<string, number>> = {
   bfs: 0x8f3a36,
   vm: 0xb84a42,
   vi: 0x8f3a36,
+  gastrocMedial: 0xae463f,
+  gastrocLateral: 0xb84a42,
+  soleus: 0x8f3a36,
 };
 const DIM_BONES = new Set(['navicular', 'cuboid', 'talus', 'calcaneus', 'pelvisL', 'sacrum']);
 
@@ -59,7 +62,11 @@ export function applySkinWeights(geo: THREE.BufferGeometry, part: string): void 
 }
 
 /** Bones and the injury's own muscles solid; context muscles see-through, so the focus reads first. */
-function materialFor(part: string, group: string, context: boolean): THREE.MeshStandardMaterial {
+export function materialFor(
+  part: string,
+  group: string,
+  context: boolean,
+): THREE.MeshStandardMaterial {
   if (group === 'bone') {
     const dim = DIM_BONES.has(part) || part.startsWith('mt') || part.startsWith('cun');
     return new THREE.MeshStandardMaterial(

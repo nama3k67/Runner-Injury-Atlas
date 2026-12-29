@@ -1,5 +1,5 @@
 import type { KneeSimulation, Simulation } from '@atlas/content-schema';
-import type { Band, Zone } from '@atlas/sim';
+import type { Band, ContactWay, Zone } from '@atlas/sim';
 import type * as THREE from 'three';
 import type { CameraPreset } from '../scene/itbsRig';
 import type { CameraView, Layer, LayerVisibility, SimState } from '../simStore';
@@ -27,6 +27,11 @@ export interface Rig {
 export interface KneeRig extends Omit<Rig, 'frame'> {
   /** With `loadShown` false the tissue is drawn as at zero load (see `KneeModel.runLoad`). */
   update(kneeDeg: number, hipDropDeg: number, fibreView?: boolean, loadShown?: boolean): void;
+}
+
+/** A rig posed by the moment in a foot contact (0..1) and the way of moving. */
+export interface ContactRig extends Omit<Rig, 'frame'> {
+  update(moment: number, way: ContactWay): void;
 }
 
 /** Insight text by knee band, and an optional line once the hip drops far enough. */
