@@ -1,6 +1,6 @@
 # 21. Simulation models that the knee does not drive
 
-- Status: Proposed (amends ADR 0017, decisions 2 and 3)
+- Status: Accepted (amends ADR 0017, decisions 2 and 3)
 - Date: 2026-12-29
 - Issue: #248
 
