@@ -140,6 +140,7 @@ Chú thích hiện ra khi chọn một điểm trên hình chân. Yêu cầu HOM
 - Nêu _mọi_ chấn thương có thể gặp ở vị trí đó, bằng link chữ. Viết “Có thể do…”, không kết luận.
 - Chỉ một nút: “Hỏi trợ lý”, mở khung chat với câu “Tôi đau ở…” điền sẵn.
 - Trên điện thoại, chú thích nằm dưới hình và bỏ nét nối.
+- Chọn điểm khác: chấm mới lớn lên, chấm cũ nhỏ lại, nét nối và chú thích mới hiện dần theo `motion-open`. Chú thích cũ biến mất ngay, link bấm được ngay. Lúc mở trang thì không có hiệu ứng.
 - Ghép từ: Button.
 
 ### PageIntro
