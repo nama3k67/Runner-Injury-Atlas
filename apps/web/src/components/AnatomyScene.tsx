@@ -8,6 +8,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { CSS2DObject, CSS2DRenderer } from 'three/addons/renderers/CSS2DRenderer.js';
 import { modelFor } from '../models/registry';
 import type { Rig } from '../models/types';
+import { reducedMotion } from '../motion';
 import { ENVIRONMENT_INTENSITY, roomEnvironment } from '../scene/environment';
 import { CAMERA_PRESETS, cameraPose, FOOT_Y } from '../scene/itbsRig';
 import { LABELS, labelState } from '../scene/labels';
@@ -309,7 +310,8 @@ function CameraRig({ sim }: { sim: Simulation }) {
         fromTarget: controls.target.clone(),
         toPosition: pose.position,
         toTarget: pose.target,
-        startMs: performance.now(),
+        // A glide that is already over: the next frame draws the preset.
+        startMs: performance.now() - (reducedMotion() ? CAMERA_MOVE_MS : 0),
       };
     });
   }, [camera, controls, width, height, presets]);
@@ -321,6 +323,8 @@ function CameraRig({ sim }: { sim: Simulation }) {
     const eased = 1 - (1 - t) ** 3;
     camera.position.lerpVectors(m.fromPosition, m.toPosition, eased);
     controls.target.lerpVectors(m.fromTarget, m.toTarget, eased);
+    // The controls ran before this: without it the camera looks the old way for one more frame.
+    controls.update();
     if (t >= 1) move.current = null;
   });
 

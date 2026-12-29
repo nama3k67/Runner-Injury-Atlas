@@ -10,7 +10,11 @@ export const THEME_KEY = 'theme';
 export const toggleTheme = (): Theme => {
   const root = document.documentElement;
   const theme: Theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  // The whole page changes at once: transitions are off until the new colours are in place.
+  root.dataset.switching = '';
   root.dataset.theme = theme;
+  void root.offsetHeight; // Applies the new styles now, before transitions are allowed again.
+  delete root.dataset.switching;
   try {
     localStorage.setItem(THEME_KEY, theme);
   } catch {

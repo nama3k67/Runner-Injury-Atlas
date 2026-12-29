@@ -11,6 +11,16 @@
 /* The night look, for the few things that differ by more than a token. */
 @custom-variant night (&:where([data-theme="dark"] *));
 
+/* What a button does under the pointer (#233): its colours ease, and it gives way while pressed. */
+@utility pressable {
+  transition-property: background-color, border-color, color, scale;
+  transition-duration: var(--motion-press);
+  transition-timing-function: var(--motion-ease);
+  &:active {
+    scale: 0.97;
+  }
+}
+
 /* Only the project's colours compile: Tailwind's palette is cleared. */
 @theme {
   --color-*: initial;

@@ -88,6 +88,9 @@
   --side-width: 380px;
   --stage-height: 600px;
   --phone-max: 900px;
+  --motion-press: 120ms;
+  --motion-open: 200ms;
+  --motion-ease: cubic-bezier(0.2, 0, 0, 1);
   --font-sans: "Be Vietnam Pro", system-ui, sans-serif;
 }
 .page-title {

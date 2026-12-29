@@ -48,6 +48,22 @@
   font: 700 16px / 1.2 var(--font-sans);
   cursor: pointer;
 }
+.at-btn,
+.at-toggle button {
+  transition-property: background-color, border-color, color, scale;
+  transition-duration: var(--motion-press);
+  transition-timing-function: var(--motion-ease);
+}
+.at-btn:active:not(:disabled),
+.at-toggle button:active {
+  scale: 0.97;
+}
+@media (prefers-reduced-motion: reduce) {
+  .at-btn,
+  .at-toggle button {
+    transition: none;
+  }
+}
 .at-btn:hover {
   background: var(--panel2);
 }

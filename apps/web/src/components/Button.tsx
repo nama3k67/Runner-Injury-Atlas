@@ -1,7 +1,7 @@
 import type { ComponentProps } from 'react';
 
 const BASE =
-  'inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border-[1.5px] px-4 text-[16px] max-phone:px-3 leading-[1.2] font-bold [font-family:inherit] has-[>svg:only-child]:px-0!';
+  'pressable inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border-[1.5px] px-4 text-[16px] max-phone:px-3 leading-[1.2] font-bold [font-family:inherit] has-[>svg:only-child]:px-0!';
 const VARIANT = {
   primary: 'border-action bg-action text-on-action hover:border-action-hover hover:bg-action-hover',
   secondary: 'border-line-strong bg-panel text-text hover:bg-panel2',
