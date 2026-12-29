@@ -53,17 +53,19 @@ export function Simulation({ sim, tour, terms, injury }: Props) {
 }
 
 /**
- * One frame loop for the stride and the tour's tweens, outside the canvas so both run without
+ * One frame loop for the stride and the tweens, outside the canvas so both run without
  * WebGL. It runs only while something moves.
  */
 function Ticker({ gait }: { gait: SimulationContent['gait'] }) {
-  const moving = useSimStore((s) => s.mode !== 'manual' || s.tour !== null);
+  const moving = useSimStore(
+    (s) => s.mode !== 'manual' || s.tour !== null || Object.keys(s.tweens).length > 0,
+  );
   useEffect(() => {
     if (!moving) return;
     let last = performance.now();
     let id = requestAnimationFrame(function frame(now) {
       const sim = useSimStore.getState();
-      sim.advanceGait((now - last) / 1000, gait);
+      sim.advanceGait((now - last) / 1000, gait, now);
       sim.tick(now);
       last = now;
       id = requestAnimationFrame(frame);

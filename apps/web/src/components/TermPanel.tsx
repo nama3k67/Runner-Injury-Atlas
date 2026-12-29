@@ -85,7 +85,7 @@ export function TermPanel({ term, terms, slug }: Props) {
                 key={r.id}
                 type="button"
                 className={toggleClass('default')}
-                onClick={() => openTerm(r.id, r.injuries[slug]?.scene)}
+                onClick={() => openTerm(r.id, r.injuries[slug]?.scene, performance.now())}
               >
                 {r.vi}
               </button>
