@@ -108,8 +108,8 @@
 * {
   box-sizing: border-box;
 }
-/* No transition runs when the device asks for less motion, nor while the look switches: a colour
-   that eases would trail behind the page (theme.ts sets data-switching, #233). */
+/* No transition runs when the device asks for less motion, nor during a change that has to be
+   in place at once (`atOnce` in motion.ts sets data-switching, #233). */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -117,10 +117,19 @@
     /* biome-ignore lint/complexity/noImportantStyles: a utility is in a later layer and would win */
     transition: none !important;
   }
+  /* On its own: a browser that does not know it drops the whole rule. */
+  *::details-content {
+    /* biome-ignore lint/complexity/noImportantStyles: a utility is in a later layer and would win */
+    transition: none !important;
+  }
 }
-:root[data-switching] *,
-:root[data-switching] *::before,
-:root[data-switching] *::after {
+[data-switching] *,
+[data-switching] *::before,
+[data-switching] *::after {
+  /* biome-ignore lint/complexity/noImportantStyles: a utility is in a later layer and would win */
+  transition: none !important;
+}
+[data-switching]::details-content {
   /* biome-ignore lint/complexity/noImportantStyles: a utility is in a later layer and would win */
   transition: none !important;
 }

@@ -1,3 +1,5 @@
+import { atOnce } from './motion';
+
 /**
  * Light by default, night by choice (HOME-4). The choice stays in the reader's own browser
  * (ADR 0008). The page is prerendered with data-theme="light" on <html>; styles.css does the rest.
@@ -10,11 +12,10 @@ export const THEME_KEY = 'theme';
 export const toggleTheme = (): Theme => {
   const root = document.documentElement;
   const theme: Theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-  // The whole page changes at once: transitions are off until the new colours are in place.
-  root.dataset.switching = '';
-  root.dataset.theme = theme;
-  void root.offsetHeight; // Applies the new styles now, before transitions are allowed again.
-  delete root.dataset.switching;
+  // A colour that eases would trail behind the page.
+  atOnce(root, () => {
+    root.dataset.theme = theme;
+  });
   try {
     localStorage.setItem(THEME_KEY, theme);
   } catch {

@@ -1,13 +1,21 @@
 import { useEffect, useRef, useState } from 'react';
-import { reducedMotion } from '../motion';
+import { atOnce, reducedMotion } from '../motion';
 import { currentSection, SECTION } from '../sections';
 import { Button } from './Button';
 import { Dialog } from './Dialog';
 
-/** Open every <details> around the element with this id, so a link can land inside a closed section. */
+/**
+ * Open every <details> around the element with this id, so a link can land inside a closed section.
+ * At once: while a fold eases open, its content is not yet where the browser has to scroll.
+ */
 const reveal = (id: string): HTMLElement | null => {
   const el = document.getElementById(id);
-  for (let d = el?.closest('details'); d; d = d.parentElement?.closest('details')) d.open = true;
+  for (let d = el?.closest('details'); d; d = d.parentElement?.closest('details')) {
+    const fold = d;
+    atOnce(fold, () => {
+      fold.open = true;
+    });
+  }
   return el;
 };
 

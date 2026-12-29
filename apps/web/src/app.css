@@ -21,10 +21,28 @@
   }
 }
 
+/* What a panel does when its button opens or closes it (#234, #235): it fades and slides out of the
+   button. For a <dialog>, or an element with `hidden`. The slide stays short: from higher up, a
+   focused button in a dialog would start inside scroll-padding-top and the browser would scroll the
+   page. */
+@utility drop-in {
+  transition-property: opacity, translate, display, overlay;
+  transition-duration: var(--motion-open);
+  transition-timing-function: var(--motion-ease);
+  transition-behavior: allow-discrete;
+  &:is([hidden], dialog:not([open])) {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+  @starting-style {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}
+
 /* A <dialog> under the button that opens it, right edges in line, never taller than the room below
-   (#234). It fades and slides out of the button. A browser without anchor positioning shows it in
-   the middle of the screen, where <dialog> puts it. The slide stays short: from higher up, the
-   focused button would start inside scroll-padding-top and the browser would scroll the page. */
+   (#234). A browser without anchor positioning shows it in the middle of the screen, where <dialog>
+   puts it. */
 @utility hang {
   max-height: calc(100dvh - 32px);
   @supports (position-area: bottom) {
@@ -33,20 +51,23 @@
     margin: 8px 0 0;
     max-height: calc(100% - 16px);
   }
-  opacity: 0;
-  translate: 0 -4px;
-  transition-property: opacity, translate, display, overlay;
-  transition-duration: var(--motion-open);
-  transition-timing-function: var(--motion-ease);
-  transition-behavior: allow-discrete;
-  &[open] {
-    opacity: 1;
-    translate: none;
-  }
-  @starting-style {
-    &[open] {
-      opacity: 0;
-      translate: 0 -4px;
+}
+
+/* A <details> that eases its height (#235). A browser that cannot animate to `auto` keeps its own
+   behaviour: it opens at once. Only the height is clipped: content that is too wide still shows. */
+@utility fold {
+  @supports (interpolate-size: allow-keywords) {
+    interpolate-size: allow-keywords;
+    &::details-content {
+      height: 0;
+      overflow-y: clip;
+      transition-property: height, content-visibility;
+      transition-duration: var(--motion-open);
+      transition-timing-function: var(--motion-ease);
+      transition-behavior: allow-discrete;
+    }
+    &[open]::details-content {
+      height: auto;
     }
   }
 }

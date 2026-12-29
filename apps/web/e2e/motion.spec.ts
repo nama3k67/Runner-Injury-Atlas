@@ -1,4 +1,4 @@
-import { expect, type Page, test } from '@playwright/test';
+import { expect, type Locator, type Page, test } from '@playwright/test';
 
 // Buttons answer a press, and motion stops when the device asks for less of it (#233).
 
@@ -14,7 +14,9 @@ const durations = (page: Page) =>
   page.evaluate(() => [
     ...new Set(
       [...document.querySelectorAll('*')].flatMap((el) =>
-        ['', '::before', '::after'].map((p) => getComputedStyle(el, p).transitionDuration),
+        ['', '::before', '::after', '::details-content'].map(
+          (p) => getComputedStyle(el, p).transitionDuration,
+        ),
       ),
     ),
   ]);
@@ -83,6 +85,109 @@ test('switching the look changes every colour at once', async ({ page }) => {
   );
 });
 
+/** Clicks an element and returns the transitions it starts: "<element> <property> <ms>". */
+const easedBy = (target: Locator) =>
+  target.evaluate(async (el: HTMLElement) => {
+    // A transition cut short by the next one takes less time: let the earlier ones end.
+    const own = () => document.getAnimations().filter((a) => a instanceof CSSTransition);
+    await Promise.allSettled(own().map((a) => a.finished));
+    el.click();
+    // React renders right after the click.
+    await new Promise(requestAnimationFrame);
+    return own().map((a) => {
+      const on = (a.effect as KeyframeEffect).target;
+      const what = on?.classList.contains('popover-panel') ? 'panel' : on?.tagName;
+      return `${what} ${a.transitionProperty} ${a.effect?.getTiming().duration}`;
+    });
+  });
+
+// A short page has the same folds and no 3D scene, so its frames are quick on CI too.
+const fold = (page: Page) => page.locator('section[aria-labelledby="sources"] > details');
+
+/**
+ * Clicks an element and returns the height of the fold: before, in the same task, then frame by
+ * frame until well after the end. `getAnimations()` does not list what `::details-content` does.
+ */
+const foldHeights = async (page: Page, click: Locator) =>
+  click.evaluate(
+    async (el: HTMLElement, details) => {
+      const height = () => details?.getBoundingClientRect().height ?? 0;
+      const before = height();
+      el.click();
+      const atOnce = height();
+      const later: number[] = [];
+      const start = performance.now();
+      for (let i = 0; i < 5 || performance.now() - start < 500; i++) {
+        await new Promise(requestAnimationFrame);
+        later.push(height());
+      }
+      const end = later.at(-1) ?? 0;
+      const [low, high] = [Math.min(before, end), Math.max(before, end)];
+      return {
+        before,
+        atOnce,
+        end,
+        between: later.filter((h) => h > low + 1 && h < high - 1).length,
+      };
+    },
+    await fold(page).elementHandle(),
+  );
+
+test('a fold eases open and closed, and its arrow turns with it (#235)', async ({ page }) => {
+  await page.goto('/achilles', { waitUntil: 'networkidle' });
+  const summary = fold(page).locator('summary');
+  const list = fold(page).locator('ol');
+  const opening = await foldHeights(page, summary);
+  expect(opening.end).toBeGreaterThan(opening.before + 100);
+  expect(opening.between).toBeGreaterThan(0);
+  await expect(list).toBeVisible();
+  const closing = await foldHeights(page, summary);
+  expect(closing.end).toBe(opening.before);
+  expect(closing.between).toBeGreaterThan(0);
+  await expect(list).toBeHidden();
+  expect(await easedBy(summary)).toContain('SPAN rotate 200');
+});
+
+test('a link into a fold opens it at once and lands on its target (#235)', async ({ page }) => {
+  await page.goto('/achilles', { waitUntil: 'networkidle' });
+  const summary = fold(page).locator('summary');
+  const link = page.locator('main sup a').last();
+  const target = page.locator(`li${await link.getAttribute('href')}`);
+  const first = await foldHeights(page, link);
+  expect(first.end).toBeGreaterThan(first.before + 100);
+  expect(first.atOnce).toBe(first.end);
+  await expect(target).toBeInViewport({ ratio: 1 });
+
+  // The same while the fold is still easing open.
+  await foldHeights(page, summary);
+  await summary.evaluate((el: HTMLElement) => el.click());
+  const again = await foldHeights(page, link);
+  expect(again.atOnce).toBe(first.end);
+  await expect(target).toBeInViewport({ ratio: 1 });
+});
+
+test('choosing a folded section leaves the list to fade out (#235)', async ({ page }) => {
+  await page.goto('/achilles', { waitUntil: 'networkidle' });
+  await page.getByRole('button', { name: 'Mục lục' }).click();
+  const link = page.locator('dialog nav a[href="#sources"]');
+  expect(await easedBy(link)).toContain('DIALOG opacity 200');
+  await expect(fold(page)).toHaveAttribute('open');
+});
+
+for (const name of ['Tùy chọn', 'Cài đặt thuyết minh']) {
+  test(`the menu "${name}" fades and slides in and out (#235)`, async ({ page }) => {
+    await ready(page);
+    const button = page.getByRole('button', { name, exact: true });
+    const panel = page.locator('.popover', { has: button }).locator('.popover-panel');
+    for (const open of [true, false]) {
+      const eased = await easedBy(button);
+      expect(eased).toContain('panel opacity 200');
+      expect(eased).toContain('panel translate 200');
+      await (open ? expect(panel).toBeVisible() : expect(panel).toBeHidden());
+    }
+  });
+}
+
 test.describe('with reduced motion', () => {
   test.beforeEach(({ page }) => page.emulateMedia({ reducedMotion: 'reduce' }));
 
@@ -91,6 +196,18 @@ test.describe('with reduced motion', () => {
     expect(await durations(page)).toEqual(['0s']);
     await ready(page);
     expect(await durations(page)).toEqual(['0s']);
+  });
+
+  test('a fold and a menu open and close at once (#235)', async ({ page }) => {
+    await page.goto('/achilles', { waitUntil: 'networkidle' });
+    for (let i = 0; i < 2; i++) {
+      const { before, atOnce, end } = await foldHeights(page, fold(page).locator('summary'));
+      expect(end).not.toBe(before);
+      expect(atOnce).toBe(end);
+    }
+    await ready(page);
+    const button = page.getByRole('button', { name: 'Tùy chọn', exact: true });
+    for (let i = 0; i < 2; i++) expect(await easedBy(button)).toEqual([]);
   });
 
   test('starting the narration does not scroll smoothly', async ({ page }) => {

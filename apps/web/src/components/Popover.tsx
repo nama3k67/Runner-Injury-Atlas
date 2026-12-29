@@ -61,7 +61,7 @@ export function Popover({
       ) : (
         <Button size={size} {...toggle} />
       )}
-      <div id={id} className="popover-panel" hidden={!open}>
+      <div id={id} className="popover-panel drop-in" hidden={!open}>
         {children}
       </div>
     </div>
