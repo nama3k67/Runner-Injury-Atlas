@@ -121,6 +121,29 @@ trial.
 Each layer is one concern, passes `pnpm check` on its own, and names the layer below it in the
 PR body.
 
+## Parallel work: one worktree per task
+
+Independent tasks run at the same time, each in its own git worktree. Stack or wait only when two
+tasks share files or one needs the other's code.
+
+- **The main checkout stays on `main` and clean.** Never build a task in it: its uncommitted files
+  would be in every other task's way.
+- **Look before planning.** List the open PRs and the other worktrees, with their uncommitted
+  files, and name the files they share with the plan (`/feature`, step 3).
+- **One full `pnpm e2e` at a time on a machine.** The 3D tests are heavy, and a crowded machine
+  can make them time out. A few specs may run beside it on other ports (`README.md`).
+
+| Step                | Command                                                                           |
+| ------------------- | --------------------------------------------------------------------------------- |
+| Start               | `git fetch`, then `git worktree add --no-track -b <branch> <dir> origin/main`     |
+| Install             | `pnpm install --frozen-lockfile` in `<dir>`                                       |
+| Before removing     | The PR is merged, and `git -C <dir> status --short` prints nothing                |
+| Remove              | `git worktree remove <dir>`, then `git branch -d <branch>` from an updated `main` |
+| Folder already gone | `git worktree prune`                                                              |
+
+Uncommitted files, or a branch that `-d` refuses to delete, may be the only copy of some work: ask
+the maintainer, do not force it.
+
 ## Traceability
 
 Issue → (ADR) → branch → commits (`type(scope): …`) → PR (template) → CI run → `main`.

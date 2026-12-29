@@ -20,6 +20,12 @@ body:
     id: out-of-scope
     attributes:
       label: Out of scope
+  - type: textarea
+    id: touches
+    attributes:
+      label: Touches and waits for
+      description: Optional. The files or areas this changes, and the issues that must merge first. Shows what can run in parallel.
+      placeholder: "Touches IndexDialog and guide.md. Waits for #233"
   - type: dropdown
     id: decision
     attributes:
