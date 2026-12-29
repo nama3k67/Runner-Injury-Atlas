@@ -1,0 +1,31 @@
+{
+  "source": "r55",
+  "studyType": "Laboratory cross-sectional study: 11 healthy young adults (6 male, 5 female; mean age 26.5 years) walking and running on an instrumented treadmill, both legs measured; Achilles tendon force estimated from shear wave speed in the tendon, calibrated per participant",
+  "supports": [
+    "Peak Achilles tendon force, normalised to body mass (least squares mean [95% CI], Table 2): 44.0 N/kg [27.1, 60.9] walking at 1.34 m/s; 80.4 [63.5, 97.3] running at 2.68 m/s; 85.7 [68.8, 102.6] running at 3.35 m/s; 98.7 [81.6, 115.8] running at 4.47 m/s.",
+    "Compared with walking at 1.34 m/s, mean peak Achilles tendon force was 82.5% higher running at 2.68 m/s, 94.7% higher at 3.35 m/s and 124.2% higher at 4.47 m/s (Table 2).",
+    "Peak Achilles tendon force differed significantly between walking and every running speed (p < 0.001), and between running at 2.68 and 4.47 m/s (p = 0.017) (Table 1).",
+    "Achilles tendon force and ankle torque had similar temporal patterns across the stance phase of walking and running.",
+    "Estimated peak Achilles tendon force during running was 8.2–10.1 body weights, which the authors describe as within the range of earlier estimates made by indirect methods."
+  ],
+  "doesNotSupport": [
+    "An exact ratio between walking and running for one person: 44.0, 80.4 and 98.7 are group means with wide confidence intervals.",
+    "A difference between neighbouring running speeds: 2.68 vs 3.35 m/s (p = 0.794) and 3.35 vs 4.47 m/s (p = 0.144) did not differ significantly in peak Achilles tendon force.",
+    "The moment in stance when the force peaks: the text gives no percentage of stance for it.",
+    "That higher tendon force, faster running or more running causes Achilles pain or tendinopathy: no injury or pain outcome was studied.",
+    "How far the tendon stretches, or that it springs back: force was estimated, not length.",
+    "A match between tendon force and ankle torque outside stance: in late swing the tendon shows a loading pulse that is not evident in ankle torque."
+  ],
+  "limits": [
+    "Read as the author manuscript on PMC (full text and tables); the figures were not used for any number.",
+    "Small sample (n = 11, 22 legs), with two outlier trials removed from the force data; differences are between group means.",
+    "Force is an estimate, not a direct measurement. The calibration assumes the Achilles tendon produces all of the ankle torque, which the authors say may slightly over-predict force, while co-contraction could lead to under-prediction. The tendon's lever arm was measured on the skin from the medial malleolus, with an effect on the force the authors say is uncertain, and a wave speed of 15 m/s was assumed to mean zero load.",
+    "Healthy, active young adults who reported being able to run at 4.47 m/s for about 1 minute, with no lower-limb fracture, ligament or tendon injury in the past 6 months; not described as runners. The authors say the findings may not generalise to other ages or to people with pathological tissue.",
+    "Treadmill only, 20-second trials.",
+    "The highest earlier estimate quoted in the Discussion is 9.6 body weights, so the top value here (10.1) is above it.",
+    "Absolute forces differ from those in r56 (another method, and speeds not known to be the same); do not put the two on one scale.",
+    "The paper gives speeds in m/s and min/mile. Our conversions: 1.34 m/s is about 4.8 km/h, 2.68 m/s about 6:13/km, 3.35 m/s about 4:59/km, 4.47 m/s about 3:44/km.",
+    "Two authors are co-inventors on a patent related to the measuring technique."
+  ],
+  "checked": false
+}
