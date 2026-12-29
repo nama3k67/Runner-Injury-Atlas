@@ -1,4 +1,9 @@
-import type { Simulation as SimulationContent, Term, Tour } from '@atlas/content-schema';
+import {
+  MODEL_PARTS,
+  type Simulation as SimulationContent,
+  type Term,
+  type Tour,
+} from '@atlas/content-schema';
 import { ClientOnly } from '@tanstack/react-router';
 import { useEffect, useMemo } from 'react';
 import { modelFor } from '../models/registry';
@@ -26,13 +31,16 @@ export function Simulation({ sim, tour, terms, injury }: Props) {
   const { Ticker, Chart } = driverUi(sim);
   const termById = useMemo(() => new Map(terms.map((t) => [t.id, t])), [terms]);
   const structures = useMemo(() => {
-    const out: Record<string, string> = {};
+    // A part without a term is pointed at by its own name (ADR 0021).
+    const out: Record<string, string> = Object.fromEntries(
+      MODEL_PARTS[sim.model].map((part) => [part, part]),
+    );
     for (const t of terms) {
       const structure = t.injuries[injury.slug]?.scene?.structure;
       if (structure) out[t.id] = structure;
     }
     return out;
-  }, [terms, injury.slug]);
+  }, [sim.model, terms, injury.slug]);
 
   return (
     <>

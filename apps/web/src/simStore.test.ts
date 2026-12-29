@@ -379,6 +379,23 @@ describe('a foot contact (ADR 0021)', () => {
     expect(useSimStore.getState().moment).toBeLessThan(0.1);
   });
 
+  it('a narration step sets the way and eases to its moment; play and an ease never fight', () => {
+    const { enterTourStep, addTween, setPlaying, userPause, tick } = useSimStore.getState();
+    setPlaying(true);
+    enterTourStep(0, { way: 'walk', moment: 0.7 }, 0);
+    expect(useSimStore.getState()).toMatchObject({ way: 'walk', playing: false, moment: 0 });
+    tick(900);
+    expect(useSimStore.getState()).toMatchObject({ moment: 0.7, tweens: {} });
+
+    addTween('moment', 1, 1000, 1000);
+    setPlaying(true);
+    expect(useSimStore.getState()).toMatchObject({ playing: true, tweens: {} });
+
+    addTween('moment', 1, 1000, 1000);
+    userPause('moment');
+    expect(useSimStore.getState()).toMatchObject({ tour: { status: 'userPaused' }, tweens: {} });
+  });
+
   it('keeps the moment when the way of moving changes', () => {
     const { setMoment, setWay } = useSimStore.getState();
     setMoment(0.6);

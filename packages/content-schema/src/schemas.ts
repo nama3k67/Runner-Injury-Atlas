@@ -159,17 +159,36 @@ export type Myths = z.infer<typeof mythsSchema>;
 
 /** Wait this long after the line starts, for a line that moves the scene twice. */
 const afterMs = z.number().int().positive().optional();
+/** The ways of moving a foot contact is shown for (ADR 0021). */
+const contactWaySchema = z.enum(['walk', 'slow', 'fast']);
+/** A dictionary term, or a part of the model that has none (`MODEL_PARTS`). */
+const shownPart = z.string().regex(/^[a-zA-Z0-9-]+$/, 'a term id or a model part');
 const tourActionSchema = z.discriminatedUnion('type', [
-  z
-    .object({
-      type: z.literal('tween'),
-      param: z.enum(['kneeAngle', 'hipDrop']),
-      to: z.number(),
-      ms: z.number().int().positive(),
-      afterMs,
-    })
-    .strict(),
-  z.object({ type: z.literal('highlight'), structure: id, afterMs }).strict(),
+  z.discriminatedUnion('param', [
+    z
+      .object({
+        type: z.literal('tween'),
+        param: z.enum(['kneeAngle', 'hipDrop']),
+        to: z.number(),
+        ms: z.number().int().positive(),
+        afterMs,
+      })
+      .strict(),
+    z
+      .object({
+        type: z.literal('tween'),
+        /** Where in the foot contact, for a model driven by one (ADR 0021). */
+        param: z.literal('moment'),
+        to: z.number().min(0).max(1),
+        ms: z.number().int().positive(),
+        afterMs,
+      })
+      .strict(),
+  ]),
+  z.object({ type: z.literal('highlight'), structure: shownPart, afterMs }).strict(),
+  z.object({ type: z.literal('way'), way: contactWaySchema, afterMs }).strict(),
+  /** The foot contact plays over and over, until something else sets the moment. */
+  z.object({ type: z.literal('play'), afterMs }).strict(),
   z.object({ type: z.literal('mode'), mode: runModeSchema, afterMs }).strict(),
 ]);
 
@@ -188,7 +207,9 @@ export const tourSchema = z
                 mode: runModeSchema.optional(),
                 kneeAngle: z.number().min(0).max(90).optional(),
                 hipDrop: z.number().min(0).max(10).optional(),
-                highlight: id.nullable().optional(),
+                way: contactWaySchema.optional(),
+                moment: z.number().min(0).max(1).optional(),
+                highlight: shownPart.nullable().optional(),
                 showTension: z.boolean().optional(),
               })
               .strict(),
@@ -341,6 +362,16 @@ export const achillesPullSchema = z
     why: z.object({ title: z.string().min(3), text: z.string().min(20) }).strict(),
   })
   .strict();
+
+/**
+ * Parts of a model that a narration can point at though they have no dictionary term (ADR 0021).
+ * The names are the rig's.
+ */
+export const MODEL_PARTS: Readonly<Record<(typeof SIM_MODELS)[number], readonly string[]>> = {
+  'itb-compression': [],
+  'pf-compression': [],
+  'achilles-pull': ['calf', 'achilles', 'soreSpot', 'heelBone'],
+};
 
 export const simulationSchema = z.discriminatedUnion(
   'model',

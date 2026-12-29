@@ -6,6 +6,8 @@ export interface LabelSpec {
   text: string;
   /** Detail labels on small landmarks; shown only up close. */
   near: boolean;
+  /** Ends at its anchor instead of sitting on it: the narration points at the small dot beside it. */
+  before?: boolean;
   /** The layer of the labelled structure: hiding the layer hides the label. */
   layer: Layer;
 }
@@ -33,7 +35,7 @@ export const LABELS: Readonly<Record<string, LabelSpec>> = {
   // Achilles: plain names, not the dictionary's, because these parts have no term (ADR 0021).
   calf: { text: 'Bắp chân', near: false, layer: 'muscle' },
   achilles: { text: 'Gân Achilles', near: false, layer: 'muscle' },
-  soreSpot: { text: 'Chỗ hay đau', near: false, layer: 'muscle' },
+  soreSpot: { text: 'Chỗ hay đau', near: false, layer: 'muscle', before: true },
   heelBone: { text: 'Xương gót', near: false, layer: 'bone' },
 };
 

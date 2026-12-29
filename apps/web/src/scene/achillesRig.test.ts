@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { MODEL_PARTS } from '@atlas/content-schema';
 import { CONTACT_WAYS, type ContactWay, contactPull } from '@atlas/sim';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -174,6 +175,26 @@ describe('Achilles rig on the real model', () => {
     expect(dot.scale.x).toBeGreaterThan(1.4);
     rig.highlight(null, 0);
     expect(dot.scale.x).toBe(1);
+  });
+
+  it('has a label and a highlight for every part a narration can point at', () => {
+    const glow = () => {
+      const lit: string[] = [];
+      rig.root.traverse((o) => {
+        const m = (o as THREE.Mesh).material;
+        if (m instanceof THREE.MeshStandardMaterial) lit.push(m.emissive.getHexString());
+      });
+      return `${lit} ${part('sore-spot').scale.x}`;
+    };
+    rig.highlight(null, 0);
+    const rest = glow();
+    for (const name of MODEL_PARTS['achilles-pull']) {
+      expect(rig.labelAnchors.map((a) => a.id)).toContain(name);
+      rig.highlight(name, 0);
+      expect(glow(), name).not.toBe(rest);
+    }
+    rig.highlight(null, 0);
+    expect(glow()).toBe(rest);
   });
 
   it('opens nothing on a click: no part has a dictionary term yet (ADR 0021)', () => {

@@ -183,6 +183,7 @@ Bảng điều khiển của mô phỏng chạy theo một lần chân chạm đ
 - Thanh đo có vạch ở mức mạnh nhất của đi bộ và của cách đang chọn. Không in con số nào: đây là so sánh, không phải số đo.
 - Nhãn trên khung 3D là tên của lúc đang xem; lúc gân căng nhất thì chuyển sang `stage-hot`.
 - Nhãn trên mô hình bật sẵn, vì bấm vào các bộ phận này không mở thẻ từ điển nào.
+- Nhãn “Chỗ hay đau” đứng cạnh chấm vàng, không đè lên: lời kể chỉ vào chấm đó.
 - “Vậy vì sao đau?” là một Card ở chỗ của GaitChart.
 - Ghép từ: Button, Slider, ToggleGroup, Card.
 

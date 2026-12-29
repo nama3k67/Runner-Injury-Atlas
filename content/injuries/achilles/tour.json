@@ -1,0 +1,173 @@
+{
+  "locale": "vi",
+  "steps": [
+    {
+      "id": "step-1",
+      "title": "Gân Achilles",
+      "enter": {
+        "camera": "lateral",
+        "way": "slow",
+        "moment": 0,
+        "highlight": "achilles"
+      },
+      "lines": [
+        {
+          "id": "s1-l1",
+          "text": "Sau cổ chân bạn có một sợi gân rất chắc. Nó tên là gân Achilles."
+        }
+      ]
+    },
+    {
+      "id": "step-2",
+      "title": "Như sợi dây chun",
+      "enter": {
+        "moment": 0,
+        "highlight": "achilles"
+      },
+      "lines": [
+        {
+          "id": "s2-l1",
+          "text": "Nó giống sợi dây chun to. Đầu trên nối với bắp chân, đầu dưới nối với gót.",
+          "actions": [
+            {
+              "type": "highlight",
+              "structure": "calf",
+              "afterMs": 1500
+            },
+            {
+              "type": "highlight",
+              "structure": "heelBone",
+              "afterMs": 3100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "step-3",
+      "title": "Gân bị kéo căng",
+      "enter": {
+        "way": "slow",
+        "moment": 0,
+        "highlight": null
+      },
+      "lines": [
+        {
+          "id": "s3-l1",
+          "text": "Khi bạn chạy, cả người đè lên một chân. Gân bị kéo căng ra.",
+          "actions": [
+            {
+              "type": "tween",
+              "param": "moment",
+              "to": 0.6,
+              "ms": 3000,
+              "afterMs": 1000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "step-4",
+      "title": "Chân đẩy bạn đi",
+      "enter": {
+        "way": "slow",
+        "moment": 0.6,
+        "highlight": null
+      },
+      "lines": [
+        {
+          "id": "s4-l1",
+          "text": "Rồi gân co lại, đẩy bạn tới trước. Giống như lúc bạn thả dây chun ra.",
+          "actions": [
+            {
+              "type": "tween",
+              "param": "moment",
+              "to": 1,
+              "ms": 2500,
+              "afterMs": 1000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "step-5",
+      "title": "Đi bộ và chạy",
+      "enter": {
+        "way": "walk",
+        "moment": 0.7,
+        "highlight": null
+      },
+      "lines": [
+        {
+          "id": "s5-l1",
+          "text": "Lúc đi bộ, gân bị kéo ít hơn. Lúc chạy, gân bị kéo mạnh gần gấp đôi. Chạy nhanh thì còn mạnh hơn nữa.",
+          "actions": [
+            {
+              "type": "way",
+              "way": "walk"
+            },
+            {
+              "type": "tween",
+              "param": "moment",
+              "to": 0.7,
+              "ms": 900
+            },
+            {
+              "type": "way",
+              "way": "slow",
+              "afterMs": 1800
+            },
+            {
+              "type": "tween",
+              "param": "moment",
+              "to": 0.6,
+              "ms": 300,
+              "afterMs": 1800
+            },
+            {
+              "type": "way",
+              "way": "fast",
+              "afterMs": 3800
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "step-6",
+      "title": "Chỗ hay đau",
+      "enter": {
+        "way": "slow",
+        "moment": 0.6,
+        "highlight": "soreSpot"
+      },
+      "lines": [
+        {
+          "id": "s6-l1",
+          "text": "Hôm nào chạy nhiều hơn hẳn mọi ngày, gân chưa quen. Chỗ chấm vàng này có thể bị đau."
+        }
+      ]
+    },
+    {
+      "id": "step-7",
+      "title": "Tăng từng chút",
+      "enter": {
+        "way": "slow",
+        "highlight": null
+      },
+      "lines": [
+        {
+          "id": "s7-l1",
+          "text": "Vậy nên mỗi lần chỉ tăng một chút thôi, để gân quen dần. Nếu đang đau thì tạm nghỉ bài làm đau. Hai tuần không đỡ thì đi khám.",
+          "actions": [
+            {
+              "type": "play"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

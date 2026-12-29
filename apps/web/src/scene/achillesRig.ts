@@ -181,7 +181,7 @@ export function buildAchillesRig(
   const labelAt: Readonly<Record<string, THREE.Vector3>> = {
     calf: out(surface('gastrocLateral', 18.5, BACK), 0, 0, 1),
     achilles: out(surface('achilles', 10, BACK), 0, 0, 2.5),
-    soreSpot: out(spotAt, 0, 0, 3),
+    soreSpot: out(spotAt, 0, 0, 1.6),
     heelBone: out(vec(meta.tendonHeel), 0, -1.6, 2),
   };
   const labelAnchors = Object.entries(labelAt).flatMap(([id, at]) => {
