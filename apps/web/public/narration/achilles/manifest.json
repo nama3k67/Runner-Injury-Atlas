@@ -42,7 +42,7 @@
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
           },
-          "durationMs": 3760
+          "durationMs": 3680
         },
         "s4-l1": {
           "textSha256": "c4bbc76d2e0e2d47a55a117db42a7a8d5a29d6b0b0185acf8950a389d51f7612",
@@ -161,7 +161,7 @@
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
           },
-          "durationMs": 3600
+          "durationMs": 3760
         },
         "s5-l1": {
           "textSha256": "2f888d71d5ec3502b5bec006cb8138753a6559a722c9819b2189030869fa1e02",
@@ -175,7 +175,7 @@
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
           },
-          "durationMs": 5120
+          "durationMs": 5280
         },
         "s6-l1": {
           "textSha256": "ddf7874d7225b84e2c1218023394376959215599a409137b46e64aba0d54c8f1",
@@ -189,7 +189,7 @@
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
           },
-          "durationMs": 4080
+          "durationMs": 4160
         },
         "s7-l1": {
           "textSha256": "b766ccf6275f763a747d443cc8196bb81cc4cb2f70e3a6c9b6f7e4905902a603",
@@ -252,7 +252,7 @@
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
           },
-          "durationMs": 3360
+          "durationMs": 3440
         },
         "s4-l1": {
           "textSha256": "c4bbc76d2e0e2d47a55a117db42a7a8d5a29d6b0b0185acf8950a389d51f7612",
@@ -329,7 +329,7 @@
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
           },
-          "durationMs": 5520
+          "durationMs": 4880
         },
         "s2-l1": {
           "textSha256": "08fd1fd078b2d6028a355dd348787aee841a8592e4454c9be0c0613e00615ad3",
@@ -343,7 +343,7 @@
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
           },
-          "durationMs": 5440
+          "durationMs": 5360
         },
         "s3-l1": {
           "textSha256": "f046cd5563d8426c0a7f86f6e3e6fb1d0ad5ff31d6a2b84cdb3c781dfa5de96c",
@@ -434,7 +434,7 @@
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
           },
-          "durationMs": 4960
+          "durationMs": 4720
         },
         "s2-l1": {
           "textSha256": "08fd1fd078b2d6028a355dd348787aee841a8592e4454c9be0c0613e00615ad3",
@@ -476,7 +476,7 @@
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
           },
-          "durationMs": 4720
+          "durationMs": 4640
         },
         "s5-l1": {
           "textSha256": "2f888d71d5ec3502b5bec006cb8138753a6559a722c9819b2189030869fa1e02",
@@ -490,7 +490,7 @@
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
           },
-          "durationMs": 6800
+          "durationMs": 7760
         },
         "s6-l1": {
           "textSha256": "ddf7874d7225b84e2c1218023394376959215599a409137b46e64aba0d54c8f1",
@@ -504,7 +504,7 @@
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
           },
-          "durationMs": 5680
+          "durationMs": 5360
         },
         "s7-l1": {
           "textSha256": "b766ccf6275f763a747d443cc8196bb81cc4cb2f70e3a6c9b6f7e4905902a603",
@@ -518,7 +518,7 @@
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
           },
-          "durationMs": 7920
+          "durationMs": 7600
         }
       },
       "label": "Quang Sơn",
@@ -539,7 +539,7 @@
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
           },
-          "durationMs": 3600
+          "durationMs": 3920
         },
         "s2-l1": {
           "textSha256": "08fd1fd078b2d6028a355dd348787aee841a8592e4454c9be0c0613e00615ad3",
@@ -595,7 +595,7 @@
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
           },
-          "durationMs": 5280
+          "durationMs": 5440
         },
         "s6-l1": {
           "textSha256": "ddf7874d7225b84e2c1218023394376959215599a409137b46e64aba0d54c8f1",
@@ -658,7 +658,7 @@
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
           },
-          "durationMs": 4320
+          "durationMs": 4160
         },
         "s3-l1": {
           "textSha256": "f046cd5563d8426c0a7f86f6e3e6fb1d0ad5ff31d6a2b84cdb3c781dfa5de96c",
@@ -672,7 +672,7 @@
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
           },
-          "durationMs": 3280
+          "durationMs": 3360
         },
         "s4-l1": {
           "textSha256": "c4bbc76d2e0e2d47a55a117db42a7a8d5a29d6b0b0185acf8950a389d51f7612",
@@ -686,7 +686,7 @@
             "loudnessLufs": -21.0,
             "format": "ogg-opus"
           },
-          "durationMs": 3920
+          "durationMs": 4320
         },
         "s5-l1": {
           "textSha256": "2f888d71d5ec3502b5bec006cb8138753a6559a722c9819b2189030869fa1e02",
