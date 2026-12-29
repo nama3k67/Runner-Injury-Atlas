@@ -6,7 +6,7 @@ interface TourFile {
   steps: {
     title: string;
     enter: { camera?: string; kneeAngle?: number };
-    lines: { text: string }[];
+    lines: { text: string; actions?: { type: string; param?: string; to?: number }[] }[];
   }[];
 }
 // Expected scene state comes from the content, so the test follows tour edits.
@@ -20,7 +20,7 @@ const VIEW_LABEL: Record<string, string> = {
   front: 'Phía trước',
 };
 
-/** Camera and knee angle once step `n` (0-based) has been entered, before its line actions. */
+/** Camera and knee angle step `n` (0-based) settles on: what it enters, then its first line's bend. */
 const sceneAt = (n: number) => {
   let camera = 'lateral';
   let knee = 0;
@@ -28,6 +28,8 @@ const sceneAt = (n: number) => {
     camera = s.enter.camera ?? camera;
     knee = s.enter.kneeAngle ?? knee;
   }
+  for (const a of steps[n]?.lines[0]?.actions ?? [])
+    if (a.type === 'tween' && a.param === 'kneeAngle') knee = a.to ?? knee;
   return { camera, knee };
 };
 
@@ -317,7 +319,7 @@ test.describe('guided tour', () => {
   });
 });
 
-// Two recorded voices for the first two lines of step 1. The files themselves are routed per test.
+// Two recorded voices for the line of step 1. The files themselves are routed per test.
 const recorded = (id: string, label: string) => [
   id,
   {
@@ -325,7 +327,7 @@ const recorded = (id: string, label: string) => [
     gender: 'nu',
     region: 'bac',
     lines: Object.fromEntries(
-      ['s1-l1', 's1-l2'].map((l) => [l, { textSha256: 'a'.repeat(64), settings: {} }]),
+      ['s1-l1'].map((l) => [l, { textSha256: 'a'.repeat(64), settings: {} }]),
     ),
   },
 ];

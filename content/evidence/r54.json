@@ -1,0 +1,23 @@
+{
+  "source": "r54",
+  "studyType": "Laboratory biomechanics study: single-group, repeated-measures design, 15 healthy adults; patellofemoral joint reaction force and stress estimated with a biomechanical model from kinematics and ground reaction forces (abstract only)",
+  "supports": [
+    "In 15 healthy adults squatting from 0° to 90° of knee flexion, with and without an external load, patellofemoral joint reaction force and stress increased significantly with greater knee flexion angles.",
+    "Peak patellofemoral joint force and stress were observed at 90° of knee flexion, the deepest angle of the squats studied.",
+    "An external load of 35% of body weight further increased patellofemoral joint stress, at 45°, 60°, 75° and 90° on the way down and at 75° and 90° on the way up.",
+    "The authors suggest that clinicians consider limiting terminal knee flexion angles and resistance loads to limit patellofemoral joint stress during squatting."
+  ],
+  "doesNotSupport": [
+    "Anything about squats deeper than 90°: the squats stopped there, so the study cannot show whether the load goes on rising.",
+    "That squatting causes patellofemoral pain or makes it worse: participants were healthy and pain was not an outcome.",
+    "Any numeric force or stress value: the abstract gives none.",
+    "Stairs, walking or running; none were studied."
+  ],
+  "limits": [
+    "Read from the abstract only (Europe PMC record of PMID 11949662); the JOSPT full text is behind a paywall, so methods details, values, participant sex and age were not seen.",
+    "Small sample (n = 15), healthy adults only.",
+    "Force and stress come from a biomechanical model, not from a measurement inside the joint.",
+    "Published 2002."
+  ],
+  "checked": false
+}

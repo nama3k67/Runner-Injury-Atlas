@@ -52,11 +52,45 @@ test('labels start off, and the tour shows only the label it is reading', async 
   await expect(label('Xương bánh chè')).toBeHidden();
 
   await page.getByRole('button', { name: /Nghe thuyết minh/ }).click();
-  await page.getByRole('button', { name: 'Bước 2: Khớp chè đùi', exact: true }).click();
+  await page.getByRole('button', { name: 'Bước 2: Bánh chè trượt', exact: true }).click();
   await expect(label('Xương bánh chè')).toBeVisible();
   await expect(label('Xương bánh chè')).toHaveClass(/lbl-focus/);
   await expect(label('Cơ thẳng đùi')).toBeHidden();
 
   await page.getByRole('button', { name: 'Thoát thuyết minh' }).click();
   await expect(label('Xương bánh chè')).toBeHidden();
+});
+
+// The meter and its text compare a squat with a leg-extension machine. Beside a line that says a
+// squat presses harder the lower it goes, "less than the machine" reads as the opposite (#249).
+test('the exercise comparison is away while the tour reads, and back when it is paused', async ({
+  page,
+}) => {
+  test.slow();
+  await page.route('**/narration/**', (r) => r.fulfill({ status: 404 }));
+  await page.goto('/pfps');
+  await expect(page.getByTestId('sim-stage')).toHaveAttribute('data-state', 'ready', {
+    timeout: 20_000,
+  });
+  const card = page.getByTestId('sim-insight-card');
+  await expect(card).toContainText('đá đùi');
+
+  await page.getByRole('button', { name: /Nghe thuyết minh/ }).click();
+  for (const name of ['Bước 3: Gối đỡ cả người', 'Bước 4: Ngồi xổm']) {
+    await page.getByRole('button', { name, exact: true }).click();
+    await expect(page.getByTestId('tour-title')).toContainText(name.replace(/^.*: /, ''));
+    await expect(card).toHaveCount(0);
+  }
+  await page.getByRole('button', { name: '⏸ Tạm dừng thuyết minh' }).click();
+  await expect(card).toContainText('đá đùi');
+
+  // Running: level first, then downhill within the same line; no meter in either.
+  await page.getByRole('button', { name: 'Bước 5: Chạy xuống dốc', exact: true }).click();
+  await expect(
+    page
+      .getByRole('group', { name: 'Xem gối khi chạy' })
+      .getByRole('button', { name: 'Xuống dốc', exact: true }),
+  ).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByTestId('sim-compression')).toHaveCount(0);
+  await expect(card).not.toContainText('đá đùi');
 });

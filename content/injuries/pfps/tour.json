@@ -3,120 +3,129 @@
   "steps": [
     {
       "id": "step-1",
-      "title": "Mở đầu",
+      "title": "Xương bánh chè",
       "enter": {
         "camera": "front",
         "mode": "manual",
         "kneeAngle": 0,
         "hipDrop": 0,
-        "highlight": null,
-        "showTension": false
+        "showTension": false,
+        "highlight": "patella"
       },
       "lines": [
         {
           "id": "s1-l1",
-          "text": "Chào bạn. Đây là mô hình chân phải, nhìn từ phía trước."
-        },
-        {
-          "id": "s1-l2",
-          "text": "Mình sẽ cùng xem những điều đã biết về tải lên khớp chè đùi khi bạn ngồi xổm, lên xuống cầu thang hay chạy.",
-          "actions": [
-            {
-              "type": "highlight",
-              "structure": "patella"
-            }
-          ]
+          "text": "Phía trước gối có một miếng xương nhỏ, tròn tròn. Nó tên là xương bánh chè."
         }
       ]
     },
     {
       "id": "step-2",
-      "title": "Khớp chè đùi",
+      "title": "Bánh chè trượt",
       "enter": {
         "camera": "knee",
-        "highlight": "patella"
+        "kneeAngle": 0
       },
       "lines": [
         {
           "id": "s2-l1",
-          "text": "Đây là xương bánh chè."
-        },
-        {
-          "id": "s2-l2",
-          "text": "Đau khớp chè đùi là đau quanh hoặc sau xương bánh chè, tăng lên khi gối gập và chịu sức nặng."
+          "text": "Khi bạn gập gối, bánh chè trượt trên xương đùi.",
+          "actions": [
+            {
+              "type": "tween",
+              "param": "kneeAngle",
+              "to": 60,
+              "ms": 1500
+            },
+            {
+              "type": "tween",
+              "param": "kneeAngle",
+              "to": 0,
+              "ms": 1500,
+              "afterMs": 1600
+            }
+          ]
         }
       ]
     },
     {
       "id": "step-3",
-      "title": "Cơ tứ đầu kéo qua bánh chè",
+      "title": "Gối đỡ cả người",
       "enter": {
         "camera": "knee",
-        "highlight": "rf"
+        "kneeAngle": 45
       },
       "lines": [
         {
           "id": "s3-l1",
-          "text": "Phía trên là nhóm cơ tứ đầu đùi.",
-          "actions": [
-            {
-              "type": "highlight",
-              "structure": "vl"
-            }
-          ]
-        },
-        {
-          "id": "s3-l3",
-          "text": "Hai dải gân trên mô hình là phần minh họa thêm, không có trong dữ liệu giải phẫu gốc."
+          "text": "Lúc ngồi xổm, đi cầu thang hay chạy, gối phải đỡ cả người. Bánh chè bị ép vào xương đùi."
         }
       ]
     },
     {
       "id": "step-4",
-      "title": "Ngồi xổm và đá đùi",
+      "title": "Ngồi xổm",
       "enter": {
         "camera": "knee",
-        "kneeAngle": 0,
-        "highlight": null
+        "kneeAngle": 20
       },
       "lines": [
         {
           "id": "s4-l1",
-          "text": "Thanh đo bên cạnh so sánh hai bài tập ở cùng một góc gối: ngồi xổm và đá đùi bằng máy."
-        },
-        {
-          "id": "s4-l2",
-          "text": "Ở góc gập nhỏ, ngồi xổm tạo áp lực khớp thấp hơn đá đùi.",
+          "text": "Khi ngồi xổm, càng xuống thấp thì ép càng mạnh.",
           "actions": [
             {
               "type": "tween",
               "param": "kneeAngle",
-              "to": 20,
-              "ms": 1500
+              "to": 90,
+              "ms": 2200,
+              "afterMs": 900
             }
           ]
-        },
-        {
-          "id": "s4-l3",
-          "text": "Khi gối gập sâu, từ khoảng sáu mươi độ, ngồi xổm lại tạo áp lực khớp cao hơn đá đùi.",
-          "actions": [
-            {
-              "type": "tween",
-              "param": "kneeAngle",
-              "to": 75,
-              "ms": 2000
-            }
-          ]
-        },
-        {
-          "id": "s4-l4",
-          "text": "Đây là so sánh định tính, ước tính bằng mô hình ở mười người khỏe, không phải số đo trên người bị đau."
         }
       ]
     },
     {
       "id": "step-5",
-      "title": "Điều trị",
+      "title": "Chạy xuống dốc",
+      "enter": {
+        "camera": "lateral",
+        "mode": "flat",
+        "highlight": null
+      },
+      "lines": [
+        {
+          "id": "s5-l1",
+          "text": "Chạy xuống dốc cũng bị ép mạnh hơn chạy đường bằng.",
+          "actions": [
+            {
+              "type": "mode",
+              "mode": "down",
+              "afterMs": 1400
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "step-6",
+      "title": "Đau từ đâu?",
+      "enter": {
+        "camera": "knee",
+        "mode": "manual",
+        "kneeAngle": 0,
+        "highlight": "patella"
+      },
+      "lines": [
+        {
+          "id": "s6-l1",
+          "text": "Bị ép nhiều có thể liên quan đến cơn đau. Nhưng chưa ai biết chắc đau từ chỗ nào."
+        }
+      ]
+    },
+    {
+      "id": "step-7",
+      "title": "Nên làm gì",
       "enter": {
         "camera": "front",
         "kneeAngle": 0,
@@ -124,12 +133,8 @@
       },
       "lines": [
         {
-          "id": "s5-l1",
-          "text": "Điều trị chính là bài tập cho gối và hông, kèm hiểu đúng cách quản lý tải."
-        },
-        {
-          "id": "s5-l2",
-          "text": "Bạn xem phần phục hồi bên dưới. Nếu có dấu hiệu cần đi khám trong phần triệu chứng, hoặc đau không đỡ sau vài tuần, hãy đi khám."
+          "id": "s7-l1",
+          "text": "Tập cho đùi và hông khỏe lên là cách được khuyên dùng. Vài tuần không đỡ thì đi khám."
         }
       ]
     }

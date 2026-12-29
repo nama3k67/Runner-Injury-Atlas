@@ -160,18 +160,21 @@ export function validateContent(content: Content): ValidationReport {
     for (const step of tour.steps) {
       if (step.enter.highlight)
         checkTerm(`${dir}/tour.json`, `${step.id}.enter.highlight`, step.enter.highlight);
-      const mode = step.enter.mode;
-      if (mode && mode !== 'manual' && !simulation.gait[mode])
-        errors.push({
-          file: `${dir}/tour.json`,
-          message: `${step.id}.enter.mode: "${mode}" is not a run mode of this injury`,
-        });
+      const checkMode = (where: string, mode: typeof step.enter.mode) => {
+        if (mode && mode !== 'manual' && !simulation.gait[mode])
+          errors.push({
+            file: `${dir}/tour.json`,
+            message: `${where}: "${mode}" is not a run mode of this injury`,
+          });
+      };
+      checkMode(`${step.id}.enter.mode`, step.enter.mode);
       for (const line of step.lines) {
         if (lineIds.has(line.id))
           errors.push({ file: `${dir}/tour.json`, message: `duplicate line id ${line.id}` });
         lineIds.add(line.id);
         for (const action of line.actions ?? []) {
           if (action.type === 'highlight') checkTerm(`${dir}/tour.json`, line.id, action.structure);
+          if (action.type === 'mode') checkMode(`${line.id}.actions`, action.mode);
         }
       }
     }

@@ -38,6 +38,8 @@ const AWAY_PAUSE_TEXT = 'Đã tạm dừng khi bạn rời trang. Bấm "Nghe ti
 const NO_VOICE_TEXT =
   'Thiết bị này chưa có giọng đọc tiếng Việt, nên trang đang chạy phụ đề tự động. Cài giọng "Tiếng Việt" trong phần cài đặt giọng nói của hệ điều hành để nghe được.';
 
+type TourAction = NonNullable<Tour['steps'][number]['lines'][number]['actions']>[number];
+
 const vietnameseVoice = (): SpeechSynthesisVoice | null =>
   typeof speechSynthesis === 'undefined' ? null : pickVietnameseVoice(speechSynthesis.getVoices());
 
@@ -120,10 +122,15 @@ export function Narration({ tour, slug }: { tour: Tour; slug: string }) {
     const text = tour.steps[step]?.lines[line];
     if (!text) return;
     const sim = useSimStore.getState();
-    const now = performance.now();
-    for (const a of text.actions ?? []) {
+    const act = (a: TourAction) => {
       if (a.type === 'highlight') sim.setHighlight(a.structure);
-      else sim.addTween(a.param, a.to, a.ms, now);
+      else if (a.type === 'mode') sim.setMode(a.mode);
+      else sim.addTween(a.param, a.to, a.ms, performance.now());
+    };
+    const later: ReturnType<typeof setTimeout>[] = [];
+    for (const a of text.actions ?? []) {
+      if (a.afterMs) later.push(setTimeout(() => act(a), a.afterMs));
+      else act(a);
     }
 
     const next = afterLine(tour, { step, line });
@@ -142,6 +149,7 @@ export function Narration({ tour, slug }: { tour: Tour; slug: string }) {
     return () => {
       cancel();
       clearTimeout(timer);
+      later.forEach(clearTimeout);
     };
   }, [tour, slug, step, line, status, voiceId, manifest]);
 

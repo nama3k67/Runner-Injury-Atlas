@@ -44,9 +44,12 @@ function Controls({ sim, slug }: { sim: SimulationContent; slug: string }) {
   const knee = useSimStore((s) => Math.round(s.knee));
   const hip = useSimStore((s) => s.hip);
   const mode = useSimStore((s) => s.mode);
+  const reading = useSimStore((s) => s.tour?.status === 'playing');
   const { setKnee, setHip, setMode, userPause } = useSimStore.getState();
   const capture = useCapture();
 
+  // Without `runLoad` the meter and its text compare two exercises. Beside a narrated line about one
+  // of them, "less than the machine" sounds like the opposite, so they wait until it stops (#249).
   const model = modelFor(sim);
   const pressure = Math.round(model.load(sim, knee, hip) * 100);
   const hipMax = model.hipMaxDeg(sim);
@@ -97,21 +100,23 @@ function Controls({ sim, slug }: { sim: SimulationContent; slug: string }) {
           }}
         />
       )}
-      <div
-        className="flex flex-col gap-2 rounded-xl bg-panel2 px-4 py-3.5 text-[15px]"
-        data-testid="sim-insight-card"
-      >
-        {(mode === 'manual' || model.runLoad) && (
-          <div className="meter">
-            <span id="sim-meter-label">{model.copy.meter}</span>
-            <meter aria-labelledby="sim-meter-label" min={0} max={100} value={pressure} />
-            <strong className="ml-auto whitespace-nowrap" data-testid="sim-compression">
-              {model.loadText(sim, knee, hip)}
-            </strong>
-          </div>
-        )}
-        <Insight sim={sim} />
-      </div>
+      {!(reading && mode === 'manual' && !model.runLoad) && (
+        <div
+          className="flex flex-col gap-2 rounded-xl bg-panel2 px-4 py-3.5 text-[15px]"
+          data-testid="sim-insight-card"
+        >
+          {(mode === 'manual' || model.runLoad) && (
+            <div className="meter">
+              <span id="sim-meter-label">{model.copy.meter}</span>
+              <meter aria-labelledby="sim-meter-label" min={0} max={100} value={pressure} />
+              <strong className="ml-auto whitespace-nowrap" data-testid="sim-compression">
+                {model.loadText(sim, knee, hip)}
+              </strong>
+            </div>
+          )}
+          <Insight sim={sim} />
+        </div>
+      )}
     </>
   );
 }
