@@ -1,6 +1,7 @@
 import type { Simulation, Term, Tour } from '@atlas/content-schema';
 import { advancePhase, gaitAngle } from '@atlas/sim';
 import { create } from 'zustand';
+import { reducedMotion } from './motion';
 import { type TourStatus, type Tween, tweenAt } from './tour';
 
 // The scene reads this with getState() in useFrame, so pose changes never re-render the canvas.
@@ -24,7 +25,7 @@ const snap: Readonly<Record<PoseKey, (v: number) => number>> = {
   knee: Math.round,
   hip: (v) => Math.round(v * 2) / 2,
 };
-/** v0.3 eases into a step's pose over 0.9 s. */
+/** v0.3 eases into a step's pose over 0.9 s. A pose the reader chooses takes as long. */
 const ENTER_MS = 900;
 
 export interface TourState {
@@ -50,7 +51,7 @@ interface SimState {
   view: { name: CameraView; seq: number };
   /** `manual`: the slider sets the knee. Otherwise the knee follows that mode's gait curve. */
   mode: RunMode;
-  /** Position in the stride, 0..1. */
+  /** Position in the stride, 0..1. Exactly 0: the stride has not started, the knee may be easing to it. */
   phase: number;
   tour: TourState | null;
   tweens: Partial<Record<PoseKey, Tween>>;
@@ -61,18 +62,23 @@ interface SimState {
   toggleTension: () => void;
   select: (term: string | null) => void;
   setView: (name: CameraView) => void;
-  /** Open a term and apply its scene hint (camera, knee angle, hip drop). */
-  openTerm: (term: string, hint: SceneHint | undefined) => void;
+  /** Open a term and apply its scene hint: move the camera, ease the knee and the hip. */
+  openTerm: (term: string, hint: SceneHint | undefined, now: number) => void;
   /** Choosing a run mode starts its stride from foot strike; `manual` stops it. */
   setMode: (mode: RunMode) => void;
-  /** Move the stride on by `dtSec` and put the knee on the curve. No-op in manual mode or a mode this injury lacks. */
-  advanceGait: (dtSec: number, gait: Gait) => void;
+  /**
+   * Ease the knee to the start of the stride, then move the stride on by `dtSec` and keep the knee
+   * on the curve. No-op in manual mode or a mode this injury lacks.
+   */
+  advanceGait: (dtSec: number, gait: Gait, now: number) => void;
   /** Start playing a step from its first line and apply its `enter` state. */
   enterTourStep: (step: number, enter: TourEnter, now: number) => void;
   setTourLine: (line: number) => void;
   setTourStatus: (status: TourState['status']) => void;
   setHighlight: (term: string | null) => void;
   addTween: (param: TweenParam, to: number, ms: number, now: number) => void;
+  /** Move to a pose the reader chose: a short tween, or at once under reduced motion. */
+  easeTo: (param: TweenParam, to: number, now: number) => void;
   /** Advance the running tweens to `now`. */
   tick: (now: number) => void;
   /** The reader moved a control: pause a playing tour (v0.3 `tourUserPause`) and drop the tween it fights. */
@@ -97,6 +103,15 @@ const neutral = {
   tweens: {},
 };
 
+/**
+ * The pose for words that are announced: where an ease the reader started will end, so the angles
+ * passed on the way are not read out. The narration's sweeps are slow and shown as they go.
+ */
+export const settledPose = (s: Pick<SimState, 'knee' | 'hip' | 'tour' | 'tweens'>) => {
+  const { knee, hip } = s.tour ? {} : s.tweens;
+  return { knee: knee?.to ?? s.knee, hip: hip?.to ?? s.hip };
+};
+
 export const useSimStore = create<SimState>()((set, get) => ({
   ...neutral,
   setKnee: (knee) => set({ knee }),
@@ -106,24 +121,33 @@ export const useSimStore = create<SimState>()((set, get) => ({
   toggleTension: () => set((s) => ({ tension: !s.tension })),
   select: (selected) => set({ selected }),
   setView: (name) => set((s) => ({ view: { name, seq: s.view.seq + 1 } })),
-  openTerm: (selected, hint) =>
+  openTerm: (selected, hint, now) => {
     set((s) => ({
       selected,
       ...(hint?.camera && { view: { name: hint.camera, seq: s.view.seq + 1 } }),
-      ...(hint?.kneeAngle !== undefined && { knee: hint.kneeAngle, mode: 'manual' }),
-      ...(hint?.hipDrop !== undefined && { hip: hint.hipDrop }),
-    })),
+      ...(hint?.kneeAngle !== undefined && { mode: 'manual' }),
+    }));
+    const { easeTo } = get();
+    if (hint?.kneeAngle !== undefined) easeTo('kneeAngle', hint.kneeAngle, now);
+    if (hint?.hipDrop !== undefined) easeTo('hipDrop', hint.hipDrop, now);
+  },
   // A knee tween would fight the stride, and a stopped stride leaves the knee where it is.
   setMode: (mode) =>
     set((s) => {
       const { knee: _, ...tweens } = s.tweens;
       return { mode, phase: 0, tweens };
     }),
-  advanceGait: (dtSec, gait) => {
-    const { mode, phase } = get();
+  advanceGait: (dtSec, gait, now) => {
+    const { mode, phase, knee, tweens, easeTo } = get();
     const curve = mode === 'manual' ? undefined : gait[mode];
     if (!curve) return;
-    const next = advancePhase(phase, dtSec);
+    if (phase === 0) {
+      if (tweens.knee) return;
+      const start = gaitAngle(curve.keyframes, 0);
+      if (knee !== start) return easeTo('kneeAngle', start, now);
+    }
+    // A stride that wraps to exactly 0 is at 1, the same place: 0 would start it over.
+    const next = advancePhase(phase, dtSec) || Math.ceil(phase);
     set({ phase: next, knee: gaitAngle(curve.keyframes, next) });
   },
   enterTourStep: (step, enter, now) => {
@@ -148,6 +172,13 @@ export const useSimStore = create<SimState>()((set, get) => ({
       const key = POSE_KEY[param];
       return { tweens: { ...s.tweens, [key]: { from: s[key], to, t0: now, ms } } };
     }),
+  easeTo: (param, to, now) => {
+    if (!reducedMotion()) return get().addTween(param, to, ENTER_MS, now);
+    set((s) => {
+      const { [POSE_KEY[param]]: _, ...tweens } = s.tweens;
+      return { [POSE_KEY[param]]: to, tweens };
+    });
+  },
   tick: (now) => {
     const { tweens } = get();
     const keys = Object.keys(tweens) as PoseKey[];
@@ -158,7 +189,8 @@ export const useSimStore = create<SimState>()((set, get) => ({
       const tw = tweens[key];
       if (!tw) continue;
       const { value, done } = tweenAt(tw, now);
-      pose[key] = snap[key](value);
+      // The start of a stride need not be a slider step, so an ease ends on its exact target.
+      pose[key] = done ? tw.to : snap[key](value);
       if (!done) next[key] = tw;
     }
     set({ ...pose, tweens: next });

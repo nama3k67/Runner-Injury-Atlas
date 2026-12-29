@@ -4,7 +4,7 @@ import { memo } from 'react';
 import { useCapture } from '../analytics';
 import { modelFor } from '../models/registry';
 import { gaitModesOf, RUN_MODE_LABEL } from '../runModes';
-import { useSimStore } from '../simStore';
+import { settledPose, useSimStore } from '../simStore';
 import { Inline } from './RichText';
 import type { Props } from './Simulation';
 import { Slider } from './Slider';
@@ -117,15 +117,17 @@ function Controls({ sim, slug }: { sim: SimulationContent; slug: string }) {
 }
 
 /**
- * What happens at the current knee angle, or in the run mode that plays: the text and sources of
+ * What happens at the current knee angle (or the one an ease is going to), or in the run mode that plays: the text and sources of
  * `simulation.json`. The selector returns the band, not the angle, so the text (and the screen
  * reader's announcement) changes only when the band does.
  */
 const Insight = memo(function Insight({ sim }: { sim: SimulationContent }) {
   const insight = modelFor(sim).insight(sim);
   const mode = useSimStore((s) => s.mode);
-  const band = useSimStore((s) => (insight ? bandIndex(insight.bands, s.knee) : -1));
-  const hipDropped = useSimStore((s) => insight?.hip !== undefined && s.hip >= insight.hip.minDeg);
+  const band = useSimStore((s) => (insight ? bandIndex(insight.bands, settledPose(s).knee) : -1));
+  const hipDropped = useSimStore(
+    (s) => insight?.hip !== undefined && settledPose(s).hip >= insight.hip.minDeg,
+  );
   const running = mode === 'manual' ? undefined : sim.gait[mode];
   const text = running ? running.explanation : insight?.bands[band]?.text;
   return (

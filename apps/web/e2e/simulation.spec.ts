@@ -30,6 +30,15 @@ const layerToggle = async (page: Page, name: string) => {
     .getByRole('button', { name, exact: true });
 };
 
+/** Call before `goto`: the browser then has no WebGL, so 3D cannot start. */
+const withoutWebGL = (page: Page) =>
+  page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, id: string) {
+      return id.startsWith('webgl') ? null : Reflect.apply(original, this, [id]);
+    } as typeof original;
+  });
+
 test('prerendered HTML ships a placeholder, not the 3D scene', async ({ request }) => {
   const html = await (await request.get('/itbs')).text();
   expect(html).toContain('data-testid="sim-placeholder"');
@@ -511,15 +520,99 @@ test.describe('the explanation comes from simulation.json (#199)', () => {
   }
 });
 
+test.describe('easing to a new pose (#236)', () => {
+  /**
+   * From 60° choose level running. Returns the start of the curve and every knee angle shown,
+   * frame by frame, until the stride moves on. No 3D: the frames then come fast on CI too.
+   */
+  const intoRunMode = async (page: Page) => {
+    await withoutWebGL(page);
+    await page.goto('/itbs');
+    await expect(page.getByTestId('sim-stage')).toHaveAttribute('data-state', 'error');
+    await page.getByLabel('Góc gập gối').fill('60');
+    await expect(page.getByTestId('sim-knee')).toHaveText('60°');
+    return page.evaluate(async () => {
+      const get = (id: string) => document.querySelector(`[data-testid="${id}"]`);
+      [...document.querySelectorAll('button')]
+        .find((b) => b.textContent === 'Đường phẳng')
+        ?.click();
+      const seen: number[] = [];
+      const startX = get('gait-touchdown')?.getAttribute('cx');
+      const begun = performance.now();
+      while (performance.now() - begun < 5_000) {
+        await new Promise(requestAnimationFrame);
+        const dot = get('gait-now');
+        if (dot && dot.getAttribute('cx') !== startX) return seen;
+        seen.push(Number.parseInt(get('sim-knee')?.textContent ?? '', 10));
+      }
+      throw new Error('the stride never started');
+    });
+  };
+  const flatStart = (
+    JSON.parse(
+      readFileSync(join(process.cwd(), '../../content/injuries/itbs/simulation.json'), 'utf8'),
+    ) as { gait: { flat: { keyframes: { deg: number }[] } } }
+  ).gait.flat.keyframes[0]?.deg;
+
+  test('a run mode bends the knee to the start of the stride before it plays', async ({ page }) => {
+    const seen = await intoRunMode(page);
+    expect(seen.at(-1)).toBe(flatStart);
+    expect(seen).toEqual([...seen].sort((a, b) => b - a));
+    expect(new Set(seen).size).toBeGreaterThan(3);
+  });
+
+  test('under reduced motion the stride starts at once', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    const seen = await intoRunMode(page);
+    expect(seen.filter((deg) => deg !== 60 && deg !== flatStart)).toEqual([]);
+  });
+
+  test('a term opened from another arrives at its pose, and only that one is explained', async ({
+    page,
+  }) => {
+    test.slow(); // the 3D scene: lessons.md L1, L2
+    await page.goto('/itbs');
+    const stage = page.getByTestId('sim-stage');
+    await expect(stage).toHaveAttribute('data-state', 'ready', { timeout: 20_000 });
+    // The centre of the stage is on the thigh: the band, or the muscle that links to it.
+    await stage.locator('canvas').click();
+    const panel = page.getByTestId('term-panel');
+    const title = panel.getByRole('heading', { level: 3 });
+    await expect(title).toBeVisible();
+    if ((await title.textContent()) !== 'Dải chậu chày')
+      await panel.getByRole('button', { name: 'Dải chậu chày', exact: true }).click();
+    await expect(title).toHaveText('Dải chậu chày');
+
+    // Open the fat pad (25°) and close the panel at once, so the controls are back during the ease.
+    const said = await page.evaluate(async () => {
+      const press = (match: (b: HTMLButtonElement) => boolean) =>
+        [...document.querySelectorAll<HTMLButtonElement>('[data-testid="term-panel"] button')]
+          .find(match)
+          ?.click();
+      const frame = () => new Promise(requestAnimationFrame);
+      press((b) => b.textContent === 'Lớp mỡ dưới dải chậu chày');
+      await frame();
+      press((b) => b.getAttribute('aria-label') === 'Đóng');
+      const texts = new Set<string>();
+      const begun = performance.now();
+      for (let i = 0; i < 5 || performance.now() - begun < 1_500; i++) {
+        await frame();
+        const text = document.querySelector('[data-testid="sim-insight"]')?.textContent;
+        if (text) texts.add(text);
+      }
+      return [...texts];
+    });
+    await expect(page.getByTestId('sim-knee')).toHaveText('25°');
+    await expect(page.getByLabel('Góc gập gối')).toHaveValue('25');
+    await expect(page.getByTestId('sim-zone')).toHaveText('Trong vùng ép');
+    expect(said).toEqual([await page.getByTestId('sim-insight').textContent()]);
+  });
+});
+
 test.describe('when 3D cannot start (#200)', () => {
   for (const slug of ['itbs', 'pfps']) {
     test(`${slug}: a message, and everything else still works`, async ({ page }) => {
-      await page.addInitScript(() => {
-        const original = HTMLCanvasElement.prototype.getContext;
-        HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, id: string) {
-          return id.startsWith('webgl') ? null : Reflect.apply(original, this, [id]);
-        } as typeof original;
-      });
+      await withoutWebGL(page);
       await page.goto(`/${slug}`);
       const stage = page.getByTestId('sim-stage');
       await expect(stage).toHaveAttribute('data-state', 'error');

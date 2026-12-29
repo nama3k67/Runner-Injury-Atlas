@@ -1,6 +1,6 @@
-import { gaitAngle } from '@atlas/sim';
-import { describe, expect, it } from 'vitest';
-import { useSimStore } from './simStore';
+import { advancePhase, gaitAngle } from '@atlas/sim';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { settledPose, useSimStore } from './simStore';
 
 const flat = [
   { phase: 0, deg: 21 },
@@ -12,6 +12,11 @@ const GAIT = {
   down: { stanceEnd: 0.38, keyframes: flat, explanation: '' },
   fast: { stanceEnd: 0.28, keyframes: flat, explanation: '' },
 };
+
+/** The device's reduced-motion setting, which Node lacks. */
+const setReducedMotion = (matches: boolean) => vi.stubGlobal('matchMedia', () => ({ matches }));
+beforeEach(() => setReducedMotion(false));
+afterEach(() => vi.unstubAllGlobals());
 
 const allOn = { bone: true, muscle: true, itb: true, fat: true };
 
@@ -66,11 +71,12 @@ describe('useSimStore', () => {
   });
 
   it('opening a term applies its scene hint, and only the parts the hint has', () => {
-    const { openTerm, setKnee, setHip, reset } = useSimStore.getState();
+    const { openTerm, setKnee, setHip, tick, reset } = useSimStore.getState();
     setKnee(10);
     setHip(2);
 
-    openTerm('fatpad', { structure: 'fatpad', camera: 'knee', kneeAngle: 25 });
+    openTerm('fatpad', { structure: 'fatpad', camera: 'knee', kneeAngle: 25 }, 0);
+    tick(900);
     expect(useSimStore.getState()).toMatchObject({
       selected: 'fatpad',
       view: { name: 'knee', seq: 1 },
@@ -78,14 +84,15 @@ describe('useSimStore', () => {
       hip: 2,
     });
 
-    openTerm('gmed', { camera: 'hip', hipDrop: 7 });
+    openTerm('gmed', { camera: 'hip', hipDrop: 7 }, 1000);
+    tick(1900);
     expect(useSimStore.getState()).toMatchObject({
       view: { name: 'hip', seq: 2 },
       knee: 25,
       hip: 7,
     });
 
-    openTerm('cadence', undefined);
+    openTerm('cadence', undefined, 2000);
     expect(useSimStore.getState()).toMatchObject({
       selected: 'cadence',
       view: { seq: 2 },
@@ -105,11 +112,12 @@ describe('useSimStore', () => {
 
   describe('run mode', () => {
     it('a run mode drives the knee along its curve from the start of the stride', () => {
-      const { setMode, advanceGait, reset } = useSimStore.getState();
+      const { setKnee, setMode, advanceGait, reset } = useSimStore.getState();
       expect(useSimStore.getState().mode).toBe('manual');
+      setKnee(21);
       setMode('flat');
       expect(useSimStore.getState()).toMatchObject({ mode: 'flat', phase: 0 });
-      advanceGait(0.026, GAIT);
+      advanceGait(0.026, GAIT, 0);
       const { phase, knee } = useSimStore.getState();
       expect(phase).toBeCloseTo(0.01);
       expect(knee).toBeCloseTo(gaitAngle(flat, phase));
@@ -118,12 +126,13 @@ describe('useSimStore', () => {
     });
 
     it('manual mode stops the stride and leaves the knee where it was', () => {
-      const { setMode, advanceGait, reset } = useSimStore.getState();
+      const { setKnee, setMode, advanceGait, reset } = useSimStore.getState();
+      setKnee(21);
       setMode('flat');
-      advanceGait(0.05, GAIT);
+      advanceGait(0.05, GAIT, 0);
       setMode('manual');
       const { knee, phase } = useSimStore.getState();
-      advanceGait(0.05, GAIT);
+      advanceGait(0.05, GAIT, 50);
       expect(useSimStore.getState()).toMatchObject({ knee, phase });
       reset();
     });
@@ -132,18 +141,19 @@ describe('useSimStore', () => {
       const { setMode, advanceGait, reset } = useSimStore.getState();
       setMode('fast');
       const { knee, phase } = useSimStore.getState();
-      advanceGait(0.05, { flat: GAIT.flat });
+      advanceGait(0.05, { flat: GAIT.flat }, 0);
       expect(useSimStore.getState()).toMatchObject({ knee, phase });
       reset();
     });
 
     it('opening a term with a knee angle returns to manual mode', () => {
-      const { setMode, openTerm, reset } = useSimStore.getState();
+      const { setMode, openTerm, tick, reset } = useSimStore.getState();
       setMode('down');
-      openTerm('fatpad', { kneeAngle: 25 });
+      openTerm('fatpad', { kneeAngle: 25 }, 0);
+      tick(900);
       expect(useSimStore.getState()).toMatchObject({ mode: 'manual', knee: 25 });
       setMode('down');
-      openTerm('gmed', { camera: 'hip' });
+      openTerm('gmed', { camera: 'hip' }, 1000);
       expect(useSimStore.getState().mode).toBe('down');
       reset();
     });
@@ -157,6 +167,109 @@ describe('useSimStore', () => {
       expect(useSimStore.getState().mode).toBe('manual');
       expect(Object.keys(useSimStore.getState().tweens)).toContain('knee');
       reset();
+    });
+  });
+
+  describe('easing to a pose the reader chose (#236)', () => {
+    afterEach(() => useSimStore.getState().reset());
+
+    it('opening a term eases the knee and the hip there, over the time the narration uses', () => {
+      const { openTerm, tick } = useSimStore.getState();
+      openTerm('hipdrop', { kneeAngle: 30, hipDrop: 8 }, 100);
+      expect(useSimStore.getState()).toMatchObject({ knee: 0, hip: 0 });
+      tick(550);
+      expect(useSimStore.getState()).toMatchObject({ knee: 15, hip: 4 });
+      tick(1000);
+      expect(useSimStore.getState()).toMatchObject({ knee: 30, hip: 8, tweens: {} });
+    });
+
+    it('a run mode eases to the start of the stride, then plays it from there', () => {
+      const { setKnee, setMode, advanceGait, tick } = useSimStore.getState();
+      const start = 21.4; // a curve need not start on a slider step
+      const gait = {
+        flat: { ...GAIT.flat, keyframes: [{ phase: 0, deg: start }, ...flat.slice(1)] },
+      };
+      const frame = (now: number) => {
+        useSimStore.getState().advanceGait(0.026, gait, now);
+        tick(now);
+      };
+      setKnee(61);
+      setMode('flat');
+      frame(0);
+      expect(useSimStore.getState()).toMatchObject({ knee: 61, phase: 0 });
+      frame(450);
+      expect(useSimStore.getState()).toMatchObject({ knee: 41, phase: 0 });
+      frame(900);
+      expect(useSimStore.getState()).toMatchObject({ knee: start, phase: 0, tweens: {} });
+      frame(926);
+      expect(useSimStore.getState().phase).toBeCloseTo(0.01);
+
+      // A new mode starts its own stride the same way.
+      setMode('down');
+      advanceGait(0.026, GAIT, 1000);
+      expect(useSimStore.getState()).toMatchObject({ phase: 0, tweens: { knee: { to: 21 } } });
+    });
+
+    it('a stride that wraps to exactly 0 plays on without a new ease', () => {
+      const phase = 1 - advancePhase(0, 0.05);
+      expect(advancePhase(phase, 0.05)).toBe(0);
+      useSimStore.setState({ mode: 'flat', phase, knee: gaitAngle(flat, phase) });
+      const { advanceGait } = useSimStore.getState();
+      advanceGait(0.05, GAIT, 0);
+      expect(useSimStore.getState().knee).toBe(21);
+      useSimStore.setState({ knee: 22 }); // any angle but the start
+      advanceGait(0.05, GAIT, 50);
+      expect(useSimStore.getState().tweens).toEqual({});
+    });
+
+    it('the slider takes over from a running ease', () => {
+      const { openTerm, tick, userPause, setKnee } = useSimStore.getState();
+      openTerm('hipdrop', { kneeAngle: 30, hipDrop: 8 }, 0);
+      tick(450);
+      userPause('knee');
+      setKnee(70);
+      tick(500);
+      expect(useSimStore.getState().knee).toBe(70);
+      tick(900);
+      expect(useSimStore.getState()).toMatchObject({ knee: 70, hip: 8 });
+    });
+
+    it('the slider takes over from the ease into a run mode', () => {
+      const { setMode, advanceGait, tick, userPause, setKnee } = useSimStore.getState();
+      setMode('flat');
+      advanceGait(0.026, GAIT, 0);
+      tick(450);
+      userPause('knee');
+      setMode('manual');
+      setKnee(70);
+      advanceGait(0.026, GAIT, 500);
+      tick(500);
+      expect(useSimStore.getState()).toMatchObject({ mode: 'manual', knee: 70, tweens: {} });
+    });
+
+    it('under reduced motion the pose is set at once, over a running ease too', () => {
+      const { openTerm, setMode, advanceGait, addTween } = useSimStore.getState();
+      setReducedMotion(true);
+      addTween('kneeAngle', 60, 1000, 0);
+      openTerm('hipdrop', { kneeAngle: 30, hipDrop: 8 }, 0);
+      expect(useSimStore.getState()).toMatchObject({ knee: 30, hip: 8, tweens: {} });
+      setMode('flat');
+      advanceGait(0.026, GAIT, 0);
+      expect(useSimStore.getState()).toMatchObject({ knee: 21, phase: 0, tweens: {} });
+      advanceGait(0.026, GAIT, 26);
+      expect(useSimStore.getState().phase).toBeGreaterThan(0);
+    });
+
+    it('the settled pose is where an ease ends, and the live pose in the narration', () => {
+      const { openTerm, tick, userPause, enterTourStep, addTween } = useSimStore.getState();
+      openTerm('hipdrop', { kneeAngle: 30, hipDrop: 8 }, 0);
+      tick(450);
+      expect(settledPose(useSimStore.getState())).toEqual({ knee: 30, hip: 8 });
+      userPause('knee');
+      expect(settledPose(useSimStore.getState())).toEqual({ knee: 15, hip: 8 });
+      enterTourStep(0, {}, 1000);
+      addTween('kneeAngle', 65, 4000, 1000);
+      expect(settledPose(useSimStore.getState()).knee).toBe(15);
     });
   });
 
