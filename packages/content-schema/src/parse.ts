@@ -128,19 +128,33 @@ export function parseContent(files: Record<string, unknown>): Content {
       injuries.push({ ...bundle, contentHash } as T);
     };
 
-    // Neither file: a short page (INJ-7). Only one of them: the other is reported missing below.
-    if (!(`${dir}/simulation.json` in files) && !(`${dir}/tour.json` in files)) {
-      const own = [`${dir}/injury.json`, `${dir}/sections.json`];
+    // A full page has rehab or myths, and a simulation or a narration; what it lacks is reported
+    // below. Anything else is a short page (INJ-7), which may have a simulation, and with it a
+    // narration (ADR 0021).
+    const has = (name: string) => `${dir}/${name}.json` in files;
+    const [hasSimulation, hasTour] = [has('simulation'), has('tour')];
+    if (!((has('rehab') || has('myths')) && (hasSimulation || hasTour))) {
+      const own = ['injury', 'sections', 'simulation', 'tour'].map((f) => `${dir}/${f}.json`);
       for (const file of Object.keys(files))
         if (file.startsWith(`${dir}/`) && !own.includes(file))
           issues.push({
             file,
             message:
-              'not part of a short page, which has only injury.json and sections.json; a full page also needs simulation.json and tour.json',
+              'not part of a short page, which has only injury.json, sections.json and, if any, simulation.json with its tour.json; a full page needs simulation.json and tour.json',
           });
       const injury = parse(`${dir}/injury.json`, shortInjurySchema);
       const sections = parse(`${dir}/sections.json`, shortSectionsSchema);
-      if (injury && sections) add<ShortInjuryBundle>({ injury, sections });
+      // A narration talks about a scene, so alone it is missing its simulation.
+      const simulation =
+        hasSimulation || hasTour ? parse(`${dir}/simulation.json`, simulationSchema) : undefined;
+      const tour = hasTour ? parse(`${dir}/tour.json`, tourSchema) : undefined;
+      if (injury && sections)
+        add<ShortInjuryBundle>({
+          injury,
+          sections,
+          ...(simulation && { simulation }),
+          ...(tour && { tour }),
+        });
       continue;
     }
 

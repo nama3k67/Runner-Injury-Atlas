@@ -3,6 +3,7 @@ import { bytesToHex, utf8ToBytes } from '@noble/hashes/utils.js';
 import type { Issue } from './parse';
 import {
   type Content,
+  type FullInjuryBundle,
   type NarrationManifest,
   sectionClaims,
   shortSectionClaims,
@@ -99,33 +100,12 @@ export function validateContent(content: Content): ValidationReport {
       warnings.push({ file, message: 'makes claims without citing any source' });
   }
 
-  for (const bundle of content.injuries) {
-    const dir = `injuries/${bundle.injury.slug}`;
-    const checkClaims = (claims: [where: string, text: string][]) => {
-      for (const [where, text] of claims) {
-        checkRefs(`${dir}/sections.json`, where, text);
-        if (sourceRefs(text).length === 0)
-          errors.push({ file: `${dir}/sections.json`, message: `${where}: must cite a source` });
-      }
-    };
-    if (bundle.injury.review)
-      errors.push({
-        file: `${dir}/injury.json`,
-        message: '"review" must stay null: the site never claims a professional review (ADR 0019)',
-      });
-    bundle.sections.symptoms.differential.forEach(({ readMore }, i) => {
-      if (readMore?.url.startsWith('/') && !slugs.has(readMore.url.slice(1)))
-        errors.push({
-          file: `${dir}/sections.json`,
-          message: `symptoms.differential.${i}.readMore.url: no page "${readMore.url}"`,
-        });
-    });
-    if (!bundle.simulation) {
-      checkClaims(shortSectionClaims(bundle.sections));
-      continue;
-    }
-    const { injury, rehab, myths, tour, simulation, sections } = bundle;
-
+  /** The rules for the files only a full page has. */
+  const checkFullPage = (
+    { injury, rehab, myths, sections }: FullInjuryBundle,
+    dir: string,
+    checkClaims: (claims: [where: string, text: string][]) => void,
+  ): void => {
     for (const ref of injury.summarySources)
       checkSourceId(`${dir}/injury.json`, 'summarySources', ref);
     for (const t of injury.featuredTerms) checkTerm(`${dir}/injury.json`, 'featuredTerms', t);
@@ -155,13 +135,41 @@ export function validateContent(content: Content): ValidationReport {
     checkClaims(sectionClaims(sections));
     for (const t of sections.tests.items)
       if (t.scene) checkTerm(`${dir}/sections.json`, `tests.${t.id}.scene.term`, t.scene.term);
+  };
+
+  for (const bundle of content.injuries) {
+    const dir = `injuries/${bundle.injury.slug}`;
+    const checkClaims = (claims: [where: string, text: string][]) => {
+      for (const [where, text] of claims) {
+        checkRefs(`${dir}/sections.json`, where, text);
+        if (sourceRefs(text).length === 0)
+          errors.push({ file: `${dir}/sections.json`, message: `${where}: must cite a source` });
+      }
+    };
+    if (bundle.injury.review)
+      errors.push({
+        file: `${dir}/injury.json`,
+        message: '"review" must stay null: the site never claims a professional review (ADR 0019)',
+      });
+    bundle.sections.symptoms.differential.forEach(({ readMore }, i) => {
+      if (readMore?.url.startsWith('/') && !slugs.has(readMore.url.slice(1)))
+        errors.push({
+          file: `${dir}/sections.json`,
+          message: `symptoms.differential.${i}.readMore.url: no page "${readMore.url}"`,
+        });
+    });
+    if (bundle.rehab) checkFullPage(bundle, dir, checkClaims);
+    else checkClaims(shortSectionClaims(bundle.sections));
+    const { simulation, tour } = bundle;
+    // A narration never comes without a simulation (parse.ts).
+    if (!simulation) continue;
 
     const lineIds = new Set<string>();
-    for (const step of tour.steps) {
+    for (const step of tour?.steps ?? []) {
       if (step.enter.highlight)
         checkTerm(`${dir}/tour.json`, `${step.id}.enter.highlight`, step.enter.highlight);
       const checkMode = (where: string, mode: typeof step.enter.mode) => {
-        if (mode && mode !== 'manual' && !simulation.gait[mode])
+        if (mode && !('gait' in simulation && (mode === 'manual' || simulation.gait[mode])))
           errors.push({
             file: `${dir}/tour.json`,
             message: `${where}: "${mode}" is not a run mode of this injury`,
@@ -197,6 +205,29 @@ export function validateContent(content: Content): ValidationReport {
         checkSourceId(simFile, `comparison.${i}.source`, band.source);
       });
       checkTiles(simFile, 'comparison', simulation.comparison);
+    }
+    if (simulation.model === 'achilles-pull') {
+      const { note, ways, moments, why } = simulation;
+      const texts: [where: string, text: string, mustCite: boolean][] = [
+        ['note', note, true],
+        ...Object.entries(ways).map(([k, w]): [string, string, boolean] => [
+          `ways.${k}.text`,
+          w.text,
+          true,
+        ]),
+        ...Object.entries(moments).map(([k, m]): [string, string, boolean] => [
+          `moments.${k}.text`,
+          m.text,
+          false,
+        ]),
+        ['why.text', why.text, true],
+      ];
+      for (const [where, text, mustCite] of texts) {
+        checkRefs(simFile, where, text);
+        if (mustCite && sourceRefs(text).length === 0)
+          errors.push({ file: simFile, message: `${where}: must cite a source` });
+      }
+      continue;
     }
     for (const [mode, curve] of Object.entries(simulation.gait)) {
       checkRefs(`${dir}/simulation.json`, `gait.${mode}.explanation`, curve.explanation);

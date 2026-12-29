@@ -1,7 +1,8 @@
 import { parseContent } from '@atlas/content-schema';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import { SHORT_SECTION } from '../sections';
+import { findInjury, content as real } from '../content';
+import { SECTION, SHORT_SECTION } from '../sections';
 import { ShortPage } from './ShortPage';
 
 const source = (id: string) => ({
@@ -44,7 +45,7 @@ const content = parseContent({
   },
 });
 const [bundle] = content.injuries;
-if (!bundle || bundle.simulation) throw new Error('the fixture is not a short page');
+if (!bundle || bundle.rehab) throw new Error('the fixture is not a short page');
 const html = renderToStaticMarkup(<ShortPage bundle={bundle} sources={content.sources} />);
 const [menu = '', page = ''] = html.split('</dialog>');
 const all = (text: string, re: RegExp) => [...text.matchAll(re)].map((m) => m[1]);
@@ -85,5 +86,45 @@ describe('a short page (INJ-7)', () => {
   it('has no stage, chart, narration or empty frame', () => {
     expect(html).not.toMatch(/class="(?:stage|viewer|side)|sim-|gait|thuyết minh|<canvas|<img/);
     expect(html).not.toMatch(/<(section|div|ul|p|td)[^>]*><\/\1>(?!<div class="pointer)/);
+  });
+});
+
+describe('a short page with a simulation (ADR 0021)', () => {
+  const achilles = findInjury('achilles');
+  if (!achilles || achilles.rehab || achilles.simulation?.model !== 'achilles-pull')
+    throw new Error('Achilles is not a short page with its simulation');
+  const { simulation } = achilles;
+  const withSim = renderToStaticMarkup(<ShortPage bundle={achilles} sources={real.sources} />);
+  const [simMenu = '', simPage = ''] = withSim.split('</dialog>');
+
+  it('shows it above the four parts, which stay as they are, and in the menu', () => {
+    const ids = Object.values(SHORT_SECTION).map((s) => s.id);
+    expect(all(simPage, /<section[^>]* aria-labelledby="([^"]+)"/g)).toEqual(ids);
+    expect(simPage.indexOf(`id="${SECTION.sim.id}"`)).toBeGreaterThan(-1);
+    expect(simPage.indexOf(`id="${SECTION.sim.id}"`)).toBeLessThan(
+      simPage.indexOf(`aria-labelledby="${ids[0]}"`),
+    );
+    expect(simMenu).toContain(SECTION.sim.label);
+    expect(menu).not.toContain(SECTION.sim.label);
+  });
+
+  it('has no narration button before there is a narration', () => {
+    expect(simPage).toContain('data-testid="sim-panel"');
+    expect(simPage.includes('data-testid="tour-row"')).toBe(achilles.tour !== undefined);
+  });
+
+  it('numbers its sources first, and lists each source the page cites once', () => {
+    const numbers = all(simPage, /aria-label="Nguồn (\d+|\?)"/g).map(Number);
+    expect(numbers[0]).toBe(1);
+    const listed = all(simPage, /<li id="(r\d+)"/g);
+    expect(new Set(listed).size).toBe(listed.length);
+    expect(listed.slice(0, simulation.sources.length)).toEqual(simulation.sources);
+    expect([...new Set(numbers)].sort((a, b) => a - b)).toEqual(listed.map((_, i) => i + 1));
+  });
+
+  it('says that it is an illustration, and prints no pull as a number', () => {
+    expect(simPage).toContain('minh họa, không phải số đo');
+    for (const { peakPull } of Object.values(simulation.ways))
+      expect(simPage).not.toMatch(new RegExp(peakPull.toFixed(1).replace('.', '[.,]')));
   });
 });

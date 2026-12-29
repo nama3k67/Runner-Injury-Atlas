@@ -1,4 +1,4 @@
-import type { KneeSimulation, Simulation } from '@atlas/content-schema';
+import type { ContactSimulation, KneeSimulation, Simulation } from '@atlas/content-schema';
 import type { Band, ContactWay, Zone } from '@atlas/sim';
 import type * as THREE from 'three';
 import type { CameraPreset } from '../scene/itbsRig';
@@ -44,7 +44,7 @@ export interface ModelInsight {
  * What every simulation model gives the page (ADR 0017, decision 3), whatever drives it. No
  * component reads a model's own fields or compares an injury slug.
  */
-interface BaseModel<S extends Simulation> {
+interface BaseModel<S extends Simulation = Simulation> {
   /** The anatomy file the scene loads. A page downloads only its own model's file (ADR 0021). */
   glb: string;
   buildRig(gltfScene: THREE.Object3D, sim: S): Rig;
@@ -58,6 +58,11 @@ interface BaseModel<S extends Simulation> {
   layers: readonly Layer[];
   /** Whether the "Sợi căng" fibre view exists for this model. */
   fibreView: boolean;
+  /**
+   * The labels start on. For a model whose parts have no dictionary term, so that no click names
+   * them. Elsewhere labels hide the parts they name, and start off.
+   */
+  labelsOn?: boolean;
   /** Reader-facing words that belong to this model. */
   copy: {
     /** What in the scene is illustration, under the viewer. */
@@ -92,8 +97,20 @@ export interface KneeModel<S extends KneeSimulation = KneeSimulation> extends Ba
   };
 }
 
+/** A model driven by the moment in a foot contact: ways of moving, a slider and play (ADR 0021). */
+export interface ContactModel<S extends ContactSimulation = ContactSimulation>
+  extends BaseModel<S> {
+  driver: 'contact';
+  /** The illustrated pull at this moment, 0-1, where 1 is the strongest of all ways of moving. */
+  load(sim: S, moment: number, way: ContactWay): number;
+}
+
 /**
- * One simulation model. `driver` says what moves it (ADR 0021); a model driven by something else
- * is one more member here, and one more entry in `components/drivers.ts`.
+ * One simulation model. `driver` says what moves it (ADR 0021), and has one entry in
+ * `components/drivers.ts`. For a simulation of any kind, only what every model has can be used.
  */
-export type SimModel<S extends Simulation = Simulation> = KneeModel<S>;
+export type SimModel<S extends Simulation = Simulation> = [S] extends [KneeSimulation]
+  ? KneeModel<S>
+  : [S] extends [ContactSimulation]
+    ? ContactModel<S>
+    : BaseModel & { driver: 'knee' | 'contact' };

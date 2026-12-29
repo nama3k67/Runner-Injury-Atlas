@@ -22,7 +22,7 @@ try {
     const file = `narration/${b.injury.slug}/manifest.json`;
     const manifest = narrationManifestSchema.safeParse(narration.manifest);
     if (!manifest.success) errors.push({ file, message: manifest.error.message });
-    else if (!b.tour) errors.push({ file, message: 'a short page has no narration' });
+    else if (!b.tour) errors.push({ file, message: 'narration for a page without tour.json' });
     else errors.push(...validateNarration(b.tour, manifest.data, narration.files, file));
   }
   for (const w of warnings) console.warn(`warn  ${w.file}: ${w.message}`);

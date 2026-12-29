@@ -2,18 +2,23 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, test } from '@playwright/test';
 
-// The short pages (INJ-7): every injury without a simulation, whatever its content.
+// The short pages (INJ-7): every injury without a rehab plan, whatever its content. One with a
+// simulation (ADR 0021) keeps the four parts; its 3D is tested in contact.spec.ts.
 const PARTS = ['Đau ở đâu, lúc nào', 'Dễ nhầm với', 'Khi nào cần đi khám', 'Nên làm gì, tránh gì'];
 const INJURIES = join(process.cwd(), '../../content/injuries');
 const PAGES = readdirSync(INJURIES)
-  .filter((slug) => !existsSync(join(INJURIES, slug, 'simulation.json')))
+  .filter((slug) => !existsSync(join(INJURIES, slug, 'rehab.json')))
   .map((slug) => {
     const { title } = JSON.parse(readFileSync(join(INJURIES, slug, 'injury.json'), 'utf8'));
     const text = readFileSync(join(INJURIES, slug, 'sections.json'), 'utf8');
+    const sim = join(INJURIES, slug, 'simulation.json');
+    const hasSim = existsSync(sim);
+    const citing = (hasSim ? readFileSync(sim, 'utf8') : '') + text;
     return {
       slug,
+      hasSim,
       title: title as { plain: string; vi: string },
-      cited: [...new Set([...text.matchAll(/\[\^(r\d+)\]/g)].map((m) => m[1]))],
+      cited: [...new Set([...citing.matchAll(/\[\^(r\d+)\]/g)].map((m) => m[1]))],
       links: (JSON.parse(text).symptoms.differential as { readMore?: { url: string } }[]).flatMap(
         (d) => d.readMore?.url ?? [],
       ),
@@ -24,8 +29,10 @@ test('there are short pages to check', () => {
   expect(PAGES.map((p) => p.slug)).toContain('achilles');
 });
 
-for (const { slug, title, cited, links: urls } of PAGES) {
-  test(`home opens /${slug}, which never downloads the 3D model`, async ({ page }) => {
+for (const { slug, hasSim, title, cited, links: urls } of PAGES) {
+  test(`home opens /${slug}${hasSim ? '' : ', which never downloads the 3D model'}`, async ({
+    page,
+  }) => {
     const model: string[] = [];
     page.on('request', (r) => {
       if (/\/anatomy\/|AnatomyScene|narration|\.glb/.test(r.url())) model.push(r.url());
@@ -37,6 +44,7 @@ for (const { slug, title, cited, links: urls } of PAGES) {
     await page.goto(`/${slug}`, { waitUntil: 'networkidle' });
     for (const name of PARTS)
       await expect(page.getByRole('region', { name, exact: true })).toBeVisible();
+    if (hasSim) return;
     await expect(page.getByTestId('sim-stage')).toHaveCount(0);
     await expect(page.locator('canvas')).toHaveCount(0);
     expect(model).toEqual([]);

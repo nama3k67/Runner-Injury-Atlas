@@ -1,21 +1,23 @@
 import type { Simulation } from '@atlas/content-schema';
 import type { ComponentType } from 'react';
 import { modelFor } from '../models/registry';
-import type { SimModel } from '../models/types';
+import { contactUi } from './ContactDriver';
 import { kneeUi } from './KneeDriver';
 
 /** The parts of the page that depend on what drives a simulation (ADR 0021). */
-export interface DriverUi {
+export interface DriverUi<S extends Simulation = Simulation> {
   /** In the side panel, under the narration. */
-  Controls: ComponentType<{ sim: Simulation; slug: string }>;
+  Controls: ComponentType<{ sim: S; slug: string }>;
   /** One line over the scene. */
-  Readout: ComponentType<{ sim: Simulation }>;
+  Readout: ComponentType<{ sim: S }>;
   /** Moves the store on while something plays. Draws nothing. */
-  Ticker: ComponentType<{ sim: Simulation }>;
+  Ticker: ComponentType<{ sim: S }>;
   /** Under the scene. */
-  Chart: ComponentType<{ sim: Simulation }>;
+  Chart: ComponentType<{ sim: S }>;
 }
 
-const DRIVERS: Readonly<Record<SimModel['driver'], DriverUi>> = { knee: kneeUi };
+const DRIVERS = { knee: kneeUi, contact: contactUi };
 
-export const driverUi = (sim: Simulation): DriverUi => DRIVERS[modelFor(sim).driver];
+/** Each entry is typed for its own simulations; looked up by the simulation's own model, it fits. */
+export const driverUi = (sim: Simulation): DriverUi =>
+  DRIVERS[modelFor(sim).driver] as unknown as DriverUi;

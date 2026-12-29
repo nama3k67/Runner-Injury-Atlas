@@ -36,7 +36,7 @@ function InjuryPage() {
   const { slug } = Route.useLoaderData();
   const bundle = findInjury(slug);
   if (!bundle) return null;
-  if (!bundle.simulation) return <ShortPage bundle={bundle} sources={content.sources} />;
+  if (!bundle.rehab) return <ShortPage bundle={bundle} sources={content.sources} />;
   const { injury, rehab, myths, tour, simulation, sections } = bundle;
   const terms = termsFor(slug);
 

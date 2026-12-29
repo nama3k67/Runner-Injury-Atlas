@@ -359,7 +359,7 @@ describe('evidence notes', () => {
   });
 });
 
-describe('a short page: an injury without a simulation (#203)', () => {
+describe('a short page (#203)', () => {
   const DIR = 'injuries/short';
   type Sections = {
     symptoms: {
@@ -414,13 +414,30 @@ describe('a short page: an injury without a simulation (#203)', () => {
     expect(Object.keys(bundle ?? {}).sort()).toEqual(['contentHash', 'injury', 'sections']);
   });
 
-  it.each([
-    ['simulation', 'tour'],
-    ['tour', 'simulation'],
-  ])('with %s.json but no %s.json, names the missing file', (has, missing) => {
+  it('may have a simulation, and with it a narration (ADR 0021)', () => {
     const files = withShort();
-    files[`${DIR}/${has}.json`] = files[`injuries/itbs/${has}.json`];
-    expect(() => parseContent(files)).toThrow(`${DIR}/${missing}.json: file is missing`);
+    const parts = () =>
+      Object.keys(parseContent(files).injuries.find((b) => b.injury.slug === 'short') ?? {});
+    files[`${DIR}/simulation.json`] = files['injuries/achilles/simulation.json'];
+    expect(errorsOf(files)).toEqual([]);
+    expect(parts()).toContain('simulation');
+    expect(parts()).not.toContain('tour');
+    files[`${DIR}/simulation.json`] = files['injuries/itbs/simulation.json'];
+    files[`${DIR}/tour.json`] = files['injuries/itbs/tour.json'];
+    expect(errorsOf(files)).toEqual([]);
+    expect(parts()).toContain('tour');
+  });
+
+  it('with a narration but no simulation, names the missing file', () => {
+    const files = withShort();
+    files[`${DIR}/tour.json`] = files['injuries/itbs/tour.json'];
+    expect(() => parseContent(files)).toThrow(`${DIR}/simulation.json: file is missing`);
+  });
+
+  it.each(['simulation', 'tour', 'rehab', 'myths'])('a full page still needs %s.json', (name) => {
+    const files = clone(readContentFiles(ROOT)) as Record<string, unknown>;
+    delete files[`injuries/itbs/${name}.json`];
+    expect(() => parseContent(files)).toThrow(`injuries/itbs/${name}.json: file is missing`);
   });
 
   it('rejects a file or a field of a full page', () => {
@@ -506,6 +523,67 @@ describe('a short page: an injury without a simulation (#203)', () => {
     expect(error?.message).toContain(`cites r2 (once, first at sections.json ${where})`);
     files['evidence/r2.json'] = checkedNote('r2');
     expect(errorsOf(files)).toEqual([]);
+  });
+});
+
+describe('the achilles-pull model (#253)', () => {
+  type Sim = {
+    note: string;
+    ways: Record<'walk' | 'slow' | 'fast', { text: string; peakAt: number }>;
+    moments: Record<string, { text: string }>;
+    why: { text: string };
+  };
+  const edited = (edit: (sim: Sim) => void) => {
+    const files = clone(readContentFiles(ROOT)) as Record<string, unknown>;
+    edit(files['injuries/achilles/simulation.json'] as Sim);
+    return files;
+  };
+
+  it('must cite a source for each comparison, for why it hurts, and in its note', () => {
+    const files = edited((sim) => {
+      sim.note = 'Không có nguồn.';
+      sim.ways.slow.text = 'Gân bị kéo mạnh gần gấp đôi lúc đi bộ.';
+      sim.why.text = 'Mỗi bước chạy, gân bị kéo một lần.';
+    });
+    expect(validateContent(parseContent(files)).errors.map((e) => e.message)).toEqual([
+      'note: must cite a source',
+      'ways.slow.text: must cite a source',
+      'why.text: must cite a source',
+    ]);
+  });
+
+  it('rejects an unknown source in any of its texts', () => {
+    const files = edited((sim) => {
+      const { land } = sim.moments;
+      if (land) land.text = 'Gân bắt đầu bị kéo[^r999].';
+    });
+    expect(validateContent(parseContent(files)).errors.map((e) => e.message)).toEqual([
+      'moments.land.text: cites unknown source [^r999]',
+    ]);
+  });
+
+  it('needs a peak inside the contact', () => {
+    expect(() =>
+      parseContent(edited((sim) => Object.assign(sim.ways.walk, { peakAt: 1 }))),
+    ).toThrow(/ways\.walk\.peakAt/);
+  });
+
+  it('rejects a narration that asks for a run mode of the knee', () => {
+    const files = edited(() => {});
+    files['injuries/achilles/tour.json'] = {
+      locale: 'vi-VN',
+      steps: [
+        {
+          id: 's1',
+          title: 'Thử',
+          enter: { mode: 'flat' },
+          lines: [{ id: 's1-l1', text: 'Câu thử.' }],
+        },
+      ],
+    };
+    expect(validateContent(parseContent(files)).errors.map((e) => e.message)).toEqual([
+      's1.enter.mode: "flat" is not a run mode of this injury',
+    ]);
   });
 });
 

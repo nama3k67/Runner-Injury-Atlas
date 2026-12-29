@@ -20,7 +20,7 @@ export function Side({
   const { Controls } = driverUi(sim);
   return (
     <aside className="side" aria-label="Bảng điều khiển" data-testid="sim-panel">
-      <Narration tour={tour} slug={injury.slug} />
+      {tour && <Narration tour={tour} slug={injury.slug} />}
       {term ? (
         <TermPanel term={term} terms={terms} slug={injury.slug} />
       ) : (

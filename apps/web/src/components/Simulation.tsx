@@ -9,7 +9,8 @@ import { Stage } from './Stage';
 
 export interface Props {
   sim: SimulationContent;
-  tour: Tour;
+  /** A short page may have a simulation before it has a narration (ADR 0021). */
+  tour?: Tour | undefined;
   /** Terms linked to this injury. */
   terms: readonly Term[];
   injury: { slug: string; name: string };
@@ -17,7 +18,10 @@ export interface Props {
 
 export function Simulation({ sim, tour, terms, injury }: Props) {
   // Reset on unmount so the next injury page starts from the neutral pose without a flash.
-  useEffect(() => useSimStore.getState().reset, []);
+  useEffect(() => {
+    if (modelFor(sim).labelsOn) useSimStore.setState({ labels: true });
+    return useSimStore.getState().reset;
+  }, [sim]);
 
   const { Ticker, Chart } = driverUi(sim);
   const termById = useMemo(() => new Map(terms.map((t) => [t.id, t])), [terms]);
