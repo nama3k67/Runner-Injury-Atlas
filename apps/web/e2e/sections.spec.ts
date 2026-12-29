@@ -164,6 +164,194 @@ test.describe('the index dialog (#198)', () => {
   });
 });
 
+test.describe('the index hangs from its button (#234)', () => {
+  test.slow();
+
+  /**
+   * Presses the button where it is. `locator.click()` first scrolls it to the middle of the screen,
+   * because it sits inside scroll-padding-top, and so moves the page a reader would not move.
+   */
+  const press = async (page: Page) => {
+    const box = await indexButton(page).boundingBox();
+    if (!box) throw new Error('no button');
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  };
+  const boxes = async (page: Page) => {
+    const [button, list] = await Promise.all([
+      indexButton(page).boundingBox(),
+      indexDialog(page).boundingBox(),
+    ]);
+    if (!button || !list) throw new Error('the index is not open');
+    return { button, list };
+  };
+  /** Waits until it has slid into place, then checks where it hangs. */
+  const expectUnderButton = async (page: Page) => {
+    await expect(async () => {
+      const { button, list } = await boxes(page);
+      expect(list.y - (button.y + button.height)).toBeCloseTo(8, 0);
+      expect(list.x + list.width).toBeCloseTo(button.x + button.width, 0);
+    }).toPass({ timeout: 5_000 });
+  };
+
+  for (const viewport of [
+    { width: 1280, height: 800 },
+    { width: 375, height: 812 },
+    // Too short for the whole list.
+    { width: 667, height: 375 },
+  ]) {
+    test(`at the top and after scrolling, at ${viewport.width}x${viewport.height}`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(viewport);
+      await open(page);
+      for (const y of [0, 1500]) {
+        await page.evaluate((to) => window.scrollTo(0, to), y);
+        await press(page);
+        await expectUnderButton(page);
+        const { list } = await boxes(page);
+        expect(list.x).toBeGreaterThanOrEqual(0);
+        expect(list.y + list.height).toBeLessThanOrEqual(viewport.height);
+        // The last entry can be reached inside the list, and the page is not dimmed.
+        const last = indexDialog(page).getByRole('link').last();
+        await last.scrollIntoViewIfNeeded();
+        await expect(last).toBeInViewport({ ratio: 1 });
+        expect(
+          await indexDialog(page).evaluate(
+            (el) => getComputedStyle(el, '::backdrop').backgroundColor,
+          ),
+        ).toBe('rgba(0, 0, 0, 0)');
+        expect(
+          await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
+        ).toBeLessThanOrEqual(0);
+        await page.keyboard.press('Escape');
+        await expect(indexDialog(page)).toBeHidden();
+      }
+    });
+  }
+
+  test('it stays under the button when the page scrolls behind it', async ({ page }) => {
+    await open(page);
+    await press(page);
+    await page.evaluate(() => window.scrollTo(0, 900));
+    await expectUnderButton(page);
+  });
+
+  test('opening and closing it does not move the page', async ({ page }) => {
+    await open(page);
+    await page.evaluate(() => window.scrollTo(0, 1200));
+    const y = () => page.evaluate(() => window.scrollY);
+    await press(page);
+    await expectUnderButton(page);
+    expect(await y()).toBe(1200);
+    await page.keyboard.press('Escape');
+    await expect(indexDialog(page)).toBeHidden();
+    expect(await y()).toBe(1200);
+  });
+
+  test('it marks the section being read, and only that one', async ({ page }) => {
+    await open(page);
+    const current = indexDialog(page).locator('[aria-current="location"]');
+    await press(page);
+    await expect(current).toHaveText('Mô phỏng 3D');
+    // Side by side on a wide screen: the chosen one is marked, not its neighbour.
+    for (const name of [RED_FLAGS, 'Triệu chứng', 'Phục hồi', 'Nguồn tham khảo']) {
+      await indexDialog(page).getByRole('link', { name, exact: true }).click();
+      await expect(indexDialog(page)).toBeHidden();
+      await page.waitForFunction(
+        () => {
+          const w = window as unknown as { lastY?: number };
+          const still = w.lastY === window.scrollY;
+          w.lastY = window.scrollY;
+          return still;
+        },
+        undefined,
+        { polling: 150 },
+      );
+      await press(page);
+      await expect(current).toHaveText(name);
+      // More than a colour.
+      await expect(current.locator('svg')).toBeVisible();
+    }
+    await expect(indexDialog(page).locator('svg')).toHaveCount(1);
+  });
+
+  test('"Khi nào cần đi khám" is red, the others are not', async ({ page }) => {
+    await open(page);
+    await press(page);
+    const colours = await indexDialog(page)
+      .getByRole('link')
+      .evaluateAll((as) => as.map((a) => [a.textContent, getComputedStyle(a).color]));
+    const danger = 'rgb(193, 0, 7)';
+    expect(colours.filter(([, colour]) => colour === danger)).toEqual([[RED_FLAGS, danger]]);
+  });
+
+  /** Chooses an entry and returns every place the page stops at on the way. */
+  const stops = async (page: Page, id: string) => {
+    await press(page);
+    return page.evaluate(async (to) => {
+      const seen = [window.scrollY];
+      document.querySelector<HTMLElement>(`dialog nav a[href="#${to}"]`)?.click();
+      const start = performance.now();
+      while (performance.now() - start < 1_500) {
+        await new Promise(requestAnimationFrame);
+        if (window.scrollY !== seen.at(-1)) seen.push(window.scrollY);
+      }
+      return seen;
+    }, id);
+  };
+
+  test('a near section is reached by a smooth scroll, a far one at once', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await open(page);
+    expect((await stops(page, 'red-flags')).length).toBeGreaterThan(3);
+    await page.evaluate(() => window.scrollTo(0, 0));
+    expect(await stops(page, 'sources')).toHaveLength(2);
+    // The smooth scroll was for that choice only.
+    expect(
+      await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior),
+    ).toBe('auto');
+  });
+
+  test('with reduced motion it opens in place and every section is reached at once', async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await open(page);
+    await press(page);
+    expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+    await page.keyboard.press('Escape');
+    expect(await stops(page, 'red-flags')).toHaveLength(2);
+  });
+
+  test('it fades and slides in with the shared duration', async ({ page }) => {
+    await open(page);
+    const moving = await indexButton(page).evaluate((el: HTMLElement) => {
+      el.click();
+      return document
+        .getAnimations()
+        .filter((a) => a instanceof CSSTransition && a.effect instanceof KeyframeEffect)
+        .filter((a) => (a.effect as KeyframeEffect).target instanceof HTMLDialogElement)
+        .map((a) => [(a as CSSTransition).transitionProperty, a.effect?.getTiming().duration]);
+    });
+    expect(moving).toEqual(
+      expect.arrayContaining([
+        ['opacity', 200],
+        ['translate', 200],
+      ]),
+    );
+  });
+
+  test('a short page has the same list', async ({ page }) => {
+    await page.goto('/achilles');
+    await press(page);
+    await expectUnderButton(page);
+    await indexDialog(page).getByRole('link', { name: RED_FLAGS }).click();
+    await expect(page.locator('#red-flags')).toBeInViewport();
+    await expect(page.locator('#red-flags')).toBeFocused();
+  });
+});
+
 test.describe('page order (#167)', () => {
   // docs/design/guide.md, "Thứ tự trang chấn thương".
   const ORDER = [

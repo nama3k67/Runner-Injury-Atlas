@@ -24,3 +24,23 @@ export const SHORT_SECTION = {
   care: { id: 'nen-lam', label: 'Nên làm gì, tránh gì' },
   sources: SECTION.sources,
 } as const;
+
+/** A section counts as reached this far from the top: links land at 64 px (scroll-padding-top). */
+const REACHED = 120;
+
+/**
+ * The section being read: the last one, in page order, whose top has passed under the "Mục lục"
+ * button. Position cannot tell two sections apart when they stand side by side, or when the page
+ * ends before they reach the top: there the one the reader chose counts.
+ */
+export function currentSection(
+  places: readonly { id: string; top: number }[],
+  { height, atEnd, chosen }: { height: number; atEnd: boolean; chosen: string },
+): string | undefined {
+  const last = places.findLast((p) => p.top <= REACHED);
+  const candidates = atEnd
+    ? places.filter((p) => p.top >= 0 && p.top < height)
+    : places.filter((p) => last && Math.abs(p.top - last.top) < 1);
+  if (candidates.some((p) => p.id === chosen)) return chosen;
+  return (atEnd ? places.at(-1) : (candidates[0] ?? places[0]))?.id;
+}

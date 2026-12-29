@@ -670,6 +670,7 @@
   color: var(--text);
   text-decoration: none;
 }
+.at-toc a[aria-current],
 .at-toc a:hover {
   background: var(--panel2);
 }
