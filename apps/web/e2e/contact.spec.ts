@@ -45,6 +45,7 @@ test('the panel has three ways of moving, one slider, one bar, and nothing about
 test('the slider and the way of moving change the bar, the text and the name over the scene', async ({
   page,
 }) => {
+  test.slow(); // More scene actions than the 30 s budget fits on CI (docs/lessons.md, L2).
   await ready(page);
   expect(await pull(page)).toBe(0);
   for (const [at, moment] of [
@@ -105,44 +106,50 @@ for (const viewport of [
   test(`${viewport.width} px: every label stays in the frame, clear of the buttons, all through the contact`, async ({
     page,
   }) => {
+    test.slow(); // Eight poses on the scene (docs/lessons.md, L2).
     await page.setViewportSize(viewport);
     await ready(page);
-    const boxOf = async (selector: string) => {
-      const box = await page.locator(selector).boundingBox();
-      if (!box) throw new Error(`${selector} is not on the page`);
-      return { ...box, right: box.x + box.width, bottom: box.y + box.height };
-    };
-    for (const name of ['Đi bộ', 'Chạy chậm'])
-      for (const at of ['0', '30', '60', '100']) {
-        await way(page, name).click();
-        await slider(page).fill(at);
+    // One read of the page for each pose: on CI every call waits for a frame.
+    const boxes = () =>
+      page.evaluate(async () => {
         // The labels move with the next frames.
-        await page.evaluate(
-          () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))),
-        );
-        const stage = await boxOf('.stage');
-        const buttons = await boxOf('.hud fieldset + *');
-        const readout = await boxOf('[data-testid=sim-zone]');
-        const labels = await page
-          .locator('.labels .lbl')
-          .evaluateAll((els) =>
-            els.map((el) => ({ text: el.textContent, box: el.getBoundingClientRect().toJSON() })),
-          );
+        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+        const box = (el: Element | null) => {
+          if (!el) throw new Error('a part of the frame is not on the page');
+          const { left, right, top, bottom } = el.getBoundingClientRect();
+          return { left, right, top, bottom };
+        };
+        return {
+          stage: box(document.querySelector('.stage')),
+          buttons: box(document.querySelector('.hud fieldset + *')),
+          readout: box(document.querySelector('[data-testid=sim-zone]')),
+          labels: [...document.querySelectorAll('.labels .lbl')].map((el) => ({
+            text: el.textContent,
+            box: box(el),
+          })),
+        };
+      });
+    for (const name of ['Đi bộ', 'Chạy chậm']) {
+      await way(page, name).click();
+      for (const at of ['0', '30', '60', '100']) {
+        await slider(page).fill(at);
+        const { stage, buttons, readout, labels } = await boxes();
         expect(labels).toHaveLength(4);
         for (const { text, box } of labels) {
           const where = `${text}, ${name} at ${at}`;
-          expect(box.left, where).toBeGreaterThanOrEqual(stage.x);
+          expect(box.left, where).toBeGreaterThanOrEqual(stage.left);
           expect(box.right, where).toBeLessThanOrEqual(stage.right);
           expect(box.bottom, where).toBeLessThanOrEqual(stage.bottom);
           expect(box.top, where).toBeGreaterThanOrEqual(buttons.bottom);
           const apart =
-            box.right <= readout.x ||
+            box.right <= readout.left ||
             box.left >= readout.right ||
-            box.bottom <= readout.y ||
+            box.bottom <= readout.top ||
             box.top >= readout.bottom;
           expect(apart, `${where}: clear of the moment's name`).toBe(true);
         }
       }
+    }
   });
 }
 
@@ -193,6 +200,7 @@ test('without WebGL: the message, no 3D controls, and the text still follows the
 
 for (const theme of ['light', 'dark'] as const) {
   test(`${theme}, 375 px: nothing scrolls sideways, in any way of moving`, async ({ page }) => {
+    test.slow(); // Three ways of moving on the scene (docs/lessons.md, L2).
     await page.addInitScript((t) => localStorage.setItem('theme', t), theme);
     await page.setViewportSize({ width: 375, height: 812 });
     await ready(page);
