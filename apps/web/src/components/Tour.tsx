@@ -125,6 +125,8 @@ export function Narration({ tour, slug }: { tour: Tour; slug: string }) {
     const act = (a: TourAction) => {
       if (a.type === 'highlight') sim.setHighlight(a.structure);
       else if (a.type === 'mode') sim.setMode(a.mode);
+      else if (a.type === 'way') sim.setWay(a.way);
+      else if (a.type === 'play') sim.setPlaying(true);
       else sim.addTween(a.param, a.to, a.ms, performance.now());
     };
     const later: ReturnType<typeof setTimeout>[] = [];

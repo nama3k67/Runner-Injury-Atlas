@@ -113,6 +113,7 @@ function useLabels(rig: Rig, structures: Props['structures']) {
       el.className = near ? 'lbl lbl-near' : 'lbl';
       el.textContent = spec.text;
       const object = new CSS2DObject(el);
+      if (spec.before) object.center.x = 1;
       anchor.add(object);
       return [{ id, object, near }];
     });

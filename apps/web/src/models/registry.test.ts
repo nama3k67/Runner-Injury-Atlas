@@ -34,7 +34,7 @@ describe('simulation model registry', () => {
 
 describe('pf-compression model', () => {
   const itbs = findInjury('itbs')?.simulation;
-  if (!itbs) throw new Error('fixture missing');
+  if (itbs?.model !== 'itb-compression') throw new Error('fixture missing');
   const pf = {
     model: 'pf-compression' as const,
     note: 'Minh họa định tính.',
@@ -91,7 +91,7 @@ describe('what a model brings to the page (ADR 0021)', () => {
   });
 
   it('keeps the four camera buttons of the leg, in order', () => {
-    for (const model of Object.values(MODELS))
+    for (const model of Object.values(MODELS).filter((m) => m.driver === 'knee'))
       expect(model.views.map((v) => v.label)).toEqual(['Cả chân', 'Gối', 'Hông', 'Phía trước']);
   });
 
@@ -105,5 +105,31 @@ describe('what a model brings to the page (ADR 0021)', () => {
     expect(update).toHaveBeenLastCalledWith(25, 4, true, false);
     followKnee(rig, true).frame({ ...state, mode: 'flat' });
     expect(update).toHaveBeenLastCalledWith(25, 4, true, true);
+  });
+});
+
+describe('achilles-pull model (#253)', () => {
+  const sim = findInjury('achilles')?.simulation;
+  if (sim?.model !== 'achilles-pull') throw new Error('fixture missing');
+  const model = modelFor(sim);
+  const peak = (way: 'walk' | 'slow' | 'fast') => model.load(sim, sim.ways[way].peakAt, way);
+
+  it('keeps the three peaks of its content in their ratio, the strongest at 1', () => {
+    expect(peak('fast')).toBe(1);
+    expect(peak('slow') / peak('walk')).toBeCloseTo(80.4 / 44.0, 6);
+    expect(peak('fast') / peak('walk')).toBeCloseTo(98.7 / 44.0, 6);
+  });
+
+  it('says in words what the ratio is: almost double, and more than double', () => {
+    expect(sim.ways.slow.text).toContain('gần gấp đôi');
+    expect(peak('slow') / peak('walk')).toBeLessThan(2);
+    expect(sim.ways.fast.text).toContain('hơn gấp đôi');
+    expect(peak('fast') / peak('walk')).toBeGreaterThan(2);
+  });
+
+  it('starts with the labels on, because no click names its parts', () => {
+    expect(model.labelsOn).toBe(true);
+    for (const { driver, labelsOn } of Object.values(MODELS))
+      if (driver === 'knee') expect(labelsOn).toBeUndefined();
   });
 });

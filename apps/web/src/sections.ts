@@ -16,7 +16,7 @@ export const SECTION = {
   sources: { id: 'sources', label: 'Nguồn tham khảo' },
 } as const;
 
-/** The same for a short page (INJ-7), an injury without a simulation. */
+/** The same for a short page (INJ-7). One with a simulation shows `SECTION.sim` before these. */
 export const SHORT_SECTION = {
   signs: { id: SECTION.symptoms.id, label: 'Đau ở đâu, lúc nào' },
   differential: SECTION.differential,

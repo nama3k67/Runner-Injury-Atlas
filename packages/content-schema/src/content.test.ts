@@ -4,7 +4,12 @@ import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { loadContent, readContentFiles, readNarration } from './load';
 import { ContentParseError, parseContent, stableStringify } from './parse';
-import { type Content, type NarrationManifest, narrationManifestSchema } from './schemas';
+import {
+  type Content,
+  MODEL_PARTS,
+  type NarrationManifest,
+  narrationManifestSchema,
+} from './schemas';
 import {
   injuryCitations,
   sourceRefs,
@@ -359,7 +364,7 @@ describe('evidence notes', () => {
   });
 });
 
-describe('a short page: an injury without a simulation (#203)', () => {
+describe('a short page (#203)', () => {
   const DIR = 'injuries/short';
   type Sections = {
     symptoms: {
@@ -414,13 +419,30 @@ describe('a short page: an injury without a simulation (#203)', () => {
     expect(Object.keys(bundle ?? {}).sort()).toEqual(['contentHash', 'injury', 'sections']);
   });
 
-  it.each([
-    ['simulation', 'tour'],
-    ['tour', 'simulation'],
-  ])('with %s.json but no %s.json, names the missing file', (has, missing) => {
+  it('may have a simulation, and with it a narration (ADR 0021)', () => {
     const files = withShort();
-    files[`${DIR}/${has}.json`] = files[`injuries/itbs/${has}.json`];
-    expect(() => parseContent(files)).toThrow(`${DIR}/${missing}.json: file is missing`);
+    const parts = () =>
+      Object.keys(parseContent(files).injuries.find((b) => b.injury.slug === 'short') ?? {});
+    files[`${DIR}/simulation.json`] = files['injuries/achilles/simulation.json'];
+    expect(errorsOf(files)).toEqual([]);
+    expect(parts()).toContain('simulation');
+    expect(parts()).not.toContain('tour');
+    files[`${DIR}/simulation.json`] = files['injuries/itbs/simulation.json'];
+    files[`${DIR}/tour.json`] = files['injuries/itbs/tour.json'];
+    expect(errorsOf(files)).toEqual([]);
+    expect(parts()).toContain('tour');
+  });
+
+  it('with a narration but no simulation, names the missing file', () => {
+    const files = withShort();
+    files[`${DIR}/tour.json`] = files['injuries/itbs/tour.json'];
+    expect(() => parseContent(files)).toThrow(`${DIR}/simulation.json: file is missing`);
+  });
+
+  it.each(['simulation', 'tour', 'rehab', 'myths'])('a full page still needs %s.json', (name) => {
+    const files = clone(readContentFiles(ROOT)) as Record<string, unknown>;
+    delete files[`injuries/itbs/${name}.json`];
+    expect(() => parseContent(files)).toThrow(`injuries/itbs/${name}.json: file is missing`);
   });
 
   it('rejects a file or a field of a full page', () => {
@@ -506,6 +528,119 @@ describe('a short page: an injury without a simulation (#203)', () => {
     expect(error?.message).toContain(`cites r2 (once, first at sections.json ${where})`);
     files['evidence/r2.json'] = checkedNote('r2');
     expect(errorsOf(files)).toEqual([]);
+  });
+});
+
+describe('the achilles-pull model (#253)', () => {
+  type Sim = {
+    note: string;
+    ways: Record<'walk' | 'slow' | 'fast', { text: string; peakAt: number }>;
+    moments: Record<string, { text: string }>;
+    why: { text: string };
+  };
+  const edited = (edit: (sim: Sim) => void) => {
+    const files = clone(readContentFiles(ROOT)) as Record<string, unknown>;
+    edit(files['injuries/achilles/simulation.json'] as Sim);
+    return files;
+  };
+
+  it('must cite a source for each comparison, for why it hurts, and in its note', () => {
+    const files = edited((sim) => {
+      sim.note = 'Không có nguồn.';
+      sim.ways.slow.text = 'Gân bị kéo mạnh gần gấp đôi lúc đi bộ.';
+      sim.why.text = 'Mỗi bước chạy, gân bị kéo một lần.';
+    });
+    expect(validateContent(parseContent(files)).errors.map((e) => e.message)).toEqual([
+      'note: must cite a source',
+      'ways.slow.text: must cite a source',
+      'why.text: must cite a source',
+    ]);
+  });
+
+  it('rejects an unknown source in any of its texts', () => {
+    const files = edited((sim) => {
+      const { land } = sim.moments;
+      if (land) land.text = 'Gân bắt đầu bị kéo[^r999].';
+    });
+    expect(validateContent(parseContent(files)).errors.map((e) => e.message)).toEqual([
+      'moments.land.text: cites unknown source [^r999]',
+    ]);
+  });
+
+  it('needs a peak inside the contact', () => {
+    expect(() =>
+      parseContent(edited((sim) => Object.assign(sim.ways.walk, { peakAt: 1 }))),
+    ).toThrow(/ways\.walk\.peakAt/);
+  });
+
+  const narrated = (enter: object, actions: object[] = []) => {
+    const files = edited(() => {});
+    files['injuries/achilles/tour.json'] = {
+      locale: 'vi',
+      steps: [
+        { id: 's1', title: 'Thử', enter, lines: [{ id: 's1-l1', text: 'Câu thử.', actions }] },
+      ],
+    };
+    return validateContent(parseContent(files)).errors.map((e) => e.message);
+  };
+
+  it('lets a narration point at a part without a term, and rejects an unknown one', () => {
+    for (const part of MODEL_PARTS['achilles-pull'])
+      expect(narrated({ highlight: part }, [{ type: 'highlight', structure: part }])).toEqual([]);
+    expect(
+      narrated({ highlight: 'heel' }, [{ type: 'highlight', structure: 'plantaris' }]),
+    ).toEqual([
+      's1.enter.highlight: unknown term or model part "heel"',
+      's1-l1: unknown term or model part "plantaris"',
+    ]);
+  });
+
+  it('names no part like a dictionary term, so a name means one thing', () => {
+    const terms = parseContent(readContentFiles(ROOT)).terms.map((t) => t.id);
+    for (const part of Object.values(MODEL_PARTS).flat()) expect(terms).not.toContain(part);
+  });
+
+  it('a narration moves only what its model has', () => {
+    const tween = (param: string, to: number) => ({ type: 'tween', param, to, ms: 100 });
+    expect(
+      narrated({ way: 'fast', moment: 0.5 }, [
+        tween('moment', 1),
+        { type: 'way', way: 'walk' },
+        { type: 'play' },
+      ]),
+    ).toEqual([]);
+    expect(narrated({ kneeAngle: 30 }, [tween('hipDrop', 5)])).toEqual([
+      's1.enter: this model has no "kneeAngle"',
+      's1-l1: this model has no "hipDrop"',
+    ]);
+    expect(() => narrated({}, [tween('moment', 1.2)])).toThrow(/tour\.json/);
+
+    const files = edited(() => {});
+    const itbs = files['injuries/itbs/tour.json'] as { steps: { id: string; enter: object }[] };
+    const first = itbs.steps[0];
+    if (!first) throw new Error('ITBS has no first step');
+    Object.assign(first.enter, { moment: 0.5 });
+    expect(validateContent(parseContent(files)).errors.map((e) => e.message)).toEqual([
+      `${first.id}.enter: this model has no "moment"`,
+    ]);
+  });
+
+  it('rejects a narration that asks for a run mode of the knee', () => {
+    const files = edited(() => {});
+    files['injuries/achilles/tour.json'] = {
+      locale: 'vi-VN',
+      steps: [
+        {
+          id: 's1',
+          title: 'Thử',
+          enter: { mode: 'flat' },
+          lines: [{ id: 's1-l1', text: 'Câu thử.' }],
+        },
+      ],
+    };
+    expect(validateContent(parseContent(files)).errors.map((e) => e.message)).toEqual([
+      's1.enter.mode: "flat" is not a run mode of this injury',
+    ]);
   });
 });
 

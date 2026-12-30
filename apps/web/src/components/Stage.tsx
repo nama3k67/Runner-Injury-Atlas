@@ -48,7 +48,7 @@ function Swatch({ colour, children }: { colour: string; children: string }) {
 }
 
 /** What to show on the model, behind one "Tùy chọn" button next to the view buttons (#200). */
-function Options({ sim }: { sim: SimulationContent }) {
+function Options({ sim, readable }: { sim: SimulationContent; readable: boolean }) {
   const model = modelFor(sim);
   const labels = useSimStore((s) => s.labels);
   const tension = useSimStore((s) => s.tension);
@@ -83,9 +83,11 @@ function Options({ sim }: { sim: SimulationContent }) {
             : []),
         ]}
       />
-      <p className="mt-3 mb-0 text-[14px] text-muted">
-        Bấm vào một cấu trúc trên mô hình để đọc về nó.
-      </p>
+      {readable && (
+        <p className="mt-3 mb-0 text-[14px] text-muted">
+          Bấm vào một cấu trúc trên mô hình để đọc về nó.
+        </p>
+      )}
     </Popover>
   );
 }
@@ -186,14 +188,15 @@ export function Stage({
           </SceneBoundary>
           <div className="hud">
             <ViewButtons sim={sim} />
-            <Options sim={sim} />
+            <Options sim={sim} readable={terms.size > 0} />
           </div>
           <Readout sim={sim} />
           <p
             className="pointer-events-none absolute bottom-3.5 left-4 m-0 text-[14px] max-phone:hidden"
             data-testid="sim-drag-hint"
           >
-            Kéo để xoay · Cuộn để phóng to · Bấm vào một cấu trúc để đọc về nó
+            Kéo để xoay · Cuộn để phóng to
+            {terms.size > 0 && ' · Bấm vào một cấu trúc để đọc về nó'}
           </p>
           <div className="tip" ref={tip} role="tooltip" data-testid="sim-tip" hidden />
           {state === 'loading' && <p className="stage-msg">Đang tải mô hình giải phẫu…</p>}

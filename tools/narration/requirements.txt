@@ -1,3 +1,7 @@
 vieneu==3.8.5
+# vieneu leaves these two open. tokenizers 1.0 removed the call it uses, and sea-g2p decides how a
+# word is pronounced: a new version means hearing every file again, like the versions in generate.py.
+tokenizers==0.23.3
+sea-g2p==0.11.0
 pyloudnorm
 soundfile
