@@ -491,3 +491,5 @@ export function relativeTo(
   const max = Math.max(...all.flat().map((p) => p.value));
   return max > 0 ? curveAt(points, deg) / max : 0;
 }
+
+export * from './contact';

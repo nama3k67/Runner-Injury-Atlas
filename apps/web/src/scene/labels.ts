@@ -30,6 +30,11 @@ export const LABELS: Readonly<Record<string, LabelSpec>> = {
   // The two tendons are drawn by the PFPS rig: BodyParts3D lacks them.
   patellarTendon: { text: 'Gân bánh chè', near: true, layer: 'muscle' },
   quadTendon: { text: 'Gân cơ tứ đầu', near: true, layer: 'muscle' },
+  // Achilles: plain names, not the dictionary's, because these parts have no term (ADR 0021).
+  calf: { text: 'Bắp chân', near: false, layer: 'muscle' },
+  achilles: { text: 'Gân Achilles', near: false, layer: 'muscle' },
+  soreSpot: { text: 'Chỗ hay đau', near: false, layer: 'muscle' },
+  heelBone: { text: 'Xương gót', near: false, layer: 'bone' },
 };
 
 // Camera-to-target distances (cm) from v0.3. The ranges overlap, so mid-zoom shows both kinds.
