@@ -303,7 +303,7 @@ test.describe('the index hangs from its button (#234)', () => {
   test('a near section is reached by a smooth scroll, a far one at once', async ({ page }) => {
     // A short page: without a 3D scene the frames come often enough to see the scroll, on CI too.
     await page.setViewportSize({ width: 1280, height: 560 });
-    await page.goto('/achilles', { waitUntil: 'networkidle' });
+    await page.goto('/plantar-heel-pain', { waitUntil: 'networkidle' });
     const offset = (id: string) =>
       page.locator(`#${id}`).evaluate((el) => el.getBoundingClientRect().top / window.innerHeight);
     expect(await offset('red-flags')).toBeLessThan(2);

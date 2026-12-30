@@ -1,0 +1,47 @@
+{
+  "model": "achilles-pull",
+  "note": "Ba mức kéo so với nhau theo một nghiên cứu ước tính lực ở 11 người trẻ khỏe mạnh, nên chỉ là so sánh gần đúng[^r55]. Lúc gân căng nhất được đặt theo lúc lực lên gót lớn nhất trong một mô hình tính toán[^r56], nên cũng chỉ gần đúng. Chuyển động của chân và cách lực kéo tăng giảm giữa các mốc là minh họa, không phải số đo.",
+  "sources": ["r55", "r56", "r37", "r36"],
+  "ways": {
+    "walk": {
+      "pace": "Đi bộ, khoảng 5 km/h",
+      "peakPull": 44.0,
+      "peakAt": 0.7,
+      "text": "Gân bị kéo ít nhất trong ba cách[^r55]."
+    },
+    "slow": {
+      "pace": "Chạy chậm, khoảng 6:13/km",
+      "peakPull": 80.4,
+      "peakAt": 0.6,
+      "text": "Gân bị kéo mạnh **gần gấp đôi** lúc đi bộ[^r55]."
+    },
+    "fast": {
+      "pace": "Chạy nhanh, khoảng 3:44/km",
+      "peakPull": 98.7,
+      "peakAt": 0.6,
+      "text": "Gân bị kéo mạnh **hơn gấp đôi** lúc đi bộ[^r55]."
+    }
+  },
+  "moments": {
+    "land": {
+      "title": "Chân chạm đất",
+      "text": "Gân bắt đầu bị kéo."
+    },
+    "load": {
+      "title": "Cả người đè lên một chân",
+      "text": "Gân căng dần, giống sợi dây chun đang bị kéo dài ra."
+    },
+    "peak": {
+      "title": "Gân căng nhất",
+      "text": "Gót bắt đầu nhấc lên."
+    },
+    "push": {
+      "title": "Chân đẩy bạn đi",
+      "text": "Gân co lại như dây chun, đẩy bạn tới trước."
+    }
+  },
+  "why": {
+    "title": "Vậy vì sao đau?",
+    "text": "Mỗi bước chạy, gân bị kéo một lần. Hôm nào chạy nhiều hơn hẳn mọi ngày, gân chưa quen nên có thể bị đau[^r37]. Vì vậy mỗi lần chỉ nên tăng một chút[^r37][^r36]."
+  }
+}

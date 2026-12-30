@@ -1,5 +1,5 @@
-import type { Simulation, Term, Tour } from '@atlas/content-schema';
-import { advancePhase, gaitAngle } from '@atlas/sim';
+import type { KneeSimulation, Term, Tour } from '@atlas/content-schema';
+import { advanceContact, advancePhase, type ContactWay, gaitAngle } from '@atlas/sim';
 import { create } from 'zustand';
 import { reducedMotion } from './motion';
 import { type TourStatus, type Tween, tweenAt } from './tour';
@@ -16,7 +16,7 @@ export type CameraView = NonNullable<SceneHint['camera']>;
 
 export type TourEnter = Tour['steps'][number]['enter'];
 export type RunMode = NonNullable<TourEnter['mode']>;
-type Gait = Simulation['gait'];
+type Gait = KneeSimulation['gait'];
 type PoseKey = 'knee' | 'hip';
 type TweenParam = 'kneeAngle' | 'hipDrop';
 const POSE_KEY: Readonly<Record<TweenParam, PoseKey>> = { kneeAngle: 'knee', hipDrop: 'hip' };
@@ -53,10 +53,21 @@ export interface SimState {
   mode: RunMode;
   /** Position in the stride, 0..1. Exactly 0: the stride has not started, the knee may be easing to it. */
   phase: number;
+  /** The way of moving whose foot contact is shown (models driven by a contact, ADR 0021). */
+  way: ContactWay;
+  /** Where in the contact: 0 is landing, 1 is leaving the ground. */
+  moment: number;
+  /** The contact plays over and over. */
+  playing: boolean;
   tour: TourState | null;
   tweens: Partial<Record<PoseKey, Tween>>;
   setKnee: (deg: number) => void;
   setHip: (deg: number) => void;
+  setWay: (way: ContactWay) => void;
+  setMoment: (moment: number) => void;
+  setPlaying: (playing: boolean) => void;
+  /** Move a playing contact on by `dtSec`. */
+  playContact: (dtSec: number) => void;
   toggleLayer: (layer: Layer) => void;
   toggleLabels: () => void;
   toggleTension: () => void;
@@ -99,6 +110,9 @@ const neutral = {
   view: { name: 'lateral' as CameraView, seq: 0 },
   mode: 'manual' as RunMode,
   phase: 0,
+  way: 'slow' as ContactWay,
+  moment: 0,
+  playing: false,
   tour: null,
   tweens: {},
 };
@@ -116,6 +130,11 @@ export const useSimStore = create<SimState>()((set, get) => ({
   ...neutral,
   setKnee: (knee) => set({ knee }),
   setHip: (hip) => set({ hip }),
+  setWay: (way) => set({ way }),
+  setMoment: (moment) => set({ moment }),
+  setPlaying: (playing) => set({ playing }),
+  playContact: (dtSec) =>
+    set((s) => (s.playing ? { moment: advanceContact(s.moment, dtSec) } : {})),
   toggleLayer: (layer) => set((s) => ({ layers: { ...s.layers, [layer]: !s.layers[layer] } })),
   toggleLabels: () => set((s) => ({ labels: !s.labels })),
   toggleTension: () => set((s) => ({ tension: !s.tension })),

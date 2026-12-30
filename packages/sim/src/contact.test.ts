@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import {
+  advanceContact,
   CONTACT_POSES,
   CONTACT_WAYS,
   type ContactWay,
   contactPose,
   contactPull,
+  contactStage,
   lowerLegWeights,
   type PullParams,
 } from './index';
@@ -109,5 +111,23 @@ describe('lowerLegWeights', () => {
       expect(w.shank - last).toBeLessThan(0.03);
       last = w.shank;
     }
+  });
+});
+
+describe('contactStage', () => {
+  it('names landing, loading, the peak and the push-off, in that order', () => {
+    const stages = moments.map((m) => contactStage(m, 0.6));
+    expect([...new Set(stages)]).toEqual(['land', 'load', 'peak', 'push']);
+    expect(contactStage(0.6, 0.6)).toBe('peak');
+    expect(contactStage(0.6, 0.7)).toBe('load');
+    expect(contactStage(1, 0.7)).toBe('push');
+  });
+});
+
+describe('advanceContact', () => {
+  it('moves on with time, starts over at the end, and does not jump after a stall', () => {
+    expect(advanceContact(0.5, 0.024)).toBeCloseTo(0.51, 9);
+    expect(advanceContact(0.999, 0.024)).toBeCloseTo(0.009, 9);
+    expect(advanceContact(0.5, 10)).toBeLessThan(0.53);
   });
 });

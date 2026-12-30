@@ -166,4 +166,4 @@ function Ticker({ sim: { gait } }: { sim: KneeSimulation }) {
   return null;
 }
 
-export const kneeUi: DriverUi = { Controls, Readout, Ticker, Chart: GaitChart };
+export const kneeUi: DriverUi<KneeSimulation> = { Controls, Readout, Ticker, Chart: GaitChart };

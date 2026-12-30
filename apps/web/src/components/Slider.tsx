@@ -14,15 +14,21 @@ export function Slider({
   max,
   step,
   zone,
+  ends,
+  spoken,
   onChange,
 }: {
   label: string;
   value: number;
-  valueText: ReactNode;
+  valueText?: ReactNode;
   /** Sliders start at 0. */
   max: number;
   step: number;
   zone?: { min: number; max: number; label: string };
+  /** Names of the two ends, under the track, for a slider without a number a reader knows. */
+  ends?: readonly [string, string];
+  /** What a screen reader says for the value, instead of the number. */
+  spoken?: string;
   onChange: (value: number) => void;
 }) {
   const zoneId = useId();
@@ -50,11 +56,18 @@ export function Slider({
             step={step}
             value={value}
             aria-describedby={zone && zoneId}
+            aria-valuetext={spoken}
             onChange={(e) => onChange(e.target.valueAsNumber)}
             className="relative m-0 block h-11 w-full cursor-pointer accent-control"
           />
         </span>
       </label>
+      {ends && (
+        <span aria-hidden className="flex justify-between text-[13px] leading-[1.5] text-muted">
+          <span>{ends[0]}</span>
+          <span>{ends[1]}</span>
+        </span>
+      )}
       {zone && (
         // The zone's words start under the zone; a zone that reaches the end is named at the end.
         <span

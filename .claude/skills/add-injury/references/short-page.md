@@ -1,7 +1,7 @@
 # The short page
 
-For an injury without a simulation (INJ-7 in `docs/product.md`). It answers four questions, in this
-order, and nothing else:
+For an injury without a rehab plan (INJ-7 in `docs/product.md`). A simulation above the text is
+optional (ADR 0021). The text answers four questions, in this order, and nothing else:
 
 1. **Đau ở đâu, lúc nào.** Where the part is, then two to four signs, each tied to a moment.
 2. **Dễ nhầm với.** Two or three conditions. Each has one sentence saying what it is, how it feels

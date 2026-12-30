@@ -14,9 +14,7 @@ describe('PART_TERM', () => {
     const termIds = new Set(content.terms.map((t) => t.id));
     // The GLB also holds parts for injuries not written yet (vm, vi for #124); a part needs
     // its term once an injury lists it in `structures`.
-    const shown = new Set(
-      content.injuries.flatMap((b) => (b.simulation ? b.injury.structures : [])),
-    );
+    const shown = new Set(content.injuries.flatMap((b) => (b.rehab ? b.injury.structures : [])));
     for (const part of shown) {
       expect(meta.parts, part).toHaveProperty(part);
       const term = PART_TERM[part];

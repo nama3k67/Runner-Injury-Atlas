@@ -21,6 +21,24 @@ export interface PullParams {
 export const contactPull = (moment: number, { peakAt, peak }: PullParams): number =>
   peak * smoothstep(0, peakAt, moment) * smoothstep(1, peakAt, moment);
 
+/** The part of the contact a moment belongs to, as the reader sees it named. */
+export type ContactStage = 'land' | 'load' | 'peak' | 'push';
+/** The foot is flat from here on, in every way of moving (`CONTACT_POSES`). */
+const FOOT_FLAT = 0.16;
+/** This close to the peak counts as the peak. */
+const PEAK_REACH = 0.05;
+export function contactStage(moment: number, peakAt: number): ContactStage {
+  if (moment < FOOT_FLAT) return 'land';
+  if (moment < peakAt - PEAK_REACH) return 'load';
+  return moment <= peakAt + PEAK_REACH ? 'peak' : 'push';
+}
+
+/** One contact takes this long on screen: slow motion, the same for every way of moving. */
+const CONTACT_SECONDS = 2.4;
+/** The moment after `dtSec` of play. It starts over at landing. */
+export const advanceContact = (moment: number, dtSec: number): number =>
+  (moment + clamp(dtSec, 0, 0.05) / CONTACT_SECONDS) % 1;
+
 export interface ContactPose {
   /** Pitch of the foot against the ground (deg). Positive: heel up. Negative: toes up. */
   footDeg: number;

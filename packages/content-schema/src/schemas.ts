@@ -118,7 +118,7 @@ export const injurySchema = z
   .strict();
 export type Injury = z.infer<typeof injurySchema>;
 
-/** `injury.json` of a short page (INJ-7): no model to describe, and no text outside its four parts. */
+/** `injury.json` of a short page (INJ-7): no summary, and no parts linked to dictionary terms. */
 export const shortInjurySchema = injurySchema.omit({
   summary: true,
   summarySources: true,
@@ -217,7 +217,7 @@ const keyframe = z.object({ phase: z.number().min(0).max(1), deg: z.number() }).
  * the insight `bands` belong to the models the knee drives; the rest belongs to one model. A new
  * model is one more member of the union below.
  */
-const SIM_MODELS = ['itb-compression', 'pf-compression'] as const;
+const SIM_MODELS = ['itb-compression', 'pf-compression', 'achilles-pull'] as const;
 const insightBand = z
   .object({
     minDeg: z.number().int().min(0).max(90),
@@ -304,9 +304,47 @@ export const pfCompressionSchema = z
   })
   .strict();
 
+const contactWay = z
+  .object({
+    /** The speed as a reader knows it: "Chạy chậm, khoảng 6:13/km". */
+    pace: z.string().min(5),
+    /** The largest pull. Only the ratio between the ways is used; the page never prints it. */
+    peakPull: z.number().positive(),
+    /** Moment of the contact at which the pull is largest: 0 is landing, 1 is leaving the ground. */
+    peakAt: z.number().gt(0).lt(1),
+    /** How it compares with the other ways. Cites its source. */
+    text: z.string().min(10),
+  })
+  .strict();
+const contactMoment = z.object({ title: z.string().min(3), text: z.string().min(10) }).strict();
+
+/**
+ * Achilles tendinopathy: the pull on the tendon through one foot contact, for three ways of
+ * moving (#248). Driven by the moment in the contact, not by the knee (ADR 0021).
+ */
+export const achillesPullSchema = z
+  .object({
+    model: z.literal('achilles-pull'),
+    note: z.string(),
+    sources: z.array(sourceId).min(1),
+    ways: z.object({ walk: contactWay, slow: contactWay, fast: contactWay }).strict(),
+    /** What happens as the contact goes on: landing, loading, the peak, pushing off. */
+    moments: z
+      .object({
+        land: contactMoment,
+        load: contactMoment,
+        peak: contactMoment,
+        push: contactMoment,
+      })
+      .strict(),
+    /** "Vậy vì sao đau?", under the simulation. Cites its sources. */
+    why: z.object({ title: z.string().min(3), text: z.string().min(20) }).strict(),
+  })
+  .strict();
+
 export const simulationSchema = z.discriminatedUnion(
   'model',
-  [itbCompressionSchema, pfCompressionSchema],
+  [itbCompressionSchema, pfCompressionSchema, achillesPullSchema],
   {
     error: (issue) =>
       issue.code === 'invalid_union' ? `model must be one of: ${SIM_MODELS.join(', ')}` : undefined,
@@ -315,6 +353,8 @@ export const simulationSchema = z.discriminatedUnion(
 export type Simulation = z.infer<typeof simulationSchema>;
 /** The simulations driven by the knee angle: the ones with a stride to play (ADR 0021). */
 export type KneeSimulation = Extract<Simulation, { gait: unknown }>;
+/** The simulations driven by the moment in a foot contact (ADR 0021). */
+export type ContactSimulation = Extract<Simulation, { moments: unknown }>;
 
 const heading = z.string().min(2);
 /** A sentence that makes a medical claim. Validation requires a [^rN] in it. */
@@ -487,14 +527,17 @@ export interface FullInjuryBundle {
   contentHash: string;
 }
 
-/** An injury without a simulation: `if (bundle.simulation)` tells the two apart. */
+/**
+ * A short page (INJ-7): `if (bundle.rehab)` tells it from a full one. It may have a simulation, and
+ * with it a narration (ADR 0021).
+ */
 export interface ShortInjuryBundle {
   injury: ShortInjury;
   sections: ShortSections;
   rehab?: undefined;
   myths?: undefined;
-  tour?: undefined;
-  simulation?: undefined;
+  tour?: Tour;
+  simulation?: Simulation;
   contentHash: string;
 }
 

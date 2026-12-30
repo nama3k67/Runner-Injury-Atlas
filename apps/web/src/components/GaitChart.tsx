@@ -1,4 +1,4 @@
-import type { Simulation } from '@atlas/content-schema';
+import type { KneeSimulation } from '@atlas/content-schema';
 import { type GaitKeyframe, gaitAngle, touchdownVerdict } from '@atlas/sim';
 import { useEffect, useRef, useState } from 'react';
 import { modelFor } from '../models/registry';
@@ -39,7 +39,7 @@ function curve(
 }
 
 /** The knee through one stride, for the chosen run mode only (GaitChart in the guide). */
-export function GaitChart({ sim }: { sim: Simulation }) {
+export function GaitChart({ sim }: { sim: KneeSimulation }) {
   const mode = useSimStore((s) => s.mode);
   const svg = useRef<SVGSVGElement>(null);
   const [width, setWidth] = useState(FALLBACK_WIDTH);

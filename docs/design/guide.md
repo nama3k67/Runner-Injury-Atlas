@@ -175,6 +175,17 @@ Bảng điều khiển bên cạnh khung 3D: thuyết minh, góc gối, kiểu c
 - Đoạn giải thích (`at-inset`) đổi theo góc và kiểu chạy, lấy từ dữ liệu mô phỏng, luôn kèm số nguồn.
 - Ghép từ: Card, Button, Slider, ToggleGroup.
 
+### ControlPanel theo lần chạm đất
+
+Bảng điều khiển của mô phỏng chạy theo một lần chân chạm đất (gân Achilles), không theo góc gối.
+
+- Ba nút chọn cách đi, một thanh trượt từ “Chạm đất” tới “Rời đất” với nút xem chuyển động, và một thanh đo.
+- Thanh đo có vạch ở mức mạnh nhất của đi bộ và của cách đang chọn. Không in con số nào: đây là so sánh, không phải số đo.
+- Nhãn trên khung 3D là tên của lúc đang xem; lúc gân căng nhất thì chuyển sang `stage-hot`.
+- Nhãn trên mô hình bật sẵn, vì bấm vào các bộ phận này không mở thẻ từ điển nào.
+- “Vậy vì sao đau?” là một Card ở chỗ của GaitChart.
+- Ghép từ: Button, Slider, ToggleGroup, Card.
+
 ### TermPanel
 
 Thẻ của bộ phận vừa chọn trên mô hình, thay chỗ các nút điều khiển trong ControlPanel cho tới khi đóng.

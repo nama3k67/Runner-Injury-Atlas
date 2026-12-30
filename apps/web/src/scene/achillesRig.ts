@@ -10,7 +10,8 @@ import {
 import * as THREE from 'three';
 import meta from '../../public/anatomy/achilles-right.meta.json';
 import type { ContactRig } from '../models/types';
-import { LAYERS, type Layer } from '../simStore';
+import { type CameraView, LAYERS, type Layer } from '../simStore';
+import type { CameraPreset } from './itbsRig';
 import { LABELS } from './labels';
 import { HIGHLIGHT, materialFor, vec } from './leg';
 
@@ -178,7 +179,7 @@ export function buildAchillesRig(
     v.clone().add(new THREE.Vector3(x, y, z));
   const BACK = new THREE.Vector3(0.3, 0, 1);
   const labelAt: Readonly<Record<string, THREE.Vector3>> = {
-    calf: out(surface('gastrocLateral', 27, BACK), 0, 0, 1),
+    calf: out(surface('gastrocLateral', 18.5, BACK), 0, 0, 1),
     achilles: out(surface('achilles', 10, BACK), 0, 0, 2.5),
     soreSpot: out(spotAt, 0, 0, 3),
     heelBone: out(vec(meta.tendonHeel), 0, -1.6, 2),
@@ -269,3 +270,17 @@ function skinToAnkle(geo: THREE.BufferGeometry): void {
   geo.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(index, 4));
   geo.setAttribute('skinWeight', new THREE.Float32BufferAttribute(weight, 4));
 }
+
+/**
+ * From the outer side. It frames the foot and the lower calf: the calf muscle's upper end hangs
+ * free, because this model has no thigh bone for it to hold on to.
+ */
+export const ACHILLES_CAMERAS: Partial<Record<CameraView, CameraPreset>> = {
+  lateral: {
+    target: new THREE.Vector3(0, 11.4, -2.8),
+    direction: new THREE.Vector3(1, 0.08, 0.25),
+    height: 40,
+    // On a phone the buttons and the moment's name take the top and the bottom of the frame.
+    widthRatio: 1.11,
+  },
+};
