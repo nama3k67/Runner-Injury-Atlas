@@ -17,13 +17,18 @@ export type CameraView = NonNullable<SceneHint['camera']>;
 export type TourEnter = Tour['steps'][number]['enter'];
 export type RunMode = NonNullable<TourEnter['mode']>;
 type Gait = KneeSimulation['gait'];
-type PoseKey = 'knee' | 'hip';
-type TweenParam = 'kneeAngle' | 'hipDrop';
-const POSE_KEY: Readonly<Record<TweenParam, PoseKey>> = { kneeAngle: 'knee', hipDrop: 'hip' };
-// Slider steps: knee 1°, hip 0.5°.
+type PoseKey = 'knee' | 'hip' | 'moment';
+type TweenParam = 'kneeAngle' | 'hipDrop' | 'moment';
+const POSE_KEY: Readonly<Record<TweenParam, PoseKey>> = {
+  kneeAngle: 'knee',
+  hipDrop: 'hip',
+  moment: 'moment',
+};
+// Slider steps: knee 1°, hip 0.5°. The moment has none: its slider rounds what it shows.
 const snap: Readonly<Record<PoseKey, (v: number) => number>> = {
   knee: Math.round,
   hip: (v) => Math.round(v * 2) / 2,
+  moment: (v) => v,
 };
 /** v0.3 eases into a step's pose over 0.9 s. A pose the reader chooses takes as long. */
 const ENTER_MS = 900;
@@ -132,7 +137,12 @@ export const useSimStore = create<SimState>()((set, get) => ({
   setHip: (hip) => set({ hip }),
   setWay: (way) => set({ way }),
   setMoment: (moment) => set({ moment }),
-  setPlaying: (playing) => set({ playing }),
+  // Play and an ease would both set the moment: the last one asked for wins (see `addTween`).
+  setPlaying: (playing) =>
+    set((s) => {
+      const { moment: _, ...tweens } = s.tweens;
+      return { playing, tweens };
+    }),
   playContact: (dtSec) =>
     set((s) => (s.playing ? { moment: advanceContact(s.moment, dtSec) } : {})),
   toggleLayer: (layer) => set((s) => ({ layers: { ...s.layers, [layer]: !s.layers[layer] } })),
@@ -177,11 +187,13 @@ export const useSimStore = create<SimState>()((set, get) => ({
       ...(enter.camera && { view: { name: enter.camera, seq: s.view.seq + 1 } }),
       ...(enter.highlight !== undefined && { highlight: enter.highlight }),
       ...(enter.showTension !== undefined && { tension: enter.showTension }),
+      ...(enter.way && { way: enter.way }),
     }));
     const { addTween } = get();
     if (enter.kneeAngle !== undefined && get().mode === 'manual')
       addTween('kneeAngle', enter.kneeAngle, ENTER_MS, now);
     if (enter.hipDrop !== undefined) addTween('hipDrop', enter.hipDrop, ENTER_MS, now);
+    if (enter.moment !== undefined) addTween('moment', enter.moment, ENTER_MS, now);
   },
   setTourLine: (line) => set((s) => (s.tour ? { tour: { ...s.tour, line } } : {})),
   setTourStatus: (status) => set((s) => (s.tour ? { tour: { ...s.tour, status } } : {})),
@@ -189,7 +201,10 @@ export const useSimStore = create<SimState>()((set, get) => ({
   addTween: (param, to, ms, now) =>
     set((s) => {
       const key = POSE_KEY[param];
-      return { tweens: { ...s.tweens, [key]: { from: s[key], to, t0: now, ms } } };
+      return {
+        tweens: { ...s.tweens, [key]: { from: s[key], to, t0: now, ms } },
+        ...(key === 'moment' && { playing: false }),
+      };
     }),
   easeTo: (param, to, now) => {
     if (!reducedMotion()) return get().addTween(param, to, ENTER_MS, now);

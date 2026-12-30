@@ -4,7 +4,12 @@ import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { loadContent, readContentFiles, readNarration } from './load';
 import { ContentParseError, parseContent, stableStringify } from './parse';
-import { type Content, type NarrationManifest, narrationManifestSchema } from './schemas';
+import {
+  type Content,
+  MODEL_PARTS,
+  type NarrationManifest,
+  narrationManifestSchema,
+} from './schemas';
 import {
   injuryCitations,
   sourceRefs,
@@ -566,6 +571,58 @@ describe('the achilles-pull model (#253)', () => {
     expect(() =>
       parseContent(edited((sim) => Object.assign(sim.ways.walk, { peakAt: 1 }))),
     ).toThrow(/ways\.walk\.peakAt/);
+  });
+
+  const narrated = (enter: object, actions: object[] = []) => {
+    const files = edited(() => {});
+    files['injuries/achilles/tour.json'] = {
+      locale: 'vi',
+      steps: [
+        { id: 's1', title: 'Thử', enter, lines: [{ id: 's1-l1', text: 'Câu thử.', actions }] },
+      ],
+    };
+    return validateContent(parseContent(files)).errors.map((e) => e.message);
+  };
+
+  it('lets a narration point at a part without a term, and rejects an unknown one', () => {
+    for (const part of MODEL_PARTS['achilles-pull'])
+      expect(narrated({ highlight: part }, [{ type: 'highlight', structure: part }])).toEqual([]);
+    expect(
+      narrated({ highlight: 'heel' }, [{ type: 'highlight', structure: 'plantaris' }]),
+    ).toEqual([
+      's1.enter.highlight: unknown term or model part "heel"',
+      's1-l1: unknown term or model part "plantaris"',
+    ]);
+  });
+
+  it('names no part like a dictionary term, so a name means one thing', () => {
+    const terms = parseContent(readContentFiles(ROOT)).terms.map((t) => t.id);
+    for (const part of Object.values(MODEL_PARTS).flat()) expect(terms).not.toContain(part);
+  });
+
+  it('a narration moves only what its model has', () => {
+    const tween = (param: string, to: number) => ({ type: 'tween', param, to, ms: 100 });
+    expect(
+      narrated({ way: 'fast', moment: 0.5 }, [
+        tween('moment', 1),
+        { type: 'way', way: 'walk' },
+        { type: 'play' },
+      ]),
+    ).toEqual([]);
+    expect(narrated({ kneeAngle: 30 }, [tween('hipDrop', 5)])).toEqual([
+      's1.enter: this model has no "kneeAngle"',
+      's1-l1: this model has no "hipDrop"',
+    ]);
+    expect(() => narrated({}, [tween('moment', 1.2)])).toThrow(/tour\.json/);
+
+    const files = edited(() => {});
+    const itbs = files['injuries/itbs/tour.json'] as { steps: { id: string; enter: object }[] };
+    const first = itbs.steps[0];
+    if (!first) throw new Error('ITBS has no first step');
+    Object.assign(first.enter, { moment: 0.5 });
+    expect(validateContent(parseContent(files)).errors.map((e) => e.message)).toEqual([
+      `${first.id}.enter: this model has no "moment"`,
+    ]);
   });
 
   it('rejects a narration that asks for a run mode of the knee', () => {

@@ -33,6 +33,9 @@ The test: a child in first grade can follow it, by ear, once.
   what happens to something from every day: a finger pressing a sponge, a rubber band.
 - **No study names, numbers, angles or measuring methods.** They belong in the written sections.
 - **The scene shows what the line says,** while it says it. Nothing on the screen may say the opposite.
+- **Point at what the model has:** a term id, or a part named in `MODEL_PARTS`
+  (`packages/content-schema/src/schemas.ts`). A knee model moves by angle and run mode, a foot-contact
+  model by `way`, `moment` and `play` (ADR 0021).
 - **Simple is not stronger.** Every claim is on the page with its source, and the line says no more
   than that source: "có thể", "chưa ai biết chắc".
 - **It ends with what to do,** and when to see a doctor.

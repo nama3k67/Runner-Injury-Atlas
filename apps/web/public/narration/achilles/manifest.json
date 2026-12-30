@@ -1,0 +1,739 @@
+{
+  "voices": {
+    "ngoc-huyen": {
+      "lines": {
+        "s1-l1": {
+          "textSha256": "3c0ca6bffb28c026168c507a9b37d374279a733aebfc85475899efd5aea593bd",
+          "settings": {
+            "sdk": "vieneu==3.8.5",
+            "model": "pnnbao-ump/VieNeu-TTS-v3-Turbo@61b85e3d937fbbacb387714180e8182823512523",
+            "codec": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX@ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+            "precision": "fp32",
+            "preset": "Ngọc Huyền",
+            "temperature": 0.8,
+            "loudnessLufs": -21.0,
+            "format": "ogg-opus"
+          },
+          "durationMs": 4000
+        },
+        "s2-l1": {
+          "textSha256": "08fd1fd078b2d6028a355dd348787aee841a8592e4454c9be0c0613e00615ad3",
+          "settings": {
+            "sdk": "vieneu==3.8.5",
+            "model": "pnnbao-ump/VieNeu-TTS-v3-Turbo@61b85e3d937fbbacb387714180e8182823512523",
+            "codec": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX@ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+            "precision": "fp32",
+            "preset": "Ngọc Huyền",
+            "temperature": 0.8,
+            "loudnessLufs": -21.0,
+            "format": "ogg-opus"
+          },
+          "durationMs": 4400
+        },
+        "s3-l1": {
+          "textSha256": "f046cd5563d8426c0a7f86f6e3e6fb1d0ad5ff31d6a2b84cdb3c781dfa5de96c",
+          "settings": {
+            "sdk": "vieneu==3.8.5",
+            "model": "pnnbao-ump/VieNeu-TTS-v3-Turbo@61b85e3d937fbbacb387714180e8182823512523",
+            "codec": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX@ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+            "precision": "fp32",
+            "preset": "Ngọc Huyền",
+            "temperature": 0.8,
+            "loudnessLufs": -21.0,
+            "format": "ogg-opus"
+          },
+          "durationMs": 3680
+        },
+        "s4-l1": {
+          "textSha256": "c4bbc76d2e0e2d47a55a117db42a7a8d5a29d6b0b0185acf8950a389d51f7612",
+          "settings": {
+            "sdk": "vieneu==3.8.5",
+            "model": "pnnbao-ump/VieNeu-TTS-v3-Turbo@61b85e3d937fbbacb387714180e8182823512523",
+            "codec": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX@ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+            "precision": "fp32",
+            "preset": "Ngọc Huyền",
+            "temperature": 0.8,
+            "loudnessLufs": -21.0,
+            "format": "ogg-opus"
+          },
+          "durationMs": 4000
+        },
+        "s5-l1": {
+          "textSha256": "2f888d71d5ec3502b5bec006cb8138753a6559a722c9819b2189030869fa1e02",
+          "settings": {
+            "sdk": "vieneu==3.8.5",
+            "model": "pnnbao-ump/VieNeu-TTS-v3-Turbo@61b85e3d937fbbacb387714180e8182823512523",
+            "codec": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX@ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+            "precision": "fp32",
+            "preset": "Ngọc Huyền",
+            "temperature": 0.8,
+            "loudnessLufs": -21.0,
+            "format": "ogg-opus"
+          },
+          "durationMs": 6160
+        },
+        "s6-l1": {
+          "textSha256": "ddf7874d7225b84e2c1218023394376959215599a409137b46e64aba0d54c8f1",
+          "settings": {
+            "sdk": "vieneu==3.8.5",
+            "model": "pnnbao-ump/VieNeu-TTS-v3-Turbo@61b85e3d937fbbacb387714180e8182823512523",
+            "codec": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX@ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+            "precision": "fp32",
+            "preset": "Ngọc Huyền",
+            "temperature": 0.8,
+            "loudnessLufs": -21.0,
+            "format": "ogg-opus"
+          },
+          "durationMs": 4720
+        },
+        "s7-l1": {
+          "textSha256": "b766ccf6275f763a747d443cc8196bb81cc4cb2f70e3a6c9b6f7e4905902a603",
+          "settings": {
+            "sdk": "vieneu==3.8.5",
+            "model": "pnnbao-ump/VieNeu-TTS-v3-Turbo@61b85e3d937fbbacb387714180e8182823512523",
+            "codec": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX@ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+            "precision": "fp32",
+            "preset": "Ngọc Huyền",
+            "temperature": 0.8,
+            "loudnessLufs": -21.0,
+            "format": "ogg-opus"
+          },
+          "durationMs": 6880
+        }
+      },
+      "label": "Ngọc Huyền",
+      "gender": "nu",
+      "region": "bac"
+    },
+    "truc-ly": {
+      "lines": {
+        "s1-l1": {
+          "textSha256": "3c0ca6bffb28c026168c507a9b37d374279a733aebfc85475899efd5aea593bd",
+          "settings": {
+            "sdk": "vieneu==3.8.5",
+            "model": "pnnbao-ump/VieNeu-TTS-v3-Turbo@61b85e3d937fbbacb387714180e8182823512523",
+            "codec": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX@ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+            "precision": "fp32",
+            "preset": "Trúc Ly",
+            "temperature": 0.8,
+            "loudnessLufs": -21.0,
+            "format": "ogg-opus"
+          },
+          "durationMs": 3760
+        },
+        "s2-l1": {
+          "textSha256": "08fd1fd078b2d6028a355dd348787aee841a8592e4454c9be0c0613e00615ad3",
+          "settings": {
+            "sdk": "vieneu==3.8.5",
+            "model": "pnnbao-ump/VieNeu-TTS-v3-Turbo@61b85e3d937fbbacb387714180e8182823512523",
+            "codec": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX@ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+            "precision": "fp32",
+            "preset": "Trúc Ly",
+            "temperature": 0.8,
+            "loudnessLufs": -21.0,
+            "format": "ogg-opus"
+          },
+          "durationMs": 4080
+        },
+        "s3-l1": {
+          "textSha256": "f046cd5563d8426c0a7f86f6e3e6fb1d0ad5ff31d6a2b84cdb3c781dfa5de96c",
+          "settings": {
+            "sdk": "vieneu==3.8.5",
+            "model": "pnnbao-ump/VieNeu-TTS-v3-Turbo@61b85e3d937fbbacb387714180e8182823512523",
+            "codec": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX@ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+            "precision": "fp32",
+            "preset": "Trúc Ly",
+            "temperature": 0.8,
+            "loudnessLufs": -21.0,
+            "format": "ogg-opus"
+          },
+          "durationMs": 3200
+        },
+        "s4-l1": {
+          "textSha256": "c4bbc76d2e0e2d47a55a117db42a7a8d5a29d6b0b0185acf8950a389d51f7612",
+          "settings": {
+            "sdk": "vieneu==3.8.5",
+            "model": "pnnbao-ump/VieNeu-TTS-v3-Turbo@61b85e3d937fbbacb387714180e8182823512523",
+            "codec": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX@ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+            "precision": "fp32",
+            "preset": "Trúc Ly",
+            "temperature": 0.8,
+            "loudnessLufs": -21.0,
+            "format": "ogg-opus"
+          },
+          "durationMs": 3760
+        },
+        "s5-l1": {
+          "textSha256": "2f888d71d5ec3502b5bec006cb8138753a6559a722c9819b2189030869fa1e02",
+          "settings": {
+            "sdk": "vieneu==3.8.5",
+            "model": "pnnbao-ump/VieNeu-TTS-v3-Turbo@61b85e3d937fbbacb387714180e8182823512523",
+            "codec": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX@ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+            "precision": "fp32",
+            "preset": "Trúc Ly",
+            "temperature": 0.8,
+            "loudnessLufs": -21.0,
+            "format": "ogg-opus"
+          },
+          "durationMs": 5280
+        },
+        "s6-l1": {
+          "textSha256": "ddf7874d7225b84e2c1218023394376959215599a409137b46e64aba0d54c8f1",
+          "settings": {
+            "sdk": "vieneu==3.8.5",
+            "model": "pnnbao-ump/VieNeu-TTS-v3-Turbo@61b85e3d937fbbacb387714180e8182823512523",
+            "codec": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX@ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+            "precision": "fp32",
+            "preset": "Trúc Ly",
+            "temperature": 0.8,
+            "loudnessLufs": -21.0,
+            "format": "ogg-opus"
+          },
+          "durationMs": 4160
+        },
+        "s7-l1": {
+          "textSha256": "b766ccf6275f763a747d443cc8196bb81cc4cb2f70e3a6c9b6f7e4905902a603",
+          "settings": {
+            "sdk": "vieneu==3.8.5",
+            "model": "pnnbao-ump/VieNeu-TTS-v3-Turbo@61b85e3d937fbbacb387714180e8182823512523",
+            "codec": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX@ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+            "precision": "fp32",
+            "preset": "Trúc Ly",
+            "temperature": 0.8,
+            "loudnessLufs": -21.0,
+            "format": "ogg-opus"
+          },
+          "durationMs": 6080
+        }
+      },
+      "label": "Trúc Ly",
+      "gender": "nu",
+      "region": "bac"
+    },
+    "hai-dang": {
+      "lines": {
+        "s1-l1": {
+          "textSha256": "3c0ca6bffb28c026168c507a9b37d374279a733aebfc85475899efd5aea593bd",
+          "settings": {
+            "sdk": "vieneu==3.8.5",
+            "model": "pnnbao-ump/VieNeu-TTS-v3-Turbo@61b85e3d937fbbacb387714180e8182823512523",
+            "codec": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX@ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+            "precision": "fp32",
+            "preset": "Hải Đăng",
+            "temperature": 0.8,
+            "loudnessLufs": -21.0,
+            "format": "ogg-opus"
+          },
+          "durationMs": 3680
+        },
+        "s2-l1": {
+          "textSha256": "08fd1fd078b2d6028a355dd348787aee841a8592e4454c9be0c0613e00615ad3",
+          "settings": {
+            "sdk": "vieneu==3.8.5",
+            "model": "pnnbao-ump/VieNeu-TTS-v3-Turbo@61b85e3d937fbbacb387714180e8182823512523",
+            "codec": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX@ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+            "precision": "fp32",
+            "preset": "Hải Đăng",
+            "temperature": 0.8,
+            "loudnessLufs": -21.0,
+            "format": "ogg-opus"
+          },
+          "durationMs": 4160
+        },
+        "s3-l1": {
+          "textSha256": "f046cd5563d8426c0a7f86f6e3e6fb1d0ad5ff31d6a2b84cdb3c781dfa5de96c",
+          "settings": {
+            "sdk": "vieneu==3.8.5",
+            "model": "pnnbao-ump/VieNeu-TTS-v3-Turbo@61b85e3d937fbbacb387714180e8182823512523",
+            "codec": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX@ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+            "precision": "fp32",
+            "preset": "Hải Đăng",
+            "temperature": 0.8,
+            "loudnessLufs": -21.0,
+            "format": "ogg-opus"
+          },
+          "durationMs": 3440
+        },
+        "s4-l1": {
+          "textSha256": "c4bbc76d2e0e2d47a55a117db42a7a8d5a29d6b0b0185acf8950a389d51f7612",
+          "settings": {
+            "sdk": "vieneu==3.8.5",
+            "model": "pnnbao-ump/VieNeu-TTS-v3-Turbo@61b85e3d937fbbacb387714180e8182823512523",
+            "codec": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX@ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+            "precision": "fp32",
+            "preset": "Hải Đăng",
+            "temperature": 0.8,
+            "loudnessLufs": -21.0,
+            "format": "ogg-opus"
+          },
+          "durationMs": 3680
+        },
+        "s5-l1": {
+          "textSha256": "2f888d71d5ec3502b5bec006cb8138753a6559a722c9819b2189030869fa1e02",
+          "settings": {
+            "sdk": "vieneu==3.8.5",
+            "model": "pnnbao-ump/VieNeu-TTS-v3-Turbo@61b85e3d937fbbacb387714180e8182823512523",
+            "codec": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX@ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+            "precision": "fp32",
+            "preset": "Hải Đăng",
+            "temperature": 0.8,
+            "loudnessLufs": -21.0,
+            "format": "ogg-opus"
+          },
+          "durationMs": 5760
+        },
+        "s6-l1": {
+          "textSha256": "ddf7874d7225b84e2c1218023394376959215599a409137b46e64aba0d54c8f1",
+          "settings": {
+            "sdk": "vieneu==3.8.5",
+            "model": "pnnbao-ump/VieNeu-TTS-v3-Turbo@61b85e3d937fbbacb387714180e8182823512523",
+            "codec": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX@ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+            "precision": "fp32",
+            "preset": "Hải Đăng",
+            "temperature": 0.8,
+            "loudnessLufs": -21.0,
+            "format": "ogg-opus"
+          },
+          "durationMs": 4320
+        },
+        "s7-l1": {
+          "textSha256": "b766ccf6275f763a747d443cc8196bb81cc4cb2f70e3a6c9b6f7e4905902a603",
+          "settings": {
+            "sdk": "vieneu==3.8.5",
+            "model": "pnnbao-ump/VieNeu-TTS-v3-Turbo@61b85e3d937fbbacb387714180e8182823512523",
+            "codec": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX@ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+            "precision": "fp32",
+            "preset": "Hải Đăng",
+            "temperature": 0.8,
+            "loudnessLufs": -21.0,
+            "format": "ogg-opus"
+          },
+          "durationMs": 6640
+        }
+      },
+      "label": "Hải Đăng",
+      "gender": "nam",
+      "region": "bac"
+    },
+    "ngoc-tran": {
+      "lines": {
+        "s1-l1": {
+          "textSha256": "3c0ca6bffb28c026168c507a9b37d374279a733aebfc85475899efd5aea593bd",
+          "settings": {
+            "sdk": "vieneu==3.8.5",
+            "model": "pnnbao-ump/VieNeu-TTS-v3-Turbo@61b85e3d937fbbacb387714180e8182823512523",
+            "codec": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX@ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+            "precision": "fp32",
+            "preset": "Ngọc Trân",
+            "temperature": 0.8,
+            "loudnessLufs": -21.0,
+            "format": "ogg-opus"
+          },
+          "durationMs": 4880
+        },
+        "s2-l1": {
+          "textSha256": "08fd1fd078b2d6028a355dd348787aee841a8592e4454c9be0c0613e00615ad3",
+          "settings": {
+            "sdk": "vieneu==3.8.5",
+            "model": "pnnbao-ump/VieNeu-TTS-v3-Turbo@61b85e3d937fbbacb387714180e8182823512523",
+            "codec": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX@ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+            "precision": "fp32",
+            "preset": "Ngọc Trân",
+            "temperature": 0.8,
+            "loudnessLufs": -21.0,
+            "format": "ogg-opus"
+          },
+          "durationMs": 5360
+        },
+        "s3-l1": {
+          "textSha256": "f046cd5563d8426c0a7f86f6e3e6fb1d0ad5ff31d6a2b84cdb3c781dfa5de96c",
+          "settings": {
+            "sdk": "vieneu==3.8.5",
+            "model": "pnnbao-ump/VieNeu-TTS-v3-Turbo@61b85e3d937fbbacb387714180e8182823512523",
+            "codec": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX@ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+            "precision": "fp32",
+            "preset": "Ngọc Trân",
+            "temperature": 0.8,
+            "loudnessLufs": -21.0,
+            "format": "ogg-opus"
+          },
+          "durationMs": 4160
+        },
+        "s4-l1": {
+          "textSha256": "c4bbc76d2e0e2d47a55a117db42a7a8d5a29d6b0b0185acf8950a389d51f7612",
+          "settings": {
+            "sdk": "vieneu==3.8.5",
+            "model": "pnnbao-ump/VieNeu-TTS-v3-Turbo@61b85e3d937fbbacb387714180e8182823512523",
+            "codec": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX@ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+            "precision": "fp32",
+            "preset": "Ngọc Trân",
+            "temperature": 0.8,
+            "loudnessLufs": -21.0,
+            "format": "ogg-opus"
+          },
+          "durationMs": 4880
+        },
+        "s5-l1": {
+          "textSha256": "2f888d71d5ec3502b5bec006cb8138753a6559a722c9819b2189030869fa1e02",
+          "settings": {
+            "sdk": "vieneu==3.8.5",
+            "model": "pnnbao-ump/VieNeu-TTS-v3-Turbo@61b85e3d937fbbacb387714180e8182823512523",
+            "codec": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX@ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+            "precision": "fp32",
+            "preset": "Ngọc Trân",
+            "temperature": 0.8,
+            "loudnessLufs": -21.0,
+            "format": "ogg-opus"
+          },
+          "durationMs": 6880
+        },
+        "s6-l1": {
+          "textSha256": "ddf7874d7225b84e2c1218023394376959215599a409137b46e64aba0d54c8f1",
+          "settings": {
+            "sdk": "vieneu==3.8.5",
+            "model": "pnnbao-ump/VieNeu-TTS-v3-Turbo@61b85e3d937fbbacb387714180e8182823512523",
+            "codec": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX@ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+            "precision": "fp32",
+            "preset": "Ngọc Trân",
+            "temperature": 0.8,
+            "loudnessLufs": -21.0,
+            "format": "ogg-opus"
+          },
+          "durationMs": 5280
+        },
+        "s7-l1": {
+          "textSha256": "b766ccf6275f763a747d443cc8196bb81cc4cb2f70e3a6c9b6f7e4905902a603",
+          "settings": {
+            "sdk": "vieneu==3.8.5",
+            "model": "pnnbao-ump/VieNeu-TTS-v3-Turbo@61b85e3d937fbbacb387714180e8182823512523",
+            "codec": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX@ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+            "precision": "fp32",
+            "preset": "Ngọc Trân",
+            "temperature": 0.8,
+            "loudnessLufs": -21.0,
+            "format": "ogg-opus"
+          },
+          "durationMs": 7280
+        }
+      },
+      "label": "Ngọc Trân",
+      "gender": "nu",
+      "region": "trung"
+    },
+    "quang-son": {
+      "lines": {
+        "s1-l1": {
+          "textSha256": "3c0ca6bffb28c026168c507a9b37d374279a733aebfc85475899efd5aea593bd",
+          "settings": {
+            "sdk": "vieneu==3.8.5",
+            "model": "pnnbao-ump/VieNeu-TTS-v3-Turbo@61b85e3d937fbbacb387714180e8182823512523",
+            "codec": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX@ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+            "precision": "fp32",
+            "preset": "Quang Sơn",
+            "temperature": 0.8,
+            "loudnessLufs": -21.0,
+            "format": "ogg-opus"
+          },
+          "durationMs": 4720
+        },
+        "s2-l1": {
+          "textSha256": "08fd1fd078b2d6028a355dd348787aee841a8592e4454c9be0c0613e00615ad3",
+          "settings": {
+            "sdk": "vieneu==3.8.5",
+            "model": "pnnbao-ump/VieNeu-TTS-v3-Turbo@61b85e3d937fbbacb387714180e8182823512523",
+            "codec": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX@ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+            "precision": "fp32",
+            "preset": "Quang Sơn",
+            "temperature": 0.8,
+            "loudnessLufs": -21.0,
+            "format": "ogg-opus"
+          },
+          "durationMs": 5120
+        },
+        "s3-l1": {
+          "textSha256": "f046cd5563d8426c0a7f86f6e3e6fb1d0ad5ff31d6a2b84cdb3c781dfa5de96c",
+          "settings": {
+            "sdk": "vieneu==3.8.5",
+            "model": "pnnbao-ump/VieNeu-TTS-v3-Turbo@61b85e3d937fbbacb387714180e8182823512523",
+            "codec": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX@ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+            "precision": "fp32",
+            "preset": "Quang Sơn",
+            "temperature": 0.8,
+            "loudnessLufs": -21.0,
+            "format": "ogg-opus"
+          },
+          "durationMs": 4240
+        },
+        "s4-l1": {
+          "textSha256": "c4bbc76d2e0e2d47a55a117db42a7a8d5a29d6b0b0185acf8950a389d51f7612",
+          "settings": {
+            "sdk": "vieneu==3.8.5",
+            "model": "pnnbao-ump/VieNeu-TTS-v3-Turbo@61b85e3d937fbbacb387714180e8182823512523",
+            "codec": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX@ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+            "precision": "fp32",
+            "preset": "Quang Sơn",
+            "temperature": 0.8,
+            "loudnessLufs": -21.0,
+            "format": "ogg-opus"
+          },
+          "durationMs": 4640
+        },
+        "s5-l1": {
+          "textSha256": "2f888d71d5ec3502b5bec006cb8138753a6559a722c9819b2189030869fa1e02",
+          "settings": {
+            "sdk": "vieneu==3.8.5",
+            "model": "pnnbao-ump/VieNeu-TTS-v3-Turbo@61b85e3d937fbbacb387714180e8182823512523",
+            "codec": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX@ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+            "precision": "fp32",
+            "preset": "Quang Sơn",
+            "temperature": 0.8,
+            "loudnessLufs": -21.0,
+            "format": "ogg-opus"
+          },
+          "durationMs": 7760
+        },
+        "s6-l1": {
+          "textSha256": "ddf7874d7225b84e2c1218023394376959215599a409137b46e64aba0d54c8f1",
+          "settings": {
+            "sdk": "vieneu==3.8.5",
+            "model": "pnnbao-ump/VieNeu-TTS-v3-Turbo@61b85e3d937fbbacb387714180e8182823512523",
+            "codec": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX@ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+            "precision": "fp32",
+            "preset": "Quang Sơn",
+            "temperature": 0.8,
+            "loudnessLufs": -21.0,
+            "format": "ogg-opus"
+          },
+          "durationMs": 5360
+        },
+        "s7-l1": {
+          "textSha256": "b766ccf6275f763a747d443cc8196bb81cc4cb2f70e3a6c9b6f7e4905902a603",
+          "settings": {
+            "sdk": "vieneu==3.8.5",
+            "model": "pnnbao-ump/VieNeu-TTS-v3-Turbo@61b85e3d937fbbacb387714180e8182823512523",
+            "codec": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX@ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+            "precision": "fp32",
+            "preset": "Quang Sơn",
+            "temperature": 0.8,
+            "loudnessLufs": -21.0,
+            "format": "ogg-opus"
+          },
+          "durationMs": 7600
+        }
+      },
+      "label": "Quang Sơn",
+      "gender": "nam",
+      "region": "trung"
+    },
+    "thuy-dung": {
+      "lines": {
+        "s1-l1": {
+          "textSha256": "3c0ca6bffb28c026168c507a9b37d374279a733aebfc85475899efd5aea593bd",
+          "settings": {
+            "sdk": "vieneu==3.8.5",
+            "model": "pnnbao-ump/VieNeu-TTS-v3-Turbo@61b85e3d937fbbacb387714180e8182823512523",
+            "codec": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX@ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+            "precision": "fp32",
+            "preset": "Thùy Dung",
+            "temperature": 0.8,
+            "loudnessLufs": -21.0,
+            "format": "ogg-opus"
+          },
+          "durationMs": 3920
+        },
+        "s2-l1": {
+          "textSha256": "08fd1fd078b2d6028a355dd348787aee841a8592e4454c9be0c0613e00615ad3",
+          "settings": {
+            "sdk": "vieneu==3.8.5",
+            "model": "pnnbao-ump/VieNeu-TTS-v3-Turbo@61b85e3d937fbbacb387714180e8182823512523",
+            "codec": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX@ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+            "precision": "fp32",
+            "preset": "Thùy Dung",
+            "temperature": 0.8,
+            "loudnessLufs": -21.0,
+            "format": "ogg-opus"
+          },
+          "durationMs": 3680
+        },
+        "s3-l1": {
+          "textSha256": "f046cd5563d8426c0a7f86f6e3e6fb1d0ad5ff31d6a2b84cdb3c781dfa5de96c",
+          "settings": {
+            "sdk": "vieneu==3.8.5",
+            "model": "pnnbao-ump/VieNeu-TTS-v3-Turbo@61b85e3d937fbbacb387714180e8182823512523",
+            "codec": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX@ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+            "precision": "fp32",
+            "preset": "Thùy Dung",
+            "temperature": 0.8,
+            "loudnessLufs": -21.0,
+            "format": "ogg-opus"
+          },
+          "durationMs": 3280
+        },
+        "s4-l1": {
+          "textSha256": "c4bbc76d2e0e2d47a55a117db42a7a8d5a29d6b0b0185acf8950a389d51f7612",
+          "settings": {
+            "sdk": "vieneu==3.8.5",
+            "model": "pnnbao-ump/VieNeu-TTS-v3-Turbo@61b85e3d937fbbacb387714180e8182823512523",
+            "codec": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX@ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+            "precision": "fp32",
+            "preset": "Thùy Dung",
+            "temperature": 0.8,
+            "loudnessLufs": -21.0,
+            "format": "ogg-opus"
+          },
+          "durationMs": 3680
+        },
+        "s5-l1": {
+          "textSha256": "2f888d71d5ec3502b5bec006cb8138753a6559a722c9819b2189030869fa1e02",
+          "settings": {
+            "sdk": "vieneu==3.8.5",
+            "model": "pnnbao-ump/VieNeu-TTS-v3-Turbo@61b85e3d937fbbacb387714180e8182823512523",
+            "codec": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX@ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+            "precision": "fp32",
+            "preset": "Thùy Dung",
+            "temperature": 0.8,
+            "loudnessLufs": -21.0,
+            "format": "ogg-opus"
+          },
+          "durationMs": 5440
+        },
+        "s6-l1": {
+          "textSha256": "ddf7874d7225b84e2c1218023394376959215599a409137b46e64aba0d54c8f1",
+          "settings": {
+            "sdk": "vieneu==3.8.5",
+            "model": "pnnbao-ump/VieNeu-TTS-v3-Turbo@61b85e3d937fbbacb387714180e8182823512523",
+            "codec": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX@ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+            "precision": "fp32",
+            "preset": "Thùy Dung",
+            "temperature": 0.8,
+            "loudnessLufs": -21.0,
+            "format": "ogg-opus"
+          },
+          "durationMs": 4000
+        },
+        "s7-l1": {
+          "textSha256": "b766ccf6275f763a747d443cc8196bb81cc4cb2f70e3a6c9b6f7e4905902a603",
+          "settings": {
+            "sdk": "vieneu==3.8.5",
+            "model": "pnnbao-ump/VieNeu-TTS-v3-Turbo@61b85e3d937fbbacb387714180e8182823512523",
+            "codec": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX@ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+            "precision": "fp32",
+            "preset": "Thùy Dung",
+            "temperature": 0.8,
+            "loudnessLufs": -21.0,
+            "format": "ogg-opus"
+          },
+          "durationMs": 6160
+        }
+      },
+      "label": "Thùy Dung",
+      "gender": "nu",
+      "region": "nam"
+    },
+    "adam": {
+      "lines": {
+        "s1-l1": {
+          "textSha256": "3c0ca6bffb28c026168c507a9b37d374279a733aebfc85475899efd5aea593bd",
+          "settings": {
+            "sdk": "vieneu==3.8.5",
+            "model": "pnnbao-ump/VieNeu-TTS-v3-Turbo@61b85e3d937fbbacb387714180e8182823512523",
+            "codec": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX@ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+            "precision": "fp32",
+            "preset": "Adam",
+            "temperature": 0.8,
+            "loudnessLufs": -21.0,
+            "format": "ogg-opus"
+          },
+          "durationMs": 4000
+        },
+        "s2-l1": {
+          "textSha256": "08fd1fd078b2d6028a355dd348787aee841a8592e4454c9be0c0613e00615ad3",
+          "settings": {
+            "sdk": "vieneu==3.8.5",
+            "model": "pnnbao-ump/VieNeu-TTS-v3-Turbo@61b85e3d937fbbacb387714180e8182823512523",
+            "codec": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX@ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+            "precision": "fp32",
+            "preset": "Adam",
+            "temperature": 0.8,
+            "loudnessLufs": -21.0,
+            "format": "ogg-opus"
+          },
+          "durationMs": 4160
+        },
+        "s3-l1": {
+          "textSha256": "f046cd5563d8426c0a7f86f6e3e6fb1d0ad5ff31d6a2b84cdb3c781dfa5de96c",
+          "settings": {
+            "sdk": "vieneu==3.8.5",
+            "model": "pnnbao-ump/VieNeu-TTS-v3-Turbo@61b85e3d937fbbacb387714180e8182823512523",
+            "codec": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX@ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+            "precision": "fp32",
+            "preset": "Adam",
+            "temperature": 0.8,
+            "loudnessLufs": -21.0,
+            "format": "ogg-opus"
+          },
+          "durationMs": 3360
+        },
+        "s4-l1": {
+          "textSha256": "c4bbc76d2e0e2d47a55a117db42a7a8d5a29d6b0b0185acf8950a389d51f7612",
+          "settings": {
+            "sdk": "vieneu==3.8.5",
+            "model": "pnnbao-ump/VieNeu-TTS-v3-Turbo@61b85e3d937fbbacb387714180e8182823512523",
+            "codec": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX@ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+            "precision": "fp32",
+            "preset": "Adam",
+            "temperature": 0.8,
+            "loudnessLufs": -21.0,
+            "format": "ogg-opus"
+          },
+          "durationMs": 4320
+        },
+        "s5-l1": {
+          "textSha256": "2f888d71d5ec3502b5bec006cb8138753a6559a722c9819b2189030869fa1e02",
+          "settings": {
+            "sdk": "vieneu==3.8.5",
+            "model": "pnnbao-ump/VieNeu-TTS-v3-Turbo@61b85e3d937fbbacb387714180e8182823512523",
+            "codec": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX@ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+            "precision": "fp32",
+            "preset": "Adam",
+            "temperature": 0.8,
+            "loudnessLufs": -21.0,
+            "format": "ogg-opus"
+          },
+          "durationMs": 5600
+        },
+        "s6-l1": {
+          "textSha256": "ddf7874d7225b84e2c1218023394376959215599a409137b46e64aba0d54c8f1",
+          "settings": {
+            "sdk": "vieneu==3.8.5",
+            "model": "pnnbao-ump/VieNeu-TTS-v3-Turbo@61b85e3d937fbbacb387714180e8182823512523",
+            "codec": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX@ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+            "precision": "fp32",
+            "preset": "Adam",
+            "temperature": 0.8,
+            "loudnessLufs": -21.0,
+            "format": "ogg-opus"
+          },
+          "durationMs": 4480
+        },
+        "s7-l1": {
+          "textSha256": "b766ccf6275f763a747d443cc8196bb81cc4cb2f70e3a6c9b6f7e4905902a603",
+          "settings": {
+            "sdk": "vieneu==3.8.5",
+            "model": "pnnbao-ump/VieNeu-TTS-v3-Turbo@61b85e3d937fbbacb387714180e8182823512523",
+            "codec": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX@ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+            "precision": "fp32",
+            "preset": "Adam",
+            "temperature": 0.8,
+            "loudnessLufs": -21.0,
+            "format": "ogg-opus"
+          },
+          "durationMs": 6240
+        }
+      },
+      "label": "Adam",
+      "gender": "nam",
+      "region": "nam"
+    }
+  }
+}

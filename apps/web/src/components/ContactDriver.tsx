@@ -41,7 +41,7 @@ function Controls({ sim }: Sim) {
             label: WAY_LABEL[w],
             pressed: way === w,
             onPress: () => {
-              userPause();
+              userPause('moment');
               setWay(w);
             },
           }))}
@@ -75,14 +75,14 @@ function Moment({ sim }: Sim) {
         ends={['Chạm đất', 'Rời đất']}
         spoken={title}
         onChange={(v) => {
-          userPause();
+          userPause('moment');
           setPlaying(false);
           setMoment(v / SLIDER_STEPS);
         }}
       />
       <Button
         onClick={() => {
-          userPause();
+          userPause('moment');
           setPlaying(!playing);
         }}
       >
@@ -152,15 +152,18 @@ function PullBar({ sim }: Sim) {
   );
 }
 
-/** The chosen way of moving, and what happens at this moment. Announced, except while it plays. */
+/**
+ * The chosen way of moving, and what happens at this moment. Announced, except while it plays or
+ * the narration talks.
+ */
 function Now({ sim }: Sim) {
   const way = useSimStore((s) => s.way);
-  const playing = useSimStore((s) => s.playing);
+  const quiet = useSimStore((s) => s.playing || s.tour?.status === 'playing');
   const { title, text } = useMomentNow(sim);
   return (
     <div
       className="flex flex-col gap-2"
-      aria-live={playing ? 'off' : 'polite'}
+      aria-live={quiet ? 'off' : 'polite'}
       data-testid="sim-insight"
     >
       <p className="m-0" data-testid="sim-way">
@@ -186,13 +189,18 @@ function Readout({ sim }: Sim) {
   );
 }
 
+/** One frame loop for play and the tweens, outside the canvas so both run without WebGL. */
 function Ticker() {
-  const moving = useSimStore((s) => s.playing);
+  const moving = useSimStore(
+    (s) => s.playing || s.tour !== null || Object.keys(s.tweens).length > 0,
+  );
   useEffect(() => {
     if (!moving) return;
     let last = performance.now();
     let id = requestAnimationFrame(function frame(now) {
-      useSimStore.getState().playContact((now - last) / 1000);
+      const sim = useSimStore.getState();
+      sim.playContact((now - last) / 1000);
+      sim.tick(now);
       last = now;
       id = requestAnimationFrame(frame);
     });

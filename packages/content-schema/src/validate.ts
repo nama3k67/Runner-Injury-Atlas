@@ -4,6 +4,7 @@ import type { Issue } from './parse';
 import {
   type Content,
   type FullInjuryBundle,
+  MODEL_PARTS,
   type NarrationManifest,
   sectionClaims,
   shortSectionClaims,
@@ -165,9 +166,27 @@ export function validateContent(content: Content): ValidationReport {
     if (!simulation) continue;
 
     const lineIds = new Set<string>();
+    const parts = MODEL_PARTS[simulation.model];
+    const checkShown = (where: string, name: string) => {
+      if (!parts.includes(name) && !termIds.has(name))
+        errors.push({
+          file: `${dir}/tour.json`,
+          message: `${where}: unknown term or model part "${name}"`,
+        });
+    };
+    // A model has one driver: a narration cannot move what the model does not have (ADR 0021).
+    const foreign: readonly string[] =
+      'gait' in simulation ? ['way', 'moment', 'play'] : ['kneeAngle', 'hipDrop', 'showTension'];
+    const checkDriver = (where: string, name: string) => {
+      if (foreign.includes(name))
+        errors.push({
+          file: `${dir}/tour.json`,
+          message: `${where}: this model has no "${name}"`,
+        });
+    };
     for (const step of tour?.steps ?? []) {
-      if (step.enter.highlight)
-        checkTerm(`${dir}/tour.json`, `${step.id}.enter.highlight`, step.enter.highlight);
+      if (step.enter.highlight) checkShown(`${step.id}.enter.highlight`, step.enter.highlight);
+      for (const key of Object.keys(step.enter)) checkDriver(`${step.id}.enter`, key);
       const checkMode = (where: string, mode: typeof step.enter.mode) => {
         if (mode && !('gait' in simulation && (mode === 'manual' || simulation.gait[mode])))
           errors.push({
@@ -181,7 +200,8 @@ export function validateContent(content: Content): ValidationReport {
           errors.push({ file: `${dir}/tour.json`, message: `duplicate line id ${line.id}` });
         lineIds.add(line.id);
         for (const action of line.actions ?? []) {
-          if (action.type === 'highlight') checkTerm(`${dir}/tour.json`, line.id, action.structure);
+          if (action.type === 'highlight') checkShown(line.id, action.structure);
+          checkDriver(line.id, action.type === 'tween' ? action.param : action.type);
           if (action.type === 'mode') checkMode(`${line.id}.actions`, action.mode);
         }
       }
