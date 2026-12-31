@@ -5,9 +5,9 @@
 
 ## Context
 
-`docs/product.md` plans an agent: readers ask in their own words and get an answer with sources.
-The maintainer wants to build it before comments, because it is the part of the project they most
-want to work on and it does not need a login.
+`docs/product.md` plans an agent for v0.6, after comments: readers ask in their own words and get
+an answer with sources. This ADR proposes how it would work, so that the choices are ready when its
+phase starts. Nothing is built from it before then.
 
 The forces:
 
@@ -49,43 +49,42 @@ Options considered:
 
 ## Decision
 
-1. **The agent comes before comments.** The phase names do not change, only their order.
-2. **Questions and answers are never stored or logged by us.** Not in Postgres, logs, error reports
+1. **Questions and answers are never stored or logged by us.** Not in Postgres, logs, error reports
    or analytics. Only counts are kept: requests and tokens per day, with nothing about the reader.
-3. **The reader is told before the first question is sent.** The notice says that the question goes
+2. **The reader is told before the first question is sent.** The notice says that the question goes
    to an AI provider abroad, names it, says how long it may keep the text, and asks the reader not
    to write names or contact details. Nothing is sent until the reader agrees.
-4. **Danger signs are asked about in the browser, before any AI call** (AST-2). A reader who has one
+3. **Danger signs are asked about in the browser, before any AI call** (AST-2). A reader who has one
    is told to see a doctor, and no question is sent. The agent is also told to do the same when a
    question mentions one.
-5. **The browser calls only NestJS.** `POST /api/ask` takes one short question and, optionally, the
+4. **The browser calls only NestJS.** `POST /api/ask` takes one short question and, optionally, the
    page it was asked from. The shapes are in `packages/contracts`. NestJS checks the input, limits
    the rate, enforces a daily cap, sets a timeout and calls the Python service.
-6. **The daily cap is counted in Postgres,** because a counter in memory resets each time the free
+5. **The daily cap is counted in Postgres,** because a counter in memory resets each time the free
    instance sleeps. A spending limit set with the provider is the second barrier.
-7. **The answers come from a Python service in `apps/agent`.** It puts the content in the prompt and
+6. **The answers come from a Python service in `apps/agent`.** It puts the content in the prompt and
    makes one call to the Claude API with the official SDK. No tools, no web search, no memory of
    earlier questions. The model is a setting, chosen with the sample questions.
-8. **Every answer cites sections that exist.** The service checks each cited page and source
+7. **Every answer cites sections that exist.** The service checks each cited page and source
    against `content/` and rejects an answer that cites anything else. When the content does not
    cover a question, the agent says so.
-9. **In production the agent reads only published pages.** The maintainer has then checked the
+8. **In production the agent reads only published pages.** The maintainer has then checked the
    sources behind their safety-critical claims (ADR 0019). Drafts are used only on a developer's
    machine.
-10. **Sample questions decide when it opens.** About 30 in Vietnamese: ordinary questions, danger
-    signs, "do I have X?", off-topic, and attempts to change its instructions. Every danger-sign and
-    diagnosis question must pass, and at least nine in ten of the rest. They run by hand when
-    the prompt, the model or the content changes, not on every PR, because each run costs money.
-11. **Hosting starts free.** The Python service is a second free Render web service in Singapore.
+9. **Sample questions decide when it opens.** About 30 in Vietnamese: ordinary questions, danger
+   signs, "do I have X?", off-topic, and attempts to change its instructions. Every danger-sign and
+   diagnosis question must pass, and at least nine in ten of the rest. They run by hand when
+   the prompt, the model or the content changes, not on every PR, because each run costs money.
+10. **Hosting starts free.** The Python service is a second free Render web service in Singapore.
     It has a public address, so it refuses any request without a secret that only NestJS and it
     hold. It moves to a paid private service when the wait or the shared hours become a problem.
     The provider's key is stored only on this service.
-12. **When the agent is asleep, over its cap or failing, the reader is told so** and still has the
+11. **When the agent is asleep, over its cap or failing, the reader is told so** and still has the
     rule-based assistant (#190) and every page.
 
 ## Consequences
 
-- Readers can ask in their own words, and no login or table of questions is needed.
+- Readers can ask in their own words, without an account.
 - **Health details leave the site.** We do not keep them, but the provider may for up to 30 days,
   or longer in the cases above. The notice makes that visible; it does not remove it.
 - **The legal side is not checked.** Whether sending these questions abroad needs more than a notice
@@ -103,5 +102,5 @@ Options considered:
   and keep patched.
 - Costs move from $0 to a price per question, limited by the cap. When the cap is reached, readers
   wait until the next day.
-- Comments, the admin login (#29) and the removal of the `reviews` feature wait until after the
-  agent.
+- Prices, limits and retention periods may have changed by the time this phase starts. Check them
+  again before accepting.

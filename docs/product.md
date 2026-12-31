@@ -20,11 +20,9 @@ Do not add a block, a label or a feature that is not listed here.
 | Phase             | The reader gets                                                          | Done when                                    |
 | ----------------- | ------------------------------------------------------------------------ | -------------------------------------------- |
 | v0.5 content      | New home page, one template for injury pages, rule-based assistant, game | All 11 injuries in the list open a page      |
-| v0.6 agent        | Questions in their own words, answers with sources                       | The agent passes its set of sample questions |
 | v0.5 comments     | Comments with a nickname, replies from the author                        | The admin inbox works before comments open   |
+| v0.6 agent        | Questions in their own words, answers with sources                       | The agent passes its set of sample questions |
 | v0.7 contributors | Posts by other people, approved by the admin                             | An unapproved post is never public           |
-
-The phases are listed in the order they are built: the agent comes before comments (ADR 0022).
 
 Out of scope: reader accounts, leaderboards, diagnosis, training plans, an English version.
 
@@ -80,7 +78,7 @@ The 11 injuries, by region:
 | AST-2 | It asks about danger signs first. If there is one, it stops suggesting and says to see a doctor                        |
 | AST-3 | It suggests from place and timing: "Giống nhất với" or "Có thể giống với", with the reason and the other possibilities |
 | AST-4 | A suggestion opens the page and, when there is a simulation, points at the place that hurts                            |
-| AST-5 | It runs in the browser only. No request carries the reader's answers, also when the agent is open                      |
+| AST-5 | It runs in the browser only. No request carries the reader's answers                                                   |
 
 ### Game: 10 tuần tới 21 km
 
@@ -104,19 +102,6 @@ The 11 injuries, by region:
 On every screen: no sideways scroll at 375 px, touch targets of at least 44 px, text contrast of
 at least 4.5:1 in both looks, and everything usable by keyboard.
 
-## v0.6 agent: requirements
-
-Proposed with ADR 0022. Nothing here is built before that ADR is accepted.
-
-| Code  | Requirement                                                                                                                                                                                            |
-| ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| AGT-1 | A reader asks one question in Vietnamese, in their own words, from the "Hỏi trợ lý" button, and gets a short answer with links to the sections and sources it used                                     |
-| AGT-2 | Before the first question, a notice says it is sent to an AI provider abroad, which one and how long it may be kept, and asks for no names or contact details. Nothing is sent until the reader agrees |
-| AGT-3 | Danger signs are asked about first (AST-2). With one, the reader is told to see a doctor and no question is sent                                                                                       |
-| AGT-4 | It answers only from the site's published pages. When they do not cover the question, it says so. It never diagnoses (BR-8)                                                                            |
-| AGT-5 | Questions and answers are not stored, logged or sent to analytics                                                                                                                                      |
-| AGT-6 | When it is asleep, over its daily cap or failing, the screen says so and offers the rule-based assistant                                                                                               |
-
 ## Look
 
 Approved in a trial on 2026-12-26. The pictures show how the parts sit together. **Colours, sizes,
@@ -132,16 +117,18 @@ other nine injuries follow the ITBS page.
 
 ## Order of work
 
-Next, in this order:
+The backend comes next, so v0.5 comments starts before the rest of v0.5 content is finished:
 
 1. The names of the injuries that have no page yet, on the home page (INJ-9).
-2. The agent's sample questions, then the agent on a developer's machine until it passes them.
-3. The API endpoint in front of it (AGT-5, AGT-6).
-4. The assistant's screen: danger signs and rules first (AST-1 to AST-5, HOME-3), then the agent
-   (AGT-1 to AGT-4).
+2. An OpenAPI document generated from `packages/contracts` (#26).
+3. The `reviews` table and endpoints are removed (ADR 0019, decision 5), after checking that the
+   table holds nothing worth keeping.
+4. The ADR for comments and the admin login. It amends ADR 0008, and step 5 waits until it is
+   accepted.
+5. The admin login (#29), then the comments API, then the inbox. Comments open last.
 
-The rest of v0.5 content, the remaining short pages, the game and SEO, can be done at any time
-beside it. Comments start after the agent.
+The assistant, the remaining short pages, the game and SEO can be done at any time beside it. The
+agent (v0.6) comes after comments; how it would work is proposed in ADR 0022.
 
 ### v0.5 content
 
