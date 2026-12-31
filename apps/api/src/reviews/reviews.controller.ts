@@ -1,11 +1,12 @@
 import {
   type DecideReview,
   decideReviewSchema,
+  type ListReviewsQuery,
+  listReviewsQuerySchema,
   type RequestReview,
   type Review,
   type ReviewBadge,
   requestReviewSchema,
-  slugSchema,
 } from '@atlas/contracts';
 import {
   Body,
@@ -19,12 +20,9 @@ import {
   Query,
   UseGuards,
 } from '@nestjs/common';
-import { z } from 'zod';
 import { AdminGuard } from '../common/admin.guard';
 import { ZodPipe } from '../common/zod-body.pipe';
 import { ReviewsService } from './reviews.service';
-
-const listQuerySchema = z.object({ injurySlug: slugSchema.optional() });
 
 @Controller('reviews')
 export class ReviewsController {
@@ -37,9 +35,7 @@ export class ReviewsController {
 
   @UseGuards(AdminGuard)
   @Get()
-  list(
-    @Query(new ZodPipe(listQuerySchema)) query: z.infer<typeof listQuerySchema>,
-  ): Promise<Review[]> {
+  list(@Query(new ZodPipe(listReviewsQuerySchema)) query: ListReviewsQuery): Promise<Review[]> {
     return this.service.list(query.injurySlug);
   }
 

@@ -17,6 +17,7 @@
     "typecheck": "pnpm -r --workspace-concurrency=1 typecheck",
     "test": "pnpm -r --workspace-concurrency=1 test",
     "validate:content": "pnpm --filter @atlas/content-schema validate",
+    "openapi": "pnpm --filter @atlas/contracts openapi",
     "build": "pnpm -r build",
     "check": "pnpm lint && pnpm lint:docs && pnpm typecheck && pnpm test && pnpm validate:content",
     "dev:api:pglite": "pnpm --filter @atlas/api dev:pglite",

@@ -2,8 +2,8 @@ import {
   type CreateFeedback,
   createFeedbackSchema,
   type Feedback,
-  feedbackSchema,
-  slugSchema,
+  type ListFeedbackQuery,
+  listFeedbackQuerySchema,
 } from '@atlas/contracts';
 import {
   Body,
@@ -18,16 +18,9 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { Throttle } from '@nestjs/throttler';
-import { z } from 'zod';
 import { AdminGuard } from '../common/admin.guard';
 import { ZodPipe } from '../common/zod-body.pipe';
 import { FeedbackService } from './feedback.service';
-
-const listQuerySchema = z.object({
-  injurySlug: slugSchema.optional(),
-  status: feedbackSchema.shape.status.optional(),
-});
-type ListQuery = z.infer<typeof listQuerySchema>;
 
 @Controller('feedback')
 export class FeedbackController {
@@ -42,7 +35,7 @@ export class FeedbackController {
 
   @UseGuards(AdminGuard)
   @Get()
-  list(@Query(new ZodPipe(listQuerySchema)) query: ListQuery): Promise<Feedback[]> {
+  list(@Query(new ZodPipe(listFeedbackQuerySchema)) query: ListFeedbackQuery): Promise<Feedback[]> {
     return this.service.list(query);
   }
 
