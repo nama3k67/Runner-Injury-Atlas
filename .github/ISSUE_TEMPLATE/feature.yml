@@ -1,5 +1,5 @@
-name: Slice
-description: One thing the maintainer can open and try when it is done. Keep it on one screen.
+name: Feature
+description: One thing the maintainer can open and test when it is done. Keep it on one screen.
 body:
   - type: textarea
     id: goal
@@ -9,20 +9,33 @@ body:
     validations:
       required: true
   - type: textarea
-    id: picture
+    id: design
     attributes:
-      label: Picture
-      description: A sketch, a screenshot or a link, if it has a screen. Leave empty otherwise.
-  - type: textarea
-    id: try
-    attributes:
-      label: Done when I can
-      description: 3 to 5 things to try at the end. Each one becomes a test where possible.
-      placeholder: "- [ ] Drag the knee to 25° and see the fat pad turn red"
+      label: Design
+      description: >-
+        Required. A picture of every screen and state this adds or changes, on a phone and a
+        desktop, made from docs/design. Write "No UI" only when nobody will see a difference.
     validations:
       required: true
   - type: textarea
-    id: not-now
+    id: scope
     attributes:
-      label: Not now
-      description: Optional. What this leaves out, what it waits for.
+      label: Scope
+      description: Two short lists. What gets built, by name, and what does not.
+      placeholder: |
+        **In**
+        - Comment form under every injury page
+        **Out**
+        - Replies between readers
+    validations:
+      required: true
+  - type: textarea
+    id: test
+    attributes:
+      label: How to test
+      description: >-
+        The checklist for the end, each line as "do this → see that". Include one thing that goes
+        wrong, and a phone if there is a screen. Every line becomes a test where possible.
+      placeholder: "- [ ] Drag the knee to 25° → the fat pad turns red"
+    validations:
+      required: true

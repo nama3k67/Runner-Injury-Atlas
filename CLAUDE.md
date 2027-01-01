@@ -61,7 +61,7 @@ These apply everywhere:
   and comments under a nickname. If a feature seems to need more, stop and ask.
 - **Pure logic goes in packages** with tests; React components and Nest controllers stay thin.
 - TypeScript is strict with `noUncheckedIndexedAccess`. No `any`, no non-null `!`; narrow instead.
-- UI copy and content are Vietnamese; code, comments, docs and commit messages are English.
+- UI copy and content are Vietnamese; code, comments, docs, commits, issues and PRs are English.
 - One slice per PR: something the maintainer can try. An ADR (`/adr`) only for a choice that is hard to
   undo; any other choice is one line in the PR.
 - **Dependent PRs are stacked**: with `gh stack` when `gh stack --version` works, by hand
@@ -72,15 +72,15 @@ These apply everywhere:
 
 `docs/process.md`, "How one piece of work moves" (ADR 0024). In short:
 
-1. **Agree.** Work from an issue the maintainer has approved: a goal, a picture if it has a screen,
-   and 3 to 5 things to try. Not from one labelled `draft`. Small work (wording, a colour, a bug with one clear fix)
-   skips this step.
+1. **Agree.** Work from an issue the maintainer has approved: goal, design, scope, and a checklist of
+   "do this → see that". Not from one labelled `draft`, and not from a feature with a screen but no
+   picture. Small work (wording, a colour, a bug with one clear fix) skips this step.
 2. **Build without stopping.** Failing test, then code, then `pnpm check`, and `pnpm e2e` if UI, API or
    contracts changed. Never weaken a test or a rule to get green. Where something is unclear, take
    the simplest option and write one line about it in the PR. Ask only if it costs money, cannot be
    undone, changes what was agreed, stores more about readers, or makes an unsourced medical claim.
-3. **Hand over.** One PR per slice, `Closes #N`. It opens with "Tóm tắt" in plain Vietnamese: what
-   is new, the preview link, what to try, what the maintainer must decide. CI rejects a PR without it.
+3. **Hand over.** One PR per slice, `Closes #N`. It opens with "Summary" in plain English: what is
+   new, the design, the preview link, the checklist, what the maintainer must decide. CI checks it.
 
 Slash commands: `/feature`, `/verify`, `/adr`. Skill: `/add-injury` (with reference files).
 Subagents: `evidence-scout` (drafts evidence notes), `content-auditor` (audits content).

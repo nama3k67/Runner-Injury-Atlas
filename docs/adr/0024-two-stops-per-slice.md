@@ -7,7 +7,7 @@
 
 Building is fast: 146 PRs in six weeks. Deciding is slow. One feature could stop for the maintainer at
 the issue's `draft` label, an ADR, the plan and each of several PRs, and a PR description reached
-21,000 characters. After 30 December two days went into documents, and readers got nothing new.
+21,000 characters. After 30 December readers got nothing new for two days.
 
 Rejected:
 
@@ -17,14 +17,15 @@ Rejected:
 ## Decision
 
 1. Work is cut into slices: one thing the maintainer can open and try.
-2. The maintainer stops twice: to agree on a one-screen issue (goal, picture, 3 to 5 things to try),
+2. The maintainer stops twice: to agree on a one-screen issue (goal, design, scope, test checklist),
    and to try the preview and merge.
    Small work, such as wording or a bug with one clear fix, skips the first stop.
 3. In between the agent decides, and notes each choice in one line. `docs/process.md` lists the few
    reasons to ask.
 4. An OK in chat approves an issue. `draft` marks only an issue nobody has approved.
 5. An ADR is for a choice that is hard to undo, in at most 300 words. Merging accepts it.
-6. Every PR opens with a short summary in Vietnamese. CI fails without it.
+6. A feature with a screen has an approved picture before it is built.
+7. Every PR opens with a short summary and the same checklist. CI fails without them.
 
 The checks, guard hooks, medical content rules and "agents never merge" do not change.
 
@@ -33,4 +34,4 @@ The checks, guard hooks, medical content rules and "agents never merge" do not c
 - Fewer stops, and each ends in something to see.
 - The maintainer no longer reads every line, so a mistake the tests miss can reach `main`. Trying the
   slice and rolling back (ADR 0015) are the answer to that.
-- Some choices will be made differently from what the maintainer wanted, and changed later.
+- Some choices will be changed later.

@@ -1,17 +1,19 @@
-## Tóm tắt
+## Summary
 
-<!-- For the maintainer, in plain Vietnamese. At most 12 lines and 1000 characters; CI checks it.
+<!-- For the maintainer, in plain English. At most 20 lines and 1800 characters; CI checks it.
      No file names, no code names. -->
 
-**Thêm gì:** <!-- one or two sentences: what a reader can now see or do -->
+**What is new:** <!-- one or two sentences: what someone can now see or do -->
 
-**Xem thử:** <!-- the Cloudflare branch preview link, or how to try it; "không có gì để xem" if so -->
+**Design:** <!-- link to the approved picture in the issue, or "no UI" -->
 
-**Thử những việc này:**
+**Preview:** <!-- the Cloudflare branch preview link, or the command that runs it; "nothing to see" if so -->
 
-- [ ] <!-- the 3 to 5 things from the issue -->
+**How to test:**
 
-**Cần bạn quyết:** <!-- at most two, or "không có" -->
+- [ ] <!-- the checklist from the issue, each line as: do this → see that. "nothing to test" if so -->
+
+**Your call:** <!-- at most two things to decide, or "nothing" -->
 
 Closes #
 

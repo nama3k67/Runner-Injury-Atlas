@@ -18,12 +18,23 @@ the start and at the end (ADR 0024).
 
 | Step     | Who        | What happens                                                                                          | Done when                              |
 | -------- | ---------- | ----------------------------------------------------------------------------------------------------- | -------------------------------------- |
-| 1. Agree | Maintainer | Reads one short issue: the goal, a picture if it has a screen, and 3 to 5 things to try at the end    | The maintainer says OK, once           |
+| 1. Agree | Maintainer | Reads one short issue: goal, design, scope, and the checklist to test it at the end                   | The maintainer says OK, once           |
 | 2. Build | Agent      | Plans, writes tests and code, runs every check, opens one PR. Does not stop to ask (exceptions below) | CI is green and the summary is written |
-| 3. Try   | Maintainer | Opens the preview link and goes through the same 3 to 5 things. Merges, or says which one is wrong    | Merged, and live a few minutes later   |
+| 3. Try   | Maintainer | Opens the preview link and goes through the same checklist. Merges, or says which line is wrong       | Merged, and live a few minutes later   |
 
 Requirements and design are agreed together in step 1. Tests are the agent's job: the maintainer
 tries the result and does not have to read the code.
+
+**The issue is explicit, so that nobody has to guess.** Whoever writes it makes the choices and shows
+the result; it does not hand the maintainer a list of options.
+
+- **Design:** a feature with a screen shows every screen and state it adds or changes, on a phone and
+  a desktop, built from `docs/design/`. No picture, no build. If the look itself changes,
+  `docs/design/` changes in the same PR. Backend work shows the screen it is for; if there is none, it
+  says what will be different.
+- **Scope:** what gets built, by name, and what does not.
+- **Checklist:** each line is "do this → see that", with at least one thing that goes wrong. The PR
+  repeats it word for word, so the maintainer tests against what was agreed.
 
 **The size decides how much of this is needed.** The agent picks it, says which in one line, and
 starts. It moves a piece of work up when it stops fitting, never down.
@@ -75,7 +86,7 @@ What the agent works inside. Each layer exists because the previous one is not e
 | Real-stack tests    | PGlite + Playwright                           | Real Postgres semantics and a real browser with no Docker, so the agent can run them itself                | Yes                 |
 | Git hooks           | `.githooks/`                                  | pre-commit lint, commit-msg convention, pre-push full check                                                | Yes (local)         |
 | Weakening sensor    | `tools/harness/weakening.mjs` (CI)            | Flags a PR that switches a test or rule off or edits a check; passes only with `weakens-checks`            | Yes, unit-tested    |
-| PR summary          | `tools/harness/pr-summary.mjs` (CI)           | Fails a PR without a short "Tóm tắt" for the maintainer (ADR 0024)                                         | Yes, unit-tested    |
+| PR summary          | `tools/harness/pr-summary.mjs` (CI)           | Fails a PR without a short summary, or with a test step that has no expected result (ADR 0024)             | Yes, unit-tested    |
 | CI                  | `.github/workflows/ci.yml`                    | Same gate on every PR, plus build and e2e                                                                  | Yes                 |
 
 Design rules for the harness itself:
@@ -111,11 +122,12 @@ draft ──► PR (agent or human) ──► pnpm check ──► content-audit
 
 ## Definition of done
 
-- The 3 to 5 things in the issue work, each covered by a test where a test can cover it.
+- Every line of the checklist works, each covered by a test where a test can cover it, and the result
+  looks like the approved design.
 - `pnpm check` is green, and `pnpm e2e` if UI, API or contracts changed. No skipped test, no weakened
   rule.
-- The PR opens with "Tóm tắt" in Vietnamese, for someone who has not followed the work. CI checks
-  that it is there and short.
+- The PR opens with "Summary", for someone who has not followed the work. CI checks that it is there,
+  that it is short, and that every test step says what should happen.
 - `docs/product.md` is updated when what the site does changed.
 
 ## Roles
