@@ -17,12 +17,12 @@ Rejected:
 ## Decision
 
 1. Work is cut into slices: one thing the maintainer can open and try.
-2. The maintainer stops twice: to agree on a one-screen issue (goal, design, scope, test checklist),
-   and to try the preview and merge.
+2. The maintainer stops twice: to agree on goal, design, scope and test checklist by talking in the
+   session, and to try the preview and merge. The issue is written after that talk.
    Small work, such as wording or a bug with one clear fix, skips the first stop.
 3. In between the agent decides, and notes each choice in one line. `docs/process.md` lists the few
    reasons to ask.
-4. An OK in chat approves an issue. `draft` marks only an issue nobody has approved.
+4. `draft` marks an issue nobody has talked through yet.
 5. An ADR is for a choice that is hard to undo, in at most 300 words. Merging accepts it.
 6. A feature with a screen has an approved picture before it is built.
 7. Every PR opens with a short summary and the same checklist. CI fails without them.

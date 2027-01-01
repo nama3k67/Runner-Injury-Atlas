@@ -16,14 +16,18 @@ Two ideas carry it:
 The unit is a **slice**: one thing the maintainer can open and try. The maintainer acts twice, at
 the start and at the end (ADR 0024).
 
-| Step     | Who        | What happens                                                                                          | Done when                              |
-| -------- | ---------- | ----------------------------------------------------------------------------------------------------- | -------------------------------------- |
-| 1. Agree | Maintainer | Reads one short issue: goal, design, scope, and the checklist to test it at the end                   | The maintainer says OK, once           |
-| 2. Build | Agent      | Plans, writes tests and code, runs every check, opens one PR. Does not stop to ask (exceptions below) | CI is green and the summary is written |
-| 3. Try   | Maintainer | Opens the preview link and goes through the same checklist. Merges, or says which line is wrong       | Merged, and live a few minutes later   |
+| Step     | Who        | What happens                                                                                          | Done when                                              |
+| -------- | ---------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| 1. Agree | Both       | Talk the feature through in the session: goal, design, scope, and the checklist to test it at the end | The maintainer says OK. Only then is the issue written |
+| 2. Build | Agent      | Plans, writes tests and code, runs every check, opens one PR. Does not stop to ask (exceptions below) | CI is green and the summary is written                 |
+| 3. Try   | Maintainer | Opens the preview link and goes through the same checklist. Merges, or says which line is wrong       | Merged, and live a few minutes later                   |
 
 Requirements and design are agreed together in step 1. Tests are the agent's job: the maintainer
 tries the result and does not have to read the code.
+
+**The talk comes first, in the session.** The agent shows the design there, explains it in a few
+sentences, and changes it as the maintainer answers, one question at a time. It does not file an issue
+or write code to start the talk. The issue records what was agreed, so the next session can build it.
 
 **The issue is explicit, so that nobody has to guess.** Whoever writes it makes the choices and shows
 the result; it does not hand the maintainer a list of options.
@@ -187,16 +191,16 @@ the maintainer, do not force it.
 
 Open work lives in GitHub issues (ADR 0010), one per slice.
 
-| What             | How                                                                                                                                         |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| Write one        | Use a template. It fits on one screen                                                                                                       |
-| Approve one      | The maintainer's OK in chat is enough, and the issue says when it was given. An issue nobody has approved yet carries `draft`               |
-| Needs an issue?  | Every feature does. Small work does not                                                                                                     |
-| Phase, area      | One milestone per phase, named as in `docs/backlog.md`; `area:web`, `area:api`, `area:content`, `area:sim`, `area:harness`, `area:pipeline` |
-| Close            | The PR says `Closes #N`; merging closes it                                                                                                  |
-| See progress     | The [board](https://github.com/users/nama3k67/projects/2): Todo, In Progress, Done (ADR 0011)                                               |
-| Jot down an idea | A draft item on the board. Agents never build from one                                                                                      |
-| Reader feedback  | Summarise it; never copy text that could identify the reader, nor their health details                                                      |
+| What             | How                                                                                                                                          |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Write one        | Use a template. It fits on one screen                                                                                                        |
+| Approve one      | It is written after the maintainer's OK in the session, and says when that was. `draft` marks an idea noted for later: talk it through first |
+| Needs an issue?  | Every feature does. Small work does not                                                                                                      |
+| Phase, area      | One milestone per phase, named as in `docs/backlog.md`; `area:web`, `area:api`, `area:content`, `area:sim`, `area:harness`, `area:pipeline`  |
+| Close            | The PR says `Closes #N`; merging closes it                                                                                                   |
+| See progress     | The [board](https://github.com/users/nama3k67/projects/2): Todo, In Progress, Done (ADR 0011)                                                |
+| Jot down an idea | A draft item on the board. Agents never build from one                                                                                       |
+| Reader feedback  | Summarise it; never copy text that could identify the reader, nor their health details                                                       |
 
 GitHub moves the cards. These built-in workflows are turned on in the board's settings
 (Workflows), and are listed here because they are not versioned:

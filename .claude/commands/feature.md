@@ -9,11 +9,14 @@ Work on: $ARGUMENTS
 Follow docs/process.md, "How one piece of work moves".
 
 0. **Size.** Say "small" or "feature" in one line (docs/process.md). Small work skips step 1.
-1. **Agree.** Read the issue with `gh issue view <n>`. Given a description instead of a number, or an
-   issue labelled `draft`, write it with .github/ISSUE_TEMPLATE/feature.yml, on one screen. Make the
-   choices yourself and show the result, not options. With a screen, first draw every screen and
-   state it adds or changes, on a phone and a desktop, from `docs/design/`. Show it and wait for one
-   OK. Then save it without `draft` and note the date of the OK. This is the only planned stop.
+1. **Agree.** With the number of an agreed issue, read it with `gh issue view <n>` and go to step 2.
+   Otherwise, and for an issue labelled `draft`, talk it through here, in this session:
+   - Say in a few sentences what it does and for whom. With a screen, draw every screen and state it
+     adds or changes, on a phone and a desktop, from `docs/design/`, and show it.
+   - Recommend one way, not a list of options. Ask one question at a time, and change the design as
+     the maintainer answers.
+   - When the maintainer says OK, write the issue with .github/ISSUE_TEMPLATE/feature.yml, on one
+     screen, with the date of the OK. Never file an issue to start the talk.
 2. **Plan for yourself.** Look at the work in progress: `gh pr list --json number,title,files`,
    `git worktree list`, and `git -C <dir> status --short` in each worktree. If it shares files with
    this slice, stack on it or wait. Do not ask the maintainer to approve the plan.
