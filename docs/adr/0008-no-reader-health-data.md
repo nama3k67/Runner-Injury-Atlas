@@ -1,6 +1,6 @@
 # 8. Store no health data or contact details about readers
 
-- Status: Accepted, amended by ADR 0023 (one admin account, and comments under a nickname)
+- Status: Accepted, amended by ADR 0023 (one admin account, and comments under a display name)
 - Date: 2026-11-13
 
 ## Context

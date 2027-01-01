@@ -1,13 +1,13 @@
-# 23. Login with a password or Google, and comments approved before they appear
+# 23. Login with a password or Google, and comments that appear at once
 
 - Status: Accepted (amends ADR 0005 and ADR 0008)
-- Date: 2026-12-31
+- Date: 2026-12-31, comments part changed by the maintainer on 2027-01-01
 - Issue: #29
 
 ## Context
 
-v0.5 lets readers comment under a nickname, and the maintainer answer them. Two rules stand in the
-way today:
+v0.5 lets readers comment under a display name and answer each other, like on any ordinary site.
+Two rules stand in the way today:
 
 - ADR 0008 allows no user table and stores nothing about readers. A comment on an injury page can
   hold a name and health details ("tôi đau gối 3 tháng"). It asks for a new ADR and legal advice
@@ -25,8 +25,9 @@ Rejected:
 - **Accounts for readers now.** We would store their emails on a site about injuries, need a service
   to send emails, and wait for the legal answer below before anyone could sign up.
 - **A JWT instead of a session.** Signing out could not end it on the server.
-- **Comments that appear at once.** Spam, bad advice and other people's health details would be
-  public until someone notices.
+- **Approving every comment first.** Safer, but a reader would wait days to see their words, and the
+  maintainer would have to check every day. These are readers' opinions, not the site's content.
+- **Login to comment or react.** Most people would leave instead of signing up for one tap.
 - **A hosted comment service.** Most ask readers for an account, and the data leaves our control.
 
 ## Decision
@@ -51,20 +52,25 @@ Rejected:
 
 **Comments**
 
-8. A comment stores the page, a nickname, the text, its status and the time. No email, IP address,
-   browser details or reader account.
-9. Nothing appears until the admin approves it. The admin can approve, reject, reply or delete.
-   Rejecting deletes the comment at once. One left waiting for 30 days is deleted too.
-10. The form asks for a nickname, not a real name, asks readers not to share health details, and says
-    that comments are public once approved. The admin rejects one that gives away both who wrote it
-    and their health.
-11. Anyone can ask for a comment to be deleted by sending another one. The admin deletes it without
-    asking for proof.
-12. Sending is rate limited. Pages load comments from the API after they open, and stay complete
-    without them (ADR 0004).
+8. A comment stores the page, a display name, the text, the comment it answers, its reaction counts
+   and the time. No email, IP address, browser details or reader account. An empty name shows as
+   "Khách".
+9. A comment appears as soon as it is sent. Readers can answer a comment, one level deep. The list
+   says "Ý kiến người đọc, không phải lời khuyên y tế."
+10. The admin can answer and delete. Only the admin's answers carry the label "Tác giả". Deleting a
+    comment deletes its answers too, and cannot be undone. The admin deletes one that gives away both
+    who wrote it and their health.
+11. The form asks readers not to use a real name, and says that everyone can read the comment and that
+    sending it means agreeing to have it stored and shown.
+12. Reactions are five fixed emoji and are stored only as counts. The reader's browser remembers what
+    it picked, and their display name.
+13. Against spam: no links, and sending and reacting are rate limited without storing the address.
+14. Anyone can ask for a comment to be deleted by answering it. The admin deletes it without asking
+    for proof.
+15. Pages load comments from the API after they open, and stay complete without them (ADR 0004).
 
-**Order:** login with a password, then with Google, then the inbox, then the comments API, then the
-form on the pages. Removing the `reviews` feature (#266) does not hold any of it up.
+**Order:** login with a password, then comments with their page for the admin, then reactions. Login
+with Google can follow at any time, and removing the `reviews` feature (#266) holds nothing up.
 
 ## Consequences
 
@@ -76,11 +82,13 @@ form on the pages. Removing the `reviews` feature (#266) does not hold any of it
 - Node 22, which the project uses, has no Argon2id of its own. The first login PR either moves to
   Node 24 or adds a library.
 - **Comments do not open to readers until the legal question is answered:** what Vietnam's Personal
-  Data Protection Law asks of a site that stores these comments. The maintainer answers it. The login
+  Data Protection Law asks of a site that stores these comments, and whether pressing "Gửi" under
+  that sentence is enough consent. The maintainer answers it. The login
   and the inbox can be built and used before that.
 - Resetting the password needs access to the production database, which only the maintainer has.
-- Every comment waits for one person, so it may take days to appear. The form says so.
-- Rejecting cannot be undone.
+- Spam, bad advice or someone's health details can be public until the admin deletes them.
+- Readers cannot edit or delete their own comment, and two can use the same name.
+- Someone determined can react more than once. The counts are for fun, not for decisions.
 - Deleting without proof means someone can have another reader's comment removed. That is better than
   collecting data to prove who wrote it.
 - `/admin` is a second, plain page outside the web app, with its own small amount of HTML.

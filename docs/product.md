@@ -20,7 +20,7 @@ Do not add a block, a label or a feature that is not listed here.
 | Phase             | The reader gets                                                          | Done when                                    |
 | ----------------- | ------------------------------------------------------------------------ | -------------------------------------------- |
 | v0.5 content      | New home page, one template for injury pages, rule-based assistant, game | All 11 injuries in the list open a page      |
-| v0.5 comments     | Comments with a nickname, replies from the author                        | The admin inbox works before comments open   |
+| v0.5 comments     | Comments, answers and reactions, without an account                      | The admin can delete before comments open    |
 | v0.6 agent        | Questions in their own words, answers with sources                       | The agent passes its set of sample questions |
 | v0.7 contributors | Posts by other people, approved by the admin                             | An unapproved post is never public           |
 
@@ -80,6 +80,17 @@ The 11 injuries, by region:
 | AST-4 | A suggestion opens the page and, when there is a simulation, points at the place that hurts                            |
 | AST-5 | It runs in the browser only. No request carries the reader's answers                                                   |
 
+### Comments
+
+| Code  | Requirement                                                                                                                    |
+| ----- | ------------------------------------------------------------------------------------------------------------------------------ |
+| CMT-1 | At the end of every injury page with content. One line, "Viết bình luận…", opens into the form. A sent comment appears at once |
+| CMT-2 | No account. "Tên hiển thị" may stay empty, then the name is "Khách". The browser remembers it                                  |
+| CMT-3 | Readers can answer a comment, one level deep. The author's answers carry the label "Tác giả"                                   |
+| CMT-4 | Five reactions: 👍 ❤️ 💪 😂 😮. Tapping again takes it back. Only 👍 shows before anyone has used it                           |
+| CMT-5 | A comment with a link is refused, with the reason. When comments cannot load, the rest of the page still works                 |
+| CMT-6 | At `/admin`, after signing in, the author answers and deletes. Deleting asks first and takes the answers along                 |
+
 ### Game: 10 tuần tới 21 km
 
 | Code   | Requirement                                                                                                                                           |
@@ -124,8 +135,8 @@ The backend comes next, so v0.5 comments starts before the rest of v0.5 content 
 3. The `reviews` table and endpoints are removed (ADR 0019, decision 5), after checking that the
    table holds nothing worth keeping.
 4. The admin login (#29), with a password and then with Google, as ADR 0023 decides.
-5. The inbox, then the comments API, then the form on the pages. Comments open to readers only once
-   the legal question in ADR 0023 is answered.
+5. Comments and answers together with the admin's page for them, then reactions (#269). They open to
+   readers only once the legal question in ADR 0023 is answered.
 
 The assistant, the remaining short pages, the game and SEO can be done at any time beside it. The
 agent (v0.6) comes after comments; how it would work is proposed in ADR 0022.
