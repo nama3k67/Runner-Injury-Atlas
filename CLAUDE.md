@@ -56,29 +56,32 @@ These apply everywhere:
 - **Content honesty.** Do not invent medical facts, numbers, or citations. If a source is
   needed and you cannot verify it, leave a `TODO(source)` in the PR description, not in content.
   Simulation numbers are qualitative illustrations; never present them as measurements.
-- **Privacy (ADR 0008).** No user accounts, no contact fields, no health data about readers in
-  any API contract or table. If a feature seems to need them, stop and ask.
+- **Privacy (ADR 0008, 0023).** No reader accounts, no contact fields, no health data about readers in
+  any API contract or table. Two exceptions, on the terms of ADR 0023: the maintainer's own account,
+  and comments under a nickname. If a feature seems to need more, stop and ask.
 - **Pure logic goes in packages** with tests; React components and Nest controllers stay thin.
 - TypeScript is strict with `noUncheckedIndexedAccess`. No `any`, no non-null `!`; narrow instead.
-- UI copy and content are Vietnamese; code, comments, docs and commit messages are English.
-- Small PRs: one concern each. If a change needs a new decision, write an ADR (`/adr`).
+- UI copy and content are Vietnamese; code, comments, docs, commits, issues and PRs are English.
+- One slice per PR: something the maintainer can try. An ADR (`/adr`) only for a choice that is hard to
+  undo; any other choice is one line in the PR.
 - **Dependent PRs are stacked**: with `gh stack` when `gh stack --version` works, by hand
   otherwise (ADR 0013, steps in `docs/process.md`). Stack only when the change needs an
   unmerged branch; otherwise branch from `main`. Never merge.
 
 ## Workflow for any change
 
-1. Read the issue (`gh issue view <n>`). Do not build on an issue without acceptance criteria,
-   or while it or its parent is labelled `draft`: draft the criteria and wait for the maintainer
-   to remove the label. If the work needs an ADR, it must also be Accepted on `main`
-   (ADR 0010, 0013). Planned work always has an issue, whatever its commit type; only a small
-   fix found while doing other work may skip it.
-2. Plan in a few lines: files to touch, tests to add, risks.
-3. Write the failing test, then the code.
-4. `pnpm check` (and `pnpm e2e` if UI/API changed). Fix until green; do not weaken a test or a
-   rule to get there.
-5. Summarise in the PR template: what changed, how it was verified, what was NOT verified.
-   Link the issue with `Closes #N`, or `Refs #N` when the PR covers only part of it.
+`docs/process.md`, "How one piece of work moves" (ADR 0024). In short:
+
+1. **Agree, by talking.** A new feature is discussed with the maintainer in the session, with the
+   design shown there. Write the issue only after the OK: goal, design, scope, and a checklist of "do
+   this → see that". An issue labelled `draft` has not been discussed yet. Small work (wording, a
+   colour, a bug with one clear fix) skips this step.
+2. **Build without stopping.** Failing test, then code, then `pnpm check`, and `pnpm e2e` if UI, API or
+   contracts changed. Never weaken a test or a rule to get green. Where something is unclear, take
+   the simplest option and write one line about it in the PR. Ask only if it costs money, cannot be
+   undone, changes what was agreed, stores more about readers, or makes an unsourced medical claim.
+3. **Hand over.** One PR per slice, `Closes #N`. It opens with "Summary" in plain English: what is
+   new, the design, the preview link, the checklist, what the maintainer must decide. CI checks it.
 
 Slash commands: `/feature`, `/verify`, `/adr`. Skill: `/add-injury` (with reference files).
 Subagents: `evidence-scout` (drafts evidence notes), `content-auditor` (audits content).

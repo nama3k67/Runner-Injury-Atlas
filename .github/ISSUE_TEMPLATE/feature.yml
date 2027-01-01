@@ -1,35 +1,41 @@
-name: Feature or fix
-description: A change to code, sized for one pull request
+name: Feature
+description: One thing the maintainer can open and test when it is done. Keep it on one screen.
 body:
   - type: textarea
-    id: problem
+    id: goal
     attributes:
-      label: Problem
-      description: What is missing or wrong, and for whom?
+      label: Goal
+      description: One or two sentences. Who can do what that they cannot do now?
     validations:
       required: true
   - type: textarea
-    id: criteria
+    id: design
     attributes:
-      label: Acceptance criteria
-      description: Testable statements. An agent will turn each into a test or a named manual check.
-      placeholder: "- [ ] Dragging the knee slider to 25° turns the fat pad red"
+      label: Design
+      description: >-
+        Required. A picture of every screen and state this adds or changes, on a phone and a
+        desktop, made from docs/design. Write "No UI" only when nobody will see a difference.
     validations:
       required: true
   - type: textarea
-    id: out-of-scope
+    id: scope
     attributes:
-      label: Out of scope
+      label: Scope
+      description: Two short lists. What gets built, by name, and what does not.
+      placeholder: |
+        **In**
+        - Comment form under every injury page
+        **Out**
+        - Replies between readers
+    validations:
+      required: true
   - type: textarea
-    id: touches
+    id: test
     attributes:
-      label: Touches and waits for
-      description: Optional. The files or areas this changes, and the issues that must merge first. Shows what can run in parallel.
-      placeholder: "Touches IndexDialog and guide.md. Waits for #233"
-  - type: dropdown
-    id: decision
-    attributes:
-      label: Needs an ADR?
-      options: ["No", "Yes: architecture", "Yes: data or privacy", "Yes: process"]
+      label: How to test
+      description: >-
+        The checklist for the end, each line as "do this → see that". Include one thing that goes
+        wrong, and a phone if there is a screen. Every line becomes a test where possible.
+      placeholder: "- [ ] Drag the knee to 25° → the fat pad turns red"
     validations:
       required: true

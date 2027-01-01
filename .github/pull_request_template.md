@@ -1,34 +1,38 @@
-## What and why
+## Summary
 
-<!-- One or two sentences. Link the issue: Closes #… (Refs #… if this covers only part of it).
-     Housekeeping found while doing other work may go without an issue (ADR 0010). -->
+<!-- For the maintainer, in plain English. At most 20 lines and 1800 characters; CI checks it.
+     No file names, no code names. -->
 
-## Acceptance criteria
+**What is new:** <!-- one or two sentences: what someone can now see or do -->
 
-<!-- Copy from the issue. Tick each one and say how it was verified. -->
+**Design:** <!-- link to the approved picture in the issue, or "no UI" -->
 
-- [ ]
+**Preview:** <!-- the Cloudflare branch preview link, or the command that runs it; "nothing to see" if so -->
 
-## Verification
+**How to test:**
 
-| Check                                        | Result | Evidence |
-| -------------------------------------------- | ------ | -------- |
-| `pnpm check`                                 |        |          |
-| `pnpm e2e` (if UI, API or contracts changed) |        |          |
-| `content-auditor` (if content changed)       |        |          |
+- [ ] <!-- the checklist from the issue, each line as: do this → see that. "nothing to test" if so -->
 
-## Not verified
+**Your call:** <!-- at most two things to decide, or "nothing" -->
+
+Closes #
+
+<details>
+<summary>Details</summary>
+
+### Choices made on the way
+
+<!-- One line each: what was unclear, and what was chosen. -->
+
+### Verification
+
+<!-- What was run, and the result: `pnpm check`, `pnpm e2e`, `content-auditor`. -->
+
+### Not verified
 
 <!-- Everything that was not proven. "Nothing" is rarely true. -->
 
-## Authorship
+</details>
 
-- [ ] Written mostly by an AI agent, reviewed line by line by a human
-- [ ] Written by a human
-
-## Checklist
-
-- [ ] No test, schema or guard rule was weakened to make this pass
-- [ ] No personal or health data about readers is collected (ADR 0008)
-- [ ] Docs updated if behaviour, commands or decisions changed
-- [ ] Content: status stays "draft"; the maintainer publishes after checking the safety-critical sources
+<!-- By opening this PR: no check was weakened without the `weakens-checks` label, nothing about
+     readers is stored beyond ADR 0008 and 0023, and content stays "draft". -->
