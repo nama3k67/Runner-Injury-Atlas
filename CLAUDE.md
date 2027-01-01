@@ -56,8 +56,9 @@ These apply everywhere:
 - **Content honesty.** Do not invent medical facts, numbers, or citations. If a source is
   needed and you cannot verify it, leave a `TODO(source)` in the PR description, not in content.
   Simulation numbers are qualitative illustrations; never present them as measurements.
-- **Privacy (ADR 0008).** No user accounts, no contact fields, no health data about readers in
-  any API contract or table. If a feature seems to need them, stop and ask.
+- **Privacy (ADR 0008, 0023).** No reader accounts, no contact fields, no health data about readers in
+  any API contract or table. Two exceptions, on the terms of ADR 0023: the maintainer's own account,
+  and comments under a nickname. If a feature seems to need more, stop and ask.
 - **Pure logic goes in packages** with tests; React components and Nest controllers stay thin.
 - TypeScript is strict with `noUncheckedIndexedAccess`. No `any`, no non-null `!`; narrow instead.
 - UI copy and content are Vietnamese; code, comments, docs and commit messages are English.

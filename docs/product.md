@@ -123,9 +123,9 @@ The backend comes next, so v0.5 comments starts before the rest of v0.5 content 
 2. An OpenAPI document generated from `packages/contracts` (#26).
 3. The `reviews` table and endpoints are removed (ADR 0019, decision 5), after checking that the
    table holds nothing worth keeping.
-4. The ADR for comments and the admin login. It amends ADR 0008, and step 5 waits until it is
-   accepted.
-5. The admin login (#29), then the comments API, then the inbox. Comments open last.
+4. The admin login (#29), with a password and then with Google, as ADR 0023 decides.
+5. The inbox, then the comments API, then the form on the pages. Comments open to readers only once
+   the legal question in ADR 0023 is answered.
 
 The assistant, the remaining short pages, the game and SEO can be done at any time beside it. The
 agent (v0.6) comes after comments; how it would work is proposed in ADR 0022.

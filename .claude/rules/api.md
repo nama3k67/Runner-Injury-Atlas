@@ -20,5 +20,6 @@ paths:
 - New column or table: edit `apps/api/src/db/schema.ts`, then
   `pnpm --filter @atlas/api db:generate`. Committed migrations are never edited (the guard
   hook blocks it).
-- No user accounts, contact fields or reader health data in any contract or table (ADR 0008).
+- No reader accounts, contact fields or reader health data in any contract or table (ADR 0008).
+  ADR 0023 allows the maintainer's own account, and comments under a nickname.
 - Touching routes or contracts means `pnpm e2e` too, not only `pnpm check`.
