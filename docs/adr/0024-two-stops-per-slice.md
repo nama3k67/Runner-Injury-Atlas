@@ -1,0 +1,35 @@
+# 24. The maintainer stops twice per slice
+
+- Status: Accepted (amends ADR 0007, ADR 0010 and ADR 0013)
+- Date: 2027-01-01
+
+## Context
+
+Building is fast: 146 PRs in six weeks. Deciding is slow. One feature could stop for the maintainer at
+the issue's `draft` label, an ADR, the plan and each of several PRs, and a PR description reached
+21,000 characters. After 30 December two days went into documents, and readers got nothing new.
+
+Rejected:
+
+- **Only asking agents to be brief.** It lasts one session.
+- **Letting agents merge.** Faster, but nobody would have tried the result.
+
+## Decision
+
+1. Work is cut into slices: one thing the maintainer can open and try.
+2. The maintainer stops twice: to agree on a one-screen issue (goal, picture, 3 to 5 things to try),
+   and to try the preview and merge.
+3. In between the agent decides, and notes each choice in one line. `docs/process.md` lists the few
+   reasons to ask.
+4. An OK in chat approves an issue. `draft` marks only an issue nobody has approved.
+5. An ADR is for a choice that is hard to undo, in at most 300 words. Merging accepts it.
+6. Every PR opens with a short summary in Vietnamese. CI fails without it.
+
+The checks, the guard hooks, the rules for medical content and "agents never merge" stay as they are.
+
+## Consequences
+
+- Fewer stops, and each ends in something to see.
+- The maintainer no longer reads every line, so a mistake the tests miss can reach `main`. Trying the
+  slice and rolling back (ADR 0015) are the answer to that.
+- Some choices will be made differently from what the maintainer wanted, and changed later.

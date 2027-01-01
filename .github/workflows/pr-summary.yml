@@ -1,0 +1,20 @@
+name: PR summary
+
+# ADR 0024: every PR opens with a short summary for the maintainer. Runs again
+# when the description is edited, without re-running the main CI.
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+jobs:
+  summary:
+    name: Summary for the maintainer
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: node tools/harness/check-pr-summary.mjs
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}

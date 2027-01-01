@@ -1,6 +1,6 @@
 # 7. Agentic development lifecycle with an engineered harness
 
-- Status: Accepted
+- Status: Accepted, amended by ADR 0024 (two stops per slice)
 - Date: 2026-11-13
 
 ## Context

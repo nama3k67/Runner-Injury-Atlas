@@ -1,34 +1,36 @@
-## What and why
+## Tóm tắt
 
-<!-- One or two sentences. Link the issue: Closes #… (Refs #… if this covers only part of it).
-     Housekeeping found while doing other work may go without an issue (ADR 0010). -->
+<!-- For the maintainer, in plain Vietnamese. At most 12 lines and 1000 characters; CI checks it.
+     No file names, no code names. -->
 
-## Acceptance criteria
+**Thêm gì:** <!-- one or two sentences: what a reader can now see or do -->
 
-<!-- Copy from the issue. Tick each one and say how it was verified. -->
+**Xem thử:** <!-- the Cloudflare branch preview link, or how to try it; "không có gì để xem" if so -->
 
-- [ ]
+**Thử những việc này:**
 
-## Verification
+- [ ] <!-- the 3 to 5 things from the issue -->
 
-| Check                                        | Result | Evidence |
-| -------------------------------------------- | ------ | -------- |
-| `pnpm check`                                 |        |          |
-| `pnpm e2e` (if UI, API or contracts changed) |        |          |
-| `content-auditor` (if content changed)       |        |          |
+**Cần bạn quyết:** <!-- at most two, or "không có" -->
 
-## Not verified
+Closes #
+
+<details>
+<summary>Details</summary>
+
+### Choices made on the way
+
+<!-- One line each: what was unclear, and what was chosen. -->
+
+### Verification
+
+<!-- What was run, and the result: `pnpm check`, `pnpm e2e`, `content-auditor`. -->
+
+### Not verified
 
 <!-- Everything that was not proven. "Nothing" is rarely true. -->
 
-## Authorship
+</details>
 
-- [ ] Written mostly by an AI agent, reviewed line by line by a human
-- [ ] Written by a human
-
-## Checklist
-
-- [ ] No test, schema or guard rule was weakened to make this pass
-- [ ] No personal or health data about readers is collected (ADR 0008)
-- [ ] Docs updated if behaviour, commands or decisions changed
-- [ ] Content: status stays "draft"; the maintainer publishes after checking the safety-critical sources
+<!-- By opening this PR: no check was weakened without the `weakens-checks` label, nothing about
+     readers is stored beyond ADR 0008 and 0023, and content stays "draft". -->

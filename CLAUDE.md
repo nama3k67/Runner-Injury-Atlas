@@ -62,24 +62,24 @@ These apply everywhere:
 - **Pure logic goes in packages** with tests; React components and Nest controllers stay thin.
 - TypeScript is strict with `noUncheckedIndexedAccess`. No `any`, no non-null `!`; narrow instead.
 - UI copy and content are Vietnamese; code, comments, docs and commit messages are English.
-- Small PRs: one concern each. If a change needs a new decision, write an ADR (`/adr`).
+- One slice per PR: something the maintainer can try. An ADR (`/adr`) only for a choice that is hard to
+  undo; any other choice is one line in the PR.
 - **Dependent PRs are stacked**: with `gh stack` when `gh stack --version` works, by hand
   otherwise (ADR 0013, steps in `docs/process.md`). Stack only when the change needs an
   unmerged branch; otherwise branch from `main`. Never merge.
 
 ## Workflow for any change
 
-1. Read the issue (`gh issue view <n>`). Do not build on an issue without acceptance criteria,
-   or while it or its parent is labelled `draft`: draft the criteria and wait for the maintainer
-   to remove the label. If the work needs an ADR, it must also be Accepted on `main`
-   (ADR 0010, 0013). Planned work always has an issue, whatever its commit type; only a small
-   fix found while doing other work may skip it.
-2. Plan in a few lines: files to touch, tests to add, risks.
-3. Write the failing test, then the code.
-4. `pnpm check` (and `pnpm e2e` if UI/API changed). Fix until green; do not weaken a test or a
-   rule to get there.
-5. Summarise in the PR template: what changed, how it was verified, what was NOT verified.
-   Link the issue with `Closes #N`, or `Refs #N` when the PR covers only part of it.
+`docs/process.md`, "How one piece of work moves" (ADR 0024). In short:
+
+1. **Agree.** Work from an issue the maintainer has approved: a goal, a picture if it has a screen,
+   and 3 to 5 things to try. Not from one labelled `draft`. A small fix found on the way needs none.
+2. **Build without stopping.** Failing test, then code, then `pnpm check`, and `pnpm e2e` if UI, API or
+   contracts changed. Never weaken a test or a rule to get green. Where something is unclear, take
+   the simplest option and write one line about it in the PR. Ask only if it costs money, cannot be
+   undone, changes what was agreed, stores more about readers, or makes an unsourced medical claim.
+3. **Hand over.** One PR per slice, `Closes #N`. It opens with "Tóm tắt" in plain Vietnamese: what
+   is new, the preview link, what to try, what the maintainer must decide. CI rejects a PR without it.
 
 Slash commands: `/feature`, `/verify`, `/adr`. Skill: `/add-injury` (with reference files).
 Subagents: `evidence-scout` (drafts evidence notes), `content-auditor` (audits content).

@@ -1,6 +1,6 @@
 # 10. GitHub Issues as the record of open work
 
-- Status: Accepted, amended by ADR 0011 (project board) and ADR 0013 (gates)
+- Status: Accepted, amended by ADR 0011 (project board) and ADR 0013 (gates) and ADR 0024 (approval and issue shape)
 - Date: 2026-11-24
 
 ## Context

@@ -11,20 +11,39 @@ Two ideas carry it:
   tools it may use, checks it must pass, actions it is physically blocked from — is
   engineered and versioned like code. Instructions are advice; the harness is enforcement.
 
-## Lifecycle
+## How one piece of work moves
 
-| Stage      | Input                                                     | Who                         | Output                                       | Gate to leave the stage                             |
-| ---------- | --------------------------------------------------------- | --------------------------- | -------------------------------------------- | --------------------------------------------------- |
-| 1. Specify | Idea, feedback item, roadmap goal                         | Human (agent may draft)     | Issue with acceptance criteria               | Criteria are testable; scope fits one PR            |
-| 2. Decide  | Issue that changes architecture, data, privacy or process | Human decides, agent drafts | ADR in `docs/adr/`                           | ADR accepted by the human                           |
-| 3. Plan    | Issue (+ ADR)                                             | Agent                       | Short plan: files, tests, risks              | Human skims the plan for anything surprising        |
-| 4. Build   | Plan                                                      | Agent                       | Tests first, then code, on a branch          | Guard hooks never tripped, or tripped and respected |
-| 5. Verify  | Branch                                                    | Agent, automatically        | `pnpm check`, `pnpm e2e` when UI/API changed | All green, with nothing weakened to get there       |
-| 6. Review  | PR using the template                                     | Human                       | Approved PR                                  | Human read the diff and the "not verified" list     |
-| 7. Release | `main`                                                    | CI                          | Deployed build                               | CI green on `main`                                  |
-| 8. Operate | Feedback inbox, errors                                    | Human + agent               | New issues                                   | —                                                   |
+The unit is a **slice**: one thing the maintainer can open and try. The maintainer acts twice, at
+the start and at the end (ADR 0024).
 
-Content has one extra stage, between 6 and 7: **publishing**, below.
+| Step     | Who        | What happens                                                                                          | Done when                              |
+| -------- | ---------- | ----------------------------------------------------------------------------------------------------- | -------------------------------------- |
+| 1. Agree | Maintainer | Reads one short issue: the goal, a picture if it has a screen, and 3 to 5 things to try at the end    | The maintainer says OK, once           |
+| 2. Build | Agent      | Plans, writes tests and code, runs every check, opens one PR. Does not stop to ask (exceptions below) | CI is green and the summary is written |
+| 3. Try   | Maintainer | Opens the preview link and goes through the same 3 to 5 things. Merges, or says which one is wrong    | Merged, and live a few minutes later   |
+
+Requirements and design are agreed together in step 1. Tests are the agent's job: the maintainer
+tries the result and does not have to read the code.
+
+**The agent decides the rest,** takes the simplest option, and writes one line about it in the PR. It
+stops to ask only when the choice:
+
+- costs money, or needs an account or a secret;
+- cannot be undone: deleting data, publishing;
+- changes what was agreed in step 1;
+- stores more about readers than ADR 0008 and 0023 allow, or says something medical that no source
+  supports.
+
+**Slices stay small and few.**
+
+- Work with nothing to see (a table, an endpoint, a refactor) goes inside the slice that needs it. It
+  is not a slice of its own.
+- A slice too big for one PR becomes a stack of at most three, each with something to try.
+- When two PRs already wait for the maintainer, finish those before starting another slice.
+
+**An ADR is for a choice that is hard to undo:** hosting, money, the data we store, a new service. At
+most 300 words, in the PR of the slice that needs it, and merging accepts it. Any other choice is one
+line in the PR.
 
 ## The harness
 
@@ -48,6 +67,7 @@ What the agent works inside. Each layer exists because the previous one is not e
 | Real-stack tests    | PGlite + Playwright                           | Real Postgres semantics and a real browser with no Docker, so the agent can run them itself                | Yes                 |
 | Git hooks           | `.githooks/`                                  | pre-commit lint, commit-msg convention, pre-push full check                                                | Yes (local)         |
 | Weakening sensor    | `tools/harness/weakening.mjs` (CI)            | Flags a PR that switches a test or rule off or edits a check; passes only with `weakens-checks`            | Yes, unit-tested    |
+| PR summary          | `tools/harness/pr-summary.mjs` (CI)           | Fails a PR without a short "Tóm tắt" for the maintainer (ADR 0024)                                         | Yes, unit-tested    |
 | CI                  | `.github/workflows/ci.yml`                    | Same gate on every PR, plus build and e2e                                                                  | Yes                 |
 
 Design rules for the harness itself:
@@ -83,13 +103,12 @@ draft ──► PR (agent or human) ──► pnpm check ──► content-audit
 
 ## Definition of done
 
-- Acceptance criteria met, each one covered by a test or an explicit manual check.
-- `pnpm check` green; `pnpm e2e` green if UI, API or contracts changed.
-- No new `any`, no skipped tests, no weakened rule.
-- Docs touched if behaviour, commands or decisions changed (README, CLAUDE.md, ADR).
-- PR links its issue with `Closes #N` (or `Refs #N` for part of it). Only a small fix found
-  while doing other work may go without an issue (ADR 0013).
-- PR description lists what was **not** verified.
+- The 3 to 5 things in the issue work, each covered by a test where a test can cover it.
+- `pnpm check` is green, and `pnpm e2e` if UI, API or contracts changed. No skipped test, no weakened
+  rule.
+- The PR opens with "Tóm tắt" in Vietnamese, for someone who has not followed the work. CI checks
+  that it is there and short.
+- `docs/product.md` is updated when what the site does changed.
 
 ## Roles
 
@@ -129,7 +148,7 @@ tasks share files or one needs the other's code.
 - **The main checkout stays on `main` and clean.** Never build a task in it: its uncommitted files
   would be in every other task's way.
 - **Look before planning.** List the open PRs and the other worktrees, with their uncommitted
-  files, and name the files they share with the plan (`/feature`, step 3).
+  files, and name the files they share with the plan (`/feature`, step 2).
 - **One full `pnpm e2e` at a time on a machine.** The 3D tests are heavy, and a crowded machine
   can make them time out. A few specs may run beside it on other ports (`README.md`).
 
@@ -144,31 +163,20 @@ tasks share files or one needs the other's code.
 Uncommitted files, or a branch that `-d` refuses to delete, may be the only copy of some work: ask
 the maintainer, do not force it.
 
-## Traceability
-
-Issue → (ADR) → branch → commits (`type(scope): …`) → PR (template) → CI run → `main`.
-Every decision that outlives a PR is an ADR. Everything known to be missing is an issue in the
-milestone of its phase, and `docs/backlog.md` is the roadmap.
-
 ## Issues
 
-Open work lives in GitHub issues (ADR 0010).
+Open work lives in GitHub issues (ADR 0010), one per slice.
 
-| What               | How                                                                                             |
-| ------------------ | ----------------------------------------------------------------------------------------------- |
-| Write one          | Use a template (`Feature or fix`, `Content change`); acceptance criteria are required           |
-| Approve criteria   | An agent's issue starts with the `draft` label; the maintainer removes it to approve            |
-| Work under an ADR  | A parent issue for the ADR carries `draft`; its sub-issues do not. One approval (ADR 0013)      |
-| Needs an issue?    | Planned work always does, whatever its commit type. Not a small fix found during other work     |
-| Phase              | One milestone per phase, named as in `docs/backlog.md`: `v0.5 content`, `v0.5 comments`…        |
-| Area               | `area:web`, `area:api`, `area:content`, `area:sim`, `area:harness`, `area:pipeline`             |
-| Too big for one PR | A parent issue with sub-issues                                                                  |
-| Close              | The PR says `Closes #N`; merging closes it                                                      |
-| Find work          | `gh issue list --milestone "v0.5 content"`, then `gh issue view <n>`                            |
-| See progress       | The [board](https://github.com/users/nama3k67/projects/2): Todo, In Progress, Done (ADR 0011)   |
-| Start work         | GitHub moves the card to In Progress when a PR links the issue; open a draft PR early if needed |
-| Jot down an idea   | A draft item on the board; convert it to an issue to work on it. Agents never build from one    |
-| Reader feedback    | Summarise it; never copy text that could identify the reader, nor their health details          |
+| What             | How                                                                                                                                         |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Write one        | Use a template. It fits on one screen                                                                                                       |
+| Approve one      | The maintainer's OK in chat is enough, and the issue says when it was given. An issue nobody has approved yet carries `draft`               |
+| Needs an issue?  | Every slice does. Not a small fix found during other work                                                                                   |
+| Phase, area      | One milestone per phase, named as in `docs/backlog.md`; `area:web`, `area:api`, `area:content`, `area:sim`, `area:harness`, `area:pipeline` |
+| Close            | The PR says `Closes #N`; merging closes it                                                                                                  |
+| See progress     | The [board](https://github.com/users/nama3k67/projects/2): Todo, In Progress, Done (ADR 0011)                                               |
+| Jot down an idea | A draft item on the board. Agents never build from one                                                                                      |
+| Reader feedback  | Summarise it; never copy text that could identify the reader, nor their health details                                                      |
 
 GitHub moves the cards. These built-in workflows are turned on in the board's settings
 (Workflows), and are listed here because they are not versioned:
