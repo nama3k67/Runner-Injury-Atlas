@@ -47,14 +47,14 @@ The 11 injuries, by region:
 
 ### Home
 
-| Code   | Requirement                                                                                                                                                                                                                                      |
-| ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| HOME-1 | Picking a spot on the 2D legs shows a short text note naming every injury felt there, as plain links. It says "Có thể do…", never a conclusion (BR-8). The spots and the injuries come from `regions`, not from the component                    |
-| HOME-2 | A plain list of the injuries that have a page, under four region headings. A heading or a spot shows only when an injury needs it, so a new page appears by itself. An injury is listed once, under the first of its `regions`. No status labels |
-| HOME-3 | One "Hỏi trợ lý" button in the note opens the assistant with "Tôi đau ở …" filled in; it does not ask for the place again. Built with the assistant (#190)                                                                                       |
-| HOME-4 | Light look by default, night look by choice, remembered and applied to every page. There is no "follow the system"; a reader who had chosen it gets light                                                                                        |
-| HOME-5 | The home page never downloads the 3D model                                                                                                                                                                                                       |
-| HOME-6 | The game is an item in the menu. The home page does not advertise it. Until there is a game, the header has no menu                                                                                                                              |
+| Code   | Requirement                                                                                                                                                                                                                        |
+| ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| HOME-1 | Picking a spot on the 2D legs shows a short text note naming every injury felt there, as plain links. It says "Có thể do…", never a conclusion (BR-8). The spots and the injuries come from `regions`, not from the component      |
+| HOME-2 | A plain list of the injuries, under four region headings. A heading shows only when an injury needs it, a spot only when a written page does (INJ-9). An injury is listed once, under the first of its `regions`. No status labels |
+| HOME-3 | One "Hỏi trợ lý" button in the note opens the assistant with "Tôi đau ở …" filled in; it does not ask for the place again. Built with the assistant (#190)                                                                         |
+| HOME-4 | Light look by default, night look by choice, remembered and applied to every page. There is no "follow the system"; a reader who had chosen it gets light                                                                          |
+| HOME-5 | The home page never downloads the 3D model                                                                                                                                                                                         |
+| HOME-6 | The game is an item in the menu. The home page does not advertise it. Until there is a game, the header has no menu                                                                                                                |
 
 ### Injury page
 
@@ -68,6 +68,7 @@ The 11 injuries, by region:
 | INJ-6 | Without WebGL: a message, with a still picture only when one shows this injury, the 3D controls hidden, all text readable                                                                                                         |
 | INJ-7 | A short page has four parts and its sources: signs, what it is confused with, when to see a doctor, what to do and avoid. It may have a simulation above them, and with it a narration (ADR 0021); without one, no empty 3D frame |
 | INJ-8 | A note says the text is compiled from research, is for reference, and is written by a self-taught runner. No "Bản nháp", no "đã duyệt"                                                                                            |
+| INJ-9 | An injury not written yet is only a name in the home list. Its page says "Trang này đang được viết", with no medical text. No spot on the legs, never suggested, not counted in the 11                                            |
 
 ### Assistant (rules in the browser, no AI yet)
 
@@ -114,7 +115,22 @@ other nine injuries follow the ITBS page.
 | Injury page, top | ![ITBS page, light look](images/v0.5/itbs-light.jpg) |
 | Home, phone      | ![Home page on a phone](images/v0.5/home-phone.jpg)  |
 
-## Order of work for v0.5 content
+## Order of work
+
+The backend comes next, so v0.5 comments starts before the rest of v0.5 content is finished:
+
+1. The names of the injuries that have no page yet, on the home page (INJ-9).
+2. An OpenAPI document generated from `packages/contracts` (#26).
+3. The `reviews` table and endpoints are removed (ADR 0019, decision 5), after checking that the
+   table holds nothing worth keeping.
+4. The ADR for comments and the admin login. It amends ADR 0008, and step 5 waits until it is
+   accepted.
+5. The admin login (#29), then the comments API, then the inbox. Comments open last.
+
+The assistant, the remaining short pages, the game and SEO can be done at any time beside it. The
+agent (v0.6) comes after comments; how it would work is proposed in ADR 0022.
+
+### v0.5 content
 
 1. The design tokens in `styles.css`, with a test that compares them to `docs/design/tokens.json`.
    Then the injury page template for ITBS and patellofemoral pain, without the review badge

@@ -23,5 +23,6 @@
 | [19](0019-maintainer-publishes-without-clinical-review.md) | The maintainer publishes; no clinical review gate                 | Accepted |
 | [20](0020-regions-a-reader-can-point-at.md)                | Regions a reader can point at                                     | Accepted |
 | [21](0021-simulation-models-not-driven-by-the-knee.md)     | Simulation models that the knee does not drive                    | Accepted |
+| [22](0022-agent-answers-from-the-sites-own-content.md)     | An agent that answers from the site's own content                 | Proposed |
 
 New ADR: copy the shape of an existing one, next number, status "Proposed" until the maintainer accepts it.

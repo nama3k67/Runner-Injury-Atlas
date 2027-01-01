@@ -10,11 +10,15 @@ issues, one milestone per phase (ADR 0010).
 | v0.6 agent        | A Python service that answers from the site's own content, with sources  | It passes its set of sample questions |
 | v0.7 contributors | Other people write posts, the admin approves them                        | An unapproved post is never public    |
 
+v0.5 comments starts before v0.5 content is finished: the backend is the focus now, in the order
+given in `docs/product.md`.
+
 Two decisions must be recorded before their phase starts:
 
 - **v0.5 comments** stores a display name and adds an admin account, so it needs an ADR that
   amends ADR 0008.
-- **v0.6 agent** sends a reader's question to an AI service, so it needs an ADR on health data.
+- **v0.6 agent** sends a reader's question to an AI service, so it needs an ADR on health data:
+  ADR 0022, proposed.
 
 ## Before v0.5
 
