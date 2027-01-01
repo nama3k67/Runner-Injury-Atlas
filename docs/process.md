@@ -25,6 +25,14 @@ the start and at the end (ADR 0024).
 Requirements and design are agreed together in step 1. Tests are the agent's job: the maintainer
 tries the result and does not have to read the code.
 
+**The size decides how much of this is needed.** The agent picks it, says which in one line, and
+starts. It moves a piece of work up when it stops fitting, never down.
+
+| Size    | Fits                                                                                       | Stops for the maintainer |
+| ------- | ------------------------------------------------------------------------------------------ | ------------------------ |
+| Small   | Wording, a colour, a bug with one clear fix. No new screen, no change to stored data       | Once: try and merge      |
+| Feature | Anything else. Always when it touches login, what is stored about readers, or danger signs | Twice: agree, then try   |
+
 **The agent decides the rest,** takes the simplest option, and writes one line about it in the PR. It
 stops to ask only when the choice:
 
@@ -171,7 +179,7 @@ Open work lives in GitHub issues (ADR 0010), one per slice.
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
 | Write one        | Use a template. It fits on one screen                                                                                                       |
 | Approve one      | The maintainer's OK in chat is enough, and the issue says when it was given. An issue nobody has approved yet carries `draft`               |
-| Needs an issue?  | Every slice does. Not a small fix found during other work                                                                                   |
+| Needs an issue?  | Every feature does. Small work does not                                                                                                     |
 | Phase, area      | One milestone per phase, named as in `docs/backlog.md`; `area:web`, `area:api`, `area:content`, `area:sim`, `area:harness`, `area:pipeline` |
 | Close            | The PR says `Closes #N`; merging closes it                                                                                                  |
 | See progress     | The [board](https://github.com/users/nama3k67/projects/2): Todo, In Progress, Done (ADR 0011)                                               |

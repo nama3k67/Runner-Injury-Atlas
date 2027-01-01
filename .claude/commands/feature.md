@@ -8,6 +8,7 @@ Work on: $ARGUMENTS
 
 Follow docs/process.md, "How one piece of work moves".
 
+0. **Size.** Say "small" or "feature" in one line (docs/process.md). Small work skips step 1.
 1. **Agree.** Read the issue with `gh issue view <n>`. Given a description instead of a number, or an
    issue labelled `draft`, write the issue on one screen: the goal in one sentence, a picture or
    sketch if it has a screen, and 3 to 5 things the maintainer can try at the end. Show it and wait

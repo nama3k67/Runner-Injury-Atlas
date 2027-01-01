@@ -73,7 +73,8 @@ These apply everywhere:
 `docs/process.md`, "How one piece of work moves" (ADR 0024). In short:
 
 1. **Agree.** Work from an issue the maintainer has approved: a goal, a picture if it has a screen,
-   and 3 to 5 things to try. Not from one labelled `draft`. A small fix found on the way needs none.
+   and 3 to 5 things to try. Not from one labelled `draft`. Small work (wording, a colour, a bug with one clear fix)
+   skips this step.
 2. **Build without stopping.** Failing test, then code, then `pnpm check`, and `pnpm e2e` if UI, API or
    contracts changed. Never weaken a test or a rule to get green. Where something is unclear, take
    the simplest option and write one line about it in the PR. Ask only if it costs money, cannot be

@@ -19,13 +19,14 @@ Rejected:
 1. Work is cut into slices: one thing the maintainer can open and try.
 2. The maintainer stops twice: to agree on a one-screen issue (goal, picture, 3 to 5 things to try),
    and to try the preview and merge.
+   Small work, such as wording or a bug with one clear fix, skips the first stop.
 3. In between the agent decides, and notes each choice in one line. `docs/process.md` lists the few
    reasons to ask.
 4. An OK in chat approves an issue. `draft` marks only an issue nobody has approved.
 5. An ADR is for a choice that is hard to undo, in at most 300 words. Merging accepts it.
 6. Every PR opens with a short summary in Vietnamese. CI fails without it.
 
-The checks, the guard hooks, the rules for medical content and "agents never merge" stay as they are.
+The checks, guard hooks, medical content rules and "agents never merge" do not change.
 
 ## Consequences
 
