@@ -15,8 +15,7 @@ given in `docs/product.md`.
 
 Two decisions must be recorded before their phase starts:
 
-- **v0.5 comments** stores a display name and adds an admin account, so it needs an ADR that
-  amends ADR 0008.
+- **v0.5 comments** stores a display name and adds an admin account: ADR 0023, accepted.
 - **v0.6 agent** sends a reader's question to an AI service, so it needs an ADR on health data:
   ADR 0022, proposed.
 

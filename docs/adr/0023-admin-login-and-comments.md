@@ -1,6 +1,6 @@
 # 23. Login with a password or Google, and comments approved before they appear
 
-- Status: Proposed (would amend ADR 0005 and ADR 0008)
+- Status: Accepted (amends ADR 0005 and ADR 0008)
 - Date: 2026-12-31
 - Issue: #29
 
