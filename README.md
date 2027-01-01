@@ -64,7 +64,7 @@ packages/sim (pure maths) ──► 3D scene                                    
 | ------------------------- | ---------------------------------------------------------------------------------- |
 | `apps/web`                | TanStack Start, React 19, prerendered static pages                                 |
 | `apps/api`                | NestJS 12, Drizzle, Postgres: anonymous content feedback                           |
-| `packages/contracts`      | zod request/response schemas shared by both apps                                   |
+| `packages/contracts`      | zod request/response schemas shared by both apps, and their `openapi.json`         |
 | `packages/content-schema` | Content schemas, loader, cross-file rules, content hashing                         |
 | `packages/sim`            | Deterministic simulation maths with tests                                          |
 | `content/`                | Injuries, dictionary terms, guided-tour script, sources                            |

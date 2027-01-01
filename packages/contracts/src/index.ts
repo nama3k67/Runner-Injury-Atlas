@@ -33,6 +33,12 @@ export const feedbackSchema = createFeedbackSchema.extend({
 });
 export type Feedback = z.infer<typeof feedbackSchema>;
 
+export const listFeedbackQuerySchema = z.object({
+  injurySlug: slugSchema.optional(),
+  status: feedbackSchema.shape.status.optional(),
+});
+export type ListFeedbackQuery = z.infer<typeof listFeedbackQuerySchema>;
+
 // ---------- content review workflow ----------
 export const reviewStatusSchema = z.enum(['pending', 'approved', 'changes_requested']);
 export type ReviewStatus = z.infer<typeof reviewStatusSchema>;
@@ -67,6 +73,9 @@ export const reviewSchema = z.object({
   decidedAt: z.iso.datetime().nullable(),
 });
 export type Review = z.infer<typeof reviewSchema>;
+
+export const listReviewsQuerySchema = z.object({ injurySlug: slugSchema.optional() });
+export type ListReviewsQuery = z.infer<typeof listReviewsQuerySchema>;
 
 /** Public answer to "is the content I am looking at reviewed?". */
 export const reviewBadgeSchema = z.object({
